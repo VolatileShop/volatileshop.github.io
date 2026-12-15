@@ -1,6 +1,41 @@
 import { dbService, sanitizeKeyInput } from './db-service.js';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 
+const VALID_CATEGORIES = ['Tümü', 'PSN', 'Steam', 'Diğer'];
+const CATEGORY_STORAGE_KEY = 'volatileshop_active_category';
+
+function loadInitialCategory() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = params.get('kategori');
+    if (fromUrl && VALID_CATEGORIES.includes(fromUrl)) {
+      return fromUrl;
+    }
+    const fromSession = sessionStorage.getItem(CATEGORY_STORAGE_KEY);
+    if (fromSession && VALID_CATEGORIES.includes(fromSession)) {
+      return fromSession;
+    }
+  } catch {
+    // Sessizce varsayılana dön
+  }
+  return 'Tümü';
+}
+
+function persistActiveCategory(category) {
+  try {
+    sessionStorage.setItem(CATEGORY_STORAGE_KEY, category);
+    const url = new URL(window.location.href);
+    if (category === 'Tümü') {
+      url.searchParams.delete('kategori');
+    } else {
+      url.searchParams.set('kategori', category);
+    }
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+  } catch {
+    // Sessizce geç
+  }
+}
+
 // ============================================================================
 // STATE
 // ============================================================================
@@ -8,7 +43,7 @@ const state = {
   games: [],
   keys: [],
   requests: [],
-  activeCategory: 'Tümü',
+  activeCategory: loadInitialCategory(),
   searchQuery: '',
 
   // Customer request modal state
@@ -982,6 +1017,7 @@ function bindEvents() {
   els.categoryTabs.forEach((btn) => {
     btn.addEventListener('click', () => {
       state.activeCategory = btn.dataset.category;
+      persistActiveCategory(state.activeCategory);
       updateCategoryTabsUI();
       renderGamesGrid();
     });
