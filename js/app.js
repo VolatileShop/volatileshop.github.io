@@ -11,9 +11,9 @@ function loadInitialCategory() {
     if (fromUrl && VALID_CATEGORIES.includes(fromUrl)) {
       return fromUrl;
     }
-    const fromSession = sessionStorage.getItem(CATEGORY_STORAGE_KEY);
-    if (fromSession && VALID_CATEGORIES.includes(fromSession)) {
-      return fromSession;
+    const fromStorage = localStorage.getItem(CATEGORY_STORAGE_KEY);
+    if (fromStorage && VALID_CATEGORIES.includes(fromStorage)) {
+      return fromStorage;
     }
   } catch {
     // Sessizce varsayılana dön
@@ -23,7 +23,7 @@ function loadInitialCategory() {
 
 function persistActiveCategory(category) {
   try {
-    sessionStorage.setItem(CATEGORY_STORAGE_KEY, category);
+    localStorage.setItem(CATEGORY_STORAGE_KEY, category);
     const url = new URL(window.location.href);
     if (category === 'Tümü') {
       url.searchParams.delete('kategori');
@@ -260,23 +260,14 @@ function showToast(message, type = 'info') {
 // ============================================================================
 function updateCategoryTabsUI() {
   els.categoryTabs.forEach((btn) => {
+    const isMobile = btn.classList.contains('shrink-0');
+    const base = isMobile
+      ? 'category-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all'
+      : 'category-tab px-4 py-1.5 rounded-lg text-sm font-semibold transition-all';
     const isActive = btn.dataset.category === state.activeCategory;
-    if (isActive) {
-      btn.className = btn.className.replace(/bg-\S+|text-\S+|border-\S+|shadow-\S+/g, '').trim();
-      btn.classList.add(
-        'bg-gradient-to-r',
-        'from-purple-600',
-        'to-sky-600',
-        'text-white',
-        'shadow-md',
-        'shadow-purple-500/25'
-      );
-    } else {
-      btn.className = btn.className
-        .replace(/bg-gradient-to-r|from-purple-600|to-sky-600|text-white|shadow-md|shadow-purple-500\/25/g, '')
-        .trim();
-      btn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-slate-800/70');
-    }
+    btn.className = isActive
+      ? `${base} bg-gradient-to-r from-purple-600 to-sky-600 text-white shadow-md shadow-purple-500/25`
+      : `${base} text-slate-400 hover:text-white hover:bg-slate-800/70`;
   });
 }
 
