@@ -2,7 +2,10 @@
   "rules": {
     "games": {
       ".read": true,
-      ".write": "auth != null"
+      ".write": "auth != null",
+      "$gameId": {
+        ".validate": "newData.hasChildren(['name', 'imageUrl', 'category', 'createdAt']) && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 150 && newData.child('imageUrl').isString() && newData.child('imageUrl').val().length <= 2000 && newData.child('category').isString() && (newData.child('category').val() === 'PSN' || newData.child('category').val() === 'Steam' || newData.child('category').val() === 'Diğer') && newData.child('createdAt').isNumber()"
+      }
     },
     "settings": {
       ".read": true,
@@ -13,13 +16,28 @@
       ".write": "auth != null",
       "$keyId": {
         ".read": true,
-        ".write": "auth != null || (data.exists() && data.child('used').val() === false && newData.child('used').val() === true && newData.child('code').val() === data.child('code').val() && newData.child('createdAt').val() === data.child('createdAt').val())"
+        ".write": "auth != null || (data.exists() && data.child('used').val() === false && newData.child('used').val() === true && newData.child('code').val() === data.child('code').val() && newData.child('createdAt').val() === data.child('createdAt').val() && newData.child('requestId').isString() && newData.child('requestId').val().matches(/^[a-zA-Z0-9_-]{8,64}$/) && newData.child('usedAt').isNumber() && !root.child('requests').child(newData.child('requestId').val()).exists())",
+        "code": { ".validate": "newData.isString() && newData.val() === $keyId" },
+        "used": { ".validate": "newData.isBoolean()" },
+        "createdAt": { ".validate": "newData.isNumber()" },
+        "usedAt": { ".validate": "newData.isNumber() || !newData.exists()" },
+        "requestId": { ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{8,64}$/)" },
+        "$other": { ".validate": false }
       }
     },
     "requests": {
       ".read": "auth != null",
       "$reqId": {
-        ".write": "auth != null || (!data.exists() && newData.hasChildren(['itemsatisUsername', 'gameId', 'gameName', 'category', 'key', 'createdAt', 'status']) && newData.child('status').val() === 'pending' && root.child('keys').child(newData.child('key').val()).exists() && root.child('keys').child(newData.child('key').val()).child('used').val() === false && (newData.child('category').val() !== 'PSN' || (newData.child('psnCode').isString() && newData.child('psnCode').val().matches(/^[0-9]{6}$/))))"
+        ".write": "auth != null || (!data.exists() && newData.hasChildren(['itemsatisUsername', 'gameId', 'gameName', 'category', 'key', 'createdAt', 'status']) && newData.child('status').val() === 'pending' && root.child('keys').child(newData.child('key').val()).exists() && root.child('keys').child(newData.child('key').val()).child('used').val() === true && root.child('keys').child(newData.child('key').val()).child('requestId').val() === $reqId && root.child('games').child(newData.child('gameId').val()).exists() && newData.child('category').val() === root.child('games').child(newData.child('gameId').val()).child('category').val())",
+        "itemsatisUsername": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 80" },
+        "gameId": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 128" },
+        "gameName": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 150" },
+        "category": { ".validate": "newData.isString() && (newData.val() === 'PSN' || newData.val() === 'Steam' || newData.val() === 'Diğer')" },
+        "key": { ".validate": "newData.isString() && newData.val().length >= 4 && newData.val().length <= 64" },
+        "psnCode": { ".validate": "(newData.parent().child('category').val() === 'PSN' && newData.isString() && newData.val().matches(/^[0-9]{6}$/)) || (newData.parent().child('category').val() !== 'PSN' && !newData.exists())" },
+        "createdAt": { ".validate": "newData.isNumber()" },
+        "status": { ".validate": "newData.isString() && (auth != null || newData.val() === 'pending') && (newData.val() === 'pending' || newData.val() === 'completed')" },
+        "$other": { ".validate": false }
       }
     }
   }

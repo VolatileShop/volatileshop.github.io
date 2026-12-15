@@ -212,14 +212,19 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-function sanitizeImageUrl(url) {
+function sanitizeImageUrl(url, allowInternalSvg = true) {
   const trimmed = String(url || '').trim();
-  if (
-    trimmed.startsWith('https://') ||
-    trimmed.startsWith('http://') ||
-    trimmed.startsWith('data:image/svg+xml')
-  ) {
+  if (!trimmed || trimmed.length > 2000) return '';
+  if (allowInternalSvg && trimmed.startsWith('data:image/svg+xml')) {
     return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href;
+    }
+  } catch {
+    return '';
   }
   return '';
 }
@@ -763,7 +768,7 @@ function syncAdminThemeTab() {
 
 async function handleAnalyzeBackground(showSuccessToast = true) {
   const rawUrl = els.bgImageUrlInput.value.trim();
-  const safeUrl = sanitizeImageUrl(rawUrl);
+  const safeUrl = sanitizeImageUrl(rawUrl, false);
 
   if (!safeUrl) {
     showToast('Lütfen geçerli bir http:// veya https:// görsel URL girin.', 'error');
@@ -805,7 +810,7 @@ async function handleAnalyzeBackground(showSuccessToast = true) {
 
 async function handleSaveBackground() {
   const rawUrl = els.bgImageUrlInput.value.trim();
-  const safeUrl = sanitizeImageUrl(rawUrl);
+  const safeUrl = sanitizeImageUrl(rawUrl, false);
   if (!safeUrl) {
     showToast('Lütfen geçerli bir arka plan görseli URL girin.', 'error');
     return;
@@ -975,13 +980,16 @@ function renderAdminKeys() {
 
   updateFilterPills(els.keyFilterBtns, state.keyFilter, 'keyFilter');
 
+  const reqById = new Map(state.requests.map((r) => [r.id, r]));
+  const resolveUsedBy = (k) => (k.requestId && reqById.get(k.requestId)?.itemsatisUsername) || k.usedBy || '';
+
   const q = state.keySearch.trim().toLowerCase();
   const filtered = state.keys.filter((k) => {
     if (state.keyFilter === 'active' && k.used) return false;
     if (state.keyFilter === 'used' && !k.used) return false;
     if (q) {
       const codeMatch = k.code.toLowerCase().includes(q);
-      const userMatch = (k.usedBy || '').toLowerCase().includes(q);
+      const userMatch = resolveUsedBy(k).toLowerCase().includes(q);
       return codeMatch || userMatch;
     }
     return true;
@@ -997,6 +1005,7 @@ function renderAdminKeys() {
   els.keysList.innerHTML = filtered
     .map((k) => {
       const isUsed = Boolean(k.used);
+      const usedByName = resolveUsedBy(k);
       return `
         <div class="p-3.5 rounded-xl bg-panel/90 border ${isUsed ? 'border-slate-800 opacity-75' : 'border-sky-500/30'} flex flex-col justify-between gap-2.5">
           <div class="flex items-center justify-between gap-2">
@@ -1012,7 +1021,7 @@ function renderAdminKeys() {
 
           <div class="text-[11px] text-slate-400 space-y-0.5">
             <div>Oluşturma: ${escapeHtml(formatDateTime(k.createdAt))}</div>
-            ${isUsed ? `<div>Kullanan: <strong class="text-slate-200">${escapeHtml(k.usedBy || '-')}</strong></div>` : ''}
+            ${isUsed ? `<div>Kullanan: <strong class="text-slate-200">${escapeHtml(usedByName || '-')}</strong></div>` : ''}
             ${isUsed && k.usedAt ? `<div>Kullanım: ${escapeHtml(formatDateTime(k.usedAt))}</div>` : ''}
           </div>
 
@@ -1112,6 +1121,7 @@ function attachAdminSubscriptions() {
 
       state.requests = requests;
       renderAdminRequests();
+      renderAdminKeys();
     },
     (err) => {
       console.error('Talepler dinlenemedi:', err);
@@ -1224,7 +1234,7 @@ async function handleAddGameSubmit(e) {
     return;
   }
 
-  if (!sanitizeImageUrl(imageUrl)) {
+  if (!sanitizeImageUrl(imageUrl, false)) {
     showToast('Lütfen geçerli bir http:// veya https:// görsel URL girin.', 'error');
     return;
   }
@@ -1469,7 +1479,7 @@ function bindEvents() {
 
   // Game management
   els.newGameImage.addEventListener('input', () => {
-    const safeUrl = sanitizeImageUrl(els.newGameImage.value);
+    const safeUrl = sanitizeImageUrl(els.newGameImage.value, false);
     if (safeUrl) {
       els.newGamePreviewImg.src = safeUrl;
       els.newGamePreviewImg.classList.remove('hidden');

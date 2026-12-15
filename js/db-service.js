@@ -83,15 +83,13 @@ const DEFAULT_DEMO_STATE = {
       code: 'VS-DEMO-2026',
       used: false,
       createdAt: 1765000010000,
-      usedAt: null,
-      usedBy: null
+      usedAt: null
     },
     'VS-TEST-9999': {
       code: 'VS-TEST-9999',
       used: false,
       createdAt: 1765000020000,
-      usedAt: null,
-      usedBy: null
+      usedAt: null
     }
   },
   requests: {}
@@ -109,18 +107,27 @@ export function isValidFirebasePathSegment(value) {
 }
 
 /**
- * VS-XXXX-XXXX formatında rastgele müşteri erişim anahtarı üretir.
+ * VS-XXXX-XXXX formatında kriptografik olarak rastgele müşteri erişim anahtarı üretir.
+ * 32 karakterlik alfabe 256'yı tam böldüğü için modulo sapması oluşmaz.
  */
 export function generateRandomKeyCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  const block = () => {
+  const bytes = new Uint8Array(8);
+  if (globalThis.crypto && typeof globalThis.crypto.getRandomValues === 'function') {
+    globalThis.crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < 8; i++) {
+      bytes[i] = Math.floor(Math.random() * 256);
+    }
+  }
+  const block = (offset) => {
     let out = '';
     for (let i = 0; i < 4; i++) {
-      out += chars.charAt(Math.floor(Math.random() * chars.length));
+      out += chars.charAt(bytes[offset + i] % 32);
     }
     return out;
   };
-  return `VS-${block()}-${block()}`;
+  return `VS-${block(0)}-${block(4)}`;
 }
 
 class DbService {
@@ -336,6 +343,11 @@ class DbService {
       throw new Error('Geçersiz erişim anahtarı.');
     }
 
+    const cleanUser = String(itemsatisUsername || '').trim().slice(0, 80);
+    if (!cleanUser) {
+      throw new Error('İtemSatış kullanıcı adı boş olamaz.');
+    }
+
     const now = Date.now();
 
     if (!this.isLive) {
@@ -350,23 +362,25 @@ class DbService {
         ...keyEntry,
         used: true,
         usedAt: now,
-        usedBy: itemsatisUsername,
         requestId: reqId
       };
-      state.requests[reqId] = {
-        itemsatisUsername,
+      const reqPayload = {
+        itemsatisUsername: cleanUser,
         gameId: game.id,
-        gameName: game.name,
+        gameName: String(game.name || '').slice(0, 150),
         category: game.category,
         key: code,
-        psnCode: game.category === 'PSN' ? psnCode : null,
         createdAt: now,
         status: 'pending'
       };
+      if (game.category === 'PSN') {
+        reqPayload.psnCode = psnCode;
+      }
+      state.requests[reqId] = reqPayload;
       this._writeDemo(state);
       this._notifyDemoListeners('keys');
       this._notifyDemoListeners('requests');
-      return { id: reqId, ...state.requests[reqId] };
+      return { id: reqId, ...reqPayload };
     }
 
     // Önce güncel anahtar durumunu tekrar kontrol et
@@ -378,25 +392,31 @@ class DbService {
     const newReqRef = this.sdk.push(this.sdk.ref(this.db, 'requests'));
     const reqId = newReqRef.key;
     const payload = {
-      itemsatisUsername,
+      itemsatisUsername: cleanUser,
       gameId: game.id,
-      gameName: game.name,
+      gameName: String(game.name || '').slice(0, 150),
       category: game.category,
       key: code,
-      psnCode: game.category === 'PSN' ? psnCode : null,
       createdAt: now,
       status: 'pending'
     };
+    if (game.category === 'PSN') {
+      payload.psnCode = psnCode;
+    }
 
-    const updates = {
-      [`keys/${code}/used`]: true,
-      [`keys/${code}/usedAt`]: now,
-      [`keys/${code}/usedBy`]: itemsatisUsername,
-      [`keys/${code}/requestId`]: reqId,
-      [`requests/${reqId}`]: payload
-    };
+    // Adım 1: Anahtarı yalnızca bu requestId'ye kalıcı olarak kilitle (tek seferlik)
+    await this.sdk.update(this.sdk.ref(this.db, `keys/${code}`), {
+      used: true,
+      usedAt: now,
+      requestId: reqId
+    });
 
-    await this.sdk.update(this.sdk.ref(this.db), updates);
+    // Adım 2: Talebi kaydet (geçici ağ hatasında 1 kez yeniden dene)
+    try {
+      await this.sdk.set(newReqRef, payload);
+    } catch {
+      await this.sdk.set(newReqRef, payload);
+    }
     return { id: reqId, ...payload };
   }
 
@@ -478,8 +498,7 @@ class DbService {
           code,
           used: false,
           createdAt: now + i,
-          usedAt: null,
-          usedBy: null
+          usedAt: null
         };
         generated.push(code);
       }
@@ -495,8 +514,7 @@ class DbService {
         code,
         used: false,
         createdAt: now + i,
-        usedAt: null,
-        usedBy: null
+        usedAt: null
       };
       generated.push(code);
     }
