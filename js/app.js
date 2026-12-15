@@ -1,7 +1,7 @@
 import { dbService, sanitizeKeyInput } from './db-service.js';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 
-const VALID_CATEGORIES = ['Tümü', 'PSN', 'Steam', 'Diğer'];
+const VALID_CATEGORIES = ['Tümü', 'PSN', 'Steam'];
 const CATEGORY_STORAGE_KEY = 'volatileshop_active_category';
 
 function loadInitialCategory() {
@@ -258,16 +258,32 @@ function showToast(message, type = 'info') {
 // ============================================================================
 // STOREFRONT RENDERING
 // ============================================================================
+function updateCategoryCounts() {
+  const counts = {
+    'Tümü': state.games.length,
+    PSN: state.games.filter((g) => g.category === 'PSN').length,
+    Steam: state.games.filter((g) => g.category === 'Steam').length
+  };
+  document.querySelectorAll('[data-cat-count]').forEach((el) => {
+    const cat = el.dataset.catCount;
+    el.textContent = String(counts[cat] ?? 0);
+  });
+}
+
 function updateCategoryTabsUI() {
   els.categoryTabs.forEach((btn) => {
-    const isMobile = btn.classList.contains('shrink-0');
-    const base = isMobile
-      ? 'category-tab shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all'
-      : 'category-tab px-4 py-1.5 rounded-lg text-sm font-semibold transition-all';
+    const base = 'category-tab shrink-0 lg:w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all';
     const isActive = btn.dataset.category === state.activeCategory;
     btn.className = isActive
       ? `${base} bg-gradient-to-r from-purple-600 to-sky-600 text-white shadow-md shadow-purple-500/25`
       : `${base} text-slate-400 hover:text-white hover:bg-slate-800/70`;
+
+    const badge = btn.querySelector('.cat-count-badge');
+    if (badge) {
+      badge.className = isActive
+        ? 'cat-count-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white'
+        : 'cat-count-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800/90 text-slate-300';
+    }
   });
 }
 
@@ -282,6 +298,7 @@ function getFilteredGames() {
 
 function renderGamesGrid() {
   els.gamesLoading.classList.add('hidden');
+  updateCategoryCounts();
   const filtered = getFilteredGames();
   els.visibleGamesCount.textContent = String(filtered.length);
 
