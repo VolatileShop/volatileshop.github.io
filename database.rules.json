@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "games": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "keys": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$keyId": {
+        ".read": true,
+        ".write": "auth != null || (data.exists() && data.child('used').val() === false && newData.child('used').val() === true && newData.child('code').val() === data.child('code').val() && newData.child('createdAt').val() === data.child('createdAt').val())"
+      }
+    },
+    "requests": {
+      ".read": "auth != null",
+      "$reqId": {
+        ".write": "auth != null || (!data.exists() && newData.hasChildren(['itemsatisUsername', 'gameId', 'gameName', 'category', 'key', 'createdAt', 'status']) && newData.child('status').val() === 'pending' && root.child('keys').child(newData.child('key').val()).exists() && root.child('keys').child(newData.child('key').val()).child('used').val() === false && (newData.child('category').val() !== 'PSN' || (newData.child('psnCode').isString() && newData.child('psnCode').val().matches(/^[0-9]{6}$/))))"
+      }
+    }
+  }
+}

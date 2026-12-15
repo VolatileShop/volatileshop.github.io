@@ -1,0 +1,177 @@
+/* VolatileShop Custom Styles - Dark Neon Gaming Storefront */
+
+:root {
+  --bg-deep: #060812;
+  --bg-surface: #0d1124;
+  --bg-card: #11162d;
+  --neon-purple: #a855f7;
+  --neon-blue: #38bdf8;
+  --neon-indigo: #6366f1;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-deep);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Subtle cyber grid background */
+.cyber-grid-bg {
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 38%),
+    linear-gradient(to right, rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Neon text & border glows */
+.neon-text-gradient {
+  background: linear-gradient(135deg, #c084fc 0%, #818cf8 45%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.neon-card {
+  background: linear-gradient(180deg, rgba(17, 22, 45, 0.92) 0%, rgba(11, 15, 31, 0.98) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.24s ease,
+              box-shadow 0.24s ease;
+}
+
+.neon-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168, 85, 247, 0.65);
+  box-shadow: 0 14px 36px -12px rgba(139, 92, 246, 0.35),
+              0 0 22px -6px rgba(56, 189, 248, 0.22);
+}
+
+.neon-btn-primary {
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #0284c7 100%);
+  box-shadow: 0 4px 18px rgba(124, 58, 237, 0.35);
+  transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.neon-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.12);
+  box-shadow: 0 6px 24px rgba(139, 92, 246, 0.5), 0 0 14px rgba(56, 189, 248, 0.3);
+}
+
+.neon-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.neon-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Modal animations */
+.modal-backdrop {
+  animation: fadeIn 0.18s ease-out forwards;
+}
+
+.modal-panel {
+  animation: scaleSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070913;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272d4d;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4c3b8a;
+}
+
+/* Locked form section visual state */
+.form-locked {
+  position: relative;
+  opacity: 0.48;
+  pointer-events: none;
+  user-select: none;
+  filter: grayscale(0.25);
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.form-unlocked {
+  opacity: 1;
+  pointer-events: auto;
+  user-select: auto;
+  filter: none;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+/* Toast notification animation */
+.toast-enter {
+  animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Pulse dot for live indicator */
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.85; }
+  70% { transform: scale(1.65); opacity: 0; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+.live-pulse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: currentColor;
+  animation: pulseRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}

@@ -1,0 +1,1277 @@
+import { dbService, sanitizeKeyInput } from './db-service.js';
+import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
+
+// ============================================================================
+// STATE
+// ============================================================================
+const state = {
+  games: [],
+  keys: [],
+  requests: [],
+  activeCategory: 'Tümü',
+  searchQuery: '',
+
+  // Customer request modal state
+  isRequestModalOpen: false,
+  preselectedGameId: null,
+  isKeyVerified: false,
+  verifiedKeyCode: null,
+
+  // Admin modal state
+  isAdminModalOpen: false,
+  adminUser: null,
+  activeAdminTab: 'requests', // 'requests' | 'keys' | 'games'
+  requestFilter: 'all',       // 'all' | 'pending' | 'completed'
+  keyFilter: 'all',           // 'all' | 'active' | 'used'
+  keySearch: '',
+
+  // Real-time audio notification tracking
+  requestsInitialized: false,
+  knownRequestIds: new Set(),
+  unsubRequests: null,
+  unsubKeys: null
+};
+
+// ============================================================================
+// DOM ELEMENTS
+// ============================================================================
+const els = {
+  demoBanner: document.getElementById('demoBanner'),
+  footerYear: document.getElementById('footerYear'),
+  categoryTabs: document.querySelectorAll('.category-tab'),
+  searchGamesInput: document.getElementById('searchGamesInput'),
+  visibleGamesCount: document.getElementById('visibleGamesCount'),
+  gamesLoading: document.getElementById('gamesLoading'),
+  gamesGrid: document.getElementById('gamesGrid'),
+  gamesEmptyState: document.getElementById('gamesEmptyState'),
+
+  // Request Modal
+  requestModal: document.getElementById('requestModal'),
+  closeRequestModalBtn: document.getElementById('closeRequestModalBtn'),
+  customerRequestForm: document.getElementById('customerRequestForm'),
+  accessKeyInput: document.getElementById('accessKeyInput'),
+  verifyKeyBtn: document.getElementById('verifyKeyBtn'),
+  resetKeyBtn: document.getElementById('resetKeyBtn'),
+  keyVerifyBadge: document.getElementById('keyVerifyBadge'),
+  keyFeedbackText: document.getElementById('keyFeedbackText'),
+  formLockBanner: document.getElementById('formLockBanner'),
+  lockedFieldsContainer: document.getElementById('lockedFieldsContainer'),
+  itemsatisUsernameInput: document.getElementById('itemsatisUsernameInput'),
+  selectedGameSelect: document.getElementById('selectedGameSelect'),
+  psnCodeGroup: document.getElementById('psnCodeGroup'),
+  psnCodeInput: document.getElementById('psnCodeInput'),
+  requestFormError: document.getElementById('requestFormError'),
+  submitRequestBtn: document.getElementById('submitRequestBtn'),
+  requestSuccessView: document.getElementById('requestSuccessView'),
+  requestSuccessSummary: document.getElementById('requestSuccessSummary'),
+  closeSuccessBtn: document.getElementById('closeSuccessBtn'),
+
+  // Admin Modal (Hidden access - no visible button in header)
+  secretAdminTrigger: document.getElementById('secretAdminTrigger'),
+  adminModal: document.getElementById('adminModal'),
+  closeAdminModalBtn: document.getElementById('closeAdminModalBtn'),
+  adminUserEmailDisplay: document.getElementById('adminUserEmailDisplay'),
+  adminAudioControls: document.getElementById('adminAudioControls'),
+  toggleSoundBtn: document.getElementById('toggleSoundBtn'),
+  soundStatusLabel: document.getElementById('soundStatusLabel'),
+  testSoundBtn: document.getElementById('testSoundBtn'),
+  adminLogoutBtn: document.getElementById('adminLogoutBtn'),
+
+  adminLoginView: document.getElementById('adminLoginView'),
+  adminLoginForm: document.getElementById('adminLoginForm'),
+  adminEmailInput: document.getElementById('adminEmailInput'),
+  adminPasswordInput: document.getElementById('adminPasswordInput'),
+  adminLoginError: document.getElementById('adminLoginError'),
+  adminLoginSubmitBtn: document.getElementById('adminLoginSubmitBtn'),
+
+  adminDashboardView: document.getElementById('adminDashboardView'),
+  adminTabBtns: document.querySelectorAll('.admin-tab-btn'),
+  pendingRequestsBadge: document.getElementById('pendingRequestsBadge'),
+  activeKeysBadge: document.getElementById('activeKeysBadge'),
+  totalGamesBadge: document.getElementById('totalGamesBadge'),
+
+  adminTabRequests: document.getElementById('adminTabRequests'),
+  adminTabKeys: document.getElementById('adminTabKeys'),
+  adminTabGames: document.getElementById('adminTabGames'),
+
+  reqFilterBtns: document.querySelectorAll('.req-filter-btn'),
+  requestsList: document.getElementById('requestsList'),
+  requestsEmpty: document.getElementById('requestsEmpty'),
+
+  keyBatchCountSelect: document.getElementById('keyBatchCountSelect'),
+  generateKeyBtn: document.getElementById('generateKeyBtn'),
+  latestGeneratedBanner: document.getElementById('latestGeneratedBanner'),
+  latestGeneratedCode: document.getElementById('latestGeneratedCode'),
+  copyLatestKeyBtn: document.getElementById('copyLatestKeyBtn'),
+  keyFilterBtns: document.querySelectorAll('.key-filter-btn'),
+  searchKeysInput: document.getElementById('searchKeysInput'),
+  keysList: document.getElementById('keysList'),
+  keysEmpty: document.getElementById('keysEmpty'),
+
+  addGameForm: document.getElementById('addGameForm'),
+  newGameName: document.getElementById('newGameName'),
+  newGameImage: document.getElementById('newGameImage'),
+  newGameCategory: document.getElementById('newGameCategory'),
+  newGamePreviewImg: document.getElementById('newGamePreviewImg'),
+  newGamePreviewHint: document.getElementById('newGamePreviewHint'),
+  adminGamesList: document.getElementById('adminGamesList'),
+  adminGamesEmpty: document.getElementById('adminGamesEmpty'),
+
+  toastContainer: document.getElementById('toastContainer')
+};
+
+// ============================================================================
+// UTILITIES
+// ============================================================================
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeImageUrl(url) {
+  const trimmed = String(url || '').trim();
+  if (
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('data:image/svg+xml')
+  ) {
+    return trimmed;
+  }
+  return '';
+}
+
+const FALLBACK_GAME_IMG = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+    <rect width="640" height="400" fill="#0d1124"/>
+    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="24" font-weight="700">VolatileShop</text>
+  </svg>`
+)}`;
+
+function getPlatformBadgeClasses(category) {
+  switch (category) {
+    case 'PSN':
+      return 'bg-sky-500/20 text-sky-300 border-sky-400/40';
+    case 'Steam':
+      return 'bg-indigo-500/20 text-indigo-300 border-indigo-400/40';
+    default:
+      return 'bg-purple-500/20 text-purple-300 border-purple-400/40';
+  }
+}
+
+function formatDateTime(ts) {
+  if (!ts) return '-';
+  try {
+    return new Intl.DateTimeFormat('tr-TR', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    }).format(new Date(ts));
+  } catch {
+    return new Date(ts).toLocaleString('tr-TR');
+  }
+}
+
+async function copyToClipboard(text, successMsg = 'Panoya kopyalandı!') {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      document.execCommand('copy');
+      textarea.remove();
+    }
+    showToast(successMsg, 'success');
+  } catch {
+    showToast('Kopyalama başarısız oldu.', 'error');
+  }
+}
+
+function showToast(message, type = 'info') {
+  const palette = {
+    success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+    error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+    warning: 'bg-amber-950/95 border-amber-500/50 text-amber-200',
+    info: 'bg-slate-900/95 border-purple-500/50 text-slate-100'
+  };
+
+  const toast = document.createElement('div');
+  toast.className = `pointer-events-auto toast-enter px-4 py-3 rounded-xl border shadow-xl backdrop-blur-md text-xs sm:text-sm font-medium flex items-center justify-between gap-3 ${palette[type] || palette.info}`;
+  toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+
+  els.toastContainer.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(8px)';
+    toast.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+    setTimeout(() => toast.remove(), 220);
+  }, 3200);
+}
+
+// ============================================================================
+// STOREFRONT RENDERING
+// ============================================================================
+function updateCategoryTabsUI() {
+  els.categoryTabs.forEach((btn) => {
+    const isActive = btn.dataset.category === state.activeCategory;
+    if (isActive) {
+      btn.className = btn.className.replace(/bg-\S+|text-\S+|border-\S+|shadow-\S+/g, '').trim();
+      btn.classList.add(
+        'bg-gradient-to-r',
+        'from-purple-600',
+        'to-sky-600',
+        'text-white',
+        'shadow-md',
+        'shadow-purple-500/25'
+      );
+    } else {
+      btn.className = btn.className
+        .replace(/bg-gradient-to-r|from-purple-600|to-sky-600|text-white|shadow-md|shadow-purple-500\/25/g, '')
+        .trim();
+      btn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-slate-800/70');
+    }
+  });
+}
+
+function getFilteredGames() {
+  const q = state.searchQuery.trim().toLowerCase();
+  return state.games.filter((g) => {
+    const catMatch = state.activeCategory === 'Tümü' || g.category === state.activeCategory;
+    const searchMatch = !q || g.name.toLowerCase().includes(q) || g.category.toLowerCase().includes(q);
+    return catMatch && searchMatch;
+  });
+}
+
+function renderGamesGrid() {
+  els.gamesLoading.classList.add('hidden');
+  const filtered = getFilteredGames();
+  els.visibleGamesCount.textContent = String(filtered.length);
+
+  if (filtered.length === 0) {
+    els.gamesGrid.classList.add('hidden');
+    els.gamesEmptyState.classList.remove('hidden');
+    return;
+  }
+
+  els.gamesEmptyState.classList.add('hidden');
+  els.gamesGrid.classList.remove('hidden');
+
+  els.gamesGrid.innerHTML = filtered
+    .map((game) => {
+      const safeName = escapeHtml(game.name);
+      const safeCategory = escapeHtml(game.category);
+      const safeImg = escapeHtml(sanitizeImageUrl(game.imageUrl) || FALLBACK_GAME_IMG);
+      const badgeCls = getPlatformBadgeClasses(game.category);
+
+      return `
+        <article
+          data-game-id="${escapeHtml(game.id)}"
+          class="game-card neon-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group"
+        >
+          <div class="relative aspect-[16/10] bg-slate-900 overflow-hidden">
+            <img
+              src="${safeImg}"
+              alt="${safeName}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='${FALLBACK_GAME_IMG}';"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-abyss via-transparent to-transparent opacity-80"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold border backdrop-blur-md ${badgeCls}">
+              ${safeCategory}
+            </span>
+          </div>
+
+          <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+            <h3 class="font-display text-base sm:text-lg font-bold text-white leading-snug line-clamp-2 group-hover:text-purple-200 transition-colors">
+              ${safeName}
+            </h3>
+
+            <button
+              type="button"
+              data-open-game="${escapeHtml(game.id)}"
+              class="w-full py-2.5 px-4 rounded-xl font-semibold text-sm text-white neon-btn-primary flex items-center justify-center gap-2"
+            >
+              <span>Talep Oluştur</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+}
+
+// ============================================================================
+// CUSTOMER REQUEST MODAL LOGIC
+// ============================================================================
+function populateGameSelect(preferredGameId = null) {
+  if (state.games.length === 0) {
+    els.selectedGameSelect.innerHTML = '<option value="">Kayıtlı oyun bulunamadı</option>';
+    return;
+  }
+
+  els.selectedGameSelect.innerHTML = state.games
+    .map((g) => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)} (${escapeHtml(g.category)})</option>`)
+    .join('');
+
+  if (preferredGameId && state.games.some((g) => g.id === preferredGameId)) {
+    els.selectedGameSelect.value = preferredGameId;
+  } else {
+    els.selectedGameSelect.selectedIndex = 0;
+  }
+
+  syncPsnCodeField();
+}
+
+function getSelectedGameObject() {
+  const id = els.selectedGameSelect.value;
+  return state.games.find((g) => g.id === id) || null;
+}
+
+function syncPsnCodeField() {
+  const game = getSelectedGameObject();
+  const isPsn = Boolean(game && game.category === 'PSN');
+
+  if (isPsn) {
+    els.psnCodeGroup.classList.remove('hidden');
+    els.psnCodeInput.required = true;
+    els.psnCodeInput.disabled = !state.isKeyVerified;
+  } else {
+    els.psnCodeGroup.classList.add('hidden');
+    els.psnCodeInput.required = false;
+    els.psnCodeInput.disabled = true;
+    els.psnCodeInput.value = '';
+  }
+}
+
+function setRequestFormLocked(locked) {
+  state.isKeyVerified = !locked;
+
+  if (locked) {
+    els.formLockBanner.classList.remove('hidden');
+    els.lockedFieldsContainer.classList.add('form-locked');
+    els.lockedFieldsContainer.classList.remove('form-unlocked');
+    els.itemsatisUsernameInput.disabled = true;
+    els.selectedGameSelect.disabled = true;
+    els.psnCodeInput.disabled = true;
+    els.submitRequestBtn.disabled = true;
+
+    els.accessKeyInput.readOnly = false;
+    els.accessKeyInput.classList.remove('border-emerald-500/60', 'text-emerald-300');
+    els.verifyKeyBtn.classList.remove('hidden');
+    els.resetKeyBtn.classList.add('hidden');
+  } else {
+    els.formLockBanner.classList.add('hidden');
+    els.lockedFieldsContainer.classList.remove('form-locked');
+    els.lockedFieldsContainer.classList.add('form-unlocked');
+    els.itemsatisUsernameInput.disabled = false;
+    els.selectedGameSelect.disabled = false;
+    els.submitRequestBtn.disabled = false;
+
+    els.accessKeyInput.readOnly = true;
+    els.accessKeyInput.classList.add('border-emerald-500/60', 'text-emerald-300');
+    els.verifyKeyBtn.classList.add('hidden');
+    els.resetKeyBtn.classList.remove('hidden');
+    syncPsnCodeField();
+  }
+}
+
+function resetRequestModalState(preferredGameId = null) {
+  state.verifiedKeyCode = null;
+  state.preselectedGameId = preferredGameId;
+
+  els.customerRequestForm.classList.remove('hidden');
+  els.requestSuccessView.classList.add('hidden');
+  els.requestFormError.classList.add('hidden');
+  els.requestFormError.textContent = '';
+
+  els.accessKeyInput.value = '';
+  els.itemsatisUsernameInput.value = '';
+  els.psnCodeInput.value = '';
+  els.keyVerifyBadge.classList.add('hidden');
+  els.keyFeedbackText.textContent = 'Geçerli ve kullanılmamış bir Key doğrulanmadan aşağıdaki alanlar kilitli kalır.';
+  els.keyFeedbackText.className = 'text-xs text-slate-400';
+
+  populateGameSelect(preferredGameId);
+  setRequestFormLocked(true);
+}
+
+function openRequestModal(gameId = null) {
+  if (state.games.length === 0) {
+    showToast('Vitrinde seçilecek oyun bulunmuyor.', 'warning');
+    return;
+  }
+  resetRequestModalState(gameId);
+  state.isRequestModalOpen = true;
+  els.requestModal.classList.remove('hidden');
+  document.body.classList.add('overflow-hidden');
+  setTimeout(() => els.accessKeyInput.focus(), 60);
+}
+
+function closeRequestModal() {
+  state.isRequestModalOpen = false;
+  els.requestModal.classList.add('hidden');
+  document.body.classList.remove('overflow-hidden');
+}
+
+async function handleVerifyKey() {
+  const raw = els.accessKeyInput.value;
+  const code = sanitizeKeyInput(raw);
+  els.accessKeyInput.value = code;
+
+  if (!code) {
+    els.keyFeedbackText.textContent = 'Lütfen bir erişim anahtarı girin.';
+    els.keyFeedbackText.className = 'text-xs text-rose-400 font-medium';
+    return;
+  }
+
+  els.verifyKeyBtn.disabled = true;
+  els.verifyKeyBtn.innerHTML = '<span>Kontrol...</span>';
+
+  try {
+    const result = await dbService.verifyAccessKey(code);
+    if (!result.valid) {
+      els.keyVerifyBadge.textContent = 'Geçersiz';
+      els.keyVerifyBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40';
+      els.keyVerifyBadge.classList.remove('hidden');
+      els.keyFeedbackText.textContent = result.reason || 'Anahtar doğrulanamadı.';
+      els.keyFeedbackText.className = 'text-xs text-rose-400 font-medium';
+      setRequestFormLocked(true);
+      return;
+    }
+
+    state.verifiedKeyCode = code;
+    els.keyVerifyBadge.textContent = 'Doğrulandı ✓';
+    els.keyVerifyBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+    els.keyVerifyBadge.classList.remove('hidden');
+    els.keyFeedbackText.textContent = 'Anahtar doğrulandı! Bilgilerinizi doldurup talebi gönderebilirsiniz.';
+    els.keyFeedbackText.className = 'text-xs text-emerald-400 font-medium';
+    setRequestFormLocked(false);
+    setTimeout(() => els.itemsatisUsernameInput.focus(), 50);
+  } catch (err) {
+    console.error('Key doğrulama hatası:', err);
+    els.keyFeedbackText.textContent = 'Anahtar kontrol edilirken bir bağlantı hatası oluştu.';
+    els.keyFeedbackText.className = 'text-xs text-rose-400 font-medium';
+  } finally {
+    els.verifyKeyBtn.disabled = false;
+    els.verifyKeyBtn.innerHTML = '<span>Doğrula</span>';
+  }
+}
+
+async function handleCustomerRequestSubmit(e) {
+  e.preventDefault();
+  els.requestFormError.classList.add('hidden');
+
+  if (!state.isKeyVerified || !state.verifiedKeyCode) {
+    els.requestFormError.textContent = 'Lütfen önce geçerli bir Erişim Anahtarı doğrulayın.';
+    els.requestFormError.classList.remove('hidden');
+    return;
+  }
+
+  const itemsatisUsername = els.itemsatisUsernameInput.value.trim();
+  const game = getSelectedGameObject();
+  const psnCode = els.psnCodeInput.value.trim();
+
+  if (!itemsatisUsername) {
+    els.requestFormError.textContent = 'İtemSatış kullanıcı adı alanı zorunludur.';
+    els.requestFormError.classList.remove('hidden');
+    els.itemsatisUsernameInput.focus();
+    return;
+  }
+
+  if (!game) {
+    els.requestFormError.textContent = 'Lütfen geçerli bir oyun seçin.';
+    els.requestFormError.classList.remove('hidden');
+    return;
+  }
+
+  if (game.category === 'PSN' && !/^\d{6}$/.test(psnCode)) {
+    els.requestFormError.textContent = 'PSN oyunları için tam olarak 6 rakamdan oluşan PSN QR Giriş Kodu girmelisiniz.';
+    els.requestFormError.classList.remove('hidden');
+    els.psnCodeInput.focus();
+    return;
+  }
+
+  els.submitRequestBtn.disabled = true;
+  els.submitRequestBtn.innerHTML = '<span>Gönderiliyor...</span>';
+
+  try {
+    const saved = await dbService.submitCustomerRequest({
+      keyCode: state.verifiedKeyCode,
+      itemsatisUsername,
+      game,
+      psnCode
+    });
+
+    els.customerRequestForm.classList.add('hidden');
+    els.requestSuccessView.classList.remove('hidden');
+    els.requestSuccessSummary.innerHTML = `
+      <div class="flex justify-between gap-2"><span class="text-slate-400">İtemSatış Adı:</span><span class="font-semibold text-white">${escapeHtml(saved.itemsatisUsername)}</span></div>
+      <div class="flex justify-between gap-2"><span class="text-slate-400">Oyun:</span><span class="font-semibold text-white">${escapeHtml(saved.gameName)} (${escapeHtml(saved.category)})</span></div>
+      <div class="flex justify-between gap-2"><span class="text-slate-400">Kullanılan Key:</span><span class="font-mono-code font-semibold text-emerald-300">${escapeHtml(saved.key)}</span></div>
+      ${saved.category === 'PSN' && saved.psnCode ? `<div class="flex justify-between gap-2"><span class="text-slate-400">PSN QR Kodu:</span><span class="font-mono-code font-bold text-sky-300">${escapeHtml(saved.psnCode)}</span></div>` : ''}
+    `;
+    showToast('Sipariş talebiniz başarıyla gönderildi!', 'success');
+  } catch (err) {
+    console.error('Talep gönderme hatası:', err);
+    els.requestFormError.textContent = err.message || 'Talep kaydedilirken bir hata oluştu. Lütfen anahtarınızı tekrar kontrol edin.';
+    els.requestFormError.classList.remove('hidden');
+    els.submitRequestBtn.disabled = false;
+  } finally {
+    els.submitRequestBtn.innerHTML = '<span>Talebi Gönder</span>';
+  }
+}
+
+// ============================================================================
+// ADMIN PANEL LOGIC
+// ============================================================================
+function updateSoundToggleUI() {
+  const enabled = isSoundEnabled();
+  if (enabled) {
+    els.toggleSoundBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors bg-emerald-500/15 text-emerald-300 border-emerald-500/35 hover:bg-emerald-500/25';
+    els.soundStatusLabel.textContent = 'Ses Açık';
+  } else {
+    els.toggleSoundBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors bg-slate-800 text-slate-400 border-slate-700 hover:text-white';
+    els.soundStatusLabel.textContent = 'Ses Kapalı';
+  }
+}
+
+function openAdminModal() {
+  unlockAudio();
+  state.isAdminModalOpen = true;
+  els.adminModal.classList.remove('hidden');
+  document.body.classList.add('overflow-hidden');
+  updateSoundToggleUI();
+}
+
+function closeAdminModal() {
+  state.isAdminModalOpen = false;
+  els.adminModal.classList.add('hidden');
+  document.body.classList.remove('overflow-hidden');
+}
+
+function switchAdminTab(tabName) {
+  state.activeAdminTab = tabName;
+  els.adminTabBtns.forEach((btn) => {
+    const active = btn.dataset.adminTab === tabName;
+    btn.classList.toggle('border-purple-400', active);
+    btn.classList.toggle('text-white', active);
+    btn.classList.toggle('border-transparent', !active);
+    btn.classList.toggle('text-slate-400', !active);
+    btn.classList.toggle('hover:text-slate-200', !active);
+  });
+
+  els.adminTabRequests.classList.toggle('hidden', tabName !== 'requests');
+  els.adminTabKeys.classList.toggle('hidden', tabName !== 'keys');
+  els.adminTabGames.classList.toggle('hidden', tabName !== 'games');
+}
+
+function updateFilterPills(buttons, activeValue, attrName) {
+  buttons.forEach((btn) => {
+    const active = btn.dataset[attrName] === activeValue;
+    btn.className = active
+      ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 text-white shadow-sm'
+      : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white';
+    // Preserve marker class
+    if (attrName === 'reqFilter') btn.classList.add('req-filter-btn');
+    if (attrName === 'keyFilter') btn.classList.add('key-filter-btn');
+  });
+}
+
+function renderAdminRequests() {
+  const pendingCount = state.requests.filter((r) => r.status !== 'completed').length;
+  els.pendingRequestsBadge.textContent = String(pendingCount);
+
+  updateFilterPills(els.reqFilterBtns, state.requestFilter, 'reqFilter');
+
+  const filtered = state.requests.filter((r) => {
+    if (state.requestFilter === 'pending') return r.status !== 'completed';
+    if (state.requestFilter === 'completed') return r.status === 'completed';
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    els.requestsList.innerHTML = '';
+    els.requestsEmpty.classList.remove('hidden');
+    return;
+  }
+
+  els.requestsEmpty.classList.add('hidden');
+  els.requestsList.innerHTML = filtered
+    .map((req) => {
+      const isDone = req.status === 'completed';
+      const statusBadge = isDone
+        ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">Tamamlandı</span>'
+        : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/35">Bekliyor</span>';
+      const platformBadge = getPlatformBadgeClasses(req.category);
+
+      return `
+        <div class="p-4 rounded-2xl bg-panel/90 border ${isDone ? 'border-emerald-500/25 opacity-80' : 'border-purple-500/35'} flex flex-col justify-between gap-3.5">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                ${statusBadge}
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${platformBadge}">${escapeHtml(req.category)}</span>
+              </div>
+              <span class="text-[11px] text-slate-400">${escapeHtml(formatDateTime(req.createdAt))}</span>
+            </div>
+
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-slate-400">Seçilen Oyun</p>
+              <p class="font-display text-base font-bold text-white">${escapeHtml(req.gameName)}</p>
+            </div>
+
+            <!-- Copyable Fields -->
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-void border border-slate-800">
+                <div class="min-w-0">
+                  <span class="text-[10px] uppercase text-slate-400 block">İtemSatış Kullanıcı Adı</span>
+                  <span class="font-semibold text-white truncate block">${escapeHtml(req.itemsatisUsername)}</span>
+                </div>
+                <button type="button" data-copy="${escapeHtml(req.itemsatisUsername)}" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-purple-600/40 text-slate-200 border border-slate-700 transition-colors">
+                  Kopyala
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-void border border-slate-800">
+                <div class="min-w-0">
+                  <span class="text-[10px] uppercase text-slate-400 block">Kullanılan Key</span>
+                  <span class="font-mono-code font-semibold text-purple-300 truncate block">${escapeHtml(req.key)}</span>
+                </div>
+                <button type="button" data-copy="${escapeHtml(req.key)}" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-purple-600/40 text-slate-200 border border-slate-700 transition-colors">
+                  Kopyala
+                </button>
+              </div>
+
+              ${
+                req.category === 'PSN' && req.psnCode
+                  ? `
+                <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-sky-500/10 border border-sky-400/40">
+                  <div>
+                    <span class="text-[10px] uppercase text-sky-300 font-semibold block">6 Haneli PSN QR Kodu</span>
+                    <span class="font-mono-code text-lg font-bold tracking-[0.25em] text-sky-200">${escapeHtml(req.psnCode)}</span>
+                  </div>
+                  <button type="button" data-copy="${escapeHtml(req.psnCode)}" class="shrink-0 px-3 py-1.5 rounded-lg bg-sky-500/25 hover:bg-sky-500/40 text-sky-100 font-semibold border border-sky-400/40 transition-colors">
+                    Kodu Kopyala
+                  </button>
+                </div>`
+                  : ''
+              }
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              data-toggle-req="${escapeHtml(req.id)}"
+              data-next-status="${isDone ? 'pending' : 'completed'}"
+              class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold border transition-colors ${
+                isDone
+                  ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
+                  : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/35'
+              }"
+            >
+              ${isDone ? 'Bekliyora Al' : '✓ Tamamlandı İşaretle'}
+            </button>
+            <button
+              type="button"
+              data-delete-req="${escapeHtml(req.id)}"
+              class="py-2 px-3 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition-colors"
+            >
+              Sil
+            </button>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+function renderAdminKeys() {
+  const activeCount = state.keys.filter((k) => !k.used).length;
+  els.activeKeysBadge.textContent = String(activeCount);
+
+  updateFilterPills(els.keyFilterBtns, state.keyFilter, 'keyFilter');
+
+  const q = state.keySearch.trim().toLowerCase();
+  const filtered = state.keys.filter((k) => {
+    if (state.keyFilter === 'active' && k.used) return false;
+    if (state.keyFilter === 'used' && !k.used) return false;
+    if (q) {
+      const codeMatch = k.code.toLowerCase().includes(q);
+      const userMatch = (k.usedBy || '').toLowerCase().includes(q);
+      return codeMatch || userMatch;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    els.keysList.innerHTML = '';
+    els.keysEmpty.classList.remove('hidden');
+    return;
+  }
+
+  els.keysEmpty.classList.add('hidden');
+  els.keysList.innerHTML = filtered
+    .map((k) => {
+      const isUsed = Boolean(k.used);
+      return `
+        <div class="p-3.5 rounded-xl bg-panel/90 border ${isUsed ? 'border-slate-800 opacity-75' : 'border-sky-500/30'} flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <code class="font-mono-code text-sm font-bold ${isUsed ? 'text-slate-400 line-through' : 'text-sky-300'}">${escapeHtml(k.code)}</code>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+              isUsed
+                ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+                : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35'
+            }">
+              ${isUsed ? 'Kullanıldı' : 'Aktif'}
+            </span>
+          </div>
+
+          <div class="text-[11px] text-slate-400 space-y-0.5">
+            <div>Oluşturma: ${escapeHtml(formatDateTime(k.createdAt))}</div>
+            ${isUsed ? `<div>Kullanan: <strong class="text-slate-200">${escapeHtml(k.usedBy || '-')}</strong></div>` : ''}
+            ${isUsed && k.usedAt ? `<div>Kullanım: ${escapeHtml(formatDateTime(k.usedAt))}</div>` : ''}
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" data-copy="${escapeHtml(k.code)}" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+              Kopyala
+            </button>
+            <button type="button" data-delete-key="${escapeHtml(k.code)}" class="py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30">
+              Sil
+            </button>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+function renderAdminGames() {
+  els.totalGamesBadge.textContent = String(state.games.length);
+
+  if (state.games.length === 0) {
+    els.adminGamesList.innerHTML = '';
+    els.adminGamesEmpty.classList.remove('hidden');
+    return;
+  }
+
+  els.adminGamesEmpty.classList.add('hidden');
+  els.adminGamesList.innerHTML = state.games
+    .map((g) => {
+      const safeImg = escapeHtml(sanitizeImageUrl(g.imageUrl) || FALLBACK_GAME_IMG);
+      const badgeCls = getPlatformBadgeClasses(g.category);
+      return `
+        <div class="p-3 rounded-xl bg-panel/90 border border-slate-800 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img
+              src="${safeImg}"
+              alt="${escapeHtml(g.name)}"
+              onerror="this.onerror=null;this.src='${FALLBACK_GAME_IMG}';"
+              class="w-16 h-11 rounded-lg object-cover border border-slate-700 shrink-0"
+            />
+            <div class="min-w-0">
+              <p class="font-semibold text-sm text-white truncate">${escapeHtml(g.name)}</p>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold border ${badgeCls}">
+                ${escapeHtml(g.category)}
+              </span>
+            </div>
+          </div>
+          <button
+            type="button"
+            data-delete-game="${escapeHtml(g.id)}"
+            class="shrink-0 py-1.5 px-3 rounded-lg text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30"
+          >
+            Sil
+          </button>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+function detachAdminSubscriptions() {
+  if (state.unsubRequests) {
+    state.unsubRequests();
+    state.unsubRequests = null;
+  }
+  if (state.unsubKeys) {
+    state.unsubKeys();
+    state.unsubKeys = null;
+  }
+  state.requestsInitialized = false;
+  state.knownRequestIds.clear();
+  state.requests = [];
+  state.keys = [];
+}
+
+function attachAdminSubscriptions() {
+  detachAdminSubscriptions();
+
+  state.unsubRequests = dbService.subscribeAdminRequests(
+    (requests) => {
+      if (!state.requestsInitialized) {
+        requests.forEach((r) => state.knownRequestIds.add(r.id));
+        state.requestsInitialized = true;
+      } else {
+        const newlyAdded = requests.filter((r) => !state.knownRequestIds.has(r.id));
+        requests.forEach((r) => state.knownRequestIds.add(r.id));
+
+        if (newlyAdded.length > 0 && state.isAdminModalOpen && state.adminUser) {
+          playNotificationSound();
+          const latest = newlyAdded[0];
+          showToast(
+            `Yeni talep geldi: ${latest.itemsatisUsername} — ${latest.gameName}`,
+            'info'
+          );
+        }
+      }
+
+      state.requests = requests;
+      renderAdminRequests();
+    },
+    (err) => {
+      console.error('Talepler dinlenemedi:', err);
+      showToast('Talepler yüklenirken yetki veya ağ hatası oluştu.', 'error');
+    }
+  );
+
+  state.unsubKeys = dbService.subscribeAdminKeys(
+    (keys) => {
+      state.keys = keys;
+      renderAdminKeys();
+    },
+    (err) => {
+      console.error('Keyler dinlenemedi:', err);
+      showToast('Erişim anahtarları yüklenirken hata oluştu.', 'error');
+    }
+  );
+}
+
+function handleAdminAuthChange(user) {
+  state.adminUser = user || null;
+
+  if (user) {
+    const displayUser = (user.email || 'Yönetici').replace('@volatileshop.app', '');
+    els.adminUserEmailDisplay.textContent = `Yetkili: ${displayUser}`;
+    els.adminAudioControls.classList.remove('hidden');
+    els.adminAudioControls.classList.add('flex');
+    els.adminLogoutBtn.classList.remove('hidden');
+
+    els.adminLoginView.classList.add('hidden');
+    els.adminDashboardView.classList.remove('hidden');
+    els.adminLoginError.classList.add('hidden');
+
+    switchAdminTab(state.activeAdminTab);
+    attachAdminSubscriptions();
+    renderAdminGames();
+  } else {
+    els.adminUserEmailDisplay.textContent = 'Yetkili Girişi Gerekli';
+    els.adminAudioControls.classList.add('hidden');
+    els.adminAudioControls.classList.remove('flex');
+    els.adminLogoutBtn.classList.add('hidden');
+
+    els.adminLoginView.classList.remove('hidden');
+    els.adminDashboardView.classList.add('hidden');
+    detachAdminSubscriptions();
+  }
+}
+
+async function handleAdminLoginSubmit(e) {
+  e.preventDefault();
+  unlockAudio();
+  els.adminLoginError.classList.add('hidden');
+
+  const email = els.adminEmailInput.value.trim();
+  const password = els.adminPasswordInput.value;
+
+  els.adminLoginSubmitBtn.disabled = true;
+  els.adminLoginSubmitBtn.textContent = 'Giriş Yapılıyor...';
+
+  try {
+    await dbService.signInAdmin(email, password);
+    els.adminPasswordInput.value = '';
+    showToast('Admin paneline giriş yapıldı.', 'success');
+  } catch (err) {
+    console.error('Admin giriş hatası:', err);
+    let msg = 'Giriş yapılamadı. E-posta ve şifrenizi kontrol edin.';
+    if (err.code === 'auth/too-many-requests') {
+      msg = 'Çok fazla hatalı deneme yapıldı. Lütfen biraz sonra tekrar deneyin.';
+    }
+    els.adminLoginError.textContent = msg;
+    els.adminLoginError.classList.remove('hidden');
+  } finally {
+    els.adminLoginSubmitBtn.disabled = false;
+    els.adminLoginSubmitBtn.textContent = 'Giriş Yap';
+  }
+}
+
+async function handleGenerateKeys() {
+  const count = Number(els.keyBatchCountSelect.value) || 1;
+  els.generateKeyBtn.disabled = true;
+
+  try {
+    const created = await dbService.createKeys(count);
+    const copyText = created.join('\n');
+    await copyToClipboard(
+      copyText,
+      count === 1
+        ? `Key üretildi ve kopyalandı: ${created[0]}`
+        : `${count} adet key üretildi ve panoya kopyalandı!`
+    );
+    els.latestGeneratedCode.textContent = created.length === 1 ? created[0] : `${created[0]} (+${created.length - 1} adet)`;
+    els.latestGeneratedBanner.dataset.copyValue = copyText;
+    els.latestGeneratedBanner.classList.remove('hidden');
+  } catch (err) {
+    console.error('Key üretme hatası:', err);
+    showToast('Key üretilirken bir hata oluştu.', 'error');
+  } finally {
+    els.generateKeyBtn.disabled = false;
+  }
+}
+
+async function handleAddGameSubmit(e) {
+  e.preventDefault();
+  const name = els.newGameName.value.trim();
+  const imageUrl = els.newGameImage.value.trim();
+  const category = els.newGameCategory.value;
+
+  if (!name || !imageUrl) {
+    showToast('Oyun adı ve görsel URL zorunludur.', 'error');
+    return;
+  }
+
+  if (!sanitizeImageUrl(imageUrl)) {
+    showToast('Lütfen geçerli bir http:// veya https:// görsel URL girin.', 'error');
+    return;
+  }
+
+  try {
+    await dbService.addGame({ name, imageUrl, category });
+    els.addGameForm.reset();
+    els.newGamePreviewImg.classList.add('hidden');
+    els.newGamePreviewHint.textContent = 'Görsel URL girdiğinizde önizleme görünür.';
+    showToast(`"${name}" vitrine eklendi!`, 'success');
+  } catch (err) {
+    console.error('Oyun ekleme hatası:', err);
+    showToast('Oyun eklenirken hata oluştu.', 'error');
+  }
+}
+
+// ============================================================================
+// EVENT BINDINGS & INIT
+// ============================================================================
+function bindEvents() {
+  // Storefront category tabs
+  els.categoryTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeCategory = btn.dataset.category;
+      updateCategoryTabsUI();
+      renderGamesGrid();
+    });
+  });
+
+  // Search games
+  els.searchGamesInput.addEventListener('input', (e) => {
+    state.searchQuery = e.target.value;
+    renderGamesGrid();
+  });
+
+  // Click game card or button -> Open Customer Request Modal
+  els.gamesGrid.addEventListener('click', (e) => {
+    const card = e.target.closest('.game-card');
+    if (!card) return;
+    const gameId = card.dataset.gameId;
+    openRequestModal(gameId);
+  });
+
+  // Request Modal controls
+  els.closeRequestModalBtn.addEventListener('click', closeRequestModal);
+  els.closeSuccessBtn.addEventListener('click', closeRequestModal);
+  els.requestModal.addEventListener('click', (e) => {
+    if (e.target === els.requestModal.firstElementChild) closeRequestModal();
+  });
+
+  els.accessKeyInput.addEventListener('input', (e) => {
+    const start = e.target.selectionStart;
+    e.target.value = e.target.value.toUpperCase();
+    try {
+      e.target.setSelectionRange(start, start);
+    } catch {
+      // Ignore on unsupported input types
+    }
+  });
+
+  els.accessKeyInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleVerifyKey();
+    }
+  });
+
+  els.verifyKeyBtn.addEventListener('click', handleVerifyKey);
+  els.resetKeyBtn.addEventListener('click', () => {
+    state.verifiedKeyCode = null;
+    els.keyVerifyBadge.classList.add('hidden');
+    els.keyFeedbackText.textContent = 'Yeni bir anahtar girip doğrulayın.';
+    els.keyFeedbackText.className = 'text-xs text-slate-400';
+    setRequestFormLocked(true);
+    els.accessKeyInput.focus();
+  });
+
+  els.selectedGameSelect.addEventListener('change', syncPsnCodeField);
+
+  // Enforce strictly 6 numeric digits for PSN QR code
+  els.psnCodeInput.addEventListener('input', (e) => {
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+  });
+
+  els.customerRequestForm.addEventListener('submit', handleCustomerRequestSubmit);
+
+  // Hidden Admin Panel triggers:
+  // 1) Footer brand 5x tap/click (mobile-friendly)
+  let secretTapCount = 0;
+  let secretTapTimer = null;
+  if (els.secretAdminTrigger) {
+    els.secretAdminTrigger.addEventListener('click', () => {
+      secretTapCount += 1;
+      clearTimeout(secretTapTimer);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        openAdminModal();
+      } else {
+        secretTapTimer = setTimeout(() => {
+          secretTapCount = 0;
+        }, 2000);
+      }
+    });
+  }
+
+  // 2) URL hash #yonetim
+  const checkAdminHash = () => {
+    if (window.location.hash.toLowerCase() === '#yonetim') {
+      openAdminModal();
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  };
+  window.addEventListener('hashchange', checkAdminHash);
+  checkAdminHash();
+
+  // 3) Keyboard shortcut Ctrl+Shift+A (or Cmd+Shift+A)
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+      e.preventDefault();
+      if (state.isAdminModalOpen) {
+        closeAdminModal();
+      } else {
+        openAdminModal();
+      }
+    }
+  });
+
+  // Admin Modal controls
+  els.closeAdminModalBtn.addEventListener('click', closeAdminModal);
+  els.adminModal.addEventListener('click', (e) => {
+    if (e.target === els.adminModal.firstElementChild) closeAdminModal();
+  });
+
+  els.adminLoginForm.addEventListener('submit', handleAdminLoginSubmit);
+  els.adminLogoutBtn.addEventListener('click', async () => {
+    await dbService.signOutAdmin();
+    showToast('Oturum kapatıldı.', 'info');
+  });
+
+  // Sound controls
+  els.toggleSoundBtn.addEventListener('click', () => {
+    unlockAudio();
+    const next = !isSoundEnabled();
+    setSoundEnabled(next);
+    updateSoundToggleUI();
+    if (next) playNotificationSound(true);
+  });
+
+  els.testSoundBtn.addEventListener('click', () => {
+    unlockAudio();
+    playNotificationSound(true);
+    showToast('Bildirim sesi test edildi.', 'info');
+  });
+
+  // Admin tabs
+  els.adminTabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab));
+  });
+
+  // Request filters & actions
+  els.reqFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.requestFilter = btn.dataset.reqFilter;
+      renderAdminRequests();
+    });
+  });
+
+  els.requestsList.addEventListener('click', async (e) => {
+    const copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      copyToClipboard(copyBtn.dataset.copy);
+      return;
+    }
+
+    const toggleBtn = e.target.closest('[data-toggle-req]');
+    if (toggleBtn) {
+      const reqId = toggleBtn.dataset.toggleReq;
+      const nextStatus = toggleBtn.dataset.nextStatus;
+      try {
+        await dbService.toggleRequestStatus(reqId, nextStatus);
+        showToast(
+          nextStatus === 'completed' ? 'Talep tamamlandı olarak işaretlendi.' : 'Talep bekleyenlere alındı.',
+          'success'
+        );
+      } catch {
+        showToast('Durum güncellenemedi.', 'error');
+      }
+      return;
+    }
+
+    const delBtn = e.target.closest('[data-delete-req]');
+    if (delBtn) {
+      if (!confirm('Bu sipariş talebini kalıcı olarak silmek istiyor musunuz?')) return;
+      try {
+        await dbService.deleteRequest(delBtn.dataset.deleteReq);
+        showToast('Talep silindi.', 'info');
+      } catch {
+        showToast('Talep silinemedi.', 'error');
+      }
+    }
+  });
+
+  // Key generator & list actions
+  els.generateKeyBtn.addEventListener('click', handleGenerateKeys);
+  els.copyLatestKeyBtn.addEventListener('click', () => {
+    const val = els.latestGeneratedBanner.dataset.copyValue || els.latestGeneratedCode.textContent;
+    copyToClipboard(val);
+  });
+
+  els.keyFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.keyFilter = btn.dataset.keyFilter;
+      renderAdminKeys();
+    });
+  });
+
+  els.searchKeysInput.addEventListener('input', (e) => {
+    state.keySearch = e.target.value;
+    renderAdminKeys();
+  });
+
+  els.keysList.addEventListener('click', async (e) => {
+    const copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      copyToClipboard(copyBtn.dataset.copy);
+      return;
+    }
+
+    const delBtn = e.target.closest('[data-delete-key]');
+    if (delBtn) {
+      const code = delBtn.dataset.deleteKey;
+      if (!confirm(`${code} anahtarını silmek istiyor musunuz?`)) return;
+      try {
+        await dbService.deleteKey(code);
+        showToast('Anahtar silindi.', 'info');
+      } catch {
+        showToast('Anahtar silinemedi.', 'error');
+      }
+    }
+  });
+
+  // Game management
+  els.newGameImage.addEventListener('input', () => {
+    const safeUrl = sanitizeImageUrl(els.newGameImage.value);
+    if (safeUrl) {
+      els.newGamePreviewImg.src = safeUrl;
+      els.newGamePreviewImg.classList.remove('hidden');
+      els.newGamePreviewHint.textContent = 'Görsel önizlemesi aktif.';
+    } else {
+      els.newGamePreviewImg.classList.add('hidden');
+      els.newGamePreviewHint.textContent = 'Geçerli bir https:// görsel URL girin.';
+    }
+  });
+
+  els.addGameForm.addEventListener('submit', handleAddGameSubmit);
+
+  els.adminGamesList.addEventListener('click', async (e) => {
+    const delBtn = e.target.closest('[data-delete-game]');
+    if (!delBtn) return;
+    if (!confirm('Bu oyunu vitrinden kaldırmak istiyor musunuz?')) return;
+    try {
+      await dbService.deleteGame(delBtn.dataset.deleteGame);
+      showToast('Oyun vitrinden silindi.', 'info');
+    } catch {
+      showToast('Oyun silinemedi.', 'error');
+    }
+  });
+
+  // Escape key closes open modals
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (state.isRequestModalOpen) closeRequestModal();
+      if (state.isAdminModalOpen) closeAdminModal();
+    }
+  });
+}
+
+async function bootstrap() {
+  els.footerYear.textContent = String(new Date().getFullYear());
+  updateCategoryTabsUI();
+  bindEvents();
+
+  try {
+    await dbService.init();
+
+    if (!dbService.isLive) {
+      els.demoBanner.classList.remove('hidden');
+    }
+
+    dbService.subscribeGames(
+      (games) => {
+        state.games = games;
+        renderGamesGrid();
+        if (state.isRequestModalOpen && !state.isKeyVerified) {
+          populateGameSelect(state.preselectedGameId);
+        }
+        if (state.adminUser) {
+          renderAdminGames();
+        }
+      },
+      (err) => {
+        console.error('Oyunlar yüklenemedi:', err);
+        els.gamesLoading.classList.add('hidden');
+        els.gamesEmptyState.classList.remove('hidden');
+        showToast('Veritabanı bağlantısı kurulamadı. Firebase kurallarını kontrol edin.', 'error');
+      }
+    );
+
+    dbService.onAuthChange(handleAdminAuthChange);
+  } catch (err) {
+    console.error('Başlatma hatası:', err);
+    els.gamesLoading.classList.add('hidden');
+    showToast('Uygulama başlatılırken bir hata oluştu.', 'error');
+  }
+}
+
+bootstrap();

@@ -1,0 +1,551 @@
+/**
+ * VolatileShop Veritabanı & Kimlik Doğrulama Katmanı
+ * - Firebase Config girilmişse: Firebase Realtime Database + Firebase Auth (Modüler SDK v11)
+ * - Firebase Config placeholder ise: Tarayıcı içi Demo Modu (localStorage)
+ */
+
+import { firebaseConfig, isFirebaseConfigured } from './firebase-config.js';
+
+const FIREBASE_VERSION = '11.0.2';
+const DEMO_STORAGE_KEY = 'volatileshop_demo_state_v1';
+const DEMO_AUTH_KEY = 'volatileshop_demo_auth_v1';
+
+/**
+ * Offline/Demo modunda daima sorunsuz açılan SVG kapak oluşturucu.
+ */
+function createPosterSvg(title, subtitle, c1, c2) {
+  const safeTitle = title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const safeSub = subtitle.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="100%" stop-color="${c2}"/>
+      </linearGradient>
+    </defs>
+    <rect width="640" height="400" fill="#070a17"/>
+    <rect width="640" height="400" fill="url(#g)" opacity="0.35"/>
+    <circle cx="520" cy="80" r="140" fill="${c2}" opacity="0.18"/>
+    <circle cx="110" cy="330" r="160" fill="${c1}" opacity="0.22"/>
+    <text x="40" y="290" fill="#94a3b8" font-family="sans-serif" font-size="20" font-weight="700" letter-spacing="3">${safeSub}</text>
+    <text x="40" y="340" fill="#ffffff" font-family="sans-serif" font-size="38" font-weight="800">${safeTitle}</text>
+  </svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+const DEFAULT_DEMO_STATE = {
+  games: {
+    game_1: {
+      id: 'game_1',
+      name: 'God of War Ragnarök',
+      category: 'PSN',
+      imageUrl: createPosterSvg('God of War Ragnarök', 'PLAYSTATION NETWORK', '#1d4ed8', '#38bdf8'),
+      createdAt: 1765000001000
+    },
+    game_2: {
+      id: 'game_2',
+      name: 'Spider-Man 2',
+      category: 'PSN',
+      imageUrl: createPosterSvg('Marvel Spider-Man 2', 'PLAYSTATION NETWORK', '#dc2626', '#2563eb'),
+      createdAt: 1765000002000
+    },
+    game_3: {
+      id: 'game_3',
+      name: 'EA SPORTS FC 26',
+      category: 'PSN',
+      imageUrl: createPosterSvg('EA SPORTS FC 26', 'PLAYSTATION NETWORK', '#0f766e', '#38bdf8'),
+      createdAt: 1765000003000
+    },
+    game_4: {
+      id: 'game_4',
+      name: 'Cyberpunk 2077: Phantom Liberty',
+      category: 'Steam',
+      imageUrl: createPosterSvg('Cyberpunk 2077', 'STEAM HESAP / KEY', '#eab308', '#a855f7'),
+      createdAt: 1765000004000
+    },
+    game_5: {
+      id: 'game_5',
+      name: 'Elden Ring: Shadow of the Erdtree',
+      category: 'Steam',
+      imageUrl: createPosterSvg('Elden Ring', 'STEAM HESAP / KEY', '#b45309', '#4f46e5'),
+      createdAt: 1765000005000
+    },
+    game_6: {
+      id: 'game_6',
+      name: 'Xbox Game Pass Ultimate',
+      category: 'Diğer',
+      imageUrl: createPosterSvg('Game Pass Ultimate', 'DİĞER PLATFORMLAR', '#16a34a', '#7c3aed'),
+      createdAt: 1765000006000
+    }
+  },
+  keys: {
+    'VS-DEMO-2026': {
+      code: 'VS-DEMO-2026',
+      used: false,
+      createdAt: 1765000010000,
+      usedAt: null,
+      usedBy: null
+    },
+    'VS-TEST-9999': {
+      code: 'VS-TEST-9999',
+      used: false,
+      createdAt: 1765000020000,
+      usedAt: null,
+      usedBy: null
+    }
+  },
+  requests: {}
+};
+
+/**
+ * Firebase key path'i için geçersiz karakterleri engeller (., #, $, [, ], /).
+ */
+export function sanitizeKeyInput(rawKey) {
+  return String(rawKey || '').trim().toUpperCase();
+}
+
+export function isValidFirebasePathSegment(value) {
+  return Boolean(value) && !/[.#$\[\]\/]/.test(value);
+}
+
+/**
+ * VS-XXXX-XXXX formatında rastgele müşteri erişim anahtarı üretir.
+ */
+export function generateRandomKeyCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const block = () => {
+    let out = '';
+    for (let i = 0; i < 4; i++) {
+      out += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return out;
+  };
+  return `VS-${block()}-${block()}`;
+}
+
+class DbService {
+  constructor() {
+    this.isLive = isFirebaseConfigured();
+    this.app = null;
+    this.auth = null;
+    this.db = null;
+    this.sdk = null;
+    this.demoListeners = {
+      games: new Set(),
+      keys: new Set(),
+      requests: new Set(),
+      auth: new Set()
+    };
+  }
+
+  async init() {
+    if (!this.isLive) {
+      this._ensureDemoData();
+      window.addEventListener('storage', (e) => {
+        if (e.key === DEMO_STORAGE_KEY) {
+          this._notifyDemoListeners('games');
+          this._notifyDemoListeners('keys');
+          this._notifyDemoListeners('requests');
+        }
+        if (e.key === DEMO_AUTH_KEY) {
+          this._notifyDemoListeners('auth');
+        }
+      });
+      return;
+    }
+
+    const [appMod, authMod, dbMod] = await Promise.all([
+      import(`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-app.js`),
+      import(`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-auth.js`),
+      import(`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-database.js`)
+    ]);
+
+    this.sdk = { ...appMod, ...authMod, ...dbMod };
+    this.app = appMod.initializeApp(firebaseConfig);
+    this.auth = authMod.getAuth(this.app);
+    this.db = dbMod.getDatabase(this.app);
+  }
+
+  // ---------------- DEMO STORAGE HELPERS ----------------
+  _ensureDemoData() {
+    if (!localStorage.getItem(DEMO_STORAGE_KEY)) {
+      localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(DEFAULT_DEMO_STATE));
+    }
+  }
+
+  _readDemo() {
+    this._ensureDemoData();
+    try {
+      return JSON.parse(localStorage.getItem(DEMO_STORAGE_KEY));
+    } catch {
+      return structuredClone(DEFAULT_DEMO_STATE);
+    }
+  }
+
+  _writeDemo(state) {
+    localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(state));
+  }
+
+  _notifyDemoListeners(channel) {
+    const state = this._readDemo();
+    if (channel === 'games') {
+      const list = this._mapGamesObject(state.games);
+      this.demoListeners.games.forEach((cb) => cb(list));
+    } else if (channel === 'keys') {
+      const list = this._mapKeysObject(state.keys);
+      this.demoListeners.keys.forEach((cb) => cb(list));
+    } else if (channel === 'requests') {
+      const list = this._mapRequestsObject(state.requests);
+      this.demoListeners.requests.forEach((cb) => cb(list));
+    } else if (channel === 'auth') {
+      const user = this._getDemoUser();
+      this.demoListeners.auth.forEach((cb) => cb(user));
+    }
+  }
+
+  _getDemoUser() {
+    const raw = localStorage.getItem(DEMO_AUTH_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }
+
+  // ---------------- NORMALIZERS ----------------
+  _mapGamesObject(obj) {
+    if (!obj) return [];
+    return Object.entries(obj)
+      .map(([id, g]) => ({ id, ...g }))
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }
+
+  _mapKeysObject(obj) {
+    if (!obj) return [];
+    return Object.entries(obj)
+      .map(([code, k]) => ({ code, ...k }))
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }
+
+  _mapRequestsObject(obj) {
+    if (!obj) return [];
+    return Object.entries(obj)
+      .map(([id, r]) => ({ id, ...r }))
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }
+
+  // ---------------- AUTH ----------------
+  onAuthChange(callback) {
+    if (!this.isLive) {
+      this.demoListeners.auth.add(callback);
+      callback(this._getDemoUser());
+      return () => this.demoListeners.auth.delete(callback);
+    }
+    return this.sdk.onAuthStateChanged(this.auth, callback);
+  }
+
+  async signInAdmin(identifier, password) {
+    const clean = identifier.trim().toLowerCase();
+    const authEmail = clean.includes('@') ? clean : `${clean}@volatileshop.app`;
+
+    if (!this.isLive) {
+      if (
+        (authEmail === 'admin@volatileshop.app' || authEmail === 'patron@volatileshop.app') &&
+        password === 'demo1234'
+      ) {
+        const user = { uid: 'demo-admin', email: authEmail };
+        localStorage.setItem(DEMO_AUTH_KEY, JSON.stringify(user));
+        this._notifyDemoListeners('auth');
+        return user;
+      }
+      const err = new Error('Demo giriş bilgileri hatalı.');
+      err.code = 'auth/invalid-credential';
+      throw err;
+    }
+    const cred = await this.sdk.signInWithEmailAndPassword(this.auth, authEmail, password);
+    return cred.user;
+  }
+
+  async signOutAdmin() {
+    if (!this.isLive) {
+      localStorage.removeItem(DEMO_AUTH_KEY);
+      this._notifyDemoListeners('auth');
+      return;
+    }
+    await this.sdk.signOut(this.auth);
+  }
+
+  // ---------------- PUBLIC STOREFRONT ----------------
+  subscribeGames(callback, onError) {
+    if (!this.isLive) {
+      this.demoListeners.games.add(callback);
+      callback(this._mapGamesObject(this._readDemo().games));
+      return () => this.demoListeners.games.delete(callback);
+    }
+
+    const gamesRef = this.sdk.ref(this.db, 'games');
+    return this.sdk.onValue(
+      gamesRef,
+      (snapshot) => callback(this._mapGamesObject(snapshot.val())),
+      (error) => {
+        if (onError) onError(error);
+      }
+    );
+  }
+
+  /**
+   * Müşterinin girdiği Erişim Anahtarının veritabanında aktif/kullanılmamış olduğunu doğrular.
+   */
+  async verifyAccessKey(rawKey) {
+    const code = sanitizeKeyInput(rawKey);
+    if (!isValidFirebasePathSegment(code)) {
+      return { valid: false, reason: 'Geçersiz anahtar formatı.' };
+    }
+
+    if (!this.isLive) {
+      const state = this._readDemo();
+      const entry = state.keys[code];
+      if (!entry) {
+        return { valid: false, reason: 'Bu erişim anahtarı bulunamadı.' };
+      }
+      if (entry.used) {
+        return { valid: false, reason: 'Bu erişim anahtarı daha önce kullanılmış.' };
+      }
+      return { valid: true, keyData: { code, ...entry } };
+    }
+
+    const keyRef = this.sdk.ref(this.db, `keys/${code}`);
+    const snapshot = await this.sdk.get(keyRef);
+    if (!snapshot.exists()) {
+      return { valid: false, reason: 'Bu erişim anahtarı sistemde kayıtlı değil.' };
+    }
+    const entry = snapshot.val();
+    if (entry.used === true) {
+      return { valid: false, reason: 'Bu erişim anahtarı zaten kullanılmış.' };
+    }
+    return { valid: true, keyData: { code, ...entry } };
+  }
+
+  /**
+   * Talebi kaydeder ve kullanılan Key'i atomik olarak 'Kullanıldı' (used: true) durumuna geçirir.
+   */
+  async submitCustomerRequest({ keyCode, itemsatisUsername, game, psnCode }) {
+    const code = sanitizeKeyInput(keyCode);
+    if (!isValidFirebasePathSegment(code)) {
+      throw new Error('Geçersiz erişim anahtarı.');
+    }
+
+    const now = Date.now();
+
+    if (!this.isLive) {
+      const state = this._readDemo();
+      const keyEntry = state.keys[code];
+      if (!keyEntry || keyEntry.used) {
+        throw new Error('Erişim anahtarı geçersiz veya başka bir işlemde kullanıldı.');
+      }
+
+      const reqId = `req_${now}_${Math.random().toString(36).slice(2, 7)}`;
+      state.keys[code] = {
+        ...keyEntry,
+        used: true,
+        usedAt: now,
+        usedBy: itemsatisUsername,
+        requestId: reqId
+      };
+      state.requests[reqId] = {
+        itemsatisUsername,
+        gameId: game.id,
+        gameName: game.name,
+        category: game.category,
+        key: code,
+        psnCode: game.category === 'PSN' ? psnCode : null,
+        createdAt: now,
+        status: 'pending'
+      };
+      this._writeDemo(state);
+      this._notifyDemoListeners('keys');
+      this._notifyDemoListeners('requests');
+      return { id: reqId, ...state.requests[reqId] };
+    }
+
+    // Önce güncel anahtar durumunu tekrar kontrol et
+    const verification = await this.verifyAccessKey(code);
+    if (!verification.valid) {
+      throw new Error(verification.reason);
+    }
+
+    const newReqRef = this.sdk.push(this.sdk.ref(this.db, 'requests'));
+    const reqId = newReqRef.key;
+    const payload = {
+      itemsatisUsername,
+      gameId: game.id,
+      gameName: game.name,
+      category: game.category,
+      key: code,
+      psnCode: game.category === 'PSN' ? psnCode : null,
+      createdAt: now,
+      status: 'pending'
+    };
+
+    const updates = {
+      [`keys/${code}/used`]: true,
+      [`keys/${code}/usedAt`]: now,
+      [`keys/${code}/usedBy`]: itemsatisUsername,
+      [`keys/${code}/requestId`]: reqId,
+      [`requests/${reqId}`]: payload
+    };
+
+    await this.sdk.update(this.sdk.ref(this.db), updates);
+    return { id: reqId, ...payload };
+  }
+
+  // ---------------- ADMIN OPERATIONS ----------------
+  subscribeAdminRequests(callback, onError) {
+    if (!this.isLive) {
+      this.demoListeners.requests.add(callback);
+      callback(this._mapRequestsObject(this._readDemo().requests));
+      return () => this.demoListeners.requests.delete(callback);
+    }
+
+    const reqRef = this.sdk.ref(this.db, 'requests');
+    return this.sdk.onValue(
+      reqRef,
+      (snapshot) => callback(this._mapRequestsObject(snapshot.val())),
+      (error) => {
+        if (onError) onError(error);
+      }
+    );
+  }
+
+  subscribeAdminKeys(callback, onError) {
+    if (!this.isLive) {
+      this.demoListeners.keys.add(callback);
+      callback(this._mapKeysObject(this._readDemo().keys));
+      return () => this.demoListeners.keys.delete(callback);
+    }
+
+    const keysRef = this.sdk.ref(this.db, 'keys');
+    return this.sdk.onValue(
+      keysRef,
+      (snapshot) => callback(this._mapKeysObject(snapshot.val())),
+      (error) => {
+        if (onError) onError(error);
+      }
+    );
+  }
+
+  async toggleRequestStatus(reqId, nextStatus) {
+    if (!this.isLive) {
+      const state = this._readDemo();
+      if (state.requests[reqId]) {
+        state.requests[reqId].status = nextStatus;
+        this._writeDemo(state);
+        this._notifyDemoListeners('requests');
+      }
+      return;
+    }
+
+    await this.sdk.update(this.sdk.ref(this.db, `requests/${reqId}`), {
+      status: nextStatus
+    });
+  }
+
+  async deleteRequest(reqId) {
+    if (!this.isLive) {
+      const state = this._readDemo();
+      delete state.requests[reqId];
+      this._writeDemo(state);
+      this._notifyDemoListeners('requests');
+      return;
+    }
+
+    await this.sdk.remove(this.sdk.ref(this.db, `requests/${reqId}`));
+  }
+
+  async createKeys(count = 1) {
+    const generated = [];
+    const now = Date.now();
+
+    if (!this.isLive) {
+      const state = this._readDemo();
+      for (let i = 0; i < count; i++) {
+        let code = generateRandomKeyCode();
+        while (state.keys[code]) {
+          code = generateRandomKeyCode();
+        }
+        state.keys[code] = {
+          code,
+          used: false,
+          createdAt: now + i,
+          usedAt: null,
+          usedBy: null
+        };
+        generated.push(code);
+      }
+      this._writeDemo(state);
+      this._notifyDemoListeners('keys');
+      return generated;
+    }
+
+    const updates = {};
+    for (let i = 0; i < count; i++) {
+      const code = generateRandomKeyCode();
+      updates[`keys/${code}`] = {
+        code,
+        used: false,
+        createdAt: now + i,
+        usedAt: null,
+        usedBy: null
+      };
+      generated.push(code);
+    }
+
+    await this.sdk.update(this.sdk.ref(this.db), updates);
+    return generated;
+  }
+
+  async deleteKey(code) {
+    if (!this.isLive) {
+      const state = this._readDemo();
+      delete state.keys[code];
+      this._writeDemo(state);
+      this._notifyDemoListeners('keys');
+      return;
+    }
+
+    await this.sdk.remove(this.sdk.ref(this.db, `keys/${code}`));
+  }
+
+  async addGame({ name, imageUrl, category }) {
+    const now = Date.now();
+    const gameData = {
+      name: name.trim(),
+      imageUrl: imageUrl.trim(),
+      category,
+      createdAt: now
+    };
+
+    if (!this.isLive) {
+      const state = this._readDemo();
+      const id = `game_${now}_${Math.random().toString(36).slice(2, 6)}`;
+      state.games[id] = gameData;
+      this._writeDemo(state);
+      this._notifyDemoListeners('games');
+      return { id, ...gameData };
+    }
+
+    const newRef = this.sdk.push(this.sdk.ref(this.db, 'games'));
+    await this.sdk.set(newRef, gameData);
+    return { id: newRef.key, ...gameData };
+  }
+
+  async deleteGame(gameId) {
+    if (!this.isLive) {
+      const state = this._readDemo();
+      delete state.games[gameId];
+      this._writeDemo(state);
+      this._notifyDemoListeners('games');
+      return;
+    }
+
+    await this.sdk.remove(this.sdk.ref(this.db, `games/${gameId}`));
+  }
+}
+
+export const dbService = new DbService();
