@@ -32,15 +32,54 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./css/styles.css?v=7" />
+  <link rel="stylesheet" href="./css/styles.css?v=8" />
 </head>
-<body class="min-h-screen text-slate-100 cyber-grid-bg flex flex-col">
+<body class="min-h-screen text-slate-100 flex flex-col bg-void">
+
+  <!-- Default Cyber Grid Background Layer (Sadece özel arka plan yoksa yumuşakça görünür) -->
+  <div id="defaultCyberBg" class="fixed inset-0 -z-20 pointer-events-none cyber-grid-bg opacity-0 transition-opacity duration-500"></div>
 
   <!-- Dynamic Full-Site Background Layer (Admin Panelinden ayarlandığında aktif olur) -->
   <div id="siteBackgroundLayer" class="hidden fixed inset-0 -z-10 pointer-events-none overflow-hidden bg-void">
-    <img id="siteBackgroundImg" src="" alt="" aria-hidden="true" class="w-full h-full object-cover transition-all duration-500" />
-    <div id="siteBackgroundScrim" class="absolute inset-0 bg-[#060812]"></div>
+    <img id="siteBackgroundImg" src="" alt="" aria-hidden="true" class="w-full h-full object-cover opacity-0 transition-opacity duration-500 ease-out" />
+    <div id="siteBackgroundScrim" class="absolute inset-0 bg-[#060812] transition-opacity duration-500"></div>
   </div>
+
+  <!-- Pre-paint instant background restore (F5 sırasında eski arka plan sıçramasını tamamen önler) -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('volatileshop_cached_bg_v1');
+        if (!raw) return;
+        var bg = JSON.parse(raw);
+        if (!bg || !bg.imageUrl) return;
+        var parsed = new URL(String(bg.imageUrl).trim());
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return;
+
+        var layer = document.getElementById('siteBackgroundLayer');
+        var img = document.getElementById('siteBackgroundImg');
+        var scrim = document.getElementById('siteBackgroundScrim');
+        if (!layer || !img || !scrim) return;
+
+        var blur = Number(bg.blurPx || 0);
+        var brightness = Number(bg.brightness != null ? bg.brightness : 92);
+        var contrast = Number(bg.contrast != null ? bg.contrast : 105);
+        var saturate = Number(bg.saturate != null ? bg.saturate : 105);
+
+        img.style.objectPosition = (bg.focusX != null ? bg.focusX : 50) + '% ' + (bg.focusY != null ? bg.focusY : 50) + '%';
+        img.style.filter = 'blur(' + blur + 'px) brightness(' + brightness + '%) contrast(' + contrast + '%) saturate(' + saturate + '%)';
+        scrim.style.opacity = String(Number(bg.overlayOpacity != null ? bg.overlayOpacity : 58) / 100);
+
+        var reveal = function () { img.style.opacity = '1'; };
+        img.addEventListener('load', reveal, { once: true });
+        img.src = parsed.href;
+        layer.classList.remove('hidden');
+        if (img.complete && img.naturalWidth > 0) {
+          reveal();
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Demo / Setup Info Banner (Sadece Firebase Config girilmediğinde görünür) -->
   <div id="demoBanner" class="hidden bg-gradient-to-r from-amber-500/15 via-purple-600/20 to-sky-500/15 border-b border-amber-400/30 px-4 py-2 text-xs sm:text-sm text-amber-200">
@@ -791,6 +830,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=7"></script>
+  <script type="module" src="./js/app.js?v=8"></script>
 </body>
 </html>

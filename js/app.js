@@ -4,6 +4,7 @@ import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
 const VALID_CATEGORIES = ['Tümü', 'PSN', 'Steam'];
 const CATEGORY_STORAGE_KEY = 'volatileshop_active_category';
+const BG_CACHE_STORAGE_KEY = 'volatileshop_cached_bg_v1';
 
 function loadInitialCategory() {
   try {
@@ -86,6 +87,7 @@ const state = {
 // DOM ELEMENTS
 // ============================================================================
 const els = {
+  defaultCyberBg: document.getElementById('defaultCyberBg'),
   siteBackgroundLayer: document.getElementById('siteBackgroundLayer'),
   siteBackgroundImg: document.getElementById('siteBackgroundImg'),
   siteBackgroundScrim: document.getElementById('siteBackgroundScrim'),
@@ -687,23 +689,55 @@ function buildBgFilterCss(cfg) {
 }
 
 function applySiteBackground(bg) {
-  state.siteBackground = bg && sanitizeImageUrl(bg.imageUrl) ? bg : null;
+  const safeUrl = bg ? sanitizeImageUrl(bg.imageUrl, false) : '';
+  state.siteBackground = safeUrl ? { ...bg, imageUrl: safeUrl } : null;
+
+  try {
+    if (state.siteBackground) {
+      localStorage.setItem(BG_CACHE_STORAGE_KEY, JSON.stringify(state.siteBackground));
+    } else {
+      localStorage.removeItem(BG_CACHE_STORAGE_KEY);
+    }
+  } catch {
+    // Sessizce geç
+  }
 
   if (!state.siteBackground) {
+    els.siteBackgroundImg.style.opacity = '0';
     els.siteBackgroundLayer.classList.add('hidden');
     els.siteBackgroundImg.removeAttribute('src');
-    document.body.classList.add('cyber-grid-bg');
+    if (els.defaultCyberBg) {
+      els.defaultCyberBg.classList.remove('opacity-0');
+      els.defaultCyberBg.classList.add('opacity-100');
+    }
     els.bgActiveBadge.classList.add('hidden');
     return;
   }
 
-  const safeUrl = sanitizeImageUrl(state.siteBackground.imageUrl);
-  document.body.classList.remove('cyber-grid-bg');
-  els.siteBackgroundLayer.classList.remove('hidden');
-  els.siteBackgroundImg.src = safeUrl;
+  if (els.defaultCyberBg) {
+    els.defaultCyberBg.classList.remove('opacity-100');
+    els.defaultCyberBg.classList.add('opacity-0');
+  }
+
   els.siteBackgroundImg.style.objectPosition = `${state.siteBackground.focusX ?? 50}% ${state.siteBackground.focusY ?? 50}%`;
   els.siteBackgroundImg.style.filter = buildBgFilterCss(state.siteBackground);
   els.siteBackgroundScrim.style.opacity = String(Number(state.siteBackground.overlayOpacity ?? 58) / 100);
+  els.siteBackgroundLayer.classList.remove('hidden');
+
+  if (els.siteBackgroundImg.src !== safeUrl) {
+    els.siteBackgroundImg.style.opacity = '0';
+    const reveal = () => {
+      els.siteBackgroundImg.style.opacity = '1';
+    };
+    els.siteBackgroundImg.addEventListener('load', reveal, { once: true });
+    els.siteBackgroundImg.src = safeUrl;
+    if (els.siteBackgroundImg.complete && els.siteBackgroundImg.naturalWidth > 0) {
+      requestAnimationFrame(reveal);
+    }
+  } else {
+    els.siteBackgroundImg.style.opacity = '1';
+  }
+
   els.bgActiveBadge.classList.remove('hidden');
 }
 
