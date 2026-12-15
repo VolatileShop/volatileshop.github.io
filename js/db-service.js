@@ -134,6 +134,7 @@ class DbService {
       games: new Set(),
       keys: new Set(),
       requests: new Set(),
+      settings: new Set(),
       auth: new Set()
     };
   }
@@ -146,6 +147,7 @@ class DbService {
           this._notifyDemoListeners('games');
           this._notifyDemoListeners('keys');
           this._notifyDemoListeners('requests');
+          this._notifyDemoListeners('settings');
         }
         if (e.key === DEMO_AUTH_KEY) {
           this._notifyDemoListeners('auth');
@@ -197,6 +199,9 @@ class DbService {
     } else if (channel === 'requests') {
       const list = this._mapRequestsObject(state.requests);
       this.demoListeners.requests.forEach((cb) => cb(list));
+    } else if (channel === 'settings') {
+      const settings = state.settings || {};
+      this.demoListeners.settings.forEach((cb) => cb(settings));
     } else if (channel === 'auth') {
       const user = this._getDemoUser();
       this.demoListeners.auth.forEach((cb) => cb(user));
@@ -545,6 +550,64 @@ class DbService {
     }
 
     await this.sdk.remove(this.sdk.ref(this.db, `games/${gameId}`));
+  }
+
+  // ---------------- SITE SETTINGS / THEME ----------------
+  subscribeSiteSettings(callback, onError) {
+    if (!this.isLive) {
+      this.demoListeners.settings.add(callback);
+      callback(this._readDemo().settings || {});
+      return () => this.demoListeners.settings.delete(callback);
+    }
+
+    const settingsRef = this.sdk.ref(this.db, 'settings');
+    return this.sdk.onValue(
+      settingsRef,
+      (snapshot) => callback(snapshot.val() || {}),
+      (error) => {
+        if (onError) onError(error);
+      }
+    );
+  }
+
+  async saveSiteBackground(bgConfig) {
+    const payload = {
+      imageUrl: String(bgConfig.imageUrl || '').trim(),
+      focusX: Number(bgConfig.focusX ?? 50),
+      focusY: Number(bgConfig.focusY ?? 50),
+      overlayOpacity: Number(bgConfig.overlayOpacity ?? 58),
+      blurPx: Number(bgConfig.blurPx ?? 0),
+      brightness: Number(bgConfig.brightness ?? 92),
+      contrast: Number(bgConfig.contrast ?? 105),
+      saturate: Number(bgConfig.saturate ?? 105),
+      aiOptimized: Boolean(bgConfig.aiOptimized),
+      updatedAt: Date.now()
+    };
+
+    if (!this.isLive) {
+      const state = this._readDemo();
+      state.settings = { ...(state.settings || {}), background: payload };
+      this._writeDemo(state);
+      this._notifyDemoListeners('settings');
+      return payload;
+    }
+
+    await this.sdk.set(this.sdk.ref(this.db, 'settings/background'), payload);
+    return payload;
+  }
+
+  async resetSiteBackground() {
+    if (!this.isLive) {
+      const state = this._readDemo();
+      if (state.settings) {
+        delete state.settings.background;
+      }
+      this._writeDemo(state);
+      this._notifyDemoListeners('settings');
+      return;
+    }
+
+    await this.sdk.remove(this.sdk.ref(this.db, 'settings/background'));
   }
 }
 

@@ -1,5 +1,6 @@
 import { dbService, sanitizeKeyInput } from './db-service.js';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
+import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
 const VALID_CATEGORIES = ['Tümü', 'PSN', 'Steam'];
 const CATEGORY_STORAGE_KEY = 'volatileshop_active_category';
@@ -64,13 +65,30 @@ const state = {
   requestsInitialized: false,
   knownRequestIds: new Set(),
   unsubRequests: null,
-  unsubKeys: null
+  unsubKeys: null,
+
+  // Site background theme state
+  siteBackground: null,
+  draftBg: {
+    imageUrl: '',
+    focusX: 50,
+    focusY: 50,
+    overlayOpacity: 58,
+    blurPx: 0,
+    brightness: 90,
+    contrast: 106,
+    saturate: 108,
+    aiOptimized: false
+  }
 };
 
 // ============================================================================
 // DOM ELEMENTS
 // ============================================================================
 const els = {
+  siteBackgroundLayer: document.getElementById('siteBackgroundLayer'),
+  siteBackgroundImg: document.getElementById('siteBackgroundImg'),
+  siteBackgroundScrim: document.getElementById('siteBackgroundScrim'),
   demoBanner: document.getElementById('demoBanner'),
   footerYear: document.getElementById('footerYear'),
   categoryTabs: document.querySelectorAll('.category-tab'),
@@ -128,6 +146,8 @@ const els = {
   adminTabRequests: document.getElementById('adminTabRequests'),
   adminTabKeys: document.getElementById('adminTabKeys'),
   adminTabGames: document.getElementById('adminTabGames'),
+  adminTabTheme: document.getElementById('adminTabTheme'),
+  bgActiveBadge: document.getElementById('bgActiveBadge'),
 
   reqFilterBtns: document.querySelectorAll('.req-filter-btn'),
   requestsList: document.getElementById('requestsList'),
@@ -151,6 +171,31 @@ const els = {
   newGamePreviewHint: document.getElementById('newGamePreviewHint'),
   adminGamesList: document.getElementById('adminGamesList'),
   adminGamesEmpty: document.getElementById('adminGamesEmpty'),
+
+  // Theme / Background Tab
+  bgImageUrlInput: document.getElementById('bgImageUrlInput'),
+  analyzeBgBtn: document.getElementById('analyzeBgBtn'),
+  bgAiReportBox: document.getElementById('bgAiReportBox'),
+  bgAiDimensionsBadge: document.getElementById('bgAiDimensionsBadge'),
+  bgAiQualityBadge: document.getElementById('bgAiQualityBadge'),
+  bgAiOrientationBadge: document.getElementById('bgAiOrientationBadge'),
+  bgAiNotesList: document.getElementById('bgAiNotesList'),
+  bgOverlayRange: document.getElementById('bgOverlayRange'),
+  bgOverlayVal: document.getElementById('bgOverlayVal'),
+  bgBlurRange: document.getElementById('bgBlurRange'),
+  bgBlurVal: document.getElementById('bgBlurVal'),
+  bgBrightnessRange: document.getElementById('bgBrightnessRange'),
+  bgBrightnessVal: document.getElementById('bgBrightnessVal'),
+  bgFocusXRange: document.getElementById('bgFocusXRange'),
+  bgFocusXVal: document.getElementById('bgFocusXVal'),
+  bgFocusYRange: document.getElementById('bgFocusYRange'),
+  bgFocusYVal: document.getElementById('bgFocusYVal'),
+  previewDesktopBgImg: document.getElementById('previewDesktopBgImg'),
+  previewDesktopScrim: document.getElementById('previewDesktopScrim'),
+  previewMobileBgImg: document.getElementById('previewMobileBgImg'),
+  previewMobileScrim: document.getElementById('previewMobileScrim'),
+  resetBgBtn: document.getElementById('resetBgBtn'),
+  saveBgBtn: document.getElementById('saveBgBtn'),
 
   toastContainer: document.getElementById('toastContainer')
 };
@@ -622,6 +667,185 @@ function switchAdminTab(tabName) {
   els.adminTabRequests.classList.toggle('hidden', tabName !== 'requests');
   els.adminTabKeys.classList.toggle('hidden', tabName !== 'keys');
   els.adminTabGames.classList.toggle('hidden', tabName !== 'games');
+  els.adminTabTheme.classList.toggle('hidden', tabName !== 'theme');
+}
+
+// ============================================================================
+// SITE BACKGROUND & AI THEME OPTIMIZER
+// ============================================================================
+function buildBgFilterCss(cfg) {
+  const blur = Number(cfg.blurPx || 0);
+  const brightness = Number(cfg.brightness ?? 92);
+  const contrast = Number(cfg.contrast ?? 105);
+  const saturate = Number(cfg.saturate ?? 105);
+  return `blur(${blur}px) brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%)`;
+}
+
+function applySiteBackground(bg) {
+  state.siteBackground = bg && sanitizeImageUrl(bg.imageUrl) ? bg : null;
+
+  if (!state.siteBackground) {
+    els.siteBackgroundLayer.classList.add('hidden');
+    els.siteBackgroundImg.removeAttribute('src');
+    document.body.classList.add('cyber-grid-bg');
+    els.bgActiveBadge.classList.add('hidden');
+    return;
+  }
+
+  const safeUrl = sanitizeImageUrl(state.siteBackground.imageUrl);
+  document.body.classList.remove('cyber-grid-bg');
+  els.siteBackgroundLayer.classList.remove('hidden');
+  els.siteBackgroundImg.src = safeUrl;
+  els.siteBackgroundImg.style.objectPosition = `${state.siteBackground.focusX ?? 50}% ${state.siteBackground.focusY ?? 50}%`;
+  els.siteBackgroundImg.style.filter = buildBgFilterCss(state.siteBackground);
+  els.siteBackgroundScrim.style.opacity = String(Number(state.siteBackground.overlayOpacity ?? 58) / 100);
+  els.bgActiveBadge.classList.remove('hidden');
+}
+
+function syncThemeControlsFromDraft() {
+  const d = state.draftBg;
+  els.bgImageUrlInput.value = d.imageUrl || '';
+  els.bgOverlayRange.value = String(d.overlayOpacity ?? 58);
+  els.bgOverlayVal.textContent = `${d.overlayOpacity ?? 58}%`;
+  els.bgBlurRange.value = String(d.blurPx ?? 0);
+  els.bgBlurVal.textContent = `${d.blurPx ?? 0}px`;
+  els.bgBrightnessRange.value = String(d.brightness ?? 90);
+  els.bgBrightnessVal.textContent = `${d.brightness ?? 90}%`;
+  els.bgFocusXRange.value = String(d.focusX ?? 50);
+  els.bgFocusXVal.textContent = `${d.focusX ?? 50}%`;
+  els.bgFocusYRange.value = String(d.focusY ?? 50);
+  els.bgFocusYVal.textContent = `${d.focusY ?? 50}%`;
+  updateThemePreviewUI();
+}
+
+function updateThemePreviewUI() {
+  const d = state.draftBg;
+  const safeUrl = sanitizeImageUrl(d.imageUrl);
+  const filterCss = buildBgFilterCss(d);
+  const posCss = `${d.focusX ?? 50}% ${d.focusY ?? 50}%`;
+  const scrimOpacity = String(Number(d.overlayOpacity ?? 58) / 100);
+
+  [els.previewDesktopBgImg, els.previewMobileBgImg].forEach((img) => {
+    if (safeUrl) {
+      img.src = safeUrl;
+      img.classList.remove('hidden');
+      img.style.filter = filterCss;
+      img.style.objectPosition = posCss;
+    } else {
+      img.classList.add('hidden');
+      img.removeAttribute('src');
+    }
+  });
+
+  els.previewDesktopScrim.style.opacity = scrimOpacity;
+  els.previewMobileScrim.style.opacity = scrimOpacity;
+}
+
+function syncAdminThemeTab() {
+  if (state.siteBackground) {
+    state.draftBg = { ...state.siteBackground };
+  } else {
+    state.draftBg = {
+      imageUrl: '',
+      focusX: 50,
+      focusY: 50,
+      overlayOpacity: 58,
+      blurPx: 0,
+      brightness: 90,
+      contrast: 106,
+      saturate: 108,
+      aiOptimized: false
+    };
+    els.bgAiReportBox.classList.add('hidden');
+  }
+  syncThemeControlsFromDraft();
+}
+
+async function handleAnalyzeBackground(showSuccessToast = true) {
+  const rawUrl = els.bgImageUrlInput.value.trim();
+  const safeUrl = sanitizeImageUrl(rawUrl);
+
+  if (!safeUrl) {
+    showToast('Lütfen geçerli bir http:// veya https:// görsel URL girin.', 'error');
+    return null;
+  }
+
+  els.analyzeBgBtn.disabled = true;
+  els.analyzeBgBtn.innerHTML = '<span>Analiz Ediliyor...</span>';
+
+  try {
+    const report = await analyzeAndOptimizeBackground(safeUrl);
+    state.draftBg = { ...report.settings };
+    syncThemeControlsFromDraft();
+
+    els.bgAiDimensionsBadge.textContent = `${report.width} × ${report.height}`;
+    els.bgAiQualityBadge.textContent = report.qualityLabel;
+    els.bgAiOrientationBadge.textContent = report.orientationLabel;
+    els.bgAiNotesList.innerHTML = report.notes.map((n) => `<li>${escapeHtml(n)}</li>`).join('');
+    els.bgAiReportBox.classList.remove('hidden');
+
+    if (showSuccessToast) {
+      showToast('Görsel analiz edildi ve tüm platformlar için optimize edildi!', 'success');
+    }
+    return report;
+  } catch (err) {
+    console.error('Görsel analiz hatası:', err);
+    showToast('Görsel URL üzerinden yüklenemedi. Lütfen bağlantıyı kontrol edin.', 'error');
+    return null;
+  } finally {
+    els.analyzeBgBtn.disabled = false;
+    els.analyzeBgBtn.innerHTML = `
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+      </svg>
+      <span>Akıllı Optimize Et</span>
+    `;
+  }
+}
+
+async function handleSaveBackground() {
+  const rawUrl = els.bgImageUrlInput.value.trim();
+  const safeUrl = sanitizeImageUrl(rawUrl);
+  if (!safeUrl) {
+    showToast('Lütfen geçerli bir arka plan görseli URL girin.', 'error');
+    return;
+  }
+
+  // Eğer kullanıcı doğrudan URL yapıştırıp Optimize Et'e basmadan Kaydet'e bastıysa otomatik analiz et
+  if (!state.draftBg.aiOptimized || state.draftBg.imageUrl !== safeUrl) {
+    await handleAnalyzeBackground(false);
+  }
+
+  els.saveBgBtn.disabled = true;
+  els.saveBgBtn.textContent = 'Yayınlanıyor...';
+
+  try {
+    const saved = await dbService.saveSiteBackground({
+      ...state.draftBg,
+      imageUrl: safeUrl
+    });
+    applySiteBackground(saved);
+    showToast('Site arka planı tüm platformlar için optimize edilip yayınlandı!', 'success');
+  } catch (err) {
+    console.error('Arka plan kaydedilemedi:', err);
+    showToast('Arka plan kaydedilirken yetki veya bağlantı hatası oluştu.', 'error');
+  } finally {
+    els.saveBgBtn.disabled = false;
+    els.saveBgBtn.textContent = 'Arka Planı Yayınla';
+  }
+}
+
+async function handleResetBackground() {
+  if (!confirm('Site arka planını varsayılan siber temaya döndürmek istiyor musunuz?')) return;
+  try {
+    await dbService.resetSiteBackground();
+    applySiteBackground(null);
+    syncAdminThemeTab();
+    showToast('Varsayılan VolatileShop teması geri yüklendi.', 'info');
+  } catch (err) {
+    console.error('Tema sıfırlama hatası:', err);
+    showToast('Tema sıfırlanırken hata oluştu.', 'error');
+  }
 }
 
 function updateFilterPills(buttons, activeValue, attrName) {
@@ -1270,6 +1494,31 @@ function bindEvents() {
     }
   });
 
+  // Theme / Background controls
+  els.bgImageUrlInput.addEventListener('input', () => {
+    state.draftBg.imageUrl = els.bgImageUrlInput.value.trim();
+    state.draftBg.aiOptimized = false;
+    updateThemePreviewUI();
+  });
+
+  const bindRange = (inputEl, valEl, key, suffix) => {
+    inputEl.addEventListener('input', () => {
+      const val = Number(inputEl.value);
+      state.draftBg[key] = val;
+      valEl.textContent = `${val}${suffix}`;
+      updateThemePreviewUI();
+    });
+  };
+  bindRange(els.bgOverlayRange, els.bgOverlayVal, 'overlayOpacity', '%');
+  bindRange(els.bgBlurRange, els.bgBlurVal, 'blurPx', 'px');
+  bindRange(els.bgBrightnessRange, els.bgBrightnessVal, 'brightness', '%');
+  bindRange(els.bgFocusXRange, els.bgFocusXVal, 'focusX', '%');
+  bindRange(els.bgFocusYRange, els.bgFocusYVal, 'focusY', '%');
+
+  els.analyzeBgBtn.addEventListener('click', () => handleAnalyzeBackground(true));
+  els.saveBgBtn.addEventListener('click', handleSaveBackground);
+  els.resetBgBtn.addEventListener('click', handleResetBackground);
+
   // Escape key closes open modals
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -1310,7 +1559,24 @@ async function bootstrap() {
       }
     );
 
-    dbService.onAuthChange(handleAdminAuthChange);
+    dbService.subscribeSiteSettings(
+      (settings) => {
+        applySiteBackground(settings?.background || null);
+        if (state.adminUser && !state.isAdminModalOpen) {
+          syncAdminThemeTab();
+        }
+      },
+      (err) => {
+        console.warn('Site ayarları yüklenemedi:', err);
+      }
+    );
+
+    dbService.onAuthChange((user) => {
+      handleAdminAuthChange(user);
+      if (user) {
+        syncAdminThemeTab();
+      }
+    });
   } catch (err) {
     console.error('Başlatma hatası:', err);
     els.gamesLoading.classList.add('hidden');

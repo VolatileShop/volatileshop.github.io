@@ -31,9 +31,15 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./css/styles.css?v=5" />
+  <link rel="stylesheet" href="./css/styles.css?v=6" />
 </head>
 <body class="min-h-screen text-slate-100 cyber-grid-bg flex flex-col">
+
+  <!-- Dynamic Full-Site Background Layer (Admin Panelinden ayarlandığında aktif olur) -->
+  <div id="siteBackgroundLayer" class="hidden fixed inset-0 -z-10 pointer-events-none overflow-hidden bg-void">
+    <img id="siteBackgroundImg" src="" alt="" aria-hidden="true" class="w-full h-full object-cover transition-all duration-500" />
+    <div id="siteBackgroundScrim" class="absolute inset-0 bg-[#060812]"></div>
+  </div>
 
   <!-- Demo / Setup Info Banner (Sadece Firebase Config girilmediğinde görünür) -->
   <div id="demoBanner" class="hidden bg-gradient-to-r from-amber-500/15 via-purple-600/20 to-sky-500/15 border-b border-amber-400/30 px-4 py-2 text-xs sm:text-sm text-amber-200">
@@ -477,6 +483,10 @@
               <span>Oyun Yönetimi</span>
               <span id="totalGamesBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-700 text-slate-300">0</span>
             </button>
+            <button type="button" data-admin-tab="theme" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2">
+              <span>Arka Plan &amp; Tema</span>
+              <span id="bgActiveBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">Aktif</span>
+            </button>
           </div>
 
           <!-- Scrollable Tab Panels -->
@@ -618,6 +628,158 @@
               </div>
             </div>
 
+            <!-- TAB 4: Arka Plan & Tema (Akıllı Çoklu Platform Optimizasyonu) -->
+            <div id="adminTabTheme" class="hidden space-y-6">
+              <div class="p-4 sm:p-5 rounded-2xl bg-panel/80 border border-purple-500/30 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h3 class="font-display text-base font-bold text-white flex items-center gap-2">
+                      <span>Site Genel Arka Plan Görseli</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">Akıllı AI Optimizasyon</span>
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">
+                      Görsel URL'si yapıştırdığınızda sistem çözünürlük, parlaklık, kontrast ve odak noktasını analiz ederek hem masaüstü hem mobil ekranlar için otomatik optimize eder.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                  <input
+                    id="bgImageUrlInput"
+                    type="url"
+                    placeholder="https://... (Arka plan görseli URL'si)"
+                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-void border border-slate-700 focus:border-purple-500 focus:outline-none text-sm text-white placeholder-slate-500"
+                  />
+                  <button
+                    id="analyzeBgBtn"
+                    type="button"
+                    class="px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 transition-colors shrink-0 inline-flex items-center justify-center gap-2"
+                  >
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    <span>Akıllı Optimize Et</span>
+                  </button>
+                </div>
+
+                <!-- AI Analysis Report -->
+                <div id="bgAiReportBox" class="hidden p-3.5 rounded-xl bg-void/90 border border-sky-500/30 space-y-2">
+                  <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span id="bgAiDimensionsBadge" class="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-200 font-semibold"></span>
+                    <span id="bgAiQualityBadge" class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-200 font-semibold"></span>
+                    <span id="bgAiOrientationBadge" class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-200 font-semibold"></span>
+                  </div>
+                  <ul id="bgAiNotesList" class="text-xs text-slate-300 space-y-1 list-disc list-inside"></ul>
+                </div>
+
+                <!-- Fine-tuning controls + Cross-Platform Live Previews -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
+                  <!-- Sliders -->
+                  <div class="lg:col-span-5 space-y-3 p-4 rounded-xl bg-void/70 border border-slate-800">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Görünüm İnce Ayarları</h4>
+
+                    <div>
+                      <div class="flex justify-between text-xs mb-1">
+                        <span class="text-slate-300">Okunabilirlik Karartması</span>
+                        <span id="bgOverlayVal" class="font-mono-code text-sky-300">58%</span>
+                      </div>
+                      <input id="bgOverlayRange" type="range" min="15" max="88" value="58" class="w-full accent-purple-500" />
+                    </div>
+
+                    <div>
+                      <div class="flex justify-between text-xs mb-1">
+                        <span class="text-slate-300">Akıllı Yumuşatma (Blur)</span>
+                        <span id="bgBlurVal" class="font-mono-code text-sky-300">0px</span>
+                      </div>
+                      <input id="bgBlurRange" type="range" min="0" max="12" value="0" class="w-full accent-purple-500" />
+                    </div>
+
+                    <div>
+                      <div class="flex justify-between text-xs mb-1">
+                        <span class="text-slate-300">Parlaklık</span>
+                        <span id="bgBrightnessVal" class="font-mono-code text-sky-300">90%</span>
+                      </div>
+                      <input id="bgBrightnessRange" type="range" min="50" max="125" value="90" class="w-full accent-purple-500" />
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                      <div>
+                        <div class="flex justify-between text-xs mb-1">
+                          <span class="text-slate-300">Odak Yatay (X)</span>
+                          <span id="bgFocusXVal" class="font-mono-code text-sky-300">50%</span>
+                        </div>
+                        <input id="bgFocusXRange" type="range" min="0" max="100" value="50" class="w-full accent-sky-400" />
+                      </div>
+                      <div>
+                        <div class="flex justify-between text-xs mb-1">
+                          <span class="text-slate-300">Odak Dikey (Y)</span>
+                          <span id="bgFocusYVal" class="font-mono-code text-sky-300">50%</span>
+                        </div>
+                        <input id="bgFocusYRange" type="range" min="0" max="100" value="50" class="w-full accent-sky-400" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Desktop & Mobile Live Preview -->
+                  <div class="lg:col-span-7 space-y-2.5">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Çoklu Platform Canlı Önizleme</h4>
+                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-4">
+                      <!-- Desktop 16:9 Preview -->
+                      <div class="flex-1 min-w-[200px]">
+                        <p class="text-[11px] text-slate-400 mb-1.5">Masaüstü (16:9)</p>
+                        <div class="relative aspect-video rounded-xl overflow-hidden border border-slate-700 bg-void">
+                          <img id="previewDesktopBgImg" src="" alt="" class="hidden w-full h-full object-cover" />
+                          <div id="previewDesktopScrim" class="absolute inset-0 bg-[#060812]" style="opacity: 0.58;"></div>
+                          <div class="relative z-10 p-3 h-full flex flex-col justify-between">
+                            <div class="h-2.5 w-20 rounded bg-purple-400/60"></div>
+                            <div class="grid grid-cols-3 gap-2">
+                              <div class="h-10 rounded-lg bg-slate-900/75 border border-purple-500/30"></div>
+                              <div class="h-10 rounded-lg bg-slate-900/75 border border-purple-500/30"></div>
+                              <div class="h-10 rounded-lg bg-slate-900/75 border border-purple-500/30"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Mobile 9:16 Preview -->
+                      <div class="w-24 shrink-0">
+                        <p class="text-[11px] text-slate-400 mb-1.5">Mobil (9:16)</p>
+                        <div class="relative aspect-[9/16] rounded-xl overflow-hidden border border-slate-700 bg-void">
+                          <img id="previewMobileBgImg" src="" alt="" class="hidden w-full h-full object-cover" />
+                          <div id="previewMobileScrim" class="absolute inset-0 bg-[#060812]" style="opacity: 0.58;"></div>
+                          <div class="relative z-10 p-2 h-full flex flex-col justify-between">
+                            <div class="h-2 w-10 rounded bg-purple-400/60"></div>
+                            <div class="space-y-1.5">
+                              <div class="h-7 rounded bg-slate-900/75 border border-purple-500/30"></div>
+                              <div class="h-7 rounded bg-slate-900/75 border border-purple-500/30"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Save / Reset Actions -->
+                <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
+                  <button
+                    id="resetBgBtn"
+                    type="button"
+                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors"
+                  >
+                    Varsayılan Temaya Sıfırla
+                  </button>
+                  <button
+                    id="saveBgBtn"
+                    type="button"
+                    class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white neon-btn-primary"
+                  >
+                    Arka Planı Yayınla
+                  </button>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
@@ -628,6 +790,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=5"></script>
+  <script type="module" src="./js/app.js?v=6"></script>
 </body>
 </html>

@@ -4,6 +4,10 @@
       ".read": true,
       ".write": "auth != null"
     },
+    "settings": {
+      ".read": true,
+      ".write": "auth != null"
+    },
     "keys": {
       ".read": "auth != null",
       ".write": "auth != null",
