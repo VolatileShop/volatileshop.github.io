@@ -1,10 +1,4 @@
 .showCalendar #spotlight {display:none}
-[data-category="Yakında"] span:first-child {display:flex;align-items:center;gap:9px}
-[data-category="Yakında"] span:first-child::before {content:"";width:8px;height:8px;border-radius:50%;background:#ffae64;box-shadow:0 0 14px #ff8136}
-@media(prefers-reduced-motion:no-preference){
-  [data-category="Yakında"] span:first-child::before {animation:glowSoon 2.4s infinite alternate}
-  @keyframes glowSoon {to{box-shadow:0 0 0 5px #ff803627,0 0 15px #ff7136}}
-}
 #calendar {scroll-margin-top:110px;container-type:inline-size}
 .calTools,.calCard,.calEmpty {background:#0c1022f7;border:1px solid #797eca42;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px #05041844}
 .calTools {padding:clamp(16px,2vw,29px);background:linear-gradient(110deg,#211842fa,#0b1125fa 55%,#102841fa);margin-bottom:20px}
@@ -67,4 +61,64 @@
   .dashboard #memberBody nav button {padding:7px 2px}
   .calPersonal.libraryItem {display:grid;grid-template-columns:minmax(0,1fr)}
   .calPersonal .calArt {width:100%;max-height:220px}
+}
+
+/* Yakında */
+.category-tab[data-category="Yakında"] {
+  position:relative;isolation:isolate;overflow:hidden;min-height:44px;color:white;
+  background:linear-gradient(108deg,#482074,#281d59 48%,#10385b);
+  box-shadow:inset 0 0 0 1px #a78bfa80,0 3px 14px #683eff30;
+  transition:box-shadow .25s,transform .2s;
+}
+.category-tab[data-category="Yakında"][aria-pressed=true] {
+  background:linear-gradient(108deg,#8124c4,#5030c9 48%,#0669a4);
+  box-shadow:inset 0 0 0 1px #bbddffac,0 3px 15px #805bff60;
+}
+.category-tab[data-category="Yakında"]:focus-visible {outline:2px solid #9aeeff;outline-offset:2px}
+[data-category="Yakında"]>span:first-child {
+  display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;
+}
+[data-category="Yakında"] .cat-count-badge {
+  background:#080f32a8;border:1px solid #77eaff70;color:#a8f6ff;font-variant-numeric:tabular-nums;
+}
+.launchIcon {filter:drop-shadow(0 0 5px #bc9bff99);overflow:visible}
+[data-category="Yakında"]::before,[data-category="Yakında"]::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+}
+[data-category="Yakında"]::before {
+  background:radial-gradient(2px 2px at 19% 20%,white,transparent),
+    radial-gradient(1.6px 1.6px at 46% 84%,#dfbaff,transparent),
+    radial-gradient(2px 2px at 74% 19%,#9dffff,transparent),
+    radial-gradient(1.5px 1.5px at 89% 81%,white,transparent),
+    radial-gradient(1.6px 1.6px at 8% 38%,#ffcfad,transparent);
+  background-size:128px 44px;
+}
+[data-category="Yakında"]::after {
+  border-radius:inherit;padding:1.5px;
+  background:linear-gradient(120deg,#d179ff 10%,#986dff 32%,white 42%,#60f4ff 49%,#5774ed 68%,#d179ff 90%) 0 0/280% 100%;
+  mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
+  mask-composite:exclude;
+}
+@media(prefers-reduced-motion:no-preference){
+  [data-category="Yakında"]::before {animation:starDrift 9s linear infinite}
+  [data-category="Yakında"]::after {animation:rimLight 4s ease-in-out infinite alternate}
+  .launchIcon {animation:launchFloat 3s ease-in-out infinite}
+  .launchFlame {transform-origin:9px 17px;animation:thruster .52s ease-in-out infinite alternate}
+  .category-tab[data-category="Yakında"]:active {transform:scale(.97)}
+  @media(hover:hover){
+    .category-tab[data-category="Yakında"]:hover {box-shadow:0 0 18px #8c53ff88;transform:translateY(-1px)}
+    [data-category="Yakında"]:hover .launchIcon {animation:takeoff .74s ease-in-out both}
+  }
+}
+@keyframes starDrift {to{background-position:-128px 44px}}
+@keyframes rimLight {to{background-position:100% 0}}
+@keyframes launchFloat {0%,100%{transform:translate(-1px,1px)}50%{transform:translate(1px,-2px)}}
+@keyframes thruster {to{transform:scale(.64)}}
+@keyframes takeoff {
+  20%{transform:translate(-3px,3px)}
+  49%{transform:translate(32px,-36px);opacity:1}
+  50%{opacity:0}
+  51%{transform:translate(-32px,36px);opacity:0}
+  65%{opacity:1}
+  100%{transform:translate(1px,-1px)}
 }

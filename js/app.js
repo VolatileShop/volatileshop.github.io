@@ -360,6 +360,16 @@ function renderCategories() {
     const tab = tabTemplate.cloneNode(true);
     tab.dataset.category = name;
     tab.firstElementChild.textContent = name;
+    if (name === 'Yakında') {
+      tab.firstElementChild.insertAdjacentHTML('afterbegin', `
+        <svg class="launchIcon" aria-hidden="true" width="24" height="24" viewBox="0 0 26 26">
+          <path class="launchFlame" fill="#ffba68" d="M8 16Q3 16 1 25Q10 23 10 18Z"/>
+          <path fill="#fffae6" d="M7 18L4 22L9 19Z"/>
+          <path fill="#c6a2ff" d="M12 9Q5 7 1 14L9 15ZM17 14Q19 21 12 25L11 17Z"/>
+          <path fill="#f5f8ff" fill-rule="evenodd" d="M7 13Q12 2 24 2Q24 14 13 19ZM19.5 9A2.5 2.5 0 1 0 14.5 9A2.5 2.5 0 1 0 19.5 9Z"/>
+          <circle cx="17" cy="9" r="2.1" fill="#43eaff"/>
+        </svg>`);
+    }
     tab.lastElementChild.dataset.catCount = name;
     tab.addEventListener('click', () => {
       state.activeCategory = name;
@@ -428,6 +438,7 @@ function updateCategoryTabsUI() {
   els.categoryTabs.forEach((btn) => {
     const base = 'category-tab shrink-0 lg:w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all';
     const isActive = btn.dataset.category === state.activeCategory;
+    btn.setAttribute("aria-pressed", String(isActive));
     btn.className = isActive
       ? `${base} bg-gradient-to-r from-purple-600 to-sky-600 text-white shadow-md shadow-purple-500/25`
       : `${base} text-slate-400 hover:text-white hover:bg-slate-800/70`;
