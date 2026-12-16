@@ -1,4 +1,4 @@
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=18';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=19';
 import { showLatest, introFor } from './spotlight.js?v=16';
 import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=17';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';

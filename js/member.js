@@ -2,7 +2,11 @@ import { isAdmin } from './db-service.js?v=17';
 
 const el = id => document.getElementById(id);
 const box = el('memberBox'), body = el('memberBody'), bar = el('memberButtons');
-const message = text => { el('memberStatus').textContent = text; };
+const message = text => {
+  const status = el('memberStatus');
+  status.textContent = text;
+  if (text && box.open) status.scrollIntoView({block:'nearest'});
+};
 let sdk, auth, db, games, redraw, order;
 let user, page, favorites = {}, history = [], subscriptions = [], busy = false;
 const ref = path => sdk.ref(db, path);
@@ -73,13 +77,15 @@ function accessForm(mode) {
   const signup = mode === 'signup', reset = mode === 'reset';
   return `<p>${reset ? 'Şifre yenileme bağlantısı için e-posta adresini yaz.' :
     'Favorilerini kaydet ve siparişlerini tek yerden takip et.'}</p>
-    <form>
-    <label>E-posta<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="ornek@posta.com"></label>
+    <form method="post" autocomplete="on">
+    <label>E-posta<input name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="254" placeholder="ornek@posta.com"></label>
     ${reset ? '' : `<label>Şifre<input name="pass" type="password" required autocomplete="${signup ? 'new' : 'current'}" minlength="${signup ? 12 : 1}" placeholder="${signup ? 'En az 12 karakter' : 'Şifreni gir'}"></label>`}
+    ${signup ? '<small>Şifren en az 12 karakter olmalı. Kayıttan sonra e-posta adresini doğrula.</small>' : ''}
     ${mode === 'login' ? '<button type="button" class="link" data-view="reset">Şifremi unuttum</button>' : ''}
-    <button class="primary">${reset ? 'Bağlantı gönder' : signup ? 'Üye ol' : 'Giriş yap'}</button>
+    <button type="submit" class="primary">${reset ? 'Bağlantı gönder' : signup ? 'Üye ol' : 'Giriş yap'}</button>
     </form>
     ${reset ? '' : '<button data-action="google"><b>G</b> Google ile devam et</button>'}
+    ${reset ? '' : '<small>Google penceresi açılmıyorsa sayfayı Chrome veya Safari’de aç ve açılır pencerelere izin ver.</small>'}
     <button class="link" data-view="${mode === 'login' ? 'signup' : 'login'}">${mode === 'login' ? 'Hesabın yok mu? Üye ol' : 'Giriş ekranına dön'}</button>`;
 }
 
@@ -91,7 +97,7 @@ function accountView(mode) {
   const remove = '<button class="link danger" data-view="delete">Hesabımı sil</button>';
   if (mode === 'delete') return identity + `<p>Hesabın ve favorilerin kalıcı olarak silinir. Mağazadaki sipariş kayıtları korunur. Bu işlem geri alınamaz.</p>
     <button data-view="profile">Vazgeç</button><button class="danger" data-action="delete">Hesabımı kalıcı olarak sil</button>`;
-  if (!verified()) return identity + `<p>Favoriler ve sipariş geçmişi için e-postanı doğrula. Doğrulamadan verdiğin siparişler misafir siparişi olarak kalır.</p>
+  if (!verified()) return identity + `<p>Giriş yaptın. Favoriler ve sipariş geçmişi için e-postandaki bağlantıyı açıp mağazaya dön. İletiyi göremezsen spam klasörüne bak. Doğrulamadan verdiğin siparişler misafir siparişi olarak kalır.</p>
     <button class="primary" data-action="refresh">E-postamı doğruladım</button>
     <button data-action="verify">Doğrulama bağlantısı gönder</button>` + logout + remove;
   if (mode === 'favorites') return tabs + (games().filter(g => favorites[g.id]).map(g =>
@@ -117,14 +123,34 @@ function show(mode) {
   if (!box.open) box.showModal();
 }
 
+function loadingState() {
+  body.querySelectorAll('button').forEach(button => button.disabled = true);
+  message('İşlem sürüyor…');
+}
+
 async function run(task) {
   if (busy) return;
   busy = true;
-  body.inert = true;
-  message('İşlem sürüyor…');
+  box.setAttribute('aria-busy', 'true');
+  loadingState();
+  const timer = setTimeout(() => {
+    if (user || !busy) return;
+    el('retryMember').hidden = false;
+    message(task === actions.google
+      ? 'Google penceresini kontrol et. Açılmadıysa beklemeyi bırakıp e-posta ile giriş yapabilirsin.'
+      : 'Yanıt bekleniyor. Kayıt gerçekleşmiş olabilir. Tekrar kayıt olmadan önce e-postanı kontrol et.');
+  }, 10000);
   try { message(await task() || ''); }
   catch (err) {
     const errors = {
+      'auth/invalid-email':'Geçerli bir e-posta adresi yaz.',
+      'auth/invalid-credential':'E-posta veya şifre hatalı. Bilgilerini kontrol et ya da şifreni yenile.',
+      'auth/email-already-in-use':'Bu adresle kayıt tamamlanamadı. Giriş yapmayı veya şifreni yenilemeyi dene.',
+      'auth/weak-password':'En az 12 karakterli bir şifre seç.',
+      'auth/unauthorized-domain':'Giriş için volatileshop.github.io adresini kullan.',
+      'auth/operation-not-allowed':'Bu giriş yöntemi şu anda kullanılamıyor.',
+      'auth/web-storage-unsupported':'Tarayıcında site verilerine izin verip tekrar dene.',
+      'auth/operation-not-supported-in-this-environment':'Bu tarayıcı giriş yöntemini desteklemiyor. Chrome veya Safari ile aç.',
       'auth/too-many-requests':'Çok fazla deneme yapıldı. Biraz sonra tekrar dene.',
       'auth/requires-recent-login':'Güvenlik için çıkış yapıp tekrar giriş yap.',
       'auth/popup-blocked':'Google girişi için açılır pencereye izin ver.',
@@ -133,7 +159,13 @@ async function run(task) {
       'auth/password-does-not-meet-requirements':'En az 12 karakterli bir şifre seç.'
     };
     message(errors[err.code] || 'İşlem tamamlanamadı. Bilgilerini kontrol et veya şifreni yenile.');
-  } finally { body.inert = false; busy = false; }
+  } finally {
+    clearTimeout(timer);
+    el('retryMember').hidden = true;
+    busy = false;
+    box.removeAttribute('aria-busy');
+    body.querySelectorAll('button').forEach(button => button.disabled = false);
+  }
 }
 
 async function submit(form) {
@@ -153,6 +185,7 @@ async function submit(form) {
     return 'Bu adres kayıtlıysa şifre yenileme bağlantısı gönderilecek.';
   }
   const password = values.get('pass');
+  if (page === 'signup' && password.length < 12) return 'En az 12 karakterli bir şifre seç.';
   form.elements.pass.value = '';
   if (page === 'signup') {
     const result = await sdk.createUserWithEmailAndPassword(auth,email,password);
@@ -161,17 +194,29 @@ async function submit(form) {
     return 'Doğrulama bağlantısını e-postana gönderdik.';
   }
   await sdk.signInWithEmailAndPassword(auth,email,password);
+  return 'Giriş başarılı.';
+}
+
+async function refreshVerified() {
+  const account = user;
+  if (!account || isAdmin(account)) return false;
+  await sdk.reload(account);
+  if (auth.currentUser !== account || !account.emailVerified) return false;
+  await sdk.getIdToken(account, true);
+  if (auth.currentUser !== account) return false;
+  listen(account);
+  return true;
 }
 
 const actions = {
-  async google() { await sdk.signInWithPopup(auth,new sdk.GoogleAuthProvider()); },
+  async google() {
+    await sdk.signInWithPopup(auth, new sdk.GoogleAuthProvider());
+    return 'Google ile giriş başarılı.';
+  },
   async logout() { await sdk.signOut(auth); },
   async verify() { await sdk.sendEmailVerification(user); return 'E-postanı kontrol et.'; },
   async refresh() {
-    await sdk.reload(user);
-    await sdk.getIdToken(user,true);
-    listen(auth.currentUser);
-    if (!verified()) return 'Doğrulama henüz tamamlanmadı.';
+    return await refreshVerified() ? 'E-posta doğrulandı.' : 'Doğrulama henüz tamamlanmadı.';
   },
   async delete() {
     if (!user || isAdmin(user) || page !== 'delete') return;
@@ -188,12 +233,39 @@ export function initMembers(service, getGames, render, open, openAdmin) {
   games = getGames;
   redraw = render;
   order = open;
+  el('retryMember').onclick = () => {
+    // Unload the pending popup listener before starting another sign-in.
+    const url = new URL(location.href);
+    url.searchParams.set('uyelik', 'giris');
+    location.replace(url.href);
+  };
   el('closeMember').onclick = () => box.close();
-  box.onclose = () => { body.replaceChildren(); message(''); };
+  box.onclose = () => {
+    if (!box.open) { body.replaceChildren(); message(''); }
+  };
+  let checking = false;
+  async function checkOnReturn() {
+    if (document.hidden || busy || checking || !user || isAdmin(user) || user.emailVerified || page === 'delete') return;
+    checking = true;
+    try {
+      if (await refreshVerified() && box.open) message('E-posta doğrulandı.');
+    } catch {
+      if (box.open) message('Doğrulama kontrol edilemedi. Tekrar dene.');
+    } finally { checking = false; }
+  }
+  window.addEventListener('focus', checkOnReturn);
+  document.addEventListener('visibilitychange', checkOnReturn);
+  body.addEventListener('invalid', e => {
+    if (e.target.name === 'pass') message(page === 'signup' ? 'En az 12 karakterli bir şifre seç.' : 'Şifreni gir.');
+    if (e.target.name === 'email') message('Geçerli bir e-posta adresi gir.');
+  }, true);
   bar.onclick = e => {
     if (isAdmin(user) && e.target.closest('[data-admin]')) return openAdmin();
     const button = e.target.closest('[data-view]');
-    if (button && !busy) show(button.dataset.view);
+    if (!button) return;
+    show(button.dataset.view);
+    if (busy) loadingState();
+    else checkOnReturn();
   };
   body.onsubmit = e => { e.preventDefault(); run(() => submit(e.target)); };
   body.onclick = e => {
@@ -205,5 +277,14 @@ export function initMembers(service, getGames, render, open, openAdmin) {
     if (data.remove) toggleFavorite(data.remove);
     if (data.order) { box.close(); order(data.order); }
   };
-  sdk.onAuthStateChanged(auth, listen);
+  sdk.onAuthStateChanged(auth, account => {
+    listen(account);
+    const url = new URL(location.href);
+    if (url.searchParams.get('uyelik') === 'giris') {
+      url.searchParams.delete('uyelik');
+      window.history.replaceState(null, '', url.href);
+      if (!account) show('login');
+    }
+    if (!box.open) checkOnReturn();
+  });
 }
