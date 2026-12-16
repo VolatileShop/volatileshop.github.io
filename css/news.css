@@ -28,10 +28,17 @@ html:has(#shopNews[open]) {overflow:hidden}
 #shopNews small {font-size:10px;letter-spacing:.21em;font-weight:800;color:#c1bcff}
 #shopNews h2 {font:700 31px/1.2 'Space Grotesk',sans-serif;letter-spacing:-.04em}
 #shopNews button {width:40px;height:40px;font-size:25px;background:#ffffff0a;border-radius:50%;color:#e0e7ff}
-#shopNews article {display:flex;gap:13px;padding:16px 0;border-top:1px solid #ffffff1c}
-#shopNews article svg {flex:none;width:38px;height:38px;padding:8px;border-radius:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:#ceafff;background:#9661ff26}
-#shopNews article:nth-child(2) svg {color:#67deff;background:#32dbff19}
-#shopNews article:nth-child(3) svg {color:#ffbf87;background:#ff88391c}
+#shopNews[open] {display:flex;flex-direction:column}
+#shopNews header,#shopNews a {flex:none}
+.newsList {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7160ae transparent;border-block:1px solid #ffffff1c}
+#shopNews article {position:relative;margin-left:7px;padding:17px 9px 10px 20px;border-left:1px solid #514676}
+#shopNews article:before {content:"";position:absolute;top:24px;left:-5px;width:9px;height:9px;border-radius:50%;background:#9586d6;box-shadow:0 0 0 3px #19182f}
+#shopNews article:first-child:before {background:#57ffe0;box-shadow:0 0 10px #57ffe0}
+.releaseMeta {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;font-size:11px;color:#abb7d1}
+.releaseMeta b {font:700 12px/1.5 monospace;color:#c4b5ff;background:#9c79ff22;padding:2px 8px;border-radius:7px}
+.releaseMeta time {margin-left:auto;order:2}
+#shopNews article:first-child .releaseMeta:after {content:"Güncel";color:#63ffe1;font-weight:800}
+#shopNews article:last-child {padding-bottom:20px}
 #shopNews h3 {font-size:15px;font-weight:800}
 #shopNews p {font-size:13px;line-height:1.6;color:#bfc9df;margin-top:5px}
 #shopNews a {display:block;text-align:center;padding:13px 8px;border-radius:13px;background:linear-gradient(115deg,#743deb,#176abf);font-size:14px;font-weight:800;margin-top:6px}

@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="./css/styles.css?v=16" />
   <link rel="stylesheet" href="./css/calendar.css?v=24">
   <link rel="stylesheet" href="./css/intro.css?v=25">
-  <link rel="stylesheet" href="./css/news.css?v=27">
+  <link rel="stylesheet" href="./css/news.css?v=28">
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col bg-void">
 
@@ -199,28 +199,44 @@
       <path fill="#a2faff" stroke="none" d="m10 1 1.4 4L15 6.5 11.4 8 10 12 8.6 8 5 6.5 8.6 5Z"/>
     </svg>
   </button>
-  <dialog id="shopNews" aria-labelledby="newsTitle" data-edition="2026-12-16">
+  <dialog id="shopNews" aria-labelledby="newsTitle">
     <header>
       <div><small>VOLATILESHOP</small><h2 id="newsTitle">Yenilikler</h2></div>
       <form method="dialog"><button aria-label="Kapat" autofocus>×</button></form>
     </header>
     <div class="newsList">
       <article>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2ZM20 2v5m-2.5-2.5h5"/></svg>
-        <div><h3>Mağazaya sinematik bir giriş</h3><p>Açılış animasyonu artık mağazanın arka planına uyum sağlıyor. Doğrudan oyunlara geçmek için “Atla”ya dokun.</p></div>
+        <div class="releaseMeta"><b>v1.4.0</b><time datetime="2026-12-16">16 Ara 2026</time></div>
+        <h3>Sürüm geçmişi</h3><p>Her güncellemede nelerin değiştiğini artık sürüm numarasına göre inceleyebilirsin.</p>
       </article>
       <article>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
-        <div><h3>Oyun çıkış takvimi</h3><p>Yakında bölümünde platformunu seç, bu hafta veya bu ay çıkacak oyunları gör. Tarihleri ve kapakları düzenli olarak güncelliyoruz.</p></div>
+        <div class="releaseMeta"><b>v1.3.0</b><time datetime="2026-12-16">16 Ara 2026</time></div>
+        <h3>Yenilikler baloncuğu</h3><p>Sağ alttaki duyuru simgesine dokunarak son yenilikleri görebilirsin. Yeşil nokta, henüz okumadığın bir güncelleme olduğunu gösterir.</p>
       </article>
       <article>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7ZM10 20q2 3 4 0"/></svg>
-        <div><h3>Beklediklerin tek listede</h3><p>Hesabına giriş yapıp kalbe dokunarak oyunları Beklediklerim’e ekle. Site içi bildirimleri açabilir ve kesinleşen tarihleri takvimine indirebilirsin.</p></div>
+        <div class="releaseMeta"><b>v1.2.1</b><time datetime="2026-12-16">16 Ara 2026</time></div>
+        <h3>Daha sade üst menü</h3><p>Hesap düğmelerine yer açmak için otomatik talep etiketini kaldırdık.</p>
+      </article>
+      <article>
+        <div class="releaseMeta"><b>v1.2.0</b><time datetime="2026-12-16">16 Ara 2026</time></div>
+        <h3>Sinematik açılış</h3><p>Açılış animasyonu mağazanın arka planına uyum sağlıyor. Doğrudan oyunlara geçmek için “Atla”ya dokun.</p>
+      </article>
+      <article>
+        <div class="releaseMeta"><b>v1.1.1</b><time datetime="2026-12-16">16 Ara 2026</time></div>
+        <h3>Yakında için yeni görünüm</h3><p>Oyun takvimini kategorilerde hareketli roket simgesiyle bulabilirsin.</p>
+      </article>
+      <article>
+        <div class="releaseMeta"><b>v1.1.0</b><time datetime="2026-12-16">16 Ara 2026</time></div>
+        <h3>Daha fazla oyun kapağı</h3><p>Yakında bölümüne yeni kapaklar ekledik. Bir görsel yüklenmezse varsa yedek kapak gösteriliyor.</p>
+      </article>
+      <article>
+        <div class="releaseMeta"><b>v1.0.0</b><time datetime="2026-12-16">16 Ara 2026</time></div>
+        <h3>Oyun takvimi ve Beklediklerim</h3><p>Yakında bölümünde oyunları platforma ve çıkış tarihine göre filtrele. Hesabına giriş yaparak oyunları takip edebilir, site içi bildirimleri açabilir ve kesinleşen tarihleri takvimine indirebilirsin.</p>
       </article>
     </div>
     <a href="?kategori=Yak%C4%B1nda">Yakında çıkacak oyunları keşfet <span aria-hidden="true">→</span></a>
   </dialog>
-  <script src="./js/news.js?v=27"></script>
+  <script src="./js/news.js?v=28"></script>
 
   <!-- =========================================================
        CUSTOMER REQUEST MODAL

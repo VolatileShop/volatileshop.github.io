@@ -1,16 +1,17 @@
 (() => {
   const button = document.getElementById('newsButton');
   const news = document.getElementById('shopNews');
+  const edition = news.querySelector('.releaseMeta b').textContent;
   const key = 'vs.news.seen';
   try {
-    button.classList.toggle('unread', localStorage.getItem(key) !== news.dataset.edition);
+    button.classList.toggle('unread', localStorage.getItem(key) !== edition);
   } catch { button.classList.add('unread'); }
 
   button.onclick = () => {
     news.showModal();
-    news.scrollTop = 0;
+    news.querySelector(".newsList").scrollTop = 0;
     button.classList.remove('unread');
-    try { localStorage.setItem(key, news.dataset.edition); } catch {}
+    try { localStorage.setItem(key, edition); } catch {}
   };
   news.onclick = event => {
     if (event.target !== news) return;
