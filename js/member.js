@@ -1,3 +1,4 @@
+import {isPortrait,collection,progress,library,styleFor,styledPhoto,customize,preview} from './player.js?v=35';
 import {burst} from './motion.js?v=34';
 import * as calendar from './calendar.js?v=34';
 import { isAdmin } from './db-service.js?v=25';
@@ -16,13 +17,14 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
 const verified = () => user?.emailVerified && !isAdmin(user);
 const photo = url => {
+  if(isPortrait(url))return url;
   try {
     const src = new URL(url);
     return src.protocol === 'https:' && !src.username && !src.password ? src.href : '';
   } catch { return ''; }
 };
 function avatar() {
-  const url = photo(user.photoURL);
+  const url = photo(styleFor(user.photoURL).url);
   return url ? `<img class="memberPic" alt="" referrerpolicy="no-referrer" src="${escape(url)}">` :
     `<span class="memberPic">${escape((user.displayName || user.email || 'V')[0].toLocaleUpperCase('tr'))}</span>`;
 }
@@ -85,7 +87,10 @@ function listen(account) {
     if (account !== user) return;
     history = Object.values(snapshot.val() || {}).filter(r => r.ownerUid === user.uid)
       .sort((a,b) => b.createdAt - a.createdAt);
-    if (box.open && page === 'orders') show(page);
+    const owned=collection(history);
+    updateCount('library',owned.length);
+    if(box.open && page==='profile' && el('playerProgress'))el('playerProgress').innerHTML=progress(owned);
+    if (box.open && ['orders','library'].includes(page)) show(page);
     else updateCount('orders', history.length);
   }, failed));
 }
@@ -107,6 +112,7 @@ function accessForm(mode) {
 }
 
 const icons = {
+  library:'M4 4v16M9 4v16M14 5l5 15M2 20h20',
   waiting:'M3 5h18v16H3ZM3 10h18M8 3v4M16 3v4',
   profile:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 6 0 0 1 16 0',
   favorites:'M12 21 3.6 12.4C-2 6.3 6.5 0 12 6c5.5-6 14 0.3 8.4 6.4Z',
@@ -130,8 +136,10 @@ function accountView(mode) {
     <button data-action="verify">Doğrulama bağlantısı gönder</button>` + logout + remove;
   const catalog = games();
   const saved = catalog.filter(g => favorites[g.id]);
-  const tabs = `<nav aria-label="Hesap bölümleri">${[['profile','Profil'],['favorites','Favoriler',saved.length],['orders','Siparişler',history.length],['waiting','Beklediklerim',calendar.followCount()]].map(([id,title,total]) =>
+  const owned=collection(history);
+  const tabs = `<nav aria-label="Hesap bölümleri">${[['profile','Profil'],['library','Kütüphane',owned.length],['favorites','Favoriler',saved.length],['orders','Siparişler',history.length],['waiting','Beklediklerim',calendar.followCount()]].map(([id,title,total]) =>
     `<button aria-pressed="${id === mode}" data-view="${id}">${icon(id)}${title}${total == null ? '' : `<span>${total}</span>`}</button>`).join('')}</nav>`;
+  if(mode==='library')return tabs+(owned.length?library(owned,catalog,cover,escape):emptyList('library','Doğrulanmış hesabınla verdiğin siparişler tamamlandığında oyunların burada görünecek.'));
   if (mode === 'waiting') return tabs + calendar.personal();
   if (mode === 'favorites') return tabs + (saved.map(g =>
     `<article class="libraryItem">
@@ -151,9 +159,13 @@ function accountView(mode) {
       <span class="orderState ${done ? 'done' : ''}">${done ? 'Tamamlandı' : 'Bekliyor'}</span>
     </article>`;
   }).join('') || emptyList(mode,'Doğrulanmış hesabınla verdiğin yeni siparişler burada görünecek.'));
-  return tabs + identity + `<form class="profileFields">
+  const style=styleFor(user.photoURL);
+  return tabs + `<section class="playerBanner" data-sky="${style.sky}" data-frame="${style.frame}">
+    <div class="playerRing">${avatar()}</div><div><strong>${escape(user.displayName||'VolatileShop üyesi')}</strong><small>${escape(user.email)}</small></div>
+  </section><section id="playerProgress">${progress(owned)}</section>
+  <form class="profileFields">${customize(style)}
     <label>Görünen ad<input name="nickname" required maxlength="40" autocomplete="nickname" value="${escape(user.displayName)}"></label>
-    <label>Profil görseli bağlantısı<input type="url" name="photo" maxlength="1000" placeholder="https://…" value="${escape(photo(user.photoURL))}"></label>
+    <label>Profil görseli bağlantısı<input type="url" name="photo" maxlength="1000" placeholder="https://…" value="${escape(photo(style.url))}"></label>
     <button class="primary">Değişiklikleri kaydet</button></form><div class="profileActions">` + logout + remove + "</div>";
 }
 
@@ -164,7 +176,7 @@ function show(mode) {
   page = mode;
   message('');
   el('memberTitle').textContent = ({login:'Tekrar hoş geldin', signup:'Aramıza katıl', reset:'Şifreni yenile',
-    waiting:'Beklediklerim', profile:'Hesabım', favorites:'Favorilerim', orders:'Siparişlerim', delete:'Hesabı sil'})[mode];
+    library:'Kütüphanem', waiting:'Beklediklerim', profile:'Oyuncu profilim', favorites:'Favorilerim', orders:'Siparişlerim', delete:'Hesabı sil'})[mode];
   body.innerHTML = user ? accountView(mode) : accessForm(mode);
   if (!box.open) box.showModal();
 }
@@ -221,7 +233,7 @@ async function submit(form) {
   if (page === 'profile' && verified()) {
     const name = values.get('nickname').trim(), url = values.get('photo').trim();
     if (!name || (url && !photo(url))) return 'Bir ad ve geçerli bir HTTPS görsel adresi kullan.';
-    await sdk.updateProfile(user, {displayName:name, photoURL:photo(url) || null});
+    await sdk.updateProfile(user, {displayName:name, photoURL:styledPhoto(photo(url),values)});
     header();
     show('profile');
     return 'Profilin güncellendi.';
@@ -314,12 +326,15 @@ export function initMembers(service, getGames, render, open, openAdmin) {
     if (busy) loadingState();
     else checkOnReturn();
   };
+  body.onchange=e=>{if(e.target.closest('.profileFields'))preview(e.target.form);};
   body.onsubmit = e => { e.preventDefault(); run(() => submit(e.target)); };
   body.onclick = e => {
     const button = e.target.closest('button');
     if (!button || busy) return;
     const data = button.dataset;
+    if(data.portrait)return preview(button.form,data.portrait);
     if (button.hasAttribute('data-store')) {
+      document.querySelector('[data-category="Tümü"]')?.click();
       box.close();
       el('gamesGrid').scrollIntoView({block:'center'});
     }

@@ -2,7 +2,7 @@ import {burst,transitionGrid,observeCards} from './motion.js?v=34';
 import {setAtmosphere} from './atmosphere.js?v=33';
 import { showDetails, refreshHeart } from './details.js?v=32';
 import * as calendar from './calendar.js?v=34';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=34';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=35';
 import { showLatest, introFor } from './spotlight.js?v=32';
 import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=25';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
