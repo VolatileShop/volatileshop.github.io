@@ -44,6 +44,11 @@ export async function toggleFavorite(id) {
   catch { show('favorites'); message('Favoriler güncellenemedi. Tekrar dene.'); }
 }
 
+function updateCount(id, count) {
+  const badge = body.querySelector('nav [data-view="' + id + '"] span');
+  if (badge) badge.textContent = count;
+}
+
 function listen(account) {
   subscriptions.forEach(stop => stop());
   subscriptions = [];
@@ -63,6 +68,7 @@ function listen(account) {
     favorites = snapshot.val() || {};
     if (games().length) redraw();
     if (box.open && page === 'favorites') show(page);
+    else updateCount('favorites', games().filter(g => favorites[g.id]).length);
   }, failed));
   const mine = sdk.query(ref('requests'), sdk.orderByChild('ownerUid'), sdk.equalTo(user.uid));
   subscriptions.push(sdk.onValue(mine, snapshot => {
@@ -70,6 +76,7 @@ function listen(account) {
     history = Object.values(snapshot.val() || {}).filter(r => r.ownerUid === user.uid)
       .sort((a,b) => b.createdAt - a.createdAt);
     if (box.open && page === 'orders') show(page);
+    else updateCount('orders', history.length);
   }, failed));
 }
 
@@ -89,10 +96,20 @@ function accessForm(mode) {
     <button class="link" data-view="${mode === 'login' ? 'signup' : 'login'}">${mode === 'login' ? 'Hesabın yok mu? Üye ol' : 'Giriş ekranına dön'}</button>`;
 }
 
+const icons = {
+  profile:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 6 0 0 1 16 0',
+  favorites:'M12 21 3.6 12.4C-2 6.3 6.5 0 12 6c5.5-6 14 0.3 8.4 6.4Z',
+  orders:'M4 7h16l1 14H3ZM8 10V6a4 4 0 0 1 8 0v4',
+  arrow:'M4 12h16m-6-6 6 6-6 6'
+};
+const icon = id => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[id]}"/></svg>`;
+const cover = game => `<img data-game-cover loading="lazy" alt="" src="${escape(photo(game?.imageUrl) || './assets/hero-bg.jpg')}">`;
+function emptyList(mode, text) {
+  return `<div class="accountEmpty">${icon(mode)}<p>${text}</p><button data-store>Oyunları keşfet ${icon('arrow')}</button></div>`;
+}
+
 function accountView(mode) {
   const identity = `<div class="memberRow">${avatar()}<div>${escape(user.displayName || 'VolatileShop üyesi')}<small>${escape(user.email)}</small></div></div>`;
-  const tabs = `<nav>${[['profile','Profil'],['favorites','Favoriler'],['orders','Siparişler']].map(([id,title]) =>
-    `<button aria-pressed="${id === mode}" data-view="${id}">${title}</button>`).join('')}</nav>`;
   const logout = '<button data-action="logout">Çıkış yap</button>';
   const remove = '<button class="link danger" data-view="delete">Hesabımı sil</button>';
   if (mode === 'delete') return identity + `<p>Hesabın ve favorilerin kalıcı olarak silinir. Mağazadaki sipariş kayıtları korunur. Bu işlem geri alınamaz.</p>
@@ -100,21 +117,38 @@ function accountView(mode) {
   if (!verified()) return identity + `<p>Giriş yaptın. Favoriler ve sipariş geçmişi için e-postandaki bağlantıyı açıp mağazaya dön. İletiyi göremezsen spam klasörüne bak. Doğrulamadan verdiğin siparişler misafir siparişi olarak kalır.</p>
     <button class="primary" data-action="refresh">E-postamı doğruladım</button>
     <button data-action="verify">Doğrulama bağlantısı gönder</button>` + logout + remove;
-  if (mode === 'favorites') return tabs + (games().filter(g => favorites[g.id]).map(g =>
-    `<div class="memberRow"><button data-order="${escape(g.id)}">${escape(g.name)}</button><button aria-label="Favoriden çıkar" data-remove="${escape(g.id)}">×</button></div>`).join('') ||
-    '<p>Oyun kartındaki kalbe dokunarak favorilerini buraya ekleyebilirsin.</p>');
-  if (mode === 'orders') return tabs + (history.map(r =>
-    `<div class="memberRow"><div>${escape(r.gameName)}<small>${escape(r.category)} · ${new Date(r.createdAt).toLocaleDateString('tr-TR')}</small></div>
-    <small>${r.status === 'completed' ? 'Tamamlandı' : 'Bekliyor'}</small></div>`).join('') ||
-    '<p>Doğrulanmış hesabınla verdiğin yeni siparişler burada görünecek.</p>');
-  return tabs + identity + `<form>
+  const catalog = games();
+  const saved = catalog.filter(g => favorites[g.id]);
+  const tabs = `<nav aria-label="Hesap bölümleri">${[['profile','Profil'],['favorites','Favoriler',saved.length],['orders','Siparişler',history.length]].map(([id,title,total]) =>
+    `<button aria-pressed="${id === mode}" data-view="${id}">${icon(id)}${title}${total == null ? '' : `<span>${total}</span>`}</button>`).join('')}</nav>`;
+  if (mode === 'favorites') return tabs + (saved.map(g =>
+    `<article class="libraryItem">
+      ${cover(g)}
+      <div><small>${escape(g.variants?.map(v=>v.category).join(' · ') || g.category)}</small>
+      <h3>${escape(g.name)}</h3></div>
+      <button class="primary" data-order="${escape(g.id)}">Talep oluştur ${icon('arrow')}</button>
+      <button title="Favorilerden çıkar" aria-label="${escape(g.name)} favorilerden çıkar" data-remove="${escape(g.id)}">${icon('favorites')}</button>
+    </article>`).join('') || emptyList(mode,'Oyun kartındaki kalbe dokunarak favorilerini buraya ekleyebilirsin.'));
+  if (mode === 'orders') return tabs + (history.map(r => {
+    const game = catalog.find(g => g.id === r.gameId || g.variants?.some(v => v.id === r.gameId));
+    const done = r.status === 'completed';
+    return `<article class="libraryItem purchase">
+      ${cover(game)}
+      <div><small>${escape(r.category)} · ${new Date(r.createdAt).toLocaleDateString('tr-TR',{dateStyle:'medium'})}</small>
+      <h3>${escape(r.gameName)}</h3></div>
+      <span class="orderState ${done ? 'done' : ''}">${done ? 'Tamamlandı' : 'Bekliyor'}</span>
+    </article>`;
+  }).join('') || emptyList(mode,'Doğrulanmış hesabınla verdiğin yeni siparişler burada görünecek.'));
+  return tabs + identity + `<form class="profileFields">
     <label>Görünen ad<input name="nickname" required maxlength="40" autocomplete="nickname" value="${escape(user.displayName)}"></label>
     <label>Profil görseli bağlantısı<input type="url" name="photo" maxlength="1000" placeholder="https://…" value="${escape(photo(user.photoURL))}"></label>
-    <button class="primary">Değişiklikleri kaydet</button></form>` + logout + remove;
+    <button class="primary">Değişiklikleri kaydet</button></form><div class="profileActions">` + logout + remove + "</div>";
 }
 
 function show(mode) {
   if (isAdmin(user)) return;
+  if (!box.open || page !== mode) box.scrollTop = 0;
+  box.classList.toggle('dashboard', Boolean(verified() && mode !== 'delete'));
   page = mode;
   message('');
   el('memberTitle').textContent = ({login:'Tekrar hoş geldin', signup:'Aramıza katıl', reset:'Şifreni yenile',
@@ -273,7 +307,14 @@ export function initMembers(service, getGames, render, open, openAdmin) {
     const button = e.target.closest('button');
     if (!button || busy) return;
     const data = button.dataset;
-    if (data.view) show(data.view);
+    if (button.hasAttribute('data-store')) {
+      box.close();
+      el('gamesGrid').scrollIntoView({block:'center'});
+    }
+    if (data.view) {
+      show(data.view);
+      body.querySelector('nav [aria-pressed=true]')?.focus({preventScroll:true});
+    }
     if (data.action) run(actions[data.action]);
     if (data.remove) toggleFavorite(data.remove);
     if (data.order) { box.close(); order(data.order); }
