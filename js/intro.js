@@ -185,7 +185,7 @@
     }
     render(start);
   }
-  window.shopIntro={play,analyze,types};
+  window.shopIntro={play,analyze,types,detect};
   if(motion.matches)return;
   let cached;
   try{cached=JSON.parse(localStorage.getItem('volatileshop_cached_bg_v1'));}catch{}

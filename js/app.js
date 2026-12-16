@@ -1,3 +1,4 @@
+import {setAtmosphere} from './atmosphere.js?v=33';
 import { showDetails, refreshHeart } from './details.js?v=32';
 import * as calendar from './calendar.js?v=32';
 import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=32';
@@ -866,6 +867,7 @@ function buildBgFilterCss(cfg) {
 function applySiteBackground(bg) {
   const safeUrl = bg ? sanitizeImageUrl(bg.imageUrl, false) : '';
   state.siteBackground = safeUrl ? { ...bg, imageUrl: safeUrl } : null;
+  setAtmosphere(state.siteBackground);
 
   try {
     if (state.siteBackground) {

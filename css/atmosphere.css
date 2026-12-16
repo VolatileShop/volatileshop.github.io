@@ -1,0 +1,33 @@
+.ambientTools{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#atmosphereToggle:not([hidden]){display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 12px;border-radius:12px;border:1px solid #64748b77;background:#0a1023ed;color:#b5c0d8;font-size:12px;font-weight:700}
+#atmosphereToggle i{width:20px;height:12px;border-radius:20px;background:#44506a;padding:2px}
+#atmosphereToggle i:before{content:"";display:block;background:white;border-radius:50%;width:8px;height:8px}
+#atmosphereToggle[aria-pressed=true]{color:#ede9ff;border-color:#a37af7a6;background:linear-gradient(110deg,#29204afa,#101730fa)}
+#atmosphereToggle[aria-pressed=true] svg{color:#a1eaff;filter:drop-shadow(0 0 5px #8c76ff)}
+#atmosphereToggle[aria-pressed=true] i{background:linear-gradient(90deg,#924cff,#33a2e5)}
+#atmosphereToggle[aria-pressed=true] i:before{transform:translateX(8px)}
+#atmosphereToggle:focus-visible{outline:2px solid #aceeff;outline-offset:2px}
+#atmosphere{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-5;contain:strict}
+#atmosphere:before,#atmosphere:after{content:"";position:absolute;width:52vw;height:80vh;left:-26vw;top:-7vh;background:radial-gradient(ellipse,var(--a),transparent 69%);opacity:.25;animation:vsGlow 12s ease-in-out infinite alternate}
+#atmosphere:after{inset:auto -26vw -12vh auto;background:radial-gradient(ellipse,var(--b),transparent 69%);animation-delay:-8s}
+#atmosphere div{position:absolute;inset:-2%;transform:translate(calc(var(--dx,0px)*var(--depth)),calc(var(--dy,0px)*var(--depth)));transition:transform .65s ease-out}
+#atmosphere i{position:absolute;width:var(--size);height:var(--size);border-radius:50%;color:var(--a);background:currentColor;box-shadow:0 0 7px currentColor,0 0 17px currentColor;animation:vsFloat linear infinite}
+#atmosphere i:nth-child(even){color:var(--b)}
+#atmosphere i:nth-child(5n){color:#fff}
+#atmosphere[data-scene=coast] i:nth-child(4n){width:calc(var(--size)*4);height:1px}
+#atmosphere[data-scene=frost] i{animation-name:vsSnow;background:#edfaff}
+#atmosphere[data-scene=race] i{animation-name:vsSpeed;width:9vw;height:1px;background:linear-gradient(90deg,transparent,currentColor);box-shadow:none}
+#atmosphere[data-scene=city] i{animation-name:vsSnow;border-radius:0;height:calc(5 * var(--size));width:1px}
+#atmosphere[data-scene=mist] i:nth-child(3n){width:25vw;height:11vh;background:radial-gradient(ellipse,color-mix(in srgb,var(--a) 16%,transparent),transparent 70%);box-shadow:none}
+#atmosphere[data-scene=pitch]:before,#atmosphere[data-scene=pitch]:after{background:conic-gradient(from 145deg at 50% 0%,transparent,#f9fff9a8 22deg,transparent 44deg);opacity:.18}
+#atmosphere[data-scene=orbit] i{animation-name:vsTwinkle}
+@keyframes vsGlow{to{transform:translateY(15%) scale(1.18);opacity:.36}}
+@keyframes vsFloat{0%,100%{opacity:0}0%{transform:translateY(27vh)}30%,62%{opacity:.8}100%{transform:translate(var(--drift),-32vh)}}
+@keyframes vsSnow{0%,100%{opacity:0}0%{transform:translateY(-50vh)}25%,80%{opacity:.85}100%{transform:translate(var(--drift),50vh)}}
+@keyframes vsSpeed{0%,100%{opacity:0}0%{transform:translateX(-65vw)}50%{opacity:.8}100%{transform:translateX(65vw)}}
+@keyframes vsTwinkle{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:.94;transform:scale(1.2)}}
+@media(prefers-reduced-motion:no-preference){#siteBackgroundImg{transition:opacity .5s,scale .8s,translate .75s ease-out}}
+@media(prefers-reduced-motion:reduce){#atmosphere:before,#atmosphere:after{animation:none}}
+:is(body:has(.vsIntro,dialog[open],.modal-backdrop:not(.hidden)) #atmosphere,#atmosphere.sleeping):before,:is(body:has(.vsIntro,dialog[open],.modal-backdrop:not(.hidden)) #atmosphere,#atmosphere.sleeping):after{animation-play-state:paused}
+body:has(.vsIntro,dialog[open],.modal-backdrop:not(.hidden)) #atmosphere i,#atmosphere.sleeping i{animation-play-state:paused}
+@media(max-width:360px){.ambientTools{gap:4px}#atmosphereToggle:not([hidden]){padding:0 7px;gap:4px}}
