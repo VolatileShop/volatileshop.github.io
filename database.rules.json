@@ -95,6 +95,27 @@
           ".validate": "newData.val() === true && root.child('games').child($game).exists()"
         }
       }
+    },
+    "watchlist": {
+      "$uid": {
+        ".read": "auth != null && auth.token.email_verified === true && auth.uid === $uid",
+        ".write": "auth != null && auth.token.email_verified === true && auth.uid === $uid",
+        "$id": {
+          ".validate": "$id.matches(/^[a-zA-Z0-9_-]{1,64}$/) && newData.hasChildren(['name','date','alert'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length <= 180"
+          },
+          "date": {
+            ".validate": "newData.isString() && newData.val().length <= 10"
+          },
+          "alert": {
+            ".validate": "newData.isBoolean()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }

@@ -1,5 +1,5 @@
 """Collect factual release metadata. No store descriptions, user data or API keys."""
-import calendar, datetime as dt, hashlib, json, re, time, urllib.request, urllib.parse
+import datetime as dt, hashlib, json, re, time, urllib.request, urllib.parse
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
@@ -54,10 +54,10 @@ def records(year):
             if len(cells)<6: continue
             row=dict(zip(head,cells))
             if 'Genre(s)' not in row: continue
-            name=text(row['Title']).strip()
+            name=re.sub(r' \[ [a-z]+ \]','',text(row['Title'])).replace(' :',':')
             if not key(name) or re.search(r'\((JP|NA|EU|AS|KR|AU)\)',name): continue
             name=re.sub(r'\s*\(WW\)','',name)
-            plat=[platforms.get(p.strip().upper(),p.strip()) for p in text(row['Platform(s)']).split(',')]
+            plat=[platforms.get(p.strip().upper(),p.strip()) for p in text(row['Platform(s)']).replace('PS5 XBX/S','PS5, XBX/S').split(',')]
             genre=text(row['Genre(s)'])
             for a,b in genres.items(): genre=re.sub(r'\b'+a+r'\b',b,genre,flags=re.I)
             date=text(cells[1 if head[0]=='Title' else 0])
@@ -92,7 +92,9 @@ for year in (today.year,today.year+1):
 if len(games)<max(30,len(old)*0.55): raise ValueError('Incomplete source, keeping previous snapshot')
 for item in old:
     g=games.get(key(item['name']))
-    if g and item.get('steam'): g['steam']=item['steam']
+    if g and item.get('steam'):
+        for field in ('steam','art','trailer','rank'):
+            if field in item: g[field]=item[field]
 for start in range(0,600,100):
     try:
         url=f'https://store.steampowered.com/search/results/?query&start={start}&count=100&filter=popularwishlist&infinite=1&cc=us&l=english'
@@ -100,7 +102,7 @@ for start in range(0,600,100):
         for i,row in enumerate(BeautifulSoup(html,'html.parser').select('a.search_result_row')):
             g=games.get(key(text(row.select_one('.title'))))
             app=row.get('data-ds-appid','')
-            if g and 'PC' in g['platforms'] and app.isdigit() and 'rank' not in g:
+            if g and 'PC' in g['platforms'] and app.isdigit() :
                 g.update(steam=int(app),rank=start+i+1)
         time.sleep(1)
     except Exception as e: print('Wishlist unavailable',type(e).__name__)
@@ -113,6 +115,18 @@ for g in [g for g in ordered if 'PC' in g['platforms'] and not g.get('steam')][:
             if result['type']=='app' and key(result['name'])==key(g['name']):
                 g['steam']=int(result['id'])
                 break
+    except Exception: pass
+file.parent.mkdir(exist_ok=True)
+priority=sorted(ordered,key=lambda g:g.get('rank',99999))
+for g in [g for g in priority if g.get('steam') and not g.get('art')][:40]:
+    try:
+        time.sleep(1)
+        app=str(g['steam'])
+        details=json.loads(fetch(f'https://store.steampowered.com/api/appdetails?appids={app}&l=english&cc=us'))[app]['data']
+        if key(details['name'])!=key(g['name']): continue
+        if re.match(r'https://[a-z.]+\.steamstatic\.com/',details['header_image']):
+            g['art']=details['header_image']
+        if details.get('movies'): g['trailer']=True
     except Exception: pass
 print(len(ordered),sum('steam' in g for g in ordered),sum(bool(g['date']) for g in ordered))
 file.write_text(json.dumps(dict(updated=now.isoformat(),games=ordered),ensure_ascii=False,indent=1)+'\n')
