@@ -1,4 +1,5 @@
-import { normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=13';
+import { showLatest, introFor } from './spotlight.js?v=16';
+import { normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=16';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -1433,6 +1434,7 @@ function fillGameForm(group = null) {
   for (const box of els.newGameCategory.querySelectorAll('input')) {
     box.checked = editing.some(v => v.category === box.value);
   }
+  document.getElementById('gameIntro').value = group ? introFor(group) : '';
   els.newGameName.value = group?.name || '';
   els.newGameImage.value = group?.imageUrl || '';
   els.newGameImage.dispatchEvent(new Event('input'));
@@ -1461,7 +1463,7 @@ async function handleAddGameSubmit(e) {
   }
   saveGame.disabled = true;
   try {
-    await dbService.saveGame({name, imageUrl, categories:chosen}, editing);
+    await dbService.saveGame({name, imageUrl, intro:document.getElementById('gameIntro').value.trim(), categories:chosen}, editing);
     fillGameForm();
     showToast(name + (updating ? ' güncellendi.' : ' vitrine eklendi.'), 'success');
   } catch {
@@ -1784,6 +1786,7 @@ async function bootstrap() {
     dbService.subscribeGames(
       (games) => {
         state.games = games;
+        showLatest(gameGroups().slice(0, 5), sanitizeImageUrl);
         gamesReady = true;
         renderCategories();
         if (state.isRequestModalOpen && !state.isKeyVerified) {

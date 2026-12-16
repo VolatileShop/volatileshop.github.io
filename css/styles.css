@@ -256,3 +256,82 @@ body {
 @media (max-width: 479px) {
   .store-slogan::before, .store-slogan::after { display: none; }
 }
+
+/* New releases */
+#spotlight {
+  --pad: clamp(22px, 3vw, 52px);
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid #8266f577;
+  background: radial-gradient(ellipse at left bottom,#211643,transparent 65%), #090e20;
+  box-shadow: 0 12px 36px #05041766;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+#features { display:grid; grid-template-columns:minmax(0,1fr) }
+#features article {
+  grid-area:1/1;
+  display:flex;
+  align-items:center;
+  position:relative;
+  min-height:clamp(244px,16vw,304px);
+  opacity:0;
+  transition:opacity .45s;
+}
+#features article[aria-hidden=false] { opacity:1; z-index:1 }
+.feature-art {
+  position:absolute;
+  inset:0 0 0 48%;
+  mask-image:linear-gradient(90deg,transparent,#000 32%);
+  overflow:hidden;
+}
+.feature-art img { position:absolute; width:100%; height:100%; object-fit:cover }
+.feature-art img:first-child { filter:blur(20px) brightness(.56); transform:scale(1.15) }
+.feature-art img:last-child {
+  width:auto; max-width:100%; left:50%; transform:translateX(-50%); object-fit:contain;
+  mask-image:linear-gradient(90deg,transparent,black 15% 84%,transparent);
+}
+.feature-copy {
+  width:57%;
+  position:relative;
+  padding:26px 0 84px var(--pad);
+  overflow-wrap:anywhere;
+}
+.feature-label { color:#76dcff; font-size:11px; letter-spacing:.16em; font-weight:800 }
+.feature-label::before {
+  content:""; display:inline-block; width:5px; height:11px; transform:skew(-24deg);
+  background:#a88aff; box-shadow:7px 0 #53ccff; margin-right:18px;
+}
+.feature-label span { margin-left:10px; border-left:1px solid #ffffff38; padding-left:12px; color:#cdc5f5; letter-spacing:.04em }
+.feature-copy h2 { font-size:clamp(26px,2.25vw,42px); line-height:1.13; letter-spacing:-.035em; font-weight:800; color:white; margin:14px 0 10px; text-wrap:balance }
+.feature-copy strong { font-weight:inherit }
+.feature-copy h2 span { background:linear-gradient(110deg,#c299ff,#889aff,#40d5ff); background-clip:text; color:transparent }
+.feature-copy p { color:#d4daea; font-size:clamp(14px,1vw,17px); line-height:1.5; text-wrap:pretty }
+#featureControls:not([hidden]), #featureSteps { display:flex; align-items:center }
+#featureControls { position:absolute; z-index:2; bottom:22px; left:var(--pad); gap:12px }
+#featureControls > button {
+  width:40px; height:40px; border-radius:50%;
+  display:grid; place-items:center; background:#ffffff0c; border:1px solid #ffffff30; color:white;
+}
+#featureControls > button:hover { background:#7045cc }
+#featureControls svg { width:19px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round }
+#featureSteps button { padding:18px 4px; width:32px }
+#featureSteps button::before { content:""; display:block; height:4px; border-radius:5px; background:#ffffff40 }
+#featureSteps button[aria-current=true]::before { background:linear-gradient(90deg,#ab72ff,#43d6ff); box-shadow:0 0 10px #778aff99 }
+@media(prefers-reduced-motion:no-preference) {
+  #features [aria-hidden=false] .feature-copy { animation:featureIn .55s ease-out }
+  #features [aria-hidden=false] .feature-art { animation:featureIn .7s ease-out }
+  @keyframes featureIn { from { transform:translateX(calc(50px * var(--direction))) } }
+}
+@media(prefers-reduced-motion:reduce) { #features article { transition:none } }
+@media(max-width:760px) {
+  #spotlight { --pad:18px }
+  .feature-art { inset:0 0 auto; height:clamp(144px,45vw,245px); mask-image:linear-gradient(black 72%,transparent) }
+  .feature-art img:last-child { mask-image:linear-gradient(90deg,transparent,black 13% 87%,transparent) }
+  .feature-copy { width:100%; padding:clamp(144px,45vw,245px) var(--pad) 76px }
+  .feature-copy h2 { font-size:clamp(21px,5.8vw,29px); margin:8px 0 }
+  .feature-label { font-size:10px }
+  #featureControls { left:50%; transform:translateX(-50%); bottom:16px; gap:6px }
+  #featureSteps button { width:clamp(24px,7vw,34px); padding-inline:3px }
+}
