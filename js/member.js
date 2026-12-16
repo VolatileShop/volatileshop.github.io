@@ -21,7 +21,11 @@ function avatar() {
     `<span class="memberPic">${escape((user.displayName || user.email || 'V')[0].toLocaleUpperCase('tr'))}</span>`;
 }
 function header() {
-  bar.hidden = isAdmin(user);
+  bar.hidden = false;
+  if (isAdmin(user)) {
+    bar.innerHTML = '<button class="primary" data-admin type="button">Yönetici</button>';
+    return;
+  }
   bar.innerHTML = user ? `<button data-view="profile">${avatar()} Hesabım</button>` :
     '<button data-view="login">Giriş Yap</button><button class="primary" data-view="signup">Üye Ol</button>';
 }
@@ -179,7 +183,7 @@ const actions = {
   }
 };
 
-export function initMembers(service, getGames, render, open) {
+export function initMembers(service, getGames, render, open, openAdmin) {
   ({sdk, auth, db} = service);
   games = getGames;
   redraw = render;
@@ -187,6 +191,7 @@ export function initMembers(service, getGames, render, open) {
   el('closeMember').onclick = () => box.close();
   box.onclose = () => { body.replaceChildren(); message(''); };
   bar.onclick = e => {
+    if (isAdmin(user) && e.target.closest('[data-admin]')) return openAdmin();
     const button = e.target.closest('[data-view]');
     if (button && !busy) show(button.dataset.view);
   };

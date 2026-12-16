@@ -1,4 +1,4 @@
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=17';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=18';
 import { showLatest, introFor } from './spotlight.js?v=16';
 import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=17';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
@@ -1825,7 +1825,7 @@ async function bootstrap() {
       }
     );
 
-    if (dbService.isLive) initMembers(dbService, gameGroups, renderGamesGrid, openRequestModal);
+    if (dbService.isLive) initMembers(dbService, gameGroups, renderGamesGrid, openRequestModal, openAdminModal);
     dbService.onAuthChange((account) => {
       const user = !dbService.isLive || isAdmin(account) ? account : null;
       handleAdminAuthChange(user);
