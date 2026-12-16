@@ -6,9 +6,36 @@ const $=s=>panel.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const key=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const info=new Map();
+const curated=new Map();
 const loaded=fetch('./data/details.json?v=29').then(r=>r.json()).then(data=>{
-  for (const [name,entry] of Object.entries(data)) info.set(key(name),entry);
+  for (const [name,entry] of Object.entries(data)) curated.set(key(name),entry);
 }).catch(()=>{});
+let stamp=0;
+async function loadMedia(path){
+  const response=await fetch(path,{cache:'no-cache',signal:AbortSignal.timeout?.(15000)});
+  if(!response.ok)throw Error();
+  const data=await response.json();
+  if(data.updated>stamp){
+    stamp=data.updated;
+    info.clear();
+    for(const [name,entry] of Object.entries(data.games))info.set(key(name),entry);
+  }
+}
+function syncMedia(){
+  const raw='https://raw.githubusercontent.com/VolatileShop/volatileshop.github.io/main/data/game-media.json';
+  return loadMedia(raw).catch(()=>loadMedia('./data/game-media.json')).catch(()=>{});
+}
+const ready=syncMedia();
+setInterval(syncMedia,3600000);
+function metadata(g){
+  const fixed=curated.get(key(g.name))||{};
+  const auto=info.get(key(g.name))||{};
+  const data={genre:g.genre,dev:g.dev,...fixed,...auto};
+  if(fixed.description)data.description=fixed.description;
+  if(fixed.genre)data.genre=fixed.genre;
+  if(fixed.platform==='PS5')data.platform='PS5';
+  return data;
+}
 let player,streamLib,serial=0,current;
 function clearPlayer(){
   player?.destroy();player=null;
@@ -18,7 +45,16 @@ function clearPlayer(){
 panel.onclose=()=>{serial++;clearPlayer();panel.replaceChildren();current=null;};
 export function refreshHeart(){
   if(!current || !panel.open)return;
-  const html=current.favoriteButton(current.game);
+  if(current.api.upcoming){
+    const item=current.api.status(current.game.id);
+    const heart=$('.gdHeart'),alert=$('.gdOrder');
+    heart.textContent=item?'♥ Beklediklerimde':'♡ Beklediklerime ekle';
+    alert.textContent=item?.alert?'Bildirim açık':'Çıkınca haber ver';
+    heart.setAttribute('aria-pressed',String(!!item));
+    alert.setAttribute('aria-pressed',String(!!item?.alert));
+    return;
+  }
+  const html=current.api.favoriteButton(current.game);
   const mark=html.includes('aria-pressed="true"');
   const btn=$('.gdHeart');
   btn.hidden=!!document.querySelector('#memberButtons [data-admin]');
@@ -44,45 +80,51 @@ async function startVideo(url,video,failed){
 export async function showDetails(id,origin,api){
   const turn=++serial;
   await loaded;
+  if(!stamp)await Promise.race([ready,new Promise(resolve=>setTimeout(resolve,1200))]);
   if(turn!==serial)return;
   const games=api.games(),game=games.find(g=>g.id===id);
   if(!game)return;
   clearPlayer();
-  current={game,favoriteButton:api.favoriteButton};
-  const m=info.get(key(game.name))||{},esc=api.esc;
+  current={game,api};
+  const m=metadata(game),esc=api.esc;
+  const text=game.customIntro||(!api.upcoming&&game.intro)||m.description||api.intro(game);
+  const dates=api.upcoming?api.dates(game):'';
   const cats=game.variants.map(v=>v.category);
-  const score=g=>Number(!!m.genre&&info.get(key(g.name))?.genre===m.genre)*3+Number(g.variants.some(v=>cats.includes(v.category)));
-  const others=games.filter(g=>g.id!==id).sort((a,b)=>score(b)-score(a)).slice(0,4);
+  const score=g=>Number(!!m.genre&&metadata(g).genre===m.genre)*3+Number(g.variants.some(v=>cats.includes(v.category)));
+  const others=games.filter(g=>g.id!==id).map(g=>({game:g,rank:score(g)}))
+    .sort((a,b)=>b.rank-a.rank).slice(0,4).map(item=>item.game);
   const cover=api.image(game.imageUrl);
   const shots=m.shots||[];
-  const source=m.platform==='PC'?'Steam':'PlayStation';
+  const source=m.platform==='PC'?'Steam':m.platform==='Nintendo'?'Nintendo':'PlayStation';
   const bounds=origin?.getBoundingClientRect();
-  if(!m.color && cover) {
+  if(!m.color && cover && !api.upcoming) {
     window.shopIntro?.analyze(cover,game.name,'auto').then(result=>{
       if(turn===serial)panel.style.setProperty('--tone',Number.isInteger(result.hue)?'hsl('+result.hue+',90%,75%)':window.shopIntro.types[result.scene]?.[1]||'#9aaaff');
     });
   }
-  panel.style.setProperty('--tone',m.color||'#9aaaff');
+  panel.style.setProperty('--tone',m.color||(api.upcoming?'hsl('+(parseInt(id.slice(-3),36)%310 || 230)+',85%,75%)':'#9aaaff'));
   panel.innerHTML=`
     <button class="gdClose" aria-label="Detayları kapat" autofocus>×</button>
     <section class="gdHero">
-      <img class="gdArt" alt="" src="${esc(shots[0]||cover)}">
+      <img class="gdArt" alt="" ${shots[0]||cover?`src="${esc(shots[0]||cover)}"`:'hidden'}>
       <video muted playsinline loop preload="none" aria-hidden="true"></video>
       <div class="gdCopy">
         <div class="gdTags">${cats.map(c=>`<span>${esc(c)}</span>`).join('')}${esc(m.genre||'')}</div>
         <h2 id="detailTitle">${esc(game.name)}</h2>
         ${m.dev?`<div class="gdStudio">${esc(m.dev)}</div>`:''}
-        <p>${esc(game.intro||m.description||api.intro(game)||game.name+' için mağazadaki platformları incele ve erişim anahtarınla talep oluştur.')}</p>
+        <p>${esc(text||game.name+' için mağazadaki platformları incele ve erişim anahtarınla talep oluştur.')}</p>
+        ${dates}
         <div class="gdActions"><button class="gdOrder">Talep Oluştur &nbsp; →</button><button class="gdHeart"></button>
         ${m.video?'<button class="gdPlay">▶ Fragman</button>':''}</div>
       </div>
     </section>
     <div class="gdBody">
+      ${api.upcoming?api.links(game,m):''}
       ${shots.length?`<h3>Oyun içinden</h3><div class="gdGallery">${shots.map((src,i)=>`<button aria-label="Görsel ${i+1}"><img loading="lazy" alt="" src="${esc(src.replace('.1920x1080.', '.600x338.'))}"></button>`).join('')}</div>`:''}
       ${m.source?`<div class="gdFacts"><a href="${esc(m.source)}" target="_blank" rel="noopener noreferrer">${source} sayfası ↗</a>
-      <span>${m.platform==='PC'?'Türkçe · Steam (PC) — '+(m.tr?'Destekleniyor':'Listelenmiyor'):'PlayStation 5'}</span></div>`:''}
+      <span>${m.platform==='PC'?(typeof m.tr==='boolean'?'Türkçe · Steam (PC) — '+(m.tr?'Destekleniyor':'Listelenmiyor'):'PC'):esc(m.platform)}</span></div>`:''}
       ${m.pc?`<details><summary>Minimum sistem gereksinimleri · PC</summary><dl>${Object.entries(m.pc).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details>`:''}
-      ${others.length?`<h3>Bunlar da ilgini çekebilir</h3><div class="gdOthers">${others.map(g=>`<button><img loading="lazy" alt="" src="${esc(api.image(g.imageUrl))}">${esc(g.name)}</button>`).join('')}</div>`:''}
+      ${others.length?`<h3>Bunlar da ilgini çekebilir</h3><div class="gdOthers">${others.map(g=>`<button>${api.image(g.imageUrl)?`<img loading="lazy" alt="" src="${esc(api.image(g.imageUrl))}">`:'<span class="gdBlank" aria-hidden="true">✦</span>'}${esc(g.name)}</button>`).join('')}</div>`:''}
     </div>
     <dialog class="gdZoom" aria-label="Ekran görüntüleri"><img alt=""><button aria-label="Galeriyi kapat">×</button><button aria-label="Önceki">‹</button><button aria-label="Sonraki">›</button><output></output></dialog>`;
   if(!panel.open)panel.showModal();
@@ -90,11 +132,20 @@ export async function showDetails(id,origin,api){
   $('.gdClose').focus({preventScroll:true});
   $('.gdClose').onclick=()=>panel.close();
   const hero=$('.gdHero'),art=$('.gdArt'),video=$('video'),play=$('.gdPlay');
-  art.onerror=()=>{art.onerror=null;art.src=cover;};
+  art.onerror=()=>{
+    if(cover && art.src!==cover)art.src=cover;
+    else art.hidden=true;
+  };
+  if(art.complete&&!art.naturalWidth)art.onerror();
   if(!reduce.matches&&bounds){
     const {left,top,width,height}=bounds;
     panel.animate([{clipPath:`inset(${top}px ${innerWidth-left-width}px ${innerHeight-top-height}px ${left}px round 16px)`},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:390,easing:'cubic-bezier(.2,.75,.22,1)'});
   }
+  if(api.upcoming){
+    $('.gdOrder').onclick=()=>api.follow(id,true);
+    $('.gdHeart').onclick=()=>api.follow(id,false);
+    refreshHeart();
+  } else {
   $('.gdOrder').onclick=()=>{
     panel.close();
     api.order(game.variants.find(v=>v.category===api.category)?.id||id);
@@ -104,6 +155,7 @@ export async function showDetails(id,origin,api){
     if(api.favoriteButton(game))api.toggle(id);
     else {panel.close();document.querySelector('#memberButtons button')?.click();}
   };
+  }
   if(play){
     video.muted=true;
     let started=false;

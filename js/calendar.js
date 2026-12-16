@@ -1,3 +1,4 @@
+import {showDetails,refreshHeart} from './details.js?v=30';
 import { isAdmin } from './db-service.js?v=25';
 
 const $ = id => document.getElementById(id);
@@ -39,7 +40,7 @@ function all() {
     const candidates=[...new Set([mod.cover,g.art,standard].filter(x=>url(x)))];
     const [image='',...fallbacks]=candidates;
     const intro=g.intro || summaries.get(g.name) || [g.genre, g.dev].filter(x=>x && x!=='—').join(' · ') || 'Ayrıntılar henüz açıklanmadı.';
-    return {...g,...mod,image,fallbacks,intro};
+    return {...g,...mod,image,fallbacks,intro,customIntro:g.intro||summaries.get(g.name)};
   });
 }
 function next(g, filter='Tümü') {
@@ -80,7 +81,7 @@ function notify() {
     }
   }
 }
-export function setWatch(value) { watch=value; if(!followCount()) announced.clear(); refresh(); }
+export function setWatch(value) { watch=value; refreshHeart(); if(!followCount()) announced.clear(); refresh(); }
 export function settings(value) { config=value || {}; refresh(); }
 async function load() {
   const files=['./data/releases.json','https://raw.githubusercontent.com/VolatileShop/volatileshop.github.io/main/data/releases.json'];
@@ -105,9 +106,25 @@ function buttons(g) {
 function art(g) {
   return `<div class="calArt" style="--h:${parseInt(g.id.slice(-3),36)%310 || 230}"><strong>${esc(g.name)}</strong>${url(g.image)?`<img loading="lazy" referrerpolicy="no-referrer" data-backups="${esc(JSON.stringify(g.fallbacks || []))}" alt="" src="${url(g.image)}">`:''}</div>`;
 }
+function calendarDetails(id,origin){
+  const games=()=>upcoming(device).map(g=>({...g,imageUrl:g.image,variants:g.platforms.map(category=>({category}))}));
+  showDetails(id,origin,{
+    games,esc,upcoming:true,image:s=>url(s)?s:'',status:id=>watch[id],
+    intro:g=>g.intro||'Çıkış ayrıntıları henüz açıklanmadı.',
+    dates:g=>`<div class="gdDates">${g.platforms.map(p=>{
+      const date=g.dates?.[p]||g.date||g.month||g.when;
+      return `<span>${esc(p)} · ${esc(dateLabel(date))}</span>`;
+    }).join('')}</div>`,
+    links:(g,m)=>`<div class="gdSources">${link(g.source,'Çıkış takvimi ↗')}${!m.source?link(g.artPage||(g.steam?'https://store.steampowered.com/app/'+g.steam+'/':''),'Mağaza sayfası ↗'):''}${link(g.video,'Fragmana git ↗')}</div>`,
+    follow:(id,alert)=>{
+      if(!db.auth?.currentUser?.emailVerified || isAdmin(db.auth.currentUser))$('gameDetails').close();
+      follow(id,alert);
+    }
+  });
+}
 function card(g) {
   const countdown=g.when.length===10 ? days(g.when)+' gün kaldı' : 'Tarih bekleniyor';
-  return `<article class="calCard">${art(g)}
+  return `<article class="calCard"><div class="calDetailCover">${art(g)}<button type="button" class="gdOpen" data-details="${esc(g.id)}" aria-haspopup="dialog" aria-label="${esc(g.name)} detaylarını aç"><span>Detaylar ↗</span></button></div>
     <div class="calCopy"><div class="calDate">${dateLabel(g.when)}<b>${countdown}</b></div>
     <h3>${esc(g.name)}</h3><div class="calTags">${g.platforms.map(p=>`<span>${esc(p)}</span>`).join('')}</div>
     <p>${esc(g.intro)}</p>
@@ -299,6 +316,7 @@ export function setup(service, getCatalog, showToast, importGame) {
     const b=e.target.closest('#calendar button,#memberBody button');
     if (!b) return;
     const data=b.dataset;
+    if(data.details)return calendarDetails(data.details,b);
     if (data.device) {device=data.device;limit=16;draw();}
     if ('reset' in data) reset();
     if (data.alert || data.follow) follow(data.alert || data.follow,!!data.alert);

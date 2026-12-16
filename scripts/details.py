@@ -55,8 +55,11 @@ def console(row,page):
         page=row.get('artPage')
     if not page or not page.startswith(('https://www.playstation.com/en-us/games/','https://www.nintendo.com/us/store/products/')):return {}
     item=dict(source=page,platform='Nintendo' if 'nintendo.com' in page else 'PlayStation')
-    if item['platform']=='Nintendo':return item
     s=fetch(page)
+    if item['platform']=='Nintendo':
+        shots=re.findall(r'"@type":"ImageObject","name":"[^"]+ gallery item [1-9]\d*","description":"[^"]*","contentUrl":"(https://assets.nintendo.com/image/upload/[^"]+)"',s)
+        if shots:item['shots']=list(dict.fromkeys(shots))[:6]
+        return item
     shots=re.findall('"role":"SCREENSHOT","type":"IMAGE","url":"(https://image.api.playstation.com/[^"]+)',s)
     movie=re.search('"type":"VIDEO","url":"(https://vulcan.dl.playstation.net/[^"]+mp4)',s)
     if shots:item['shots']=list(dict.fromkeys(shots))[:6]

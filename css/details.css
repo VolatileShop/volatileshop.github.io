@@ -53,3 +53,11 @@ html:has(#gameDetails[open]){overflow:hidden}
  .gdFacts{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){.gdHero video{transition:none}}
+.calDetailCover{position:relative}
+#calendar .calDetailCover .gdOpen{width:100%;height:100%;padding:0;border:0;background:transparent;z-index:1}
+.gdDates,.gdSources{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.gdDates{margin:0 0 20px}
+.gdDates span{padding:7px 10px;border:1px solid #ffffff33;border-radius:10px;background:#080b18ba}
+.gdSources a{color:var(--tone);padding:12px 12px 0 0}
+.gdBlank,.gdHero:has(.gdArt[hidden]){background:radial-gradient(ellipse at 75% 20%,color-mix(in srgb,var(--tone) 45%,transparent),transparent 65%),repeating-linear-gradient(125deg,#141937 0 1px,#10132a 1px 30px)}
+.gdBlank{display:grid;place-items:center;aspect-ratio:16/9;margin-bottom:9px;border-radius:12px;font-size:30px;color:var(--tone)}
