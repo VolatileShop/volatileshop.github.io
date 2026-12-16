@@ -35,9 +35,11 @@ const summaries = new Map(Object.entries({
 function all() {
   return [...Object.values(config.manual || {}), ...source].map(g => {
     const mod=config.options?.[g.id] || {};
-    const image=g.art || (g.steam ? 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/'+g.steam+'/header.jpg' : '');
+    const standard=(g.steam ? 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/'+g.steam+'/header.jpg' : '');
+    const candidates=[...new Set([mod.cover,g.art,standard].filter(x=>url(x)))];
+    const [image='',...fallbacks]=candidates;
     const intro=g.intro || summaries.get(g.name) || [g.genre, g.dev].filter(x=>x && x!=='—').join(' · ') || 'Ayrıntılar henüz açıklanmadı.';
-    return {...g,...mod,image,intro};
+    return {...g,...mod,image,fallbacks,intro};
   });
 }
 function next(g, filter='Tümü') {
@@ -101,7 +103,7 @@ function buttons(g) {
     <button data-follow="${g.id}" aria-label="${item?'Takipten çıkar':'Beklediklerime ekle'}" title="${item?'Takipten çıkar':'Beklediklerime ekle'}" aria-pressed="${!!item}">${item?'♥':'♡'}</button>`;
 }
 function art(g) {
-  return `<div class="calArt" style="--h:${parseInt(g.id.slice(-3),36)%310 || 230}"><strong>${esc(g.name)}</strong>${url(g.image)?`<img loading="lazy" alt="" src="${url(g.image)}">`:''}</div>`;
+  return `<div class="calArt" style="--h:${parseInt(g.id.slice(-3),36)%310 || 230}"><strong>${esc(g.name)}</strong>${url(g.image)?`<img loading="lazy" referrerpolicy="no-referrer" data-backups="${esc(JSON.stringify(g.fallbacks || []))}" alt="" src="${url(g.image)}">`:''}</div>`;
 }
 function card(g) {
   const countdown=g.when.length===10 ? days(g.when)+' gün kaldı' : 'Tarih bekleniyor';
@@ -109,7 +111,7 @@ function card(g) {
     <div class="calCopy"><div class="calDate">${dateLabel(g.when)}<b>${countdown}</b></div>
     <h3>${esc(g.name)}</h3><div class="calTags">${g.platforms.map(p=>`<span>${esc(p)}</span>`).join('')}</div>
     <p>${esc(g.intro)}</p>
-    <div class="calLinks">${link(g.source,'Kaynak ↗')}${g.steam?link('https://store.steampowered.com/app/'+g.steam+'/',g.trailer?'▶ Steam’de fragman':'Steam ↗'):link(g.video,'▶ Fragman')}</div>
+    <div class="calLinks">${link(g.artPage || g.source,'Kaynak ↗')}${g.steam?link('https://store.steampowered.com/app/'+g.steam+'/',g.trailer?'▶ Steam’de fragman':'Steam ↗'):link(g.video,'▶ Fragman')}</div>
     <div class="calButtons">${buttons(g)}</div></div></article>`;
 }
 function draw() {
@@ -168,7 +170,7 @@ export function personal() {
   const rows=Object.entries(watch).map(([id,w])=>{
     const g=map.get(id);
     const date=g ? next(g) ?? g.date : w.date;
-    return {...w,id,date,image:g?.image};
+    return {...w,id,date,image:g?.image,fallbacks:g?.fallbacks};
   }).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
   return `<p>Bildirimler giriş yaptığında ve site açıkken görünür. Tarihler değişebilir.</p>`+
     (rows.length ? '<button data-ics>Kesinleşen tarihleri takvime indir (.ics)</button>' : '<button data-explore>Yakındaki oyunları keşfet</button>')+
@@ -200,6 +202,7 @@ function adminList() {
   $('calSync').textContent=stamp()+' · '+source.length+' oyun · 6 saatte bir';
   $('calManage').innerHTML=rows.slice(0,50).map(g=>`<div>
     <strong>${esc(g.name)}<small>${dateLabel(next(g) ?? g.date)} · ${esc(g.platforms.join(', '))}</small></strong>
+    <button data-id="${g.id}" data-op="cover">${g.cover?'Özel kapak':'Kapak seç'}</button>
     <button data-id="${g.id}" data-op="featured">${g.featured?'Öne çıkarmayı kaldır':'Öne çıkar'}</button>
     <button data-id="${g.id}" data-op="hidden">${g.hidden?'Göster':'Gizle'}</button>
     <button data-id="${g.id}" data-op="transfer">Mağazaya aktar</button>
@@ -241,6 +244,22 @@ function setupAdmin() {
     const {op,id}=e.target.dataset;
     const g=all().find(x=>x.id===id);
     if (!g || !op) return;
+    if (op==='cover') {
+      const entry=prompt(g.name+' için HTTPS görsel adresi gir. Otomatik kapağa dönmek için boş bırak.',g.cover || '');
+      if(entry===null) return;
+      const cover=entry.trim();
+      if(cover) {
+        try {
+          const parsed=new URL(cover);
+          if(parsed.protocol!=='https:' || parsed.username || parsed.password || cover.length>2048) throw Error();
+          const preview=new Image();
+          preview.referrerPolicy='no-referrer';
+          preview.src=cover;
+          await preview.decode();
+        } catch { return toast('Görsel açılamadı. HTTPS adresini kontrol et.','error'); }
+      }
+      return save('options/'+id+'/cover',cover || null);
+    }
     if (op==='transfer') {
       if(catalog().some(item=>norm(item.name)===norm(g.name))) return toast('Oyun zaten mağazada.','info');
       return transfer(g);
@@ -267,7 +286,15 @@ export function setup(service, getCatalog, showToast, importGame) {
   $('calPeriod').onchange=e=>{period=e.target.value;limit=16;draw();};
   $('calSort').onchange=e=>{sort=e.target.value;limit=16;draw();};
   $('calMore').onclick=()=>{limit+=16;draw();};
-  document.addEventListener('error',e=>{if(e.target.closest?.('.calArt')) e.target.remove();},true);
+  document.addEventListener('error',e=>{
+    const img=e.target;
+    if(!img.matches?.('.calArt img')) return;
+    const backups=JSON.parse(img.dataset.backups || '[]');
+    if(!backups.length) return img.remove();
+    const nextImage=backups.shift();
+    img.dataset.backups=JSON.stringify(backups);
+    img.src=nextImage;
+  },true);
   document.addEventListener('click',e=>{
     const b=e.target.closest('#calendar button,#memberBody button');
     if (!b) return;

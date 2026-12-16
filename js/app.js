@@ -1,5 +1,5 @@
-import * as calendar from './calendar.js?v=22';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=22';
+import * as calendar from './calendar.js?v=23';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=23';
 import { showLatest, introFor } from './spotlight.js?v=16';
 import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=17';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
