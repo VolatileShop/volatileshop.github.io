@@ -432,6 +432,19 @@ class DbService {
     return { id: reqId, ...payload, createdAt: now + (this.offset || 0) };
   }
 
+  async markShopMatch(id) {
+    if (this.isLive) {
+      return this.sdk.set(this.sdk.ref(this.db, `requests/${id}/shopMatched`), true);
+    }
+    const state = this._readDemo();
+    const order = state.requests[id];
+    if (!order || order.category !== 'PSN' || order.status !== 'pending' ||
+        order.shopMatched || Date.now() >= order.createdAt + 180000) throw new Error('Süre doldu');
+    order.shopMatched = true;
+    this._writeDemo(state);
+    this._notifyDemoListeners('requests');
+  }
+
   async verifyReceipt(id, value) {
     if (!/^[0-9]{6}$/.test(value)) throw new Error('Altı rakam girin.');
     if (this.isLive) {

@@ -1,4 +1,4 @@
-import { normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=10';
+import { normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=11';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -567,6 +567,7 @@ function openRequestModal(gameId = null) {
 }
 
 function closeRequestModal() {
+  els.requestSuccessSummary.replaceChildren();
   state.isRequestModalOpen = false;
   els.requestModal.classList.add('hidden');
   document.body.classList.remove('overflow-hidden');
@@ -655,23 +656,70 @@ async function handleCustomerRequestSubmit(e) {
 
     els.customerRequestForm.classList.add('hidden');
     els.requestSuccessView.classList.remove('hidden');
+    const isShopEntry = saved.category === 'PSN';
     els.requestSuccessSummary.innerHTML = `
       <div class="rounded-xl bg-sky-500/10 p-4 text-center space-y-2">
         <strong class="text-sky-300">VolatileShop sipariş kodu</strong>
-        <div class="font-mono-code text-2xl text-white tracking-widest" id="receiptCode">${saved.receipt}</div>
+        ${isShopEntry ? `
+          <p id="shopHint">Yalnızca VolatileShop’un İtemSatış sohbetinden gönderdiği kodu girin. PlayStation giriş kodunuzu paylaşmayın.</p>
+          <form id="shopEntry" autocomplete="off" class="flex flex-wrap justify-center gap-2">
+            <input aria-label="6 haneli VolatileShop sipariş kodu" aria-describedby="shopHint" type="text"
+              inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required placeholder="••••••"
+              class="w-40 rounded-xl bg-void border border-sky-400/40 py-2 text-center text-xl tracking-widest text-white">
+            <button type="submit" class="rounded-xl px-4 py-2 neon-btn-primary text-white font-semibold">Doğrula</button>
+          </form>
+          <p id="shopResult" role="status" class="font-semibold text-sky-300"></p>
+        ` : `<div class="font-mono-code text-2xl text-white tracking-widest" id="receiptCode">${saved.receipt}</div>
+          <p>Bu kodu yalnızca İtemSatış sipariş sohbetinden mağazaya iletin. Hesap giriş kodu paylaşmayın.</p>`}
         <p id="receiptClock"></p>
-        <p>Bu kodu yalnızca İtemSatış sipariş sohbetinden mağazaya iletin. Hesap giriş kodu paylaşmayın.</p>
       </div>
       <div class="flex justify-between gap-2"><span class="text-slate-400">İtemSatış Adı:</span><span class="font-semibold text-white">${escapeHtml(saved.itemsatisUsername)}</span></div>
       <div class="flex justify-between gap-2"><span class="text-slate-400">Oyun:</span><span class="font-semibold text-white">${escapeHtml(saved.gameName)} (${escapeHtml(saved.category)})</span></div>
       <div class="flex justify-between gap-2"><span class="text-slate-400">Kullanılan Key:</span><span class="font-mono-code font-semibold text-emerald-300">${escapeHtml(saved.key)}</span></div>
     `;
     const clock = document.getElementById('receiptClock');
+    const form = document.getElementById('shopEntry');
+    const result = document.getElementById('shopResult');
+    let matched = false;
+    const remaining = () => saved.createdAt + 180000 - Date.now() - (dbService.offset || 0);
+    if (form) {
+      const field = form.querySelector('input');
+      const submit = form.querySelector('button');
+      field.focus();
+      form.onsubmit = async event => {
+        event.preventDefault();
+        if (matched || submit.disabled || remaining() <= 0) return;
+        // Only the locally generated store receipt is accepted. No input leaves this form.
+        const ok = field.value === saved.receipt;
+        field.value = '';
+        if (!ok) {
+          result.textContent = 'Kod eşleşmedi. Mağazanın gönderdiği kodu kontrol edin.';
+          field.focus();
+          return;
+        }
+        submit.disabled = true;
+        result.textContent = 'Kaydediliyor…';
+        try {
+          await dbService.markShopMatch(saved.id);
+          matched = true;
+          form.remove();
+          clock.textContent = '';
+          result.textContent = '✓ Mağaza sipariş kodu eşleşti.';
+        } catch {
+          submit.disabled = false;
+          result.textContent = 'Sonuç kaydedilemedi. Mağazayla iletişime geçin.';
+        }
+      };
+    }
     function tick() {
-      if (!clock.isConnected) return;
-      const seconds = Math.ceil((saved.createdAt + 180000 - Date.now() - (dbService.offset || 0)) / 1000);
+      if (!clock.isConnected || matched) return;
+      const seconds = Math.ceil(remaining() / 1000);
       if (seconds <= 0) {
-        document.getElementById('receiptCode').textContent = 'Süre doldu';
+        if (form) {
+          form.reset();
+          form.remove();
+          result.textContent = 'Süre doldu';
+        } else document.getElementById('receiptCode').textContent = 'Süre doldu';
         clock.textContent = 'Siparişiniz kayıtlı. Mağazayla iletişime geçin.';
         return;
       }
@@ -957,6 +1005,16 @@ function updateFilterPills(buttons, activeValue, attrName) {
   });
 }
 
+setInterval(() => {
+  if (!state.adminUser) return;
+  for (const card of els.requestsList.querySelectorAll('[data-shop-expiry]')) {
+    if (Date.now() + (dbService.offset || 0) >= Number(card.dataset.shopExpiry)) {
+      card.textContent = 'Sipariş kodunun süresi doldu.';
+      delete card.dataset.shopExpiry;
+    }
+  }
+}, 1000);
+
 function renderAdminRequests() {
   const pendingCount = state.requests.filter((r) => r.status !== 'completed').length;
   els.pendingRequestsBadge.textContent = String(pendingCount);
@@ -1022,6 +1080,14 @@ function renderAdminRequests() {
                 </button>
               </div>
               ${!req.receipt ? '' : req.confirmedCode ? '<p class="text-emerald-300">✓ Sipariş doğrulandı</p>' :
+                req.category === 'PSN' ? (req.shopMatched
+                  ? '<p class="text-emerald-300">✓ Mağaza kodu müşterinin cihazında eşleşti</p>'
+                  : Date.now() + (dbService.offset || 0) >= req.createdAt + 180000
+                    ? '<p class="text-slate-400">Sipariş kodunun süresi doldu.</p>'
+                    : `<div class="rounded-xl bg-sky-500/10 p-3 text-sky-300" data-shop-expiry="${Number(req.createdAt) + 180000}">
+                        İtemSatış üzerinden müşteriye iletilecek mağaza kodu
+                        <strong class="block text-lg tracking-widest">${escapeHtml(req.receipt)}</strong>
+                      </div>`) :
                 `<form data-receipt="${escapeHtml(req.id)}" class="flex gap-2 items-center">
                   <input aria-label="VolatileShop sipariş kodu" placeholder="Sipariş kodu" inputmode="numeric" required pattern="[0-9]{6}" maxlength="6" class="bg-void rounded-xl p-2 min-w-0 flex-1 text-white">
                   <button class="neon-btn-primary rounded-xl px-3 py-2 text-white">Doğrula</button>

@@ -40,7 +40,7 @@
     "requests": {
       ".read": "auth != null",
       "$reqId": {
-        ".write": "(auth != null && data.exists()) || (!data.exists() && newData.hasChildren(['itemsatisUsername','gameId','gameName','category','key','createdAt','status','receipt']) && !newData.child('confirmedCode').exists() && newData.child('status').val() === 'pending' && newData.child('createdAt').val() === now && root.child('keys').child(newData.child('key').val()).child('used').val() === false && newData.parent().parent().child('keys').child(newData.child('key').val()).child('requestId').val() === $reqId && newData.parent().parent().child('keys').child(newData.child('key').val()).child('used').val() === true && newData.child('category').val() === root.child('games').child(newData.child('gameId').val()).child('category').val() && newData.child('gameName').val() === root.child('games').child(newData.child('gameId').val()).child('name').val())",
+        ".write": "(auth != null && data.exists()) || (!data.exists() && !newData.child('shopMatched').exists() && newData.hasChildren(['itemsatisUsername','gameId','gameName','category','key','createdAt','status','receipt']) && !newData.child('confirmedCode').exists() && newData.child('status').val() === 'pending' && newData.child('createdAt').val() === now && root.child('keys').child(newData.child('key').val()).child('used').val() === false && newData.parent().parent().child('keys').child(newData.child('key').val()).child('requestId').val() === $reqId && newData.parent().parent().child('keys').child(newData.child('key').val()).child('used').val() === true && newData.child('category').val() === root.child('games').child(newData.child('gameId').val()).child('category').val() && newData.child('gameName').val() === root.child('games').child(newData.child('gameId').val()).child('name').val())",
         "itemsatisUsername": {
           ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 80"
         },
@@ -65,12 +65,16 @@
         "$other": {
           ".validate": false
         },
-        ".validate": "!data.child('receipt').exists() || (newData.child('receipt').val() === data.child('receipt').val() && newData.child('createdAt').val() === data.child('createdAt').val() && (!data.child('confirmedCode').exists() || newData.child('confirmedCode').val() === data.child('confirmedCode').val()))",
+        ".validate": "(!data.child('shopMatched').exists() || newData.child('shopMatched').val() === true) && (!data.child('receipt').exists() || (newData.child('receipt').val() === data.child('receipt').val() && newData.child('createdAt').val() === data.child('createdAt').val() && (!data.child('confirmedCode').exists() || newData.child('confirmedCode').val() === data.child('confirmedCode').val())))",
         "receipt": {
           ".validate": "newData.isString() && newData.val().matches(/^[0-9]{6}$/)"
         },
         "confirmedCode": {
           ".validate": "auth != null && !data.exists() && newData.val() === data.parent().child('receipt').val() && now < data.parent().child('createdAt').val() + 180000"
+        },
+        "shopMatched": {
+          ".write": "!data.exists() && newData.val() === true && data.parent().child('category').val() === 'PSN' && data.parent().child('status').val() === 'pending' && data.parent().child('receipt').exists() && !data.parent().child('confirmedCode').exists() && now < data.parent().child('createdAt').val() + 180000",
+          ".validate": "newData.val() === true && !data.exists() && data.parent().child('category').val() === 'PSN' && now < data.parent().child('createdAt').val() + 180000"
         }
       }
     }
