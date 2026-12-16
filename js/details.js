@@ -1,0 +1,143 @@
+const panel=document.createElement('dialog');
+panel.id='gameDetails';
+panel.setAttribute('aria-labelledby','detailTitle');
+document.body.append(panel);
+const $=s=>panel.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const key=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const info=new Map();
+const loaded=fetch('./data/details.json?v=29').then(r=>r.json()).then(data=>{
+  for (const [name,entry] of Object.entries(data)) info.set(key(name),entry);
+}).catch(()=>{});
+let player,streamLib,serial=0,current;
+function clearPlayer(){
+  player?.destroy();player=null;
+  const video=$('video');
+  if(video){video.pause();video.removeAttribute('src');video.load();}
+}
+panel.onclose=()=>{serial++;clearPlayer();panel.replaceChildren();current=null;};
+export function refreshHeart(){
+  if(!current || !panel.open)return;
+  const html=current.favoriteButton(current.game);
+  const mark=html.includes('aria-pressed="true"');
+  const btn=$('.gdHeart');
+  btn.hidden=!!document.querySelector('#memberButtons [data-admin]');
+  btn.setAttribute('aria-pressed',String(mark));
+  btn.textContent=mark?'♥ Favorilerde':'♡ Favorilere ekle';
+}
+async function startVideo(url,video,failed){
+  if(url.includes('.m3u8')&&!video.canPlayType('application/vnd.apple.mpegurl')){
+    streamLib ??= new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='./js/vendor/hls.light.min.js';
+      script.onload=resolve;script.onerror=reject;document.head.append(script);
+    });
+    try{await streamLib;}catch{return failed();}
+    if(!video.isConnected || !panel.open)return;
+    if(!window.Hls?.isSupported())return failed();
+    player=new window.Hls({enableWorker:false,capLevelToPlayerSize:true,maxBufferLength:10});
+    player.on(window.Hls.Events.ERROR,(_,data)=>{if(data.fatal)failed();});
+    player.loadSource(url);player.attachMedia(video);
+  }else video.src=url;
+  video.play().catch(e=>{if(e.name!=='AbortError')failed();});
+}
+export async function showDetails(id,origin,api){
+  const turn=++serial;
+  await loaded;
+  if(turn!==serial)return;
+  const games=api.games(),game=games.find(g=>g.id===id);
+  if(!game)return;
+  clearPlayer();
+  current={game,favoriteButton:api.favoriteButton};
+  const m=info.get(key(game.name))||{},esc=api.esc;
+  const cats=game.variants.map(v=>v.category);
+  const score=g=>Number(!!m.genre&&info.get(key(g.name))?.genre===m.genre)*3+Number(g.variants.some(v=>cats.includes(v.category)));
+  const others=games.filter(g=>g.id!==id).sort((a,b)=>score(b)-score(a)).slice(0,4);
+  const cover=api.image(game.imageUrl);
+  const shots=m.shots||[];
+  const source=m.platform==='PC'?'Steam':'PlayStation';
+  const bounds=origin?.getBoundingClientRect();
+  if(!m.color && cover) {
+    window.shopIntro?.analyze(cover,game.name,'auto').then(result=>{
+      if(turn===serial)panel.style.setProperty('--tone',Number.isInteger(result.hue)?'hsl('+result.hue+',90%,75%)':window.shopIntro.types[result.scene]?.[1]||'#9aaaff');
+    });
+  }
+  panel.style.setProperty('--tone',m.color||'#9aaaff');
+  panel.innerHTML=`
+    <button class="gdClose" aria-label="Detayları kapat" autofocus>×</button>
+    <section class="gdHero">
+      <img class="gdArt" alt="" src="${esc(shots[0]||cover)}">
+      <video muted playsinline loop preload="none" aria-hidden="true"></video>
+      <div class="gdCopy">
+        <div class="gdTags">${cats.map(c=>`<span>${esc(c)}</span>`).join('')}${esc(m.genre||'')}</div>
+        <h2 id="detailTitle">${esc(game.name)}</h2>
+        ${m.dev?`<div class="gdStudio">${esc(m.dev)}</div>`:''}
+        <p>${esc(game.intro||m.description||api.intro(game)||game.name+' için mağazadaki platformları incele ve erişim anahtarınla talep oluştur.')}</p>
+        <div class="gdActions"><button class="gdOrder">Talep Oluştur &nbsp; →</button><button class="gdHeart"></button>
+        ${m.video?'<button class="gdPlay">▶ Fragman</button>':''}</div>
+      </div>
+    </section>
+    <div class="gdBody">
+      ${shots.length?`<h3>Oyun içinden</h3><div class="gdGallery">${shots.map((src,i)=>`<button aria-label="Görsel ${i+1}"><img loading="lazy" alt="" src="${esc(src.replace('.1920x1080.', '.600x338.'))}"></button>`).join('')}</div>`:''}
+      ${m.source?`<div class="gdFacts"><a href="${esc(m.source)}" target="_blank" rel="noopener noreferrer">${source} sayfası ↗</a>
+      <span>${m.platform==='PC'?'Türkçe · Steam (PC) — '+(m.tr?'Destekleniyor':'Listelenmiyor'):'PlayStation 5'}</span></div>`:''}
+      ${m.pc?`<details><summary>Minimum sistem gereksinimleri · PC</summary><dl>${Object.entries(m.pc).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details>`:''}
+      ${others.length?`<h3>Bunlar da ilgini çekebilir</h3><div class="gdOthers">${others.map(g=>`<button><img loading="lazy" alt="" src="${esc(api.image(g.imageUrl))}">${esc(g.name)}</button>`).join('')}</div>`:''}
+    </div>
+    <dialog class="gdZoom" aria-label="Ekran görüntüleri"><img alt=""><button aria-label="Galeriyi kapat">×</button><button aria-label="Önceki">‹</button><button aria-label="Sonraki">›</button><output></output></dialog>`;
+  if(!panel.open)panel.showModal();
+  panel.scrollTop=0;
+  $('.gdClose').focus({preventScroll:true});
+  $('.gdClose').onclick=()=>panel.close();
+  const hero=$('.gdHero'),art=$('.gdArt'),video=$('video'),play=$('.gdPlay');
+  art.onerror=()=>{art.onerror=null;art.src=cover;};
+  if(!reduce.matches&&bounds){
+    const {left,top,width,height}=bounds;
+    panel.animate([{clipPath:`inset(${top}px ${innerWidth-left-width}px ${innerHeight-top-height}px ${left}px round 16px)`},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:390,easing:'cubic-bezier(.2,.75,.22,1)'});
+  }
+  $('.gdOrder').onclick=()=>{
+    panel.close();
+    api.order(game.variants.find(v=>v.category===api.category)?.id||id);
+  };
+  refreshHeart();
+  $('.gdHeart').onclick=()=>{
+    if(api.favoriteButton(game))api.toggle(id);
+    else {panel.close();document.querySelector('#memberButtons button')?.click();}
+  };
+  if(play){
+    video.muted=true;
+    let started=false;
+    const fail=()=>{
+      if(!video.isConnected || !panel.open)return;
+      hero.classList.remove('playing');
+      play.textContent='Fragmana git ↗';
+      play.onclick=()=>window.open(m.source,'_blank','noopener,noreferrer');
+      player?.destroy();player=null;
+    };
+    video.onerror=fail;
+    video.onplaying=()=>{hero.classList.add('playing');play.textContent='Ⅱ Durdur';};
+    video.onpause=()=>{hero.classList.remove('playing');play.textContent='▶ Fragman';};
+    play.onclick=()=>{
+      if(!started){started=true;startVideo(m.video,video,fail);}
+      else if(video.paused)video.play().catch(fail);
+      else video.pause();
+    };
+    if(!reduce.matches&&!navigator.connection?.saveData)play.click();
+  }
+  const zoom=$('.gdZoom');
+  let selected=0;
+  function slide(i){
+    selected=(i+shots.length)%shots.length;
+    zoom.querySelector('img').src=shots[selected];
+    zoom.querySelector('img').alt=game.name+' · '+(selected+1);
+    zoom.querySelector('output').textContent=(selected+1)+' / '+shots.length;
+  }
+  const [exit,prev,next]=zoom.querySelectorAll('button');
+  exit.onclick=()=>zoom.close();prev.onclick=()=>slide(selected-1);next.onclick=()=>slide(selected+1);
+  zoom.onkeydown=e=>{if(e.key==='ArrowLeft')prev.click();if(e.key==='ArrowRight')next.click();};
+  panel.querySelectorAll('.gdGallery button').forEach((btn,i)=>{
+    btn.onclick=()=>{video.pause();slide(i);zoom.showModal();};
+    btn.firstChild.onerror=()=>{btn.firstChild.onerror=null;btn.firstChild.src=shots[i];};
+  });
+  panel.querySelectorAll('.gdOthers button').forEach((btn,i)=>btn.onclick=()=>showDetails(others[i].id,btn,api));
+}

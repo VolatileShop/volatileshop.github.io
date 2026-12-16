@@ -1,0 +1,55 @@
+.gdOpen{position:absolute;inset:0;text-align:right}
+.gdOpen span{position:absolute;right:12px;bottom:10px;font-size:12px;font-weight:700;color:white;background:#050818bb;border:1px solid #fff4;padding:5px 10px;border-radius:20px;backdrop-filter:blur(9px)}
+.gdOpen:is(:hover,:focus-visible) span{background:#6933ce}
+.gdOpen:focus-visible{outline:3px solid #96ebff;outline-offset:-4px}
+html:has(#gameDetails[open]){overflow:hidden}
+#gameDetails,.gdZoom{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:white;background:#080b18;overflow:auto;overscroll-behavior:contain}
+#gameDetails::backdrop{background:#030514cc}
+#gameDetails{--edge:max(6vw,calc((100vw - 1480px)/2));background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--tone) 18%,transparent),transparent 85%),#080b18}
+.gdHero{isolation:isolate;position:relative;display:flex;align-items:end;min-height:clamp(460px,67vh,850px);padding:86px var(--edge) 42px}
+.gdHero>img,.gdHero video,.gdHero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.gdHero video{opacity:0;z-index:-2;transition:opacity .6s}
+.gdHero.playing video{opacity:1}
+.gdHero:after{content:"";z-index:-1;background:linear-gradient(90deg,#080b18fa 0%,#080b18b8 34%,transparent 80%),linear-gradient(0deg,#080b18,transparent 60%)}
+.gdCopy{max-width:740px;width:62%;overflow-wrap:anywhere}
+.gdTags,.gdActions,.gdFacts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gdTags{color:var(--tone);font-size:13px;font-weight:800}
+.gdTags span{padding:4px 10px;border:1px solid currentColor;border-radius:7px;background:#090c1dda}
+#detailTitle{font:700 clamp(42px,5vw,90px)/1.02 'Space Grotesk',sans-serif;letter-spacing:-.05em;margin:18px 0 10px;text-wrap:balance}
+.gdStudio{font-size:14px;color:var(--tone);font-weight:700}
+.gdCopy p{margin:18px 0 24px;color:#e1e6fa;max-width:550px;line-height:1.6;text-shadow:0 1px 5px black}
+.gdActions button,.gdClose,.gdZoom button{border:1px solid #ffffff40;background:#101329c9;backdrop-filter:blur(12px);border-radius:13px;padding:13px 18px;font-size:14px;font-weight:800}
+.gdActions .gdOrder{background:var(--tone);color:#080b18;box-shadow:0 5px 30px color-mix(in srgb,var(--tone) 22%,transparent)}
+.gdHeart[aria-pressed=true]{color:#ff8dac}
+.gdClose,.gdZoom button{position:fixed;top:max(20px,env(safe-area-inset-top));right:4vw;z-index:2;width:46px;height:46px;font:26px/1 sans-serif;padding:0;border-radius:50%}
+.gdBody{padding:0 var(--edge) 60px;background:#080b18}
+.gdBody h3{font:700 22px 'Space Grotesk',sans-serif;padding:24px 0 16px}
+.gdGallery,.gdOthers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.gdOthers{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gdOthers button,.gdGallery button{text-align:left;font-size:14px;font-weight:700;align-self:start;overflow-wrap:anywhere}
+.gdBody img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:9px}
+.gdBody button:hover img{outline:2px solid var(--tone)}
+.gdFacts{gap:18px;color:#cad1e6;font-size:14px;margin:18px 0}
+.gdFacts a{color:var(--tone);font-weight:bold}
+.gdBody details{padding:16px 0;border-block:1px solid #ffffff20;font-size:14px}
+.gdBody summary{cursor:pointer;font-weight:bold}
+.gdBody dl div{display:grid;grid-template-columns:30% 1fr;color:#ccd5ed;margin-top:12px;gap:8px}
+.gdBody dt{color:var(--tone)}
+.gdZoom{background:#030411fa}
+.gdZoom img{width:100%;height:100%;object-fit:contain}
+.gdZoom button:nth-of-type(2){top:48%;left:2vw}
+.gdZoom button:nth-of-type(3){top:48%;right:2vw}
+.gdZoom output{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#080916cc;padding:5px 16px;border-radius:18px}
+@media(max-width:850px){
+ .gdCopy{width:100%}
+ .gdHero{padding-top:clamp(200px,55vw,340px);padding-bottom:12px;min-height:0}
+ .gdHero>img,.gdHero video{height:clamp(280px,80vw,530px)}
+ .gdHero:after{background:linear-gradient(0deg,#080b18 6%,transparent 100%);height:clamp(280px,80vw,530px)}
+ .gdGallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .gdOthers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gdActions button{padding:12px;font-size:13px;flex:auto}
+ .gdCopy p{font-size:14px}
+ #detailTitle{font-size:clamp(32px,8vw,54px)}
+ .gdFacts{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.gdHero video{transition:none}}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https: wss://*.firebaseio.com; frame-src 'self' https://volatileshop-app.firebaseapp.com https://apis.google.com https://*.firebaseio.com; media-src 'self' blob: data:; worker-src 'self' blob:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https: wss://*.firebaseio.com; frame-src 'self' https://volatileshop-app.firebaseapp.com https://apis.google.com https://*.firebaseio.com; media-src 'self' blob: data: https://vulcan.dl.playstation.net https://video.akamai.steamstatic.com; worker-src 'self' blob:">
   <title>VolatileShop — Dijital Oyun Mağazası &amp; Sipariş Talep</title>
   <meta name="description" content="VolatileShop dijital oyun mağazası, PSN, Steam ve diğer platformlar için hızlı erişim anahtarı ve sipariş talep sistemi." />
   <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="./css/calendar.css?v=24">
   <link rel="stylesheet" href="./css/intro.css?v=25">
   <link rel="stylesheet" href="./css/news.css?v=28">
+  <link rel="stylesheet" href="./css/details.css?v=29">
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col bg-void">
 
@@ -205,6 +206,10 @@
       <form method="dialog"><button aria-label="Kapat" autofocus>×</button></form>
     </header>
     <div class="newsList">
+      <article>
+        <div class="releaseMeta"><b>v1.5.0</b><time datetime="2026-12-16">16 Ara 2026</time></div>
+        <h3>Oyunlara yakından bak</h3><p>Vitrindeki bir kapağa dokun. Fragmanı izle, ekran görüntülerini büyüt ve ilgini çekebilecek diğer oyunları keşfet.</p>
+      </article>
       <article>
         <div class="releaseMeta"><b>v1.4.0</b><time datetime="2026-12-16">16 Ara 2026</time></div>
         <h3>Sürüm geçmişi</h3><p>Her güncellemede nelerin değiştiğini artık sürüm numarasına göre inceleyebilirsin.</p>
@@ -845,6 +850,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=25"></script>
+  <script type="module" src="./js/app.js?v=29"></script>
 </body>
 </html>

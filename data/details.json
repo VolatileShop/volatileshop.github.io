@@ -1,0 +1,259 @@
+{
+  "GTA 6": {
+    "genre": "Açık dünya",
+    "description": "Leonida’nın güneşli kıyılarından Vice City sokaklarına uzanan bir yolculukta Jason ve Lucia’nın hikâyesini keşfet.",
+    "color": "#ff87b6",
+    "dev": "Rockstar Games",
+    "source": "https://www.playstation.com/en-us/games/grand-theft-auto-vi/",
+    "platform": "PS5",
+    "shots": [
+      "https://image.api.playstation.com/vulcan/ap/rnd/202505/0616/b9230c74f83827391d528e54dc521a744e820bc27da6a511.jpg",
+      "https://image.api.playstation.com/vulcan/ap/rnd/202505/0616/a3d626ccae5d05b34fb6b749be574dca91fa1bb3366ef847.jpg",
+      "https://image.api.playstation.com/vulcan/ap/rnd/202505/0616/04c76fb93ac12cca381c9ae3b01ced760fcb9ffbd00bb296.jpg",
+      "https://image.api.playstation.com/vulcan/ap/rnd/202505/0616/b3c84f0fb852eb9c6f42b2403f03682ae2e8aeb286445266.jpg",
+      "https://image.api.playstation.com/vulcan/ap/rnd/202505/0616/a527b3d5d7613984e14facb01cb1193aa750a7969a5861c8.jpg",
+      "https://image.api.playstation.com/vulcan/ap/rnd/202505/0616/40e2c2955261bb6142f786b75b3182868f70e35de3413122.jpg"
+    ],
+    "video": "https://vulcan.dl.playstation.net/img/rnd/202611/2311/84226ef288081b2f6637faeda5343aa84b531ab6e072af9c.mp4"
+  },
+  "Silent Hill Town Fall": {
+    "genre": "Psikolojik korku",
+    "description": "Simon ile sisler içindeki St. Amelia adasına dön. Eski bir televizyonun yakaladığı sinyaller geçmişin izlerini açığa çıkarıyor.",
+    "color": "#a4cacc",
+    "dev": "Screen Burn",
+    "source": "https://store.steampowered.com/app/1636440/",
+    "platform": "PC",
+    "tr": false,
+    "shots": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1636440/c6ae9fc8011c59932651baa3d45709ef0df69cb0/ss_c6ae9fc8011c59932651baa3d45709ef0df69cb0.1920x1080.jpg?t=1796793328",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1636440/9546770d94919d74d3867d218a66b58a0bd5cc6b/ss_9546770d94919d74d3867d218a66b58a0bd5cc6b.1920x1080.jpg?t=1796793328",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1636440/870894c942a3de88f35773657cee1fb0009e9a16/ss_870894c942a3de88f35773657cee1fb0009e9a16.1920x1080.jpg?t=1796793328",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1636440/df80a5fd1fca194c0e9350b4ca593688221944aa/ss_df80a5fd1fca194c0e9350b4ca593688221944aa.1920x1080.jpg?t=1796793328",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1636440/3f79747b702cf5bc1af778dd8963c0a17d7444f8/ss_3f79747b702cf5bc1af778dd8963c0a17d7444f8.1920x1080.jpg?t=1796793328",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1636440/7d260fd4007fccdf13f2c2e93857ee2545a35bbf/ss_7d260fd4007fccdf13f2c2e93857ee2545a35bbf.1920x1080.jpg?t=1796793328"
+    ],
+    "video": "https://video.akamai.steamstatic.com/store_trailers/1636440/1683157379/328be497c15a9c420eb2a89adbd1d774b0b94a41/1789967189/hls_264_master.m3u8?t=1789974010",
+    "pc": {
+      "İşletim sistemi": "Windows 11 x64",
+      "İşlemci": "AMD Ryzen 5 3600 / Intel i7-8700K",
+      "Bellek": "16 GB RAM",
+      "Ekran kartı": "NVIDIA GeForce RTX 2060 Super / AMD Radeon RX 6600",
+      "Depolama": "75 GB boş alan"
+    }
+  },
+  "Control Resonant": {
+    "genre": "Aksiyon RPG",
+    "description": "Dylan Faden ile doğaüstü güçlerin şekillendirdiği Manhattan’ı keşfet. Şehrin sokaklarında fizik kuralları bile değişiyor.",
+    "color": "#ff805e",
+    "dev": "Remedy Entertainment",
+    "source": "https://store.steampowered.com/app/3669870/",
+    "platform": "PC",
+    "tr": true,
+    "shots": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/b50eac45ecb88c9f487f44697196c9fb8cae8195/ss_b50eac45ecb88c9f487f44697196c9fb8cae8195.1920x1080.jpg?t=1796909401",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/422f3eed36d3033c4b0f4fde485c29b980e49454/ss_422f3eed36d3033c4b0f4fde485c29b980e49454.1920x1080.jpg?t=1796909401",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/1366631b5a4a1c776e715453f82cf74a7a485522/ss_1366631b5a4a1c776e715453f82cf74a7a485522.1920x1080.jpg?t=1796909401",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/195a46fccb4276003092c87c9d6d034a0dfbe355/ss_195a46fccb4276003092c87c9d6d034a0dfbe355.1920x1080.jpg?t=1796909401",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/58d0d6becc13a35d1dabf3a3b8e5e66842d758c7/ss_58d0d6becc13a35d1dabf3a3b8e5e66842d758c7.1920x1080.jpg?t=1796909401",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/e9e5561bffc6ac8630ff63cbeb1fbb9e2d702e13/ss_e9e5561bffc6ac8630ff63cbeb1fbb9e2d702e13.1920x1080.jpg?t=1796909401"
+    ],
+    "video": "https://video.akamai.steamstatic.com/store_trailers/3669870/1110235396/d1338faf4c62ac4b1676e164162dab5182445bfd/1789458890/hls_264_master.m3u8?t=1789653820",
+    "pc": {
+      "İşletim sistemi": "Windows 10 / 11 (64 bit)",
+      "İşlemci": "Intel i5-8500 / AMD Ryzen 5 3500",
+      "Bellek": "16 GB RAM",
+      "Ekran kartı": "Geforce GTX 1070 / Radeon RX 5600 XT / Intel Arc A580",
+      "Depolama": "120 GB boş alan"
+    }
+  },
+  "Gears of War E-Day": {
+    "genre": "Aksiyon",
+    "description": "Marcus Fenix ve Dom Santiago ile Locust istilasının ilk gününe dön. Her şeyin başladığı şehirde omuz omuza mücadele et.",
+    "color": "#ff9668",
+    "dev": "The Coalition",
+    "source": "https://store.steampowered.com/app/3010850/",
+    "platform": "PC",
+    "tr": true,
+    "shots": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3010850/82631b6762963c60ad1ea684fac235686a10027b/ss_82631b6762963c60ad1ea684fac235686a10027b.1920x1080.jpg?t=1794241534",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3010850/37897def33e3cf6f7783c853aafb8dcc48b16a69/ss_37897def33e3cf6f7783c853aafb8dcc48b16a69.1920x1080.jpg?t=1794241534",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3010850/4a5afdf34569097c3db927612f24a24c8766a956/ss_4a5afdf34569097c3db927612f24a24c8766a956.1920x1080.jpg?t=1794241534",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3010850/9a6bfbc4ee6c9ad07493769c20a43271f554490a/ss_9a6bfbc4ee6c9ad07493769c20a43271f554490a.1920x1080.jpg?t=1794241534",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3010850/9c34dc39d73fcb6acb8ac444f20026a1e5194956/ss_9c34dc39d73fcb6acb8ac444f20026a1e5194956.1920x1080.jpg?t=1794241534",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3010850/e3833eef1e791059ccc552657987135061dd1e22/ss_e3833eef1e791059ccc552657987135061dd1e22.1920x1080.jpg?t=1794241534"
+    ],
+    "video": "https://video.akamai.steamstatic.com/store_trailers/3010850/1328685879/5112b43fa3d7dfc90c615c789011f02c82e63d4b/1790722579/hls_264_master.m3u8?t=1790868196",
+    "pc": {
+      "İşletim sistemi": "Windows 10 64-bit 22H 19045.7291",
+      "İşlemci": "AMD Ryzen 5 2600X / Intel i7‑6850K / i5‑10400",
+      "Bellek": "12 GB RAM",
+      "Ekran kartı": "Donanımsal ışın izleme desteği gerekli. NVIDIA GeForce RTX 5050 / NVIDIA GeForce RTX 2060 / AMD Radeon RX 6600 / Radeon RX 9060",
+      "Depolama": "115 GB boş alan"
+    }
+  },
+  "Uncharted Legacy of Thieves Collection": {
+    "genre": "Macera",
+    "description": "Nathan Drake ve Chloe Frazer’ın iki ayrı macerasında kayıp hazinelerin peşine düş, antik kalıntılardaki bulmacaları çöz.",
+    "color": "#ffce88",
+    "dev": "Naughty Dog LLC, Iron Galaxy Studios",
+    "source": "https://store.steampowered.com/app/1659420/",
+    "platform": "PC",
+    "tr": true,
+    "shots": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659420/e59420593825cddd6c5718561b1ffa44d4086f4d/ss_e59420593825cddd6c5718561b1ffa44d4086f4d.1920x1080.jpg?t=1779309472",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659420/1bb804eb1e1ac1b23840c977586c8f9c2c0393a8/ss_1bb804eb1e1ac1b23840c977586c8f9c2c0393a8.1920x1080.jpg?t=1779309472",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659420/074469c3a7070c2a821ae984705276028ebf34c2/ss_074469c3a7070c2a821ae984705276028ebf34c2.1920x1080.jpg?t=1779309472",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659420/f2571b7c3de0eaffdee86191b70840c958cc1354/ss_f2571b7c3de0eaffdee86191b70840c958cc1354.1920x1080.jpg?t=1779309472",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659420/2bf8a52b2f2e9915e5042182f7c389d2d1ceff8e/ss_2bf8a52b2f2e9915e5042182f7c389d2d1ceff8e.1920x1080.jpg?t=1779309472",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659420/1edd0d038f7fc754dcd276b7435f2c1f97b3cba0/ss_1edd0d038f7fc754dcd276b7435f2c1f97b3cba0.1920x1080.jpg?t=1779309472"
+    ],
+    "video": "https://video.akamai.steamstatic.com/store_trailers/1659420/504310/8f30b7f0dfd643ce47a42a82c5babcf1a6694457/1750721102/hls_264_master.m3u8?t=1671505478",
+    "pc": {
+      "İşletim sistemi": "Windows 10 64-bit",
+      "İşlemci": "Intel i5-4430, AMD Ryzen 3 1200",
+      "Bellek": "8 GB RAM",
+      "Ekran kartı": "NVIDIA GTX 960 (4 GB), AMD R9 290X (4 GB)",
+      "Depolama": "126 GB boş alan"
+    }
+  },
+  "Mortal Kombat 11 Ultimate Edition": {
+    "genre": "Dövüş",
+    "description": "Zamanın kırıldığı bir evrende geçmiş ve gelecek karşı karşıya geliyor. Favori dövüşçünü seç ve kendi stilini oluştur.",
+    "color": "#ffc446",
+    "dev": "NetherRealm Studios, QLOC",
+    "source": "https://store.steampowered.com/app/976310/",
+    "platform": "PC",
+    "tr": false,
+    "shots": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/976310/ss_e5cd8debd74027dbfafd9729fc32986a63393333.1920x1080.jpg?t=1780429525",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/976310/ss_4fa4fd2ea1b7ff6c6b699dc9eb717986f80845a4.1920x1080.jpg?t=1780429525",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/976310/ss_aa70f659fe14e3c07033474249096b60c17021b3.1920x1080.jpg?t=1780429525",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/976310/ss_b0e8bcfcebf910a6606a7903d2e23ec589c0c45b.1920x1080.jpg?t=1780429525",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/976310/ss_ecddafdaee86bfb66b0a7290dda445f43195b48d.1920x1080.jpg?t=1780429525",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/976310/ss_4a9c1909083a75dcf684d79806afd9d9b46e432a.1920x1080.jpg?t=1780429525"
+    ],
+    "video": "https://video.akamai.steamstatic.com/store_trailers/976310/332672/8f6e1b6366ce432e28d6e3df6d5b97e09a0a0a44/1750603056/hls_264_master.m3u8?t=1607567246",
+    "pc": {
+      "İşlemci": "Intel Core i5-750, 2.66 GHz / AMD Phenom II X4 965, 3.4 GHz veya AMD Ryzen™ 3 1200, 3.1 GHz",
+      "Bellek": "8 GB RAM",
+      "Ekran kartı": "NVIDIA® GeForce™ GTX 670 veya NVIDIA® GeForce™ GTX 1050 / AMD® Radeon™ HD 7950 veya AMD® Radeon™ R9 270"
+    }
+  },
+  "Call of Duty Modern Warfare 4": {
+    "genre": "Aksiyon",
+    "description": "Takımınla farklı cephelerde görev al. Hikâye modundan çevrim içi rekabete uzanan mücadelede her saniye önemli.",
+    "color": "#99d788",
+    "dev": "Infinity Ward, Beenox",
+    "source": "https://store.steampowered.com/app/4435490/",
+    "platform": "PC",
+    "tr": false,
+    "shots": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/ee5f6b6aebe4dc9e86b49c4e309d361b132df308/ss_ee5f6b6aebe4dc9e86b49c4e309d361b132df308.1920x1080.jpg?t=1797360964",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/6b8f4040a1e923f036e04d9eb21ecb0f866be57e/ss_6b8f4040a1e923f036e04d9eb21ecb0f866be57e.1920x1080.jpg?t=1797360964",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/10d6a60711209aa8019cedab4667532af49f5d2a/ss_10d6a60711209aa8019cedab4667532af49f5d2a.1920x1080.jpg?t=1797360964",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/c487faffcf6ee3dab12f7973265fc0608c621275/ss_c487faffcf6ee3dab12f7973265fc0608c621275.1920x1080.jpg?t=1797360964",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/22eeb7b79a4053916a834d83330fe3934bd9650b/ss_22eeb7b79a4053916a834d83330fe3934bd9650b.1920x1080.jpg?t=1797360964",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/3b091c0e1911b3b070baa3ae40471a9ec4a98ab7/ss_3b091c0e1911b3b070baa3ae40471a9ec4a98ab7.1920x1080.jpg?t=1797360964"
+    ],
+    "video": "https://video.akamai.steamstatic.com/store_trailers/4435490/521186344/93ff29319322a9fde59d1ac50aa843dcd58fcf1a/1792689008/hls_264_master.m3u8?t=1792728041",
+    "pc": {
+      "İşletim sistemi": "Windows® 10 64 Bit (latest update)*",
+      "İşlemci": "AMD Ryzen™ 5 1400 veya Intel® Core™ i5-6600",
+      "Bellek": "8 GB RAM",
+      "Ekran kartı": "AMD Radeon™ RX 470, NVIDIA® GeForce® GTX 970 / 1060 veya Intel® Arc™ A580",
+      "Depolama": "115 GB boş alan"
+    }
+  },
+  "Phantom Blade Zero Deluxe Edition": {
+    "genre": "Aksiyon RPG",
+    "description": "Soul’un zamanla yarıştığı karanlık bir kung fu macerasında ölümcül bir komplonun izini sür.",
+    "color": "#9ad8cc",
+    "dev": "S-GAME Studio",
+    "source": "https://store.steampowered.com/app/4115450/",
+    "platform": "PC",
+    "tr": false,
+    "shots": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/b2ebc232d3d88eafa8546f65b90d8dc8d2ece0b4/ss_b2ebc232d3d88eafa8546f65b90d8dc8d2ece0b4.1920x1080.jpg?t=1793261976",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/53cc6faf8d70d29593495b2eaffc4c08761989ce/ss_53cc6faf8d70d29593495b2eaffc4c08761989ce.1920x1080.jpg?t=1793261976",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/b0e2a5cbc38c67ffa2264d4067a6dc26aff2d9c6/ss_b0e2a5cbc38c67ffa2264d4067a6dc26aff2d9c6.1920x1080.jpg?t=1793261976",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/f478e4ba5f5ba2e6c733be3a351c0b3e48af159d/ss_f478e4ba5f5ba2e6c733be3a351c0b3e48af159d.1920x1080.jpg?t=1793261976",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/90f17b4095bdd04874edb954e9cfa9b97f8aa0f0/ss_90f17b4095bdd04874edb954e9cfa9b97f8aa0f0.1920x1080.jpg?t=1793261976",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/51675168a60e5309793179a9f1cb044fb0e49206/ss_51675168a60e5309793179a9f1cb044fb0e49206.1920x1080.jpg?t=1793261976"
+    ],
+    "video": "https://video.akamai.steamstatic.com/store_trailers/4115450/664334575/770d51a385d199e86d14445dfe938539582b6603/1792600747/hls_264_master.m3u8?t=1792637474",
+    "pc": {
+      "İşletim sistemi": "Windows 10/11 (64bit required)",
+      "İşlemci": "Intel Core i7-8700K / AMD Ryzen 5 3600",
+      "Bellek": "16 GB RAM",
+      "Ekran kartı": "NVIDIA GeForce GTX 1660 6GB / AMD Radeon RX 5500 XT 8GB",
+      "Depolama": "145 GB boş alan"
+    }
+  },
+  "UFC 6": {
+    "genre": "Dövüş",
+    "description": "Oktagonda rakibinin ritmini oku. Ayakta mücadeleden yer oyununa geçerken kendi dövüş stilini ortaya koy.",
+    "color": "#ff697e",
+    "dev": "EA Vancouver",
+    "source": "https://www.playstation.com/en-us/games/ea-sports-ufc/",
+    "platform": "PS5",
+    "shots": [
+      "https://image.api.playstation.com/vulcan/ap/rnd/202605/0714/ea04bf1a4898cee0e7339631de800042e1c63c8dba49a4f3.jpg",
+      "https://image.api.playstation.com/vulcan/ap/rnd/202605/0714/302bcb2d5644097e4f61f76b14e2f20b27a3a13c984bc79e.jpg",
+      "https://image.api.playstation.com/vulcan/ap/rnd/202605/0714/14849e05683a8c47c9abc51d852764cbd7f989ecf3eb42d5.jpg",
+      "https://image.api.playstation.com/vulcan/ap/rnd/202605/0714/4b3ae302998b66260b8f6289da6a0ea4613ef9eb8282f701.jpg",
+      "https://image.api.playstation.com/vulcan/ap/rnd/202605/0714/c6dd209449c148741b8c92d1d0d1acf45c1c50c0d26baf91.jpg",
+      "https://image.api.playstation.com/vulcan/ap/rnd/202612/0415/4430c58b07b4aba30539b52f4e48a89bcc4a2004c37e7d97.jpg"
+    ],
+    "video": "https://vulcan.dl.playstation.net/img/rnd/202605/0715/ac97acd70ef4b901fded0d33963d8dc20d59a49a6a605fef.mp4"
+  },
+  "Rayman Legends Retold": {
+    "genre": "Platform",
+    "description": "Büyülü tabloların içine atla, arkadaşlarını kurtar ve müzikle şekillenen bölümlerde her sıçramanı ritme uydur.",
+    "color": "#6edfff",
+    "dev": "Ubisoft",
+    "source": "https://store.steampowered.com/app/4084710/",
+    "platform": "PC",
+    "tr": false,
+    "shots": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4084710/264e5b92dfa00b6fdc2cbe3b78be7297867d75c9/ss_264e5b92dfa00b6fdc2cbe3b78be7297867d75c9.1920x1080.jpg?t=1796401127",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4084710/fcf18f466173f9ebbe67c7b91e6f6e1cc74b6ca5/ss_fcf18f466173f9ebbe67c7b91e6f6e1cc74b6ca5.1920x1080.jpg?t=1796401127",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4084710/af5e4bf6fd3a3dffdc5f088f8946b7c1d0f4bfa7/ss_af5e4bf6fd3a3dffdc5f088f8946b7c1d0f4bfa7.1920x1080.jpg?t=1796401127",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4084710/59207dd46ebaa9a4f2f0781831e4508b30962526/ss_59207dd46ebaa9a4f2f0781831e4508b30962526.1920x1080.jpg?t=1796401127",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4084710/51a3a1dbd65b9dc51fbdfa91fb34477bcf0d60e2/ss_51a3a1dbd65b9dc51fbdfa91fb34477bcf0d60e2.1920x1080.jpg?t=1796401127",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4084710/a3fd7362c9cb740c06a9bb29b9c486a5e051be32/ss_a3fd7362c9cb740c06a9bb29b9c486a5e051be32.1920x1080.jpg?t=1796401127"
+    ],
+    "video": "https://video.akamai.steamstatic.com/store_trailers/4084710/1226596384/e4387b95fba43eacd20bfb567d6e94d73b96ca98/1796121886/hls_264_master.m3u8?t=1796313532",
+    "pc": {
+      "İşletim sistemi": "Windows 10 ",
+      "İşlemci": "i3 -8100, Ryzen 3 3100",
+      "Bellek": "8 GB RAM",
+      "Ekran kartı": "GTX 1660, RX-5500 XT, Arc A580",
+      "Depolama": "33 GB boş alan"
+    }
+  },
+  "FC 27": {
+    "genre": "Spor",
+    "description": "İlk düdükten son dakikaya kadar sahanın ritmini sen belirle. Takımını kur, pas yollarını aç ve tribünleri ayağa kaldır.",
+    "color": "#91f9bd",
+    "dev": "EA CANADA, EA Romania",
+    "source": "https://store.steampowered.com/app/4080220/",
+    "platform": "PC",
+    "tr": true,
+    "shots": [
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/5adfa6a72f1ba6f269580d106ef6d6a760aa5119/ss_5adfa6a72f1ba6f269580d106ef6d6a760aa5119.1920x1080.jpg?t=1796407205",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/a6dc5c0e33a2c9b174120be6f7caa26fc9aa8288/ss_a6dc5c0e33a2c9b174120be6f7caa26fc9aa8288.1920x1080.jpg?t=1796407205",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/1a9117db4e8d864dbcee4c377aa12d832f6660c8/ss_1a9117db4e8d864dbcee4c377aa12d832f6660c8.1920x1080.jpg?t=1796407205",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/8b060e82405b4c33c0fae74113d09a21d001e95a/ss_8b060e82405b4c33c0fae74113d09a21d001e95a.1920x1080.jpg?t=1796407205",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/f390f1ffc3aad9710f5824b30868278e97213d38/ss_f390f1ffc3aad9710f5824b30868278e97213d38.1920x1080.jpg?t=1796407205",
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/ccd88260677c782de8123f8f8b82b4ac1ad69963/ss_ccd88260677c782de8123f8f8b82b4ac1ad69963.1920x1080.jpg?t=1796407205"
+    ],
+    "video": "https://video.akamai.steamstatic.com/store_trailers/4080220/1900282602/3682a522ac27a81f43ccbd532a56c76a1d3f2425/1790352546/hls_264_master.m3u8?t=1790353906",
+    "pc": {
+      "İşletim sistemi": "Windows 10/11 - 64-Bit (Latest Update).",
+      "İşlemci": "AMD Ryzen 5 1600 veya Intel Core i5 6600k",
+      "Bellek": "DDR4 Dual Channel 8 GB RAM",
+      "Ekran kartı": "AMD RX 570 veya Nvidia GTX 1050 Ti",
+      "Depolama": "100 GB boş alan"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { showDetails, refreshHeart } from './details.js?v=29';
 import * as calendar from './calendar.js?v=25';
 import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=25';
 import { showLatest, introFor } from './spotlight.js?v=16';
@@ -462,6 +463,7 @@ function getFilteredGames() {
 }
 
 function renderGamesGrid() {
+  refreshHeart();
   els.gamesLoading.classList.add('hidden');
   updateCategoryCounts();
   const soon = state.activeCategory === 'Yakında';
@@ -504,6 +506,7 @@ function renderGamesGrid() {
             />
             <div class="absolute inset-0 bg-gradient-to-t from-abyss via-transparent to-transparent opacity-80"></div>
             <div class="absolute top-3 left-3 right-3 flex flex-wrap gap-1 max-h-full overflow-auto">${badges(game)}</div>
+            <button type="button" class="gdOpen" aria-haspopup="dialog" aria-label="${safeName} detaylarını aç"><span>Detaylar ↗</span></button>
             ${favoriteButton(game)}
           </div>
 
@@ -1535,14 +1538,19 @@ function bindEvents() {
     renderGamesGrid();
   });
 
-  // Click game card or button -> Open Customer Request Modal
+  // Open game details or request directly
   els.gamesGrid.addEventListener('click', (e) => {
     const favorite = e.target.closest('[data-fav]');
     if (favorite) return toggleFavorite(favorite.dataset.fav);
     const card = e.target.closest('.game-card');
     if (!card) return;
     const gameId = card.dataset.gameId;
-    openRequestModal(gameId);
+    if (e.target.closest('[data-open-game]')) return openRequestModal(gameId);
+    showDetails(gameId, card.querySelector('[data-game-cover]') || card, {
+      games:gameGroups, category:state.activeCategory, esc:escapeHtml,
+      image:url=>sanitizeImageUrl(url)||FALLBACK_GAME_IMG, intro:introFor,
+      favoriteButton, toggle:toggleFavorite, order:openRequestModal
+    });
   });
 
   // Request Modal controls
