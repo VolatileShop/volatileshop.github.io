@@ -1,4 +1,4 @@
-import {showDetails,refreshHeart} from './details.js?v=30';
+import {showDetails,refreshHeart} from './details.js?v=31';
 import { isAdmin } from './db-service.js?v=25';
 
 const $ = id => document.getElementById(id);

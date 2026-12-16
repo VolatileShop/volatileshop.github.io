@@ -1,3 +1,4 @@
+import { installPreviews } from './previews.js?v=31';
 const panel=document.createElement('dialog');
 panel.id='gameDetails';
 panel.setAttribute('aria-labelledby','detailTitle');
@@ -61,7 +62,7 @@ export function refreshHeart(){
   btn.setAttribute('aria-pressed',String(mark));
   btn.textContent=mark?'♥ Favorilerde':'♡ Favorilere ekle';
 }
-async function startVideo(url,video,failed){
+async function startVideo(url,video,failed,preview=null){
   if(url.includes('.m3u8')&&!video.canPlayType('application/vnd.apple.mpegurl')){
     streamLib ??= new Promise((resolve,reject)=>{
       const script=document.createElement('script');
@@ -69,11 +70,13 @@ async function startVideo(url,video,failed){
       script.onload=resolve;script.onerror=reject;document.head.append(script);
     });
     try{await streamLib;}catch{return failed();}
-    if(!video.isConnected || !panel.open)return;
+    if(!video.isConnected || (!preview && !panel.open))return;
     if(!window.Hls?.isSupported())return failed();
-    player=new window.Hls({enableWorker:false,capLevelToPlayerSize:true,maxBufferLength:10});
-    player.on(window.Hls.Events.ERROR,(_,data)=>{if(data.fatal)failed();});
-    player.loadSource(url);player.attachMedia(video);
+    const stream=new window.Hls({enableWorker:false,capLevelToPlayerSize:true,maxBufferLength:preview?5:10});
+    if(preview)preview.stream=stream;
+    else player=stream;
+    stream.on(window.Hls.Events.ERROR,(_,data)=>{if(data.fatal)failed();});
+    stream.loadSource(url);stream.attachMedia(video);
   }else video.src=url;
   video.play().catch(e=>{if(e.name!=='AbortError')failed();});
 }
@@ -193,3 +196,5 @@ export async function showDetails(id,origin,api){
   });
   panel.querySelectorAll('.gdOthers button').forEach((btn,i)=>btn.onclick=()=>showDetails(others[i].id,btn,api));
 }
+
+installPreviews(name=>metadata({name}),startVideo);

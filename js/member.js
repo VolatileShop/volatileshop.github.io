@@ -1,4 +1,4 @@
-import * as calendar from './calendar.js?v=30';
+import * as calendar from './calendar.js?v=31';
 import { isAdmin } from './db-service.js?v=25';
 
 const el = id => document.getElementById(id);
