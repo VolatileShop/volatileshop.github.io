@@ -1,4 +1,5 @@
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=21';
+import * as calendar from './calendar.js?v=22';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=22';
 import { showLatest, introFor } from './spotlight.js?v=16';
 import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=17';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
@@ -348,14 +349,14 @@ function allNames() {
 function renderCategories() {
   const names = allNames();
   const previous = selectedCategories();
-  if (gamesReady && settingsReady && !['Tümü', ...names].includes(state.activeCategory)) {
+  if (gamesReady && settingsReady && !['Tümü', 'Yakında', ...names].includes(state.activeCategory)) {
     state.activeCategory = 'Tümü';
     persistActiveCategory('Tümü');
   }
   nav.replaceChildren();
   categoryList.replaceChildren();
   els.newGameCategory.replaceChildren();
-  for (const name of ['Tümü', ...names]) {
+  for (const name of ['Tümü', 'Yakında', ...names]) {
     const tab = tabTemplate.cloneNode(true);
     tab.dataset.category = name;
     tab.firstElementChild.textContent = name;
@@ -367,7 +368,7 @@ function renderCategories() {
       renderGamesGrid();
     });
     nav.append(tab);
-    if (name === 'Tümü') continue;
+    if (name === 'Tümü' || name === 'Yakında') continue;
     const label = document.createElement('label');
     label.className = 'flex items-center gap-2 cursor-pointer px-3 py-2 text-xs rounded-lg border border-slate-700 bg-void text-slate-200 break-all';
     const box = document.createElement('input');
@@ -410,7 +411,7 @@ document.getElementById('addCategoryForm').onsubmit = e => {
   if (!settingsReady || !gamesReady) return showToast('Veriler henüz yüklenmedi.', 'warning');
   const name = categoryInput.value.normalize('NFC').trim().replace(/\s+/g, ' ');
   const names = allNames();
-  if (!name || name.length > 40 || ['Tümü', ...names].some(n => n.localeCompare(name, 'tr', {sensitivity:'accent'}) === 0)) {
+  if (!name || name.length > 40 || ['Tümü', 'Yakında', ...names].some(n => n.localeCompare(name, 'tr', {sensitivity:'accent'}) === 0)) {
     return showToast('Farklı ve geçerli bir kategori adı girin.', 'warning');
   }
   saveNames([...names, name]);
@@ -419,7 +420,7 @@ document.getElementById('addCategoryForm').onsubmit = e => {
 function updateCategoryCounts() {
   document.querySelectorAll('[data-cat-count]').forEach((el) => {
     const cat = el.dataset.catCount;
-    el.textContent = String(cat === 'Tümü' ? gameGroups().length : state.games.filter(g => g.category === cat).length);
+    el.textContent = String(cat === 'Yakında' ? calendar.total() : cat === 'Tümü' ? gameGroups().length : state.games.filter(g => g.category === cat).length);
   });
 }
 
@@ -452,6 +453,13 @@ function getFilteredGames() {
 function renderGamesGrid() {
   els.gamesLoading.classList.add('hidden');
   updateCategoryCounts();
+  const soon = state.activeCategory === 'Yakında';
+  calendar.display(soon, state.searchQuery);
+  if (soon) {
+    els.gamesGrid.classList.add('hidden');
+    els.gamesEmptyState.classList.add('hidden');
+    return;
+  }
   const filtered = getFilteredGames();
   els.visibleGamesCount.textContent = String(filtered.length);
 
@@ -826,6 +834,7 @@ function switchAdminTab(tabName) {
   els.adminTabRequests.classList.toggle('hidden', tabName !== 'requests');
   els.adminTabKeys.classList.toggle('hidden', tabName !== 'keys');
   els.adminTabGames.classList.toggle('hidden', tabName !== 'games');
+  calendar.admin(tabName === 'calendar');
   els.adminTabTheme.classList.toggle('hidden', tabName !== 'theme');
 }
 
@@ -1789,6 +1798,19 @@ async function bootstrap() {
       els.demoBanner.classList.remove('hidden');
     }
 
+    calendar.setup(dbService, gameGroups, showToast, game => {
+      switchAdminTab('games');
+      fillGameForm();
+      els.newGameName.value = game.name;
+      els.newGameImage.value = game.image || '';
+      els.newGameImage.dispatchEvent(new Event('input'));
+      document.getElementById('gameIntro').value = game.intro.slice(0,120);
+      for (const option of els.newGameCategory.querySelectorAll('input')) {
+        option.checked = (option.value === 'PSN' && game.platforms.some(p => /^PS[45]$/.test(p))) ||
+          (option.value === 'Steam' && !!game.steam) || game.platforms.includes(option.value);
+      }
+      els.addGameForm.scrollIntoView({block:'center'});
+    });
     dbService.subscribeGames(
       (games) => {
         state.games = games;
@@ -1812,6 +1834,7 @@ async function bootstrap() {
 
     dbService.subscribeSiteSettings(
       (settings) => {
+        calendar.settings(settings?.calendar);
         categories = normalizeCategories(settings?.categories);
         settingsReady = true;
         renderCategories();

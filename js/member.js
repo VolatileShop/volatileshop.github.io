@@ -1,3 +1,4 @@
+import * as calendar from './calendar.js?v=22';
 import { isAdmin } from './db-service.js?v=17';
 
 const el = id => document.getElementById(id);
@@ -52,6 +53,8 @@ function updateCount(id, count) {
 function listen(account) {
   subscriptions.forEach(stop => stop());
   subscriptions = [];
+  calendar.setWatch({});
+
   user = account;
   favorites = {};
   history = [];
@@ -69,6 +72,10 @@ function listen(account) {
     if (games().length) redraw();
     if (box.open && page === 'favorites') show(page);
     else updateCount('favorites', games().filter(g => favorites[g.id]).length);
+  }, failed));
+  subscriptions.push(sdk.onValue(ref('watchlist/' + user.uid), snapshot => {
+    if (account !== user) return;
+    calendar.setWatch(snapshot.val() || {});
   }, failed));
   const mine = sdk.query(ref('requests'), sdk.orderByChild('ownerUid'), sdk.equalTo(user.uid));
   subscriptions.push(sdk.onValue(mine, snapshot => {
@@ -97,6 +104,7 @@ function accessForm(mode) {
 }
 
 const icons = {
+  waiting:'M3 5h18v16H3ZM3 10h18M8 3v4M16 3v4',
   profile:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 6 0 0 1 16 0',
   favorites:'M12 21 3.6 12.4C-2 6.3 6.5 0 12 6c5.5-6 14 0.3 8.4 6.4Z',
   orders:'M4 7h16l1 14H3ZM8 10V6a4 4 0 0 1 8 0v4',
@@ -119,8 +127,9 @@ function accountView(mode) {
     <button data-action="verify">Doğrulama bağlantısı gönder</button>` + logout + remove;
   const catalog = games();
   const saved = catalog.filter(g => favorites[g.id]);
-  const tabs = `<nav aria-label="Hesap bölümleri">${[['profile','Profil'],['favorites','Favoriler',saved.length],['orders','Siparişler',history.length]].map(([id,title,total]) =>
+  const tabs = `<nav aria-label="Hesap bölümleri">${[['profile','Profil'],['favorites','Favoriler',saved.length],['orders','Siparişler',history.length],['waiting','Beklediklerim',calendar.followCount()]].map(([id,title,total]) =>
     `<button aria-pressed="${id === mode}" data-view="${id}">${icon(id)}${title}${total == null ? '' : `<span>${total}</span>`}</button>`).join('')}</nav>`;
+  if (mode === 'waiting') return tabs + calendar.personal();
   if (mode === 'favorites') return tabs + (saved.map(g =>
     `<article class="libraryItem">
       ${cover(g)}
@@ -152,7 +161,7 @@ function show(mode) {
   page = mode;
   message('');
   el('memberTitle').textContent = ({login:'Tekrar hoş geldin', signup:'Aramıza katıl', reset:'Şifreni yenile',
-    profile:'Hesabım', favorites:'Favorilerim', orders:'Siparişlerim', delete:'Hesabı sil'})[mode];
+    waiting:'Beklediklerim', profile:'Hesabım', favorites:'Favorilerim', orders:'Siparişlerim', delete:'Hesabı sil'})[mode];
   body.innerHTML = user ? accountView(mode) : accessForm(mode);
   if (!box.open) box.showModal();
 }
@@ -258,7 +267,7 @@ const actions = {
     const account = user;
     const token = await sdk.getIdTokenResult(account,true);
     if (Date.now() - Date.parse(token.authTime) > 240000) return 'Silmek için çıkış yapıp tekrar giriş yap.';
-    if (account.emailVerified) await sdk.remove(ref('favorites/' + account.uid));
+    if (account.emailVerified) await sdk.update(ref('/'), {['favorites/' + account.uid]:null, ['watchlist/' + account.uid]:null});
     await sdk.deleteUser(account);
   }
 };
@@ -319,6 +328,10 @@ export function initMembers(service, getGames, render, open, openAdmin) {
     if (data.remove) toggleFavorite(data.remove);
     if (data.order) { box.close(); order(data.order); }
   };
+  document.addEventListener('calendar-update', () => {
+    if (verified() && box.open && page === 'waiting') show(page);
+    else updateCount('waiting', calendar.followCount());
+  });
   sdk.onAuthStateChanged(auth, account => {
     listen(account);
     const url = new URL(location.href);
