@@ -1,7 +1,7 @@
-import { showDetails, refreshHeart } from './details.js?v=31';
-import * as calendar from './calendar.js?v=31';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=31';
-import { showLatest, introFor } from './spotlight.js?v=16';
+import { showDetails, refreshHeart } from './details.js?v=32';
+import * as calendar from './calendar.js?v=32';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=32';
+import { showLatest, introFor } from './spotlight.js?v=32';
 import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=25';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
@@ -1527,6 +1527,14 @@ async function handleAddGameSubmit(e) {
 // ============================================================================
 // EVENT BINDINGS & INIT
 // ============================================================================
+function openGameDetails(gameId,origin) {
+    showDetails(gameId, origin, {
+      games:gameGroups, category:state.activeCategory, esc:escapeHtml,
+      image:url=>sanitizeImageUrl(url)||FALLBACK_GAME_IMG, intro:introFor,
+      favoriteButton, toggle:toggleFavorite, order:openRequestModal
+    });
+}
+
 function bindEvents() {
   els.customerNote.addEventListener('input', () => {
     els.noteCount.textContent = els.customerNote.value.length + '/200';
@@ -1546,11 +1554,7 @@ function bindEvents() {
     if (!card) return;
     const gameId = card.dataset.gameId;
     if (e.target.closest('[data-open-game]')) return openRequestModal(gameId);
-    showDetails(gameId, card.querySelector('[data-game-cover]') || card, {
-      games:gameGroups, category:state.activeCategory, esc:escapeHtml,
-      image:url=>sanitizeImageUrl(url)||FALLBACK_GAME_IMG, intro:introFor,
-      favoriteButton, toggle:toggleFavorite, order:openRequestModal
-    });
+    openGameDetails(gameId, card.querySelector('[data-game-cover]') || card);
   });
 
   // Request Modal controls
@@ -1857,7 +1861,7 @@ async function bootstrap() {
     dbService.subscribeGames(
       (games) => {
         state.games = games;
-        showLatest(gameGroups().slice(0, 5), sanitizeImageUrl);
+        showLatest(gameGroups().slice(0, 5), sanitizeImageUrl, openGameDetails);
         gamesReady = true;
         renderCategories();
         if (state.isRequestModalOpen && !state.isKeyVerified) {

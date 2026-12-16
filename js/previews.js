@@ -18,6 +18,7 @@ export function installPreviews(getMedia, startVideo) {
       item.video.remove();
       item.video.removeAttribute('src');
       item.video.load();
+      document.dispatchEvent(new CustomEvent("cardPlayback",{detail:false}));
     }
   }
 
@@ -54,6 +55,7 @@ export function installPreviews(getMedia, startVideo) {
     item.card.classList.remove('waitingPreview');
     if(!url) return;
     if(item.touch) blocked=item.card;
+    document.dispatchEvent(new CustomEvent("cardPlayback",{detail:true}));
     const video = item.video = document.createElement('video');
     video.className='cardTrailer';
     video.muted=true;

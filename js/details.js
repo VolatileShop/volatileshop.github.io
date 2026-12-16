@@ -1,4 +1,4 @@
-import { installPreviews } from './previews.js?v=31';
+import { installPreviews } from './previews.js?v=32';
 const panel=document.createElement('dialog');
 panel.id='gameDetails';
 panel.setAttribute('aria-labelledby','detailTitle');
@@ -198,3 +198,5 @@ export async function showDetails(id,origin,api){
 }
 
 installPreviews(name=>metadata({name}),startVideo);
+
+export { metadata, startVideo, loaded };
