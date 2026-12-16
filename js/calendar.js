@@ -1,4 +1,4 @@
-import { isAdmin } from './db-service.js?v=17';
+import { isAdmin } from './db-service.js?v=25';
 
 const $ = id => document.getElementById(id);
 const panel = $('calendar'), manager = $('calendarAdmin');

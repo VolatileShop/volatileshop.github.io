@@ -9,6 +9,8 @@
   <meta name="description" content="VolatileShop dijital oyun mağazası, PSN, Steam ve diğer platformlar için hızlı erişim anahtarı ve sipariş talep sistemi." />
   <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
 
+  <link rel="preload" as="fetch" href="https://volatileshop-app-default-rtdb.firebaseio.com/settings/background.json" crossorigin>
+  <link rel="preload" as="image" href="./assets/logo.jpg">
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,6 +20,7 @@
   <link rel="stylesheet" href="./css/member.css?v=21">
   <link rel="stylesheet" href="./css/styles.css?v=16" />
   <link rel="stylesheet" href="./css/calendar.css?v=24">
+  <link rel="stylesheet" href="./css/intro.css?v=25">
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col bg-void">
 
@@ -31,6 +34,7 @@
   </div>
 
   <!-- Pre-paint instant background restore (F5 sırasında eski arka plan sıçramasını tamamen önler) -->
+  <script src="./js/intro.js?v=25"></script>
   <script src="./js/background.js"></script>
 
   <!-- Demo / Setup Info Banner (Sadece Firebase Config girilmediğinde görünür) -->
@@ -761,6 +765,14 @@
                   </div>
                 </div>
 
+                <section id="vsControls">
+                  <label><input type="checkbox" id="introOn" checked> Açılış animasyonu</label>
+                  <label>Tema <select id="introMode"><option value="auto">Otomatik</option></select></label>
+                  <label>Süre <select id="introTime"><option value="1500">1,5 sn</option><option value="2200" selected>2,2 sn</option><option value="2800">2,8 sn</option></select></label>
+                  <label>Parçacıklar <select id="introPower"><option value="0.5">Az</option><option value="1" selected>Normal</option><option value="1.6">Yoğun</option></select></label>
+                  <button type="button" id="introPreview">Analiz et ve önizle</button>
+                  <small id="introResult" aria-live="polite"></small>
+                </section>
                 <!-- Save / Reset Actions -->
                 <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
                   <button
@@ -791,6 +803,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=24"></script>
+  <script type="module" src="./js/app.js?v=25"></script>
 </body>
 </html>

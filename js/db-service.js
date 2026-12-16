@@ -662,6 +662,7 @@ class DbService {
       contrast: Number(bgConfig.contrast ?? 105),
       saturate: Number(bgConfig.saturate ?? 105),
       aiOptimized: Boolean(bgConfig.aiOptimized),
+      intro: bgConfig.intro || null,
       updatedAt: Date.now()
     };
 

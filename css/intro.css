@@ -1,0 +1,20 @@
+.vsIntro{position:fixed;inset:0;z-index:2147483646;isolation:isolate;display:grid;place-items:center;overflow:hidden;color:white;background:#060615;animation:vsFade var(--time) both;cursor:pointer}
+.vsIntro canvas,.vsIntro:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.vsIntro:after{content:"";z-index:-1;background:radial-gradient(ellipse 55% 25% at center,#050417ce,transparent),linear-gradient(transparent 60%,#030318ad)}
+.vsMark{text-align:center;animation:vsRise var(--time) both;font-family:'Space Grotesk',system-ui,sans-serif}
+.vsMark img{display:block;width:min(18vw,13vh,112px);aspect-ratio:1;object-fit:cover;border-radius:26%;margin:0 auto 2vh;box-shadow:0 0 0 2px #ffffffa6,0 0 32px var(--accent);animation:vsLogo var(--time) both}
+.vsMark strong{display:block;font-size:min(12.5vw,13vh,140px);letter-spacing:-.075em;line-height:1.13;padding-right:.08em;filter:drop-shadow(0 5px 18px #090420)}
+.vsMark span{background:linear-gradient(115deg,#fff,var(--light) 45%,var(--accent));background-clip:text;color:transparent}
+.vsMark i{display:block;width:85%;height:2px;margin:2vh auto;background:linear-gradient(90deg,transparent,var(--accent),white,var(--light),transparent);animation:vsLine var(--time) both}
+.vsMark p{margin:0;font-size:min(3.45vw,3vh,22px);letter-spacing:.04em;font-weight:600;text-shadow:0 1px 3px #000,0 0 12px #000,0 0 24px #000;animation:vsTag var(--time) both}
+.vsIntro button{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));right:5%;font-size:13px;padding:11px 18px;border:1px solid #fff4;background:#090a2080;color:white;border-radius:30px}
+@keyframes vsFade{0%{opacity:0}9%,81%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes vsRise{0%,9%{opacity:0;transform:translateY(22px) scale(.82)}32%{opacity:1;transform:scale(.98)}80%{transform:scale(1)}100%{transform:scale(1.15)}}
+@keyframes vsLogo{0%,10%{transform:rotate(-14deg) scale(.3)}30%{transform:rotate(0) scale(1.08)}44%{transform:scale(1)}}
+@keyframes vsLine{0%,25%{transform:scaleX(0)}48%{transform:scaleX(1)}}
+@keyframes vsTag{0%,23%{opacity:0;transform:translateY(10px)}42%,100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.vsIntro,.vsIntro *{animation:none!important}}
+#vsControls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:18px;border-radius:16px;border:1px solid #a78bfa55;background:#13152e;color:white;font-size:13px}
+#vsControls label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#vsControls select,#vsControls button{background:#242843;color:white;border:1px solid #7777cc66;border-radius:10px;padding:10px}
+#vsControls button{background:linear-gradient(110deg,#7234d7,#096ba8);font-weight:bold}

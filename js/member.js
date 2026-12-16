@@ -1,5 +1,5 @@
-import * as calendar from './calendar.js?v=23';
-import { isAdmin } from './db-service.js?v=17';
+import * as calendar from './calendar.js?v=25';
+import { isAdmin } from './db-service.js?v=25';
 
 const el = id => document.getElementById(id);
 const box = el('memberBox'), body = el('memberBody'), bar = el('memberButtons');

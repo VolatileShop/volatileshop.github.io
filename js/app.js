@@ -1,7 +1,7 @@
-import * as calendar from './calendar.js?v=23';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=23';
+import * as calendar from './calendar.js?v=25';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=25';
 import { showLatest, introFor } from './spotlight.js?v=16';
-import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=17';
+import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=25';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -952,7 +952,30 @@ function updateThemePreviewUI() {
   els.previewMobileScrim.style.opacity = scrimOpacity;
 }
 
+const introField = id => document.getElementById('intro'+id);
+for(const [id,values] of Object.entries(window.shopIntro?.types || {})) {
+  introField('Mode').add(new Option(values[2],id));
+}
+async function readIntro(url) {
+  const mode=introField('Mode').value;
+  const name=state.games.find(g=>g.imageUrl===url)?.name;
+  const result=await window.shopIntro.analyze(url,name,mode);
+  return {...result,mode,enabled:introField('On').checked,duration:Number(introField('Time').value),power:Number(introField('Power').value)};
+}
+introField('Preview').onclick=async()=>{
+  const url=sanitizeImageUrl(els.bgImageUrlInput.value.trim(),false);
+  if(!url) return showToast('Önce bir arka plan adresi gir.','warning');
+  const intro=await readIntro(url);
+  introField('Result').textContent=window.shopIntro.types[intro.scene]?.[2] || 'Yörünge';
+  window.shopIntro.play({imageUrl:url,intro},true);
+};
 function syncAdminThemeTab() {
+  const intro=state.siteBackground?.intro || {};
+  introField('On').checked=intro.enabled!==false;
+  introField('Mode').value=intro.mode||'auto';
+  introField('Time').value=intro.duration||2200;
+  introField('Power').value=intro.power||1;
+  introField('Result').textContent='';
   if (state.siteBackground) {
     state.draftBg = { ...state.siteBackground };
   } else {
@@ -1032,6 +1055,7 @@ async function handleSaveBackground() {
 
   try {
     const saved = await dbService.saveSiteBackground({
+      intro: await readIntro(safeUrl),
       ...state.draftBg,
       imageUrl: safeUrl
     });
