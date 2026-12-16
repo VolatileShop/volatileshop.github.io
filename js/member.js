@@ -1,6 +1,6 @@
 import {isPortrait,collection,progress,library,styleFor,styledPhoto,customize,preview} from './player.js?v=35';
 import {burst} from './motion.js?v=34';
-import * as calendar from './calendar.js?v=34';
+import * as calendar from './calendar.js?v=36';
 import { isAdmin } from './db-service.js?v=25';
 
 const el = id => document.getElementById(id);
@@ -87,6 +87,7 @@ function listen(account) {
     if (account !== user) return;
     history = Object.values(snapshot.val() || {}).filter(r => r.ownerUid === user.uid)
       .sort((a,b) => b.createdAt - a.createdAt);
+    document.dispatchEvent(new Event("librarychange"));
     const owned=collection(history);
     updateCount('library',owned.length);
     if(box.open && page==='profile' && el('playerProgress'))el('playerProgress').innerHTML=progress(owned);
@@ -360,4 +361,12 @@ export function initMembers(service, getGames, render, open, openAdmin) {
     }
     if (!box.open) checkOnReturn();
   });
+}
+
+export function preferences(){
+  return {
+    scope:user?.uid || 'guest',
+    saved:new Set(Object.keys(favorites).filter(id=>favorites[id])),
+    owned:new Set(collection(history).map(g=>g.gameName.trim().toLowerCase()))
+  };
 }

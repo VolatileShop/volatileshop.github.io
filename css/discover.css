@@ -1,0 +1,25 @@
+#discover{margin-bottom:24px;padding:14px 18px 12px;border-radius:18px;border:1px solid #9384ff42;background:radial-gradient(ellipse at top left,#46287866,transparent 58%),#090d20f5;color:#f5f6ff;box-shadow:0 10px 32px #05051940}
+#discover [hidden]{display:none}
+.pickHead,.pickTabs,.pickNav{display:flex;align-items:center;gap:8px}
+.pickHead{gap:16px;margin-bottom:10px;flex-wrap:wrap}
+.pickHead h2{font-size:19px;letter-spacing:-.5px;font-weight:800}
+.pickHead h2 span{color:#79eaff;text-shadow:0 0 14px #29cfff}
+.pickTabs{background:#070c20aa;border-radius:12px;padding:3px;gap:2px}
+.pickHead button{font-size:13px;font-weight:700;color:#bcc5de;min-height:34px;padding:0 13px;border-radius:9px}
+.pickTabs [aria-pressed=true]{background:linear-gradient(110deg,#7538ce,#275bba);color:white}
+.pickNav{margin-left:auto}
+.pickNav button{font:22px/1 system-ui;background:#ffffff0d;border:1px solid #ffffff24;width:36px;padding:0}
+.pickNav button:disabled{opacity:.38}
+#pickClear{color:#a6defe}
+#pickRail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:3px 0;color:#ccd4ed;font-size:14px}
+#pickRail::-webkit-scrollbar{display:none}
+.pickCard{position:relative;flex:0 0 clamp(205px,17vw,292px);min-width:0;aspect-ratio:2.06;border-radius:13px;isolation:isolate;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;padding:12px;border:1px solid #a6acff42;background:#10182e}
+.pickCard img,.pickCard:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.pickCard:after{content:'';background:linear-gradient(0deg,#06091c 1%,#070b21da 30%,transparent 87%);z-index:-1}
+.pickCard strong,.pickCard small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pickCard strong{font-size:15px;font-weight:800;color:white}
+.pickCard small{font-weight:650;color:#96e3ff;font-size:12px}
+.pickCard:focus-visible{outline:2px solid #79eaff;outline-offset:-3px}
+@media(hover:hover){.pickCard:hover{border-color:#78daff}.pickCard:hover img{transform:scale(1.07)}.pickHead button:hover{color:white}}
+@media(prefers-reduced-motion:no-preference){#pickRail{scroll-behavior:smooth}.pickCard img{transition:transform .45s ease}}
+@media(max-width:760px){#discover{padding:10px}.pickHead{gap:6px;margin-bottom:6px}.pickTabs{order:3;width:100%}.pickTabs button{flex:1;padding:4px;font-size:12px}.pickNav{display:none}#pickClear{margin-left:auto;padding:0;font-size:11px}.pickCard{flex-basis:min(76%,250px);min-height:100px}.pickHead h2{font-size:17px}}

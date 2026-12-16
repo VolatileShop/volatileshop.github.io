@@ -1,9 +1,10 @@
+import {discover,remember} from './discover.js?v=36';
 import {burst,transitionGrid,observeCards} from './motion.js?v=34';
 import {setAtmosphere} from './atmosphere.js?v=33';
-import { showDetails, refreshHeart } from './details.js?v=32';
-import * as calendar from './calendar.js?v=34';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=35';
-import { showLatest, introFor } from './spotlight.js?v=32';
+import { showDetails, refreshHeart } from './details.js?v=36';
+import * as calendar from './calendar.js?v=36';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=36';
+import { showLatest, introFor } from './spotlight.js?v=36';
 import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=25';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
@@ -467,6 +468,7 @@ function getFilteredGames() {
 }
 
 function renderGamesGrid() {
+  renderDiscovery();
   refreshHeart();
   els.gamesLoading.classList.add('hidden');
   updateCategoryCounts();
@@ -1533,9 +1535,14 @@ async function handleAddGameSubmit(e) {
 // ============================================================================
 // EVENT BINDINGS & INIT
 // ============================================================================
+function renderDiscovery(){
+  discover(state.activeCategory==="Tümü" && !state.searchQuery.trim() ? gameGroups() : [],openGameDetails,sanitizeImageUrl);
+}
+document.addEventListener("librarychange",renderDiscovery);
+document.addEventListener("catalogmedia",renderDiscovery);
 function openGameDetails(gameId,origin) {
     showDetails(gameId, origin, {
-      games:gameGroups, category:state.activeCategory, esc:escapeHtml,
+       viewed:remember, games:gameGroups, category:state.activeCategory, esc:escapeHtml,
       image:url=>sanitizeImageUrl(url)||FALLBACK_GAME_IMG, intro:introFor,
       favoriteButton, toggle:toggleFavorite, order:openRequestModal
     });

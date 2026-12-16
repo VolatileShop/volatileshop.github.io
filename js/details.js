@@ -20,6 +20,7 @@ async function loadMedia(path){
     stamp=data.updated;
     info.clear();
     for(const [name,entry] of Object.entries(data.games))info.set(key(name),entry);
+    document.dispatchEvent(new Event("catalogmedia"));
   }
 }
 function syncMedia(){
@@ -131,6 +132,7 @@ export async function showDetails(id,origin,api){
     </div>
     <dialog class="gdZoom" aria-label="Ekran görüntüleri"><img alt=""><button aria-label="Galeriyi kapat">×</button><button aria-label="Önceki">‹</button><button aria-label="Sonraki">›</button><output></output></dialog>`;
   if(!panel.open)panel.showModal();
+  api.viewed?.(game);
   panel.scrollTop=0;
   $('.gdClose').focus({preventScroll:true});
   $('.gdClose').onclick=()=>panel.close();
