@@ -1,0 +1,8 @@
+.vsEffect{position:fixed;pointer-events:none!important;z-index:2147483645;user-select:none;line-height:1;font-size:15px;font-weight:800}
+#gamesLoading>div,.calendarSkeleton{position:relative;overflow:hidden;animation:none}
+.calendarSkeleton{border-radius:17px;min-height:330px;border:1px solid #ffffff14;background:linear-gradient(#202943 0 43%,transparent 43%),linear-gradient(#34405e 0 0) 14px 53%/63% 15px no-repeat,linear-gradient(#263352 0 0) 14px 66%/78% 10px no-repeat,linear-gradient(#263352 0 0) 14px 73%/42% 10px no-repeat,linear-gradient(#2c3156 0 0) center 94%/88% 40px no-repeat,#10152a}
+@media(prefers-reduced-motion:no-preference){
+ #gamesLoading>div:after,.calendarSkeleton:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 20%,#9e91ff14 42%,#c0faff21 50%,transparent 78%);animation:vsShimmer 1.55s ease-in-out infinite}
+ :is(#gamesLoading>div,.calendarSkeleton):nth-child(even):after{animation-delay:-.3s}
+ @keyframes vsShimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+}

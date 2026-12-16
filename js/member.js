@@ -1,4 +1,5 @@
-import * as calendar from './calendar.js?v=32';
+import {burst} from './motion.js?v=34';
+import * as calendar from './calendar.js?v=34';
 import { isAdmin } from './db-service.js?v=25';
 
 const el = id => document.getElementById(id);
@@ -41,8 +42,10 @@ export function favoriteButton(game) {
 }
 export async function toggleFavorite(id) {
   if (!verified() || !games().some(g => g.id === id)) return;
-  try { await sdk.set(ref('favorites/' + user.uid + '/' + id), favorites[id] ? null : true); }
-  catch { show('favorites'); message('Favoriler güncellenemedi. Tekrar dene.'); }
+  const adding=!favorites[id];
+  try { await sdk.set(ref('favorites/' + user.uid + '/' + id), adding ? true : null); }
+  catch { show('favorites'); message('Favoriler güncellenemedi. Tekrar dene.'); return; }
+  if(adding)burst(document.querySelector('#gameDetails[open] .gdHeart') || document.querySelector('[data-fav="'+CSS.escape(id)+'"]'),true);
 }
 
 function updateCount(id, count) {

@@ -1,3 +1,4 @@
+import {burst,observeCards,transitionGrid} from './motion.js?v=34';
 import {showDetails,refreshHeart} from './details.js?v=32';
 import { isAdmin } from './db-service.js?v=25';
 
@@ -149,6 +150,11 @@ function draw() {
   list.sort((a,b)=>Number(!!b.featured)-Number(!!a.featured) || priority(a)-priority(b) || order(a).localeCompare(order(b)) || a.name.localeCompare(b.name));
   $('visibleGamesCount').textContent=list.length;
   $('calUpdated').textContent=(error?'Son kayıt · ':'Güncellendi · ')+stamp();
+  if(!updated && !error && !list.length){
+    $('calCards').innerHTML='<div class="calendarSkeleton" aria-hidden="true"></div>'.repeat(4);
+    $('calMore').hidden=true;
+    return;
+  }
   $('calCards').innerHTML=list.slice(0,limit).map(card).join('') || `<p class="calEmpty">${!updated ? error?'Takvim yüklenemedi.':'Takvim hazırlanıyor…':'Bu filtrelerle eşleşen oyun bulunamadı.'} <button data-reset>Yenile</button></p>`;
   $('calMore').hidden=list.length<=limit;
   for(const button of panel.querySelectorAll('[data-device]')) button.setAttribute('aria-pressed',button.dataset.device===device);
@@ -205,6 +211,7 @@ async function follow(id,alertOnly) {
   const value=!alertOnly && watch[id] ? null : {name:g.name,date:g.date || '',alert:alertOnly && !watch[id]?.alert};
   try {
     await db.sdk.set(db.sdk.ref(db.db,'watchlist/'+account.uid+'/'+id),value);
+    if(value && !alertOnly)burst(document.querySelector('#gameDetails[open] .gdHeart') || document.querySelector('[data-follow="'+CSS.escape(id)+'"]'),true);
     if(!$('memberBox').open) toast(!value?'Takipten çıkarıldı.':value.alert?'Çıkış ve mağaza bildirimleri site içinde açık.':'Beklediklerim listene kaydedildi.','success');
   } catch { toast('Takip tercihi kaydedilemedi.','error'); }
 }
@@ -317,7 +324,7 @@ export function setup(service, getCatalog, showToast, importGame) {
     if (!b) return;
     const data=b.dataset;
     if(data.details)return calendarDetails(data.details,b);
-    if (data.device) {device=data.device;limit=16;draw();}
+    if (data.device) {device=data.device;limit=16;draw();transitionGrid($('calCards'));}
     if ('reset' in data) reset();
     if (data.alert || data.follow) follow(data.alert || data.follow,!!data.alert);
     if ('ics' in data) downloadCalendar();
@@ -327,6 +334,7 @@ export function setup(service, getCatalog, showToast, importGame) {
       reset();panel.scrollIntoView();
     }
   });
+  observeCards($('calCards'));
   setupAdmin();
   load();
   let day=today();

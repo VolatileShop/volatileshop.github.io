@@ -1,7 +1,8 @@
+import {burst,transitionGrid,observeCards} from './motion.js?v=34';
 import {setAtmosphere} from './atmosphere.js?v=33';
 import { showDetails, refreshHeart } from './details.js?v=32';
-import * as calendar from './calendar.js?v=32';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=32';
+import * as calendar from './calendar.js?v=34';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=34';
 import { showLatest, introFor } from './spotlight.js?v=32';
 import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=25';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
@@ -374,10 +375,12 @@ function renderCategories() {
     }
     tab.lastElementChild.dataset.catCount = name;
     tab.addEventListener('click', () => {
+      const changed=state.activeCategory!==name;
       state.activeCategory = name;
       persistActiveCategory(name);
       updateCategoryTabsUI();
       renderGamesGrid();
+      if(changed)transitionGrid(name==='Yakında'?document.getElementById('calendar'):els.gamesGrid);
     });
     nav.append(tab);
     if (name === 'Tümü' || name === 'Yakında') continue;
@@ -725,6 +728,7 @@ async function handleCustomerRequestSubmit(e) {
 
     els.customerRequestForm.classList.add('hidden');
     els.requestSuccessView.classList.remove('hidden');
+    requestAnimationFrame(()=>burst(els.requestSuccessView.firstElementChild));
     const isShopEntry = saved.category === 'PSN';
     els.requestSuccessSummary.innerHTML = `
       <div class="rounded-xl bg-sky-500/10 p-4 text-center space-y-2">
@@ -1538,6 +1542,7 @@ function openGameDetails(gameId,origin) {
 }
 
 function bindEvents() {
+  observeCards(els.gamesGrid);
   els.customerNote.addEventListener('input', () => {
     els.noteCount.textContent = els.customerNote.value.length + '/200';
   });
