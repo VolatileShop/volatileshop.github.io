@@ -1,0 +1,2 @@
+/* Build from repository root with npx tailwindcss@3.4.17 -c styles/tailwind.config.cjs -i styles/input.css -o css/utilities.css --minify */
+@tailwind base; @tailwind components; @tailwind utilities;

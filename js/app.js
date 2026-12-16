@@ -1,5 +1,6 @@
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=17';
 import { showLatest, introFor } from './spotlight.js?v=16';
-import { normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=16';
+import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=17';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -479,11 +480,12 @@ function renderGamesGrid() {
               src="${safeImg}"
               alt="${safeName}"
               loading="lazy"
-              onerror="this.onerror=null;this.src='${FALLBACK_GAME_IMG}';"
+              data-game-cover
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-abyss via-transparent to-transparent opacity-80"></div>
             <div class="absolute top-3 left-3 right-3 flex flex-wrap gap-1 max-h-full overflow-auto">${badges(game)}</div>
+            ${favoriteButton(game)}
           </div>
 
           <div class="p-4 flex-1 flex flex-col justify-between gap-4">
@@ -1259,7 +1261,7 @@ function renderAdminGames() {
             <img
               src="${safeImg}"
               alt="${escapeHtml(g.name)}"
-              onerror="this.onerror=null;this.src='${FALLBACK_GAME_IMG}';"
+              data-game-cover
               class="w-16 h-11 rounded-lg object-cover border border-slate-700 shrink-0"
             />
             <div class="min-w-0">
@@ -1369,6 +1371,8 @@ function handleAdminAuthChange(user) {
     els.adminLoginView.classList.remove('hidden');
     els.adminDashboardView.classList.add('hidden');
     detachAdminSubscriptions();
+    els.requestsList.replaceChildren();
+    els.keysList.replaceChildren();
   }
 }
 
@@ -1489,6 +1493,8 @@ function bindEvents() {
 
   // Click game card or button -> Open Customer Request Modal
   els.gamesGrid.addEventListener('click', (e) => {
+    const favorite = e.target.closest('[data-fav]');
+    if (favorite) return toggleFavorite(favorite.dataset.fav);
     const card = e.target.closest('.game-card');
     if (!card) return;
     const gameId = card.dataset.gameId;
@@ -1819,7 +1825,9 @@ async function bootstrap() {
       }
     );
 
-    dbService.onAuthChange((user) => {
+    if (dbService.isLive) initMembers(dbService, gameGroups, renderGamesGrid, openRequestModal);
+    dbService.onAuthChange((account) => {
+      const user = !dbService.isLive || isAdmin(account) ? account : null;
       handleAdminAuthChange(user);
       if (user) {
         syncAdminThemeTab();
@@ -1833,3 +1841,11 @@ async function bootstrap() {
 }
 
 bootstrap();
+
+document.addEventListener('error', event => {
+  const image = event.target;
+  if (image instanceof HTMLImageElement && image.hasAttribute('data-game-cover')) {
+    image.removeAttribute('data-game-cover');
+    image.src = FALLBACK_GAME_IMG;
+  }
+}, true);

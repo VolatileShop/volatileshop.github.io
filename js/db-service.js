@@ -148,6 +148,8 @@ export function generateRandomKeyCode() {
   return `VS-${block(0)}-${block(4)}`;
 }
 
+export const isAdmin = user => user?.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2';
+
 class DbService {
   constructor() {
     this.isLive = isFirebaseConfigured();
@@ -190,6 +192,12 @@ class DbService {
     this.sdk = { ...appMod, ...authMod, ...dbMod };
     this.app = appMod.initializeApp(firebaseConfig);
     this.auth = authMod.getAuth(this.app);
+    this.auth.languageCode = 'tr';
+    try {
+      await authMod.setPersistence(this.auth, authMod.browserSessionPersistence);
+    } catch {
+      await authMod.setPersistence(this.auth, authMod.inMemoryPersistence);
+    }
     this.db = dbMod.getDatabase(this.app);
     dbMod.onValue(dbMod.ref(this.db, '.info/serverTimeOffset'), snap => { this.offset = snap.val() || 0; });
   }
@@ -290,6 +298,10 @@ class DbService {
       throw err;
     }
     const cred = await this.sdk.signInWithEmailAndPassword(this.auth, authEmail, password);
+    if (!isAdmin(cred.user)) {
+      await this.sdk.signOut(this.auth);
+      throw new Error('Yetkisiz hesap');
+    }
     return cred.user;
   }
 
@@ -428,6 +440,8 @@ class DbService {
       createdAt: now,
       status: 'pending'
     };
+    const member = this.auth.currentUser;
+    if (member?.emailVerified && !isAdmin(member)) payload.ownerUid = member.uid;
     payload.receipt = receipt;
     payload.createdAt = this.sdk.serverTimestamp();
     // One atomic write keeps the key usable if the order is rejected.

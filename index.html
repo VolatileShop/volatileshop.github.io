@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https: wss://*.firebaseio.com; frame-src 'self' https://volatileshop-app.firebaseapp.com https://apis.google.com https://*.firebaseio.com; media-src 'self' blob: data:; worker-src 'self' blob:">
   <title>VolatileShop — Dijital Oyun Mağazası &amp; Sipariş Talep</title>
   <meta name="description" content="VolatileShop dijital oyun mağazası, PSN, Steam ve diğer platformlar için hızlı erişim anahtarı ve sipariş talep sistemi." />
   <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
@@ -13,25 +14,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            void: '#060812',
-            abyss: '#0c1021',
-            panel: '#11162d',
-            neonPurple: '#a855f7',
-            neonBlue: '#38bdf8',
-          },
-        },
-      },
-    };
-  </script>
-
+  <link rel="stylesheet" href="./css/utilities.css?v=17">
+  <link rel="stylesheet" href="./css/member.css?v=17">
   <link rel="stylesheet" href="./css/styles.css?v=16" />
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col bg-void">
@@ -46,40 +30,7 @@
   </div>
 
   <!-- Pre-paint instant background restore (F5 sırasında eski arka plan sıçramasını tamamen önler) -->
-  <script>
-    (function () {
-      try {
-        var raw = localStorage.getItem('volatileshop_cached_bg_v1');
-        if (!raw) return;
-        var bg = JSON.parse(raw);
-        if (!bg || !bg.imageUrl) return;
-        var parsed = new URL(String(bg.imageUrl).trim());
-        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return;
-
-        var layer = document.getElementById('siteBackgroundLayer');
-        var img = document.getElementById('siteBackgroundImg');
-        var scrim = document.getElementById('siteBackgroundScrim');
-        if (!layer || !img || !scrim) return;
-
-        var blur = Number(bg.blurPx || 0);
-        var brightness = Number(bg.brightness != null ? bg.brightness : 92);
-        var contrast = Number(bg.contrast != null ? bg.contrast : 105);
-        var saturate = Number(bg.saturate != null ? bg.saturate : 105);
-
-        img.style.objectPosition = (bg.focusX != null ? bg.focusX : 50) + '% ' + (bg.focusY != null ? bg.focusY : 50) + '%';
-        img.style.filter = 'blur(' + blur + 'px) brightness(' + brightness + '%) contrast(' + contrast + '%) saturate(' + saturate + '%)';
-        scrim.style.opacity = String(Number(bg.overlayOpacity != null ? bg.overlayOpacity : 58) / 100);
-
-        var reveal = function () { img.style.opacity = '1'; };
-        img.addEventListener('load', reveal, { once: true });
-        img.src = parsed.href;
-        layer.classList.remove('hidden');
-        if (img.complete && img.naturalWidth > 0) {
-          reveal();
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <script src="./js/background.js"></script>
 
   <!-- Demo / Setup Info Banner (Sadece Firebase Config girilmediğinde görünür) -->
   <div id="demoBanner" class="hidden bg-gradient-to-r from-amber-500/15 via-purple-600/20 to-sky-500/15 border-b border-amber-400/30 py-2 text-xs sm:text-sm text-amber-200">
@@ -112,14 +63,23 @@
 
         <p class="store-slogan font-display"><span>Uygun fiyata <strong class="neon-text-gradient">yüksek oyun deneyimi</strong></span></p>
 
-        <!-- Right Status Pill (Public - Admin button hidden) -->
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-panel/70 border border-purple-500/25 text-xs text-slate-300">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>7/24<span class="hidden sm:inline"> Otomatik Talep</span></span>
+        <div class="memberBar">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-panel/70 border border-purple-500/25 text-xs text-slate-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>7/24<span class="hidden sm:inline"> Otomatik Talep</span></span>
+          </div>
+          <div id="memberButtons" hidden></div>
         </div>
       </div>
     </div>
   </header>
+  <dialog id="memberBox" aria-labelledby="memberTitle">
+    <button id="closeMember" aria-label="Kapat">×</button>
+    <div class="memberBrand"><img src="./assets/logo.jpg" alt=""> VOLATILESHOP</div>
+    <h2 id="memberTitle"></h2>
+    <div id="memberBody"></div>
+    <p id="memberStatus" role="status"></p>
+  </dialog>
 
   <!-- Main Content -->
   <main class="flex-1 store-shell w-full mx-auto py-4 sm:py-7 xl:py-9">
@@ -826,6 +786,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=16"></script>
+  <script type="module" src="./js/app.js?v=17"></script>
 </body>
 </html>

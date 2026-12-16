@@ -1,0 +1,51 @@
+.memberBar, #memberButtons:not([hidden]), #memberButtons button, .memberRow, #memberBox nav, .memberBrand {
+  display:flex; align-items:center; gap:10px;
+}
+#memberButtons button, #memberBody button {
+  padding:10px 14px; border-radius:12px; color:#f6f6ff; font-size:13px;
+  font-weight:700; background:#1b223c; border:1px solid #a9bfff30;
+}
+#memberButtons .primary, #memberBody .primary {
+  background:linear-gradient(110deg,#7838df,#4745df 55%,#0879bf);
+  box-shadow:0 6px 20px #6633ff30;
+}
+#memberButtons button:hover, #memberBody button:hover { filter:brightness(1.2); border-color:#9c88fb }
+#memberBox {
+  margin:auto; width:min(424px,94vw); max-height:90dvh; padding:clamp(18px,5vw,32px);
+  border:1px solid #9382ff66; color:#fff; border-radius:24px;
+  background:radial-gradient(ellipse at 0 0,#30215b,transparent 49%),#0d1226;
+  box-shadow:0 32px 100px #0009; overflow-wrap:anywhere;
+}
+#memberBox::backdrop { background:#040619bb; backdrop-filter:blur(9px) }
+.memberBrand { font-size:11px; font-weight:800; letter-spacing:.16em; color:#c8c0ff }
+.memberBrand img, .memberPic { width:32px; height:32px; border-radius:10px; object-fit:cover }
+.memberPic { display:grid; place-items:center; background:linear-gradient(120deg,#8339db,#176fcd); flex:none }
+#memberButtons .memberPic { width:23px; height:23px; border-radius:50% }
+#closeMember { position:absolute; right:16px; top:16px; height:38px; width:38px; font-size:25px; color:#ced9ed }
+#memberTitle { font-size:26px; font-weight:800; letter-spacing:-.04em; margin:18px 0 8px }
+#memberBody, #memberBody form, #memberBody label { display:grid; gap:12px; min-width:0; grid-template-columns:minmax(0,1fr) }
+#memberBody label { gap:6px; font-size:13px; font-weight:600 }
+#memberBody input { min-width:0; background:#080d20; border-radius:12px; padding:11px; border:1px solid #344165; font-size:16px; color:white }
+#memberBody input:focus { outline:2px solid #9992ff }
+#memberBox p, #memberBody small { display:block; color:#bdc9e0; font-size:13px; line-height:1.6 }
+#memberBody .link { background:none; padding:3px; color:#c2afff; border:0 }
+#memberBody .danger { color:#ff9bae }
+#memberBody b { margin-right:8px; color:#81d9ff; font-size:16px }
+#memberBody nav { gap:4px }
+#memberBody nav button { flex:1; padding:10px 3px; font-size:12px }
+#memberBody nav [aria-pressed=true] { background:#583bc4 }
+.memberRow { padding:12px 0; border-bottom:1px solid #ffffff20; font-size:14px; font-weight:bold }
+.memberRow > :first-child:not(.memberPic) { flex:1 }
+#memberBox #memberStatus:not(:empty) { margin-top:14px; color:#91e6ff }
+.memberHeart { position:absolute; top:10px; right:10px; width:38px; height:38px; border-radius:50%; background:#0c1025dc; color:#c6cbe0; font-size:21px; border:1px solid #ffffff45 }
+.memberHeart[aria-pressed=true] { color:#ff7099 }
+@media(max-width:1370px) { .memberBar > div:first-child span span { display:none } }
+@media(max-width:1090px) { .memberBar > div:first-child { display:none } }
+@media(max-width:460px) {
+  #memberButtons { gap:4px }
+  #memberButtons button { font-size:12px; padding:9px 7px; gap:5px }
+  header .store-header > a { gap:5px }
+  header .store-header > a > div:first-child { width:30px; height:30px }
+  header .store-header > a span { font-size:16px }
+}
+@media(max-width:350px) { header .store-header > a > div:first-child { display:none } }
