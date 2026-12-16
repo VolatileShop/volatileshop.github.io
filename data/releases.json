@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T21:42:52.846654+03:00",
+ "updated": "2026-12-16T21:45:49.260259+03:00",
  "games": [
   {
    "name": "Ao Oni 2",
@@ -18,7 +18,7 @@
    }
   },
   {
-   "name": "Ao Oni : The Horror of Blueberry Onsen Plus",
+   "name": "Ao Oni: The Horror of Blueberry Onsen Plus",
    "year": 2026,
    "date": "2026-12-17",
    "month": "",
@@ -54,7 +54,7 @@
    }
   },
   {
-   "name": "Sunsoft is Back! Retro Game Selection 2 [ s ]",
+   "name": "Sunsoft is Back! Retro Game Selection 2",
    "year": 2026,
    "date": "2026-12-17",
    "month": "",
@@ -66,12 +66,13 @@
    "genre": "— N/a",
    "dev": "Sunsoft",
    "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1273",
-   "id": "29821ccfe228f932",
+   "id": "de74e6f538a54e39",
    "dates": {
     "PC": "2026-12-17",
     "Switch": "2026-12-17",
     "PS5": "2026-12-17"
-   }
+   },
+   "steam": 5129770
   },
   {
    "name": "Armatus",
@@ -417,7 +418,9 @@
     "Android": "2027-01-15"
    },
    "steam": 4814120,
-   "rank": 36
+   "rank": 36,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4814120/72a93e44443ca5a6178cad227d4889de6d84c160/header.jpg?t=1796826326",
+   "trailer": true
   },
   {
    "name": "Stranger Than Heaven",
@@ -439,7 +442,9 @@
     "Xbox Series": "2027-01-15"
    },
    "steam": 4260840,
-   "rank": 51
+   "rank": 51,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4260840/3e40b76faf9a3eafb4397dd51308eb2e48ac3660/header.jpg?t=1797356011",
+   "trailer": true
   },
   {
    "name": "TankRat",
@@ -459,7 +464,9 @@
     "PS5": "2027-01-15"
    },
    "steam": 1637460,
-   "rank": 82
+   "rank": 82,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1637460/2c6d522ef6026113b561b60000c813d7e2df6a93/header.jpg?t=1796950354",
+   "trailer": true
   },
   {
    "name": "Arisen Force: Vonimir",
@@ -483,7 +490,7 @@
    "steam": 2359660
   },
   {
-   "name": "Cook, Serve, Delicious! : Re-Mustard!",
+   "name": "Cook, Serve, Delicious!: Re-Mustard!",
    "year": 2027,
    "date": "2027-01-18",
    "month": "",
@@ -496,7 +503,8 @@
    "id": "44bd576ff8944560",
    "dates": {
     "PC": "2027-01-18"
-   }
+   },
+   "steam": 2139040
   },
   {
    "name": "Construction Simulator: Evolution",
@@ -667,7 +675,9 @@
     "PC": "2027-01-21"
    },
    "steam": 3517740,
-   "rank": 57
+   "rank": 57,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3517740/28d1bf5419f7e715d062529dcac89b5bece219dd/header.jpg?t=1796633152",
+   "trailer": true
   },
   {
    "name": "Dungeons & Dragons: Long Rest Tavern",
@@ -871,7 +881,7 @@
    "steam": 3131340
   },
   {
-   "name": "Panzer Dragoon II Zwei : Remake",
+   "name": "Panzer Dragoon II Zwei: Remake",
    "year": 2027,
    "date": "2027-01-21",
    "month": "",
@@ -960,7 +970,7 @@
    "steam": 3815370
   },
   {
-   "name": "Temtem : Swarm",
+   "name": "Temtem: Swarm",
    "year": 2027,
    "date": "2027-01-21",
    "month": "",
@@ -1223,7 +1233,9 @@
     "Xbox Series": "2027-01-28"
    },
    "steam": 1846700,
-   "rank": 9
+   "rank": 9,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1846700/957b7e61bf8cb5e91f5dce21403a4288d78fb7b7/header.jpg?t=1795105957",
+   "trailer": true
   },
   {
    "name": "Warhammer 40,000: Dark Heresy",
@@ -1245,7 +1257,9 @@
     "Xbox Series": "2027-01-28"
    },
    "steam": 3710600,
-   "rank": 22
+   "rank": 22,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3710600/c9cff4a2e091c0590909762a6d4296eeee5859a1/header.jpg?t=1797430511",
+   "trailer": true
   },
   {
    "name": "Tropico 7",
@@ -1448,7 +1462,8 @@
     "Switch": "2027-01-28",
     "PS5": "2027-01-28",
     "Xbox Series": "2027-01-28"
-   }
+   },
+   "steam": 4402330
   },
   {
    "name": "Until Dawn 2",
@@ -1528,7 +1543,9 @@
     "Xbox Series": "2027-02-04"
    },
    "steam": 2590240,
-   "rank": 13
+   "rank": 13,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2590240/6998fb70f896b0f155061de0b472a8262bd06ef9/header.jpg?t=1796980775",
+   "trailer": true
   },
   {
    "name": "Muramasa: Revenant Blades",
@@ -1552,7 +1569,7 @@
     "PS5": "2027-02-04"
    },
    "steam": 4253770,
-   "rank": 293
+   "rank": 292
   },
   {
    "name": "He-Man and the Masters of the Universe: Dragon Pearl of Destruction",
@@ -1644,7 +1661,8 @@
    "id": "224b01b9f7006d7a",
    "dates": {
     "PC": "2027-02-05"
-   }
+   },
+   "steam": 3130220
   },
   {
    "name": "Outward 2",
@@ -1662,7 +1680,9 @@
     "PC": "2027-02-08"
    },
    "steam": 2849490,
-   "rank": 76
+   "rank": 76,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849490/8c4c2ce64e17967617a5a155920561d54b5fe351/header.jpg?t=1796916024",
+   "trailer": true
   },
   {
    "name": "Wardens of Avalon",
@@ -1724,7 +1744,8 @@
     "Luna": "2027-02-09",
     "PS5": "2027-02-09",
     "Xbox Series": "2027-02-09"
-   }
+   },
+   "steam": 2366590
   },
   {
    "name": "Astonishia Story",
@@ -1746,7 +1767,8 @@
     "Switch": "2027-02-11",
     "Switch 2": "2027-02-11",
     "PS5": "2027-02-11"
-   }
+   },
+   "steam": 5097820
   },
   {
    "name": "Demi and the Fractured Dream",
@@ -1770,7 +1792,8 @@
     "Switch 2": "2027-02-11",
     "PS5": "2027-02-11",
     "Xbox Series": "2027-02-11"
-   }
+   },
+   "steam": 1725710
   },
   {
    "name": "Gunny Ascend",
@@ -1790,7 +1813,8 @@
     "PC": "2027-02-11",
     "Switch": "2027-02-11",
     "Xbox Series": "2027-02-11"
-   }
+   },
+   "steam": 2886300
   },
   {
    "name": "Spyder: Agent 8",
@@ -1814,7 +1838,8 @@
     "Switch 2": "2027-02-11",
     "PS5": "2027-02-11",
     "Xbox Series": "2027-02-11"
-   }
+   },
+   "steam": 4265830
   },
   {
    "name": "Tomb Raider: Legacy of Atlantis",
@@ -1838,7 +1863,9 @@
     "Xbox Series": "2027-02-12"
    },
    "steam": 3558670,
-   "rank": 18
+   "rank": 18,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3558670/d0d4229807e9bd939c2374cb94a1264aa1386398/header.jpg?t=1797006732",
+   "trailer": true
   },
   {
    "name": "Midnight Horde",
@@ -1854,7 +1881,8 @@
    "id": "407979665ba2d455",
    "dates": {
     "PC": "2027-02-15"
-   }
+   },
+   "steam": 864170
   },
   {
    "name": "Yu-Gi-Oh! Tag Force GX",
@@ -1892,7 +1920,8 @@
    "id": "c1571a10caada2bd",
    "dates": {
     "PC": "2027-02-16"
-   }
+   },
+   "steam": 3156770
   },
   {
    "name": "Among Us Story: On Guard",
@@ -1916,7 +1945,8 @@
     "Switch 2": "2027-02-17",
     "iOS": "2027-02-17",
     "Android": "2027-02-17"
-   }
+   },
+   "steam": 2842310
   },
   {
    "name": "WheelMates",
@@ -1958,7 +1988,9 @@
     "Switch 2": "2027-05-20"
    },
    "steam": 2963950,
-   "rank": 16
+   "rank": 16,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2963950/d14b324cb0a9c42fde6f63f5c954fc501cff6fb1/header.jpg?t=1796774856",
+   "trailer": true
   },
   {
    "name": "Mr. Magpie's Harmless Card Game",
@@ -1980,7 +2012,8 @@
     "Switch 2": "2027-02-18",
     "PS5": "2027-02-18",
     "Xbox Series": "2027-02-18"
-   }
+   },
+   "steam": 3616280
   },
   {
    "name": "Psikyo Memories",
@@ -2026,7 +2059,8 @@
     "PS5": "2027-02-18",
     "Xbox One": "2027-02-18",
     "Xbox Series": "2027-02-18"
-   }
+   },
+   "steam": 3602270
   },
   {
    "name": "The Road of Dust and Sorrow",
@@ -2078,7 +2112,8 @@
     "Xbox Series": "2027-02-22",
     "iOS": "2027-02-22",
     "Android": "2027-02-22"
-   }
+   },
+   "steam": 3334170
   },
   {
    "name": "Fable",
@@ -2100,7 +2135,9 @@
     "Xbox Series": "2027-02-23"
    },
    "steam": 2769570,
-   "rank": 4
+   "rank": 4,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2769570/d2ffd7e15a91f3e5485601d3d876988ba3a859d7/header.jpg?t=1796847027",
+   "trailer": true
   },
   {
    "name": "Final Fantasy XIV: Evercold",
@@ -2126,7 +2163,8 @@
     "PS4": "2027-02-23",
     "PS5": "2027-02-23",
     "Xbox Series": "2027-02-23"
-   }
+   },
+   "steam": 4634220
   },
   {
    "name": "Atelier Karia: The Night Kingdom & the Guide of Memories",
@@ -2220,7 +2258,9 @@
     "Xbox Series": "2027"
    },
    "steam": 1340720,
-   "rank": 24
+   "rank": 24,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1340720/45dc128cbf1d0498c8ca15663d60aafbf33690e6/header.jpg?t=1796995213",
+   "trailer": true
   },
   {
    "name": "Cassette Beasts 2002",
@@ -2292,7 +2332,8 @@
     "Switch 2": "2027-03-04",
     "PS5": "2027-03-04",
     "Xbox Series": "2027-03-04"
-   }
+   },
+   "steam": 3415640
   },
   {
    "name": "Eternal Anima",
@@ -2314,7 +2355,8 @@
     "Switch 2": "2027-03-04",
     "PS5": "2027-03-04",
     "Xbox Series": "2027-03-04"
-   }
+   },
+   "steam": 3781790
   },
   {
    "name": "Kirby and the World Beyond",
@@ -2386,7 +2428,8 @@
     "Switch 2": "2027-03-04",
     "PS5": "2027-03-04",
     "Xbox Series": "2027-03-04"
-   }
+   },
+   "steam": 2932260
   },
   {
    "name": "Windblown",
@@ -2402,7 +2445,8 @@
    "id": "e601fc796741c13b",
    "dates": {
     "PC": "2027-03-04"
-   }
+   },
+   "steam": 1911610
   },
   {
    "name": "Gundam Rogue Orbit",
@@ -2464,7 +2508,8 @@
    "dates": {
     "PC": "2027-03-08",
     "Switch 2": "2027-03-08"
-   }
+   },
+   "steam": 2795110
   },
   {
    "name": "Grave Seasons",
@@ -2488,7 +2533,9 @@
     "Xbox Series": "2027-03-09"
    },
    "steam": 3255110,
-   "rank": 49
+   "rank": 49,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3255110/4147ac320e25fa3728e80dc0a14608d28a93d49a/header.jpg?t=1796824507",
+   "trailer": true
   },
   {
    "name": "Aliens: Fireteam Elite 2",
@@ -2546,7 +2593,8 @@
     "Switch 2": "2027-03-10",
     "PS5": "2027-03-10",
     "Xbox Series": "2027-03-10"
-   }
+   },
+   "steam": 3594530
   },
   {
    "name": "Into the Dead: Our Darkest Days",
@@ -2570,7 +2618,8 @@
     "Switch 2": "2027-03-10",
     "PS5": "2027-03-10",
     "Xbox Series": "2027-03-10"
-   }
+   },
+   "steam": 2239710
   },
   {
    "name": "Trainwatch",
@@ -2586,7 +2635,8 @@
    "id": "72fa0c3979d24126",
    "dates": {
     "PC": "2027-03-10"
-   }
+   },
+   "steam": 3864940
   },
   {
    "name": "Road Kings",
@@ -2674,10 +2724,11 @@
     "PS4": "2027-03-11",
     "PS5": "2027-03-11",
     "Xbox Series": "2027-03-11"
-   }
+   },
+   "steam": 2646170
   },
   {
-   "name": "Nobunaga's Ambition : Hishou (JP/AS)",
+   "name": "Nobunaga's Ambition: Hishou (JP/AS)",
    "year": 2027,
    "date": "2027-03-12",
    "month": "",
@@ -2750,7 +2801,8 @@
     "Switch": "2027-03-18",
     "Switch 2": "2027-03-18",
     "PS5": "2027-03-18"
-   }
+   },
+   "steam": 4905780
   },
   {
    "name": "The Duskbloods",
@@ -2810,10 +2862,11 @@
     "Switch": "2027-03-18",
     "PS5": "2027-03-18",
     "Xbox Series": "2027-03-18"
-   }
+   },
+   "steam": 2720230
   },
   {
-   "name": "Resident Evil Requiem : Echoes of Spencer",
+   "name": "Resident Evil Requiem: Echoes of Spencer",
    "year": 2027,
    "date": "2027-03-19",
    "month": "",
@@ -2878,7 +2931,8 @@
     "Switch 2": "2027-03-25",
     "PS5": "2027-03-25",
     "Xbox Series": "2027-03-25"
-   }
+   },
+   "steam": 2922250
   },
   {
    "name": "Mr. Records",
@@ -2904,7 +2958,8 @@
     "Switch 2": "2027-03-25",
     "PS5": "2027-03-25",
     "Xbox Series": "2027-03-25"
-   }
+   },
+   "steam": 3053470
   },
   {
    "name": "Saihate Station: Twilight Edition",
@@ -3008,7 +3063,9 @@
     "Xbox Series": "2027-04-07"
    },
    "steam": 3230960,
-   "rank": 34
+   "rank": 34,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230960/c7daff445142b7d24677b2e962bd84314da0b813/header.jpg?t=1797368953",
+   "trailer": true
   },
   {
    "name": "Final Fantasy VII Revelation",
@@ -3032,7 +3089,9 @@
     "Xbox Series": "2027-04-08"
    },
    "steam": 4354570,
-   "rank": 40
+   "rank": 40,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4354570/e1750093047ef96e99879977810c9b4c774bab68/header.jpg?t=1797216353",
+   "trailer": true
   },
   {
    "name": "Psycho Dead",
@@ -3068,7 +3127,9 @@
     "PC": "2027-04-20"
    },
    "steam": 2153760,
-   "rank": 67
+   "rank": 67,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2153760/c10b801e40c8e04cd8a46f363639837b4921eeb2/header.jpg?t=1796988246",
+   "trailer": true
   },
   {
    "name": "Funghi Days",
@@ -3266,10 +3327,12 @@
     "Xbox Series": "2027-04-29"
    },
    "steam": 4767480,
-   "rank": 66
+   "rank": 66,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4767480/a34e3c4d4088e71c7d2cdc5445dc950abd2521db/header.jpg?t=1796983317",
+   "trailer": true
   },
   {
-   "name": "The Eminence in Shadow : Phantom Echoes",
+   "name": "The Eminence in Shadow: Phantom Echoes",
    "year": 2027,
    "date": "2027-05-13",
    "month": "",
@@ -3444,7 +3507,9 @@
     "PS5": "2027-10-28"
    },
    "steam": 1687540,
-   "rank": 38
+   "rank": 38,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1687540/ce4d0d62bcc4d558977f34685bb52e65f788a3f0/header.jpg?t=1795861217",
+   "trailer": true
   },
   {
    "name": "Resident Evil Veronica",
@@ -3468,7 +3533,9 @@
     "Xbox Series": "2027"
    },
    "steam": 4824610,
-   "rank": 5
+   "rank": 5,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824610/28045d733a3ada082858b5b1a5149e33ee40f378/header.jpg?t=1796970339",
+   "trailer": true
   },
   {
    "name": "Ill",
@@ -3490,7 +3557,9 @@
     "Xbox Series": "2027"
    },
    "steam": 1757350,
-   "rank": 11
+   "rank": 11,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1757350/d612df21fe4a2fac7ff8e639ab74fbd059df692c/header.jpg?t=1780439134",
+   "trailer": true
   },
   {
    "name": "The Witcher 3: Wild Hunt – Songs of the Past",
@@ -3514,7 +3583,9 @@
     "Xbox Series": "2027"
    },
    "steam": 5006530,
-   "rank": 15
+   "rank": 15,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5006530/aa82bdf347becaa26859e7fd9576af87a6c1345e/header_alt_assets_0.jpg?t=1793185970",
+   "trailer": true
   },
   {
    "name": "The Expanse: Osiris Reborn",
@@ -3536,7 +3607,9 @@
     "Xbox Series": "2027"
    },
    "steam": 3727390,
-   "rank": 19
+   "rank": 19,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3727390/29369846b5ba94b2b1620eb8dd5aa8488f058d90/header.jpg?t=1794402925",
+   "trailer": true
   },
   {
    "name": "Vindictus: Defying Fate",
@@ -3556,7 +3629,9 @@
     "PS5": "2027"
    },
    "steam": 2814860,
-   "rank": 21
+   "rank": 21,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2814860/bef4b3aac33c5c856053133e73e8f93612d4a265/header.jpg?t=1796968452",
+   "trailer": true
   },
   {
    "name": "Nakwon: Last Paradise",
@@ -3574,7 +3649,9 @@
     "PC": "2027"
    },
    "steam": 2582960,
-   "rank": 23
+   "rank": 23,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2582960/bc08e9d47d7d2233680aa09e63eacf3b5384f2a5/header.jpg?t=1796958678",
+   "trailer": true
   },
   {
    "name": "Chrono Odyssey",
@@ -3596,7 +3673,9 @@
     "Xbox Series": "2027"
    },
    "steam": 2873440,
-   "rank": 25
+   "rank": 25,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2873440/de48f2d77db5eb14226739d563fdd68332c39e30/header.jpg?t=1788925974",
+   "trailer": true
   },
   {
    "name": "Family Time",
@@ -3614,7 +3693,9 @@
     "PC": "2027"
    },
    "steam": 5072600,
-   "rank": 26
+   "rank": 26,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5072600/4584069ef5af5221d75a0e82de25155ea32a61d7/header.jpg?t=1797291203",
+   "trailer": true
   },
   {
    "name": "Chronicles: Medieval",
@@ -3632,7 +3713,9 @@
     "PC": "2027"
    },
    "steam": 2231020,
-   "rank": 28
+   "rank": 28,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2231020/322a3e5e98ce955972508f8ae5a6eb569ee40742/header.jpg?t=1791486435",
+   "trailer": true
   },
   {
    "name": "Railborn",
@@ -3650,10 +3733,12 @@
     "PC": "2027"
    },
    "steam": 2340970,
-   "rank": 29
+   "rank": 29,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2340970/93fac97732b31fdb3dd1dcc14047eb7179eb0865/header.jpg?t=1795564498",
+   "trailer": true
   },
   {
-   "name": "Monster Hunter Wilds : Ascendance",
+   "name": "Monster Hunter Wilds: Ascendance",
    "year": 2027,
    "date": "",
    "month": "",
@@ -3674,7 +3759,9 @@
     "Xbox Series": "2027"
    },
    "steam": 4829700,
-   "rank": 32
+   "rank": 32,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4829700/6a3eec73bed78fafa128e24dddb872df87832dff/header.jpg?t=1788503895",
+   "trailer": true
   },
   {
    "name": "Rules of Engagement: The Grey State",
@@ -3692,7 +3779,9 @@
     "PC": "2026"
    },
    "steam": 3978820,
-   "rank": 33
+   "rank": 33,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3978820/5f8cfdeb9bb78a041d0f9e117b22fee7ea53eb12/header.jpg?t=1785417328",
+   "trailer": true
   },
   {
    "name": "Haunted Paws",
@@ -3720,7 +3809,9 @@
     "Xbox Series": "2027-05"
    },
    "steam": 2861080,
-   "rank": 43
+   "rank": 43,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2861080/5663ddbf2c3536ce85bdde73c9b6eb7381f0896d/header.jpg?t=1793198245",
+   "trailer": true
   },
   {
    "name": "No Law",
@@ -3742,7 +3833,9 @@
     "Xbox Series": "2027"
    },
    "steam": 2161710,
-   "rank": 45
+   "rank": 45,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2161710/6f386ecc7a0527b0c539b84eb5aa6f8f758e8c11/header.jpg?t=1787883186",
+   "trailer": true
   },
   {
    "name": "Judas",
@@ -3764,7 +3857,9 @@
     "Xbox Series": "2027"
    },
    "steam": 388860,
-   "rank": 53
+   "rank": 53,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/388860/93e7815cd551e5e796310ae2a8c6efd980b463dc/header.jpg?t=1796959613",
+   "trailer": true
   },
   {
    "name": "Clockwork Revolution",
@@ -3784,7 +3879,9 @@
     "Xbox Series": "2027"
    },
    "steam": 2439280,
-   "rank": 54
+   "rank": 54,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2439280/19eb8ba017772920c7c6bf4287c0403b9675425d/header.jpg?t=1796933338",
+   "trailer": true
   },
   {
    "name": "God Save Birmingham",
@@ -3802,7 +3899,9 @@
     "PC": "2027-03"
    },
    "steam": 3073940,
-   "rank": 56
+   "rank": 56,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3073940/6eb9797b4340483464a0442c711bbd2269fe1125/header.jpg?t=1796429064",
+   "trailer": true
   },
   {
    "name": "Neverway",
@@ -3826,7 +3925,9 @@
     "Switch": "2027"
    },
    "steam": 2318330,
-   "rank": 58
+   "rank": 58,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2318330/9597af8151ee58cb5d8ca14b3cba33b2a574f35a/header.jpg?t=1796969361",
+   "trailer": true
   },
   {
    "name": "The Lost Wild",
@@ -3846,7 +3947,9 @@
     "PS5": "2027"
    },
    "steam": 1952620,
-   "rank": 62
+   "rank": 62,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1952620/c4a4cc62ec8b70700df7aa8f981513f17d170a89/header.jpg?t=1793286032",
+   "trailer": true
   },
   {
    "name": "The Simpsons: Hit & Run",
@@ -3870,7 +3973,9 @@
     "Xbox Series": "2027"
    },
    "steam": 4231510,
-   "rank": 65
+   "rank": 65,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4231510/8bd3efe535e928bc8d5bd19bdc44cfe6df36142b/header.jpg?t=1796966043",
+   "trailer": true
   },
   {
    "name": "Threads of Time",
@@ -3894,7 +3999,9 @@
     "Xbox Series": "2027"
    },
    "steam": 2090210,
-   "rank": 73
+   "rank": 73,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2090210/header.jpg?t=1793201251",
+   "trailer": true
   },
   {
    "name": "Holstin",
@@ -3920,7 +4027,9 @@
     "Xbox Series": "2027"
    },
    "steam": 2235430,
-   "rank": 80
+   "rank": 80,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2235430/7c1bfa85b8656051ee02b8e4b761274a4e4f9fb7/header_alt_assets_0.jpg?t=1796385911",
+   "trailer": true
   },
   {
    "name": "Ontos",
@@ -6631,7 +6740,7 @@
    }
   },
   {
-   "name": "Civilization VII : Earthrise",
+   "name": "Civilization VII: Earthrise",
    "year": 2027,
    "date": "",
    "month": "",
@@ -6703,7 +6812,7 @@
    }
   },
   {
-   "name": "Company of Heroes : Definitive Edition",
+   "name": "Company of Heroes: Definitive Edition",
    "year": 2027,
    "date": "",
    "month": "",
@@ -6719,7 +6828,7 @@
    }
   },
   {
-   "name": "Conan : The Black Pyramid",
+   "name": "Conan: The Black Pyramid",
    "year": 2027,
    "date": "",
    "month": "",
@@ -7045,7 +7154,7 @@
    }
   },
   {
-   "name": "Deltarune : Chapter 6",
+   "name": "Deltarune: Chapter 6",
    "year": 2027,
    "date": "",
    "month": "",
@@ -8205,7 +8314,7 @@
    }
   },
   {
-   "name": "Hitman Classic Trilogy Remastered [ b ]",
+   "name": "Hitman Classic Trilogy Remastered",
    "year": 2027,
    "date": "",
    "month": "",
@@ -8217,7 +8326,7 @@
    "genre": "Aksiyon, Gizlilik",
    "dev": "Saber Interactive",
    "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-361",
-   "id": "a5f881a916adcb6f",
+   "id": "d5f55663b1edae07",
    "dates": {
     "PC": "2027",
     "PS5": "2027",
@@ -8431,7 +8540,7 @@
    }
   },
   {
-   "name": "Idol Manager : Virtual Venture",
+   "name": "Idol Manager: Virtual Venture",
    "year": 2027,
    "date": "",
    "month": "",
@@ -8861,7 +8970,8 @@
    "month": "",
    "platforms": [
     "PC",
-    "PS5 XBX/S"
+    "PS5",
+    "Xbox Series"
    ],
    "genre": "Dövüş",
    "dev": "Mechaghidora",
@@ -8869,7 +8979,8 @@
    "id": "deb3db3d5c75d99a",
    "dates": {
     "PC": "2027",
-    "PS5 XBX/S": "2027"
+    "PS5": "2027",
+    "Xbox Series": "2027"
    }
   },
   {
@@ -9497,7 +9608,7 @@
    }
   },
   {
-   "name": "Muv-Luv : Tactics – Kalidasa at Nightmare",
+   "name": "Muv-Luv: Tactics – Kalidasa at Nightmare",
    "year": 2027,
    "date": "",
    "month": "",
@@ -9675,7 +9786,7 @@
    }
   },
   {
-   "name": "Ninja JaJaMaru : Yokai Night Parade",
+   "name": "Ninja JaJaMaru: Yokai Night Parade",
    "year": 2027,
    "date": "",
    "month": "",
@@ -9901,7 +10012,7 @@
    }
   },
   {
-   "name": "Opus : Prism Peak",
+   "name": "Opus: Prism Peak",
    "year": 2026,
    "date": "",
    "month": "",
@@ -10943,7 +11054,7 @@
    }
   },
   {
-   "name": "Sea of Solitude : The Director's Cut",
+   "name": "Sea of Solitude: The Director's Cut",
    "year": 2027,
    "date": "",
    "month": "",
@@ -11321,7 +11432,7 @@
    }
   },
   {
-   "name": "Star Trek : Shadow Frontier",
+   "name": "Star Trek: Shadow Frontier",
    "year": 2027,
    "date": "",
    "month": "",
@@ -11365,7 +11476,7 @@
    }
   },
   {
-   "name": "Story of Seasons : Your Wonderful Life",
+   "name": "Story of Seasons: Your Wonderful Life",
    "year": 2027,
    "date": "",
    "month": "",
@@ -11513,7 +11624,7 @@
    }
   },
   {
-   "name": "Tetris Effect : Mixed Realities",
+   "name": "Tetris Effect: Mixed Realities",
    "year": 2027,
    "date": "",
    "month": "",
@@ -11827,7 +11938,7 @@
    }
   },
   {
-   "name": "Toshinden Collection [ c ]",
+   "name": "Toshinden Collection",
    "year": 2027,
    "date": "",
    "month": "",
@@ -11839,7 +11950,7 @@
    "genre": "Dövüş",
    "dev": "Edia",
    "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-601",
-   "id": "e8b0940ae2b57aa7",
+   "id": "d6a7a3169e55ae76",
    "dates": {
     "PC": "2027",
     "Switch 2": "2027",
