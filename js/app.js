@@ -1,4 +1,4 @@
-import { normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=12';
+import { normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=13';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -317,13 +317,35 @@ const tabTemplate = nav.firstElementChild.cloneNode(true);
 const categoryList = document.getElementById('adminCategoriesList');
 const categoryInput = document.getElementById('newCategoryName');
 
+let editing = [];
+const saveGame = document.getElementById('saveGame');
+const cancelEdit = document.getElementById('cancelGameEdit');
+const groupKey = game => game.groupId || game.id;
+function gameGroups() {
+  const groups = new Map();
+  for (const game of state.games) {
+    const id = groupKey(game);
+    if (!groups.has(id)) groups.set(id, { ...game, variants: [] });
+    groups.get(id).variants.push(game);
+  }
+  return [...groups.values()];
+}
+
+function badges(game) {
+  return game.variants.map(v => `<span class="rounded-md px-2 py-0.5 text-[10px] font-bold border backdrop-blur-md break-all ${getPlatformBadgeClasses(v.category)}">${escapeHtml(v.category)}</span>`).join('');
+}
+
+function selectedCategories() {
+  return [...els.newGameCategory.querySelectorAll('input:checked')].map(c => c.value);
+}
+
 function allNames() {
   return [...new Set([...categories.map(c => c.name), ...state.games.map(g => g.category)])];
 }
 
 function renderCategories() {
   const names = allNames();
-  const previous = els.newGameCategory.value;
+  const previous = selectedCategories();
   if (gamesReady && settingsReady && !['Tümü', ...names].includes(state.activeCategory)) {
     state.activeCategory = 'Tümü';
     persistActiveCategory('Tümü');
@@ -344,7 +366,15 @@ function renderCategories() {
     });
     nav.append(tab);
     if (name === 'Tümü') continue;
-    els.newGameCategory.add(new Option(name, name));
+    const label = document.createElement('label');
+    label.className = 'flex items-center gap-2 cursor-pointer px-3 py-2 text-xs rounded-lg border border-slate-700 bg-void text-slate-200 break-all';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.className = 'accent-purple-500';
+    box.value = name;
+    box.checked = previous.includes(name);
+    label.append(box, name);
+    els.newGameCategory.append(label);
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'rounded-xl px-3 py-2 bg-slate-800 text-xs text-white';
@@ -357,7 +387,7 @@ function renderCategories() {
     };
     categoryList.append(button);
   }
-  if (names.includes(previous)) els.newGameCategory.value = previous;
+
   els.categoryTabs = nav.querySelectorAll('button');
   updateCategoryTabsUI();
   renderGamesGrid();
@@ -387,7 +417,7 @@ document.getElementById('addCategoryForm').onsubmit = e => {
 function updateCategoryCounts() {
   document.querySelectorAll('[data-cat-count]').forEach((el) => {
     const cat = el.dataset.catCount;
-    el.textContent = String(cat === 'Tümü' ? state.games.length : state.games.filter(g => g.category === cat).length);
+    el.textContent = String(cat === 'Tümü' ? gameGroups().length : state.games.filter(g => g.category === cat).length);
   });
 }
 
@@ -410,9 +440,9 @@ function updateCategoryTabsUI() {
 
 function getFilteredGames() {
   const q = state.searchQuery.trim().toLowerCase();
-  return state.games.filter((g) => {
-    const catMatch = state.activeCategory === 'Tümü' || g.category === state.activeCategory;
-    const searchMatch = !q || g.name.toLowerCase().includes(q) || g.category.toLowerCase().includes(q);
+  return gameGroups().filter((g) => {
+    const catMatch = state.activeCategory === 'Tümü' || g.variants.some(v => v.category === state.activeCategory);
+    const searchMatch = !q || g.name.toLowerCase().includes(q) || g.variants.some(v => v.category.toLowerCase().includes(q));
     return catMatch && searchMatch;
   });
 }
@@ -435,9 +465,8 @@ function renderGamesGrid() {
   els.gamesGrid.innerHTML = filtered
     .map((game) => {
       const safeName = escapeHtml(game.name);
-      const safeCategory = escapeHtml(game.category);
       const safeImg = escapeHtml(sanitizeImageUrl(game.imageUrl) || FALLBACK_GAME_IMG);
-      const badgeCls = getPlatformBadgeClasses(game.category);
+
 
       return `
         <article
@@ -453,9 +482,7 @@ function renderGamesGrid() {
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-abyss via-transparent to-transparent opacity-80"></div>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold border backdrop-blur-md ${badgeCls}">
-              ${safeCategory}
-            </span>
+            <div class="absolute top-3 left-3 right-3 flex flex-wrap gap-1 max-h-full overflow-auto">${badges(game)}</div>
           </div>
 
           <div class="p-4 flex-1 flex flex-col justify-between gap-4">
@@ -489,12 +516,22 @@ function populateGameSelect(preferredGameId = null) {
     return;
   }
 
-  els.selectedGameSelect.innerHTML = state.games
+  els.selectedGameSelect.innerHTML = gameGroups().flatMap(g => g.variants)
     .map((g) => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)} (${escapeHtml(g.category)})</option>`)
     .join('');
 
   if (preferredGameId && state.games.some((g) => g.id === preferredGameId)) {
-    els.selectedGameSelect.value = preferredGameId;
+    const group = gameGroups().find(g => g.variants.some(v => v.id === preferredGameId));
+    const match = group.variants.find(v => v.category === state.activeCategory);
+    if (!match && group.variants.length > 1) {
+      const prompt = new Option(group.name + ' — Platform seçin', '');
+      prompt.disabled = true;
+      els.selectedGameSelect.prepend(prompt);
+      for (const v of [...group.variants].reverse()) {
+        els.selectedGameSelect.insertBefore([...els.selectedGameSelect.options].find(o => o.value === v.id), prompt.nextSibling);
+      }
+      els.selectedGameSelect.value = '';
+    } else els.selectedGameSelect.value = match?.id || preferredGameId;
   } else {
     els.selectedGameSelect.selectedIndex = 0;
   }
@@ -1202,7 +1239,7 @@ function renderAdminKeys() {
 }
 
 function renderAdminGames() {
-  els.totalGamesBadge.textContent = String(state.games.length);
+  els.totalGamesBadge.textContent = String(gameGroups().length);
 
   if (state.games.length === 0) {
     els.adminGamesList.innerHTML = '';
@@ -1211,12 +1248,12 @@ function renderAdminGames() {
   }
 
   els.adminGamesEmpty.classList.add('hidden');
-  els.adminGamesList.innerHTML = state.games
+  els.adminGamesList.innerHTML = gameGroups()
     .map((g) => {
       const safeImg = escapeHtml(sanitizeImageUrl(g.imageUrl) || FALLBACK_GAME_IMG);
-      const badgeCls = getPlatformBadgeClasses(g.category);
+
       return `
-        <div class="p-3 rounded-xl bg-panel/90 border border-slate-800 flex items-center justify-between gap-3">
+        <div class="p-3 rounded-xl bg-panel/90 border border-slate-800 flex flex-col justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <img
               src="${safeImg}"
@@ -1225,19 +1262,21 @@ function renderAdminGames() {
               class="w-16 h-11 rounded-lg object-cover border border-slate-700 shrink-0"
             />
             <div class="min-w-0">
-              <p class="font-semibold text-sm text-white truncate">${escapeHtml(g.name)}</p>
-              <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold border ${badgeCls}">
-                ${escapeHtml(g.category)}
-              </span>
+              <p class="font-semibold text-sm text-white break-words line-clamp-2">${escapeHtml(g.name)}</p>
+              <div class="flex flex-wrap gap-1 mt-1">${badges(g)}</div>
             </div>
           </div>
-          <button
+          <div class="flex justify-end gap-1.5">
+            <button type="button" data-edit-game="${escapeHtml(g.id)}"
+            class="py-1.5 px-2 rounded-lg text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30">Düzenle</button>
+            <button
             type="button"
             data-delete-game="${escapeHtml(g.id)}"
             class="shrink-0 py-1.5 px-3 rounded-lg text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30"
           >
             Sil
-          </button>
+            </button>
+          </div>
         </div>
       `;
     })
@@ -1385,31 +1424,50 @@ async function handleGenerateKeys() {
   }
 }
 
+function fillGameForm(group = null) {
+  editing = group?.variants || [];
+  els.addGameForm.reset();
+  document.getElementById('gameFormTitle').textContent = group ? 'Oyunu Düzenle' : 'Vitrine Yeni Oyun Ekle';
+  cancelEdit.classList.toggle('hidden', !group);
+  saveGame.textContent = group ? 'Değişiklikleri Kaydet' : '+ Oyunu Ekle';
+  for (const box of els.newGameCategory.querySelectorAll('input')) {
+    box.checked = editing.some(v => v.category === box.value);
+  }
+  els.newGameName.value = group?.name || '';
+  els.newGameImage.value = group?.imageUrl || '';
+  els.newGameImage.dispatchEvent(new Event('input'));
+  if (group) {
+    els.addGameForm.scrollIntoView({block:'center', behavior:'smooth'});
+    els.newGameName.focus({preventScroll:true});
+  }
+}
+
 async function handleAddGameSubmit(e) {
   e.preventDefault();
+  if (saveGame.disabled) return;
   const name = els.newGameName.value.trim();
   const imageUrl = els.newGameImage.value.trim();
-  const category = els.newGameCategory.value;
-
-  if (!name || !imageUrl) {
-    showToast('Oyun adı ve görsel URL zorunludur.', 'error');
-    return;
+  const chosen = selectedCategories();
+  if (!chosen.length) return showToast('En az bir kategori seçin.', 'warning');
+  if (!name || name.length > 150 || !sanitizeImageUrl(imageUrl, false)) {
+    return showToast('Oyun adı ve geçerli bir görsel URL girin.', 'error');
   }
-
-  if (!sanitizeImageUrl(imageUrl, false)) {
-    showToast('Lütfen geçerli bir http:// veya https:// görsel URL girin.', 'error');
-    return;
+  const updating = editing.length > 0;
+  if (updating) {
+    const current = gameGroups().find(g => groupKey(g) === groupKey(editing[0]));
+    if (JSON.stringify(current?.variants) !== JSON.stringify(editing)) {
+      return showToast('Kayıt değişti. Oyunu tekrar seçin.', 'warning');
+    }
   }
-
+  saveGame.disabled = true;
   try {
-    await dbService.addGame({ name, imageUrl, category });
-    els.addGameForm.reset();
-    els.newGamePreviewImg.classList.add('hidden');
-    els.newGamePreviewHint.textContent = 'Görsel URL girdiğinizde önizleme görünür.';
-    showToast(`"${name}" vitrine eklendi!`, 'success');
-  } catch (err) {
-    console.error('Oyun ekleme hatası:', err);
-    showToast('Oyun eklenirken hata oluştu.', 'error');
+    await dbService.saveGame({name, imageUrl, categories:chosen}, editing);
+    fillGameForm();
+    showToast(name + (updating ? ' güncellendi.' : ' vitrine eklendi.'), 'success');
+  } catch {
+    showToast('Oyun kaydedilemedi. Lütfen tekrar deneyin.', 'error');
+  } finally {
+    saveGame.disabled = false;
   }
 }
 
@@ -1654,18 +1712,23 @@ function bindEvents() {
       els.newGamePreviewHint.textContent = 'Görsel önizlemesi aktif.';
     } else {
       els.newGamePreviewImg.classList.add('hidden');
-      els.newGamePreviewHint.textContent = 'Geçerli bir https:// görsel URL girin.';
+      els.newGamePreviewHint.textContent = els.newGameImage.value ? 'Geçerli bir görsel URL girin.' : 'Görsel URL girdiğinizde önizleme görünür.';
     }
   });
 
+  cancelEdit.onclick = () => fillGameForm();
   els.addGameForm.addEventListener('submit', handleAddGameSubmit);
 
   els.adminGamesList.addEventListener('click', async (e) => {
-    const delBtn = e.target.closest('[data-delete-game]');
-    if (!delBtn) return;
-    if (!confirm('Bu oyunu vitrinden kaldırmak istiyor musunuz?')) return;
+    const btn = e.target.closest('[data-edit-game], [data-delete-game]');
+    if (!btn || saveGame.disabled) return;
+    const game = gameGroups().find(g => g.id === (btn.dataset.editGame || btn.dataset.deleteGame));
+    if (!game) return;
+    if (btn.dataset.editGame) return fillGameForm(game);
+    if (!confirm(game.name + ' tüm kategorilerden silinsin mi?')) return;
     try {
-      await dbService.deleteGame(delBtn.dataset.deleteGame);
+      await dbService.writeGameGroup(game.variants, []);
+      if (editing.length && groupKey(editing[0]) === groupKey(game)) fillGameForm();
       showToast('Oyun vitrinden silindi.', 'info');
     } catch {
       showToast('Oyun silinemedi.', 'error');

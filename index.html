@@ -620,48 +620,42 @@
 
               <!-- Add Game Form -->
               <form id="addGameForm" class="p-4 sm:p-5 rounded-2xl bg-panel/80 border border-slate-800 space-y-4">
-                <h3 class="font-display text-base font-bold text-white">Vitrine Yeni Oyun Ekle</h3>
+                <h3 id="gameFormTitle" class="font-display text-base font-bold text-white">Vitrine Yeni Oyun Ekle</h3>
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
                   <div class="md:col-span-4">
                     <label for="newGameName" class="block text-xs font-semibold text-slate-300 mb-1.5">Oyun Adı <span class="text-rose-400">*</span></label>
                     <input
-                      id="newGameName"
+                      id="newGameName" maxlength="150"
                       type="text"
                       required
                       placeholder="Örn: God of War Ragnarök"
                       class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-slate-700 focus:border-purple-500 focus:outline-none text-sm text-white placeholder-slate-500"
                     />
                   </div>
-                  <div class="md:col-span-5">
+                  <div class="md:col-span-8">
                     <label for="newGameImage" class="block text-xs font-semibold text-slate-300 mb-1.5">Görsel URL <span class="text-rose-400">*</span></label>
                     <input
-                      id="newGameImage"
+                      id="newGameImage" maxlength="2000"
                       type="url"
                       required
                       placeholder="https://..."
                       class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-slate-700 focus:border-purple-500 focus:outline-none text-sm text-white placeholder-slate-500"
                     />
                   </div>
-                  <div class="md:col-span-3">
-                    <label for="newGameCategory" class="block text-xs font-semibold text-slate-300 mb-1.5">Kategori <span class="text-rose-400">*</span></label>
-                    <select
-                      id="newGameCategory"
-                      required
-                      class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-slate-700 focus:border-purple-500 focus:outline-none text-sm text-white"
-                    >
-                      <option value="PSN">PSN</option>
-                      <option value="Steam">Steam</option>
-                    </select>
-                  </div>
+                  <fieldset class="md:col-span-12 min-w-0">
+                    <legend class="text-xs font-semibold text-slate-300 mb-2">Kategoriler · Birden fazla seçebilirsiniz</legend>
+                    <div id="newGameCategory" class="flex flex-wrap gap-2"></div>
+                  </fieldset>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-3">
                   <div class="flex items-center gap-3 text-xs text-slate-400">
                     <img id="newGamePreviewImg" src="" alt="Önizleme" class="hidden w-16 h-10 object-cover rounded-lg border border-slate-700" />
                     <span id="newGamePreviewHint">Görsel URL girdiğinizde önizleme görünür.</span>
                   </div>
-                  <button type="submit" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white neon-btn-primary">
-                    + Oyunu Ekle
-                  </button>
+                  <div class="flex gap-2">
+                    <button id="cancelGameEdit" type="button" class="hidden px-4 py-2.5 rounded-xl bg-slate-800 text-sm text-slate-200">Vazgeç</button>
+                    <button id="saveGame" type="submit" class="px-5 py-2.5 rounded-xl font-bold text-sm text-white neon-btn-primary">+ Oyunu Ekle</button>
+                  </div>
                 </div>
               </form>
 
@@ -837,6 +831,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=12"></script>
+  <script type="module" src="./js/app.js?v=13"></script>
 </body>
 </html>

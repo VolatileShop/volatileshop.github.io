@@ -584,39 +584,39 @@ class DbService {
     await this.sdk.remove(this.sdk.ref(this.db, `keys/${code}`));
   }
 
-  async addGame({ name, imageUrl, category }) {
-    const now = Date.now();
-    const gameData = {
-      name: name.trim(),
-      imageUrl: imageUrl.trim(),
-      category,
-      createdAt: now
-    };
-
-    if (!this.isLive) {
-      const state = this._readDemo();
-      const id = `game_${now}_${Math.random().toString(36).slice(2, 6)}`;
-      state.games[id] = gameData;
-      this._writeDemo(state);
-      this._notifyDemoListeners('games');
-      return { id, ...gameData };
-    }
-
-    const newRef = this.sdk.push(this.sdk.ref(this.db, 'games'));
-    await this.sdk.set(newRef, gameData);
-    return { id: newRef.key, ...gameData };
+  // Each platform keeps a valid order ID. A shared groupId links the cards.
+  async saveGame({ name, imageUrl, categories }, previous = []) {
+    const chosen = [...new Set(categories)];
+    if (!chosen.length || !chosen.every(c => c && c.length <= 40)) throw new Error('Kategori seçin.');
+    const newId = () => this.isLive
+      ? this.sdk.push(this.sdk.ref(this.db, 'games')).key
+      : 'game_' + crypto.randomUUID();
+    const groupId = previous[0]?.groupId || previous[0]?.id || newId();
+    const createdAt = previous[0]?.createdAt || Date.now();
+    const unused = previous.filter(g => !chosen.includes(g.category));
+    const replacements = chosen.map((category, i) => {
+      const existing = previous.find(g => g.category === category) || unused.shift();
+      const id = existing?.id || (!previous.length && !i ? groupId : newId());
+      return { id, name, imageUrl, category, createdAt, groupId };
+    });
+    await this.writeGameGroup(previous, replacements);
   }
 
-  async deleteGame(gameId) {
-    if (!this.isLive) {
-      const state = this._readDemo();
-      delete state.games[gameId];
-      this._writeDemo(state);
-      this._notifyDemoListeners('games');
+  async writeGameGroup(previous, replacements) {
+    const updates = {};
+    for (const game of previous) updates[game.id] = null;
+    for (const {id, ...record} of replacements) updates[id] = record;
+    if (this.isLive) {
+      await this.sdk.update(this.sdk.ref(this.db, 'games'), updates);
       return;
     }
-
-    await this.sdk.remove(this.sdk.ref(this.db, `games/${gameId}`));
+    const state = this._readDemo();
+    for (const [id, record] of Object.entries(updates)) {
+      if (record) state.games[id] = record;
+      else delete state.games[id];
+    }
+    this._writeDemo(state);
+    this._notifyDemoListeners('games');
   }
 
   // ---------------- SITE SETTINGS / THEME ----------------
