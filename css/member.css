@@ -39,8 +39,6 @@
 #memberBox #memberStatus:not(:empty) { margin-top:14px; color:#91e6ff }
 .memberHeart { position:absolute; top:10px; right:10px; width:38px; height:38px; border-radius:50%; background:#0c1025dc; color:#c6cbe0; font-size:21px; border:1px solid #ffffff45 }
 .memberHeart[aria-pressed=true] { color:#ff7099 }
-@media(max-width:1370px) { .memberBar > div:first-child span span { display:none } }
-@media(max-width:1090px) { .memberBar > div:first-child { display:none } }
 @media(max-width:460px) {
   #memberButtons { gap:4px }
   #memberButtons button { font-size:12px; padding:9px 7px; gap:5px }
