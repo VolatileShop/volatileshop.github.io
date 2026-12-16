@@ -356,7 +356,7 @@ class DbService {
   /**
    * Talebi kaydeder ve kullanılan Key'i atomik olarak 'Kullanıldı' (used: true) durumuna geçirir.
    */
-  async submitCustomerRequest({ keyCode, itemsatisUsername, game }) {
+  async submitCustomerRequest({ keyCode, itemsatisUsername, game, customerNote = '' }) {
     const code = sanitizeKeyInput(keyCode);
     if (!isValidFirebasePathSegment(code)) {
       throw new Error('Geçersiz erişim anahtarı.');
@@ -365,6 +365,12 @@ class DbService {
     const random = new Uint32Array(1);
     do { crypto.getRandomValues(random); } while (random[0] >= 4294000000);
     const receipt = String(random[0] % 1000000).padStart(6, '0');
+    const note = customerNote.normalize('NFC').replace(/'/g, '’').trim().replace(/\s+/g, ' ');
+    if (note && (note.length > 200 || !/^[A-Za-zÇĞİÖŞÜçğıöşüÂâÎîÛû .,!?;:’()–-]+$/.test(note) ||
+        /([şŞsS][iİıI][fF][rR][eE]|[pP][aA][rR][oO][lL][aA]|[pP][aA][sS][sS][wW][oO][rR][dD]|[kK][oO][dD]|[cC][oO][dD][eE]|[oO][tT][pP]|[pP][iİI][nN]|[qQ][rR])/.test(note))) {
+      throw new Error('Notunuzda yalnızca harf ve temel noktalama işaretleri kullanın. Şifre veya kod bilgisi yazmayın.');
+    }
+    const noteFields = note ? {customerNote: note} : {};
     const cleanUser = String(itemsatisUsername || '').trim().slice(0, 80);
     if (!cleanUser) {
       throw new Error('İtemSatış kullanıcı adı boş olamaz.');
@@ -388,6 +394,7 @@ class DbService {
       };
       const reqPayload = {
         receipt,
+        ...noteFields,
         itemsatisUsername: cleanUser,
         gameId: game.id,
         gameName: String(game.name || '').slice(0, 150),
@@ -412,6 +419,7 @@ class DbService {
     const newReqRef = this.sdk.push(this.sdk.ref(this.db, 'requests'));
     const reqId = newReqRef.key;
     const payload = {
+      ...noteFields,
       itemsatisUsername: cleanUser,
       gameId: game.id,
       gameName: String(game.name || '').slice(0, 150),

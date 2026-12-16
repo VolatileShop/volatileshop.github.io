@@ -337,6 +337,19 @@
                 ></select>
               </div>
 
+              <div>
+                <label for="customerNote" class="block text-sm font-semibold text-slate-200 mb-1.5">
+                  Müşteri Notu <span class="font-normal text-xs text-slate-400">(isteğe bağlı)</span>
+                </label>
+                <textarea id="customerNote" disabled rows="2" maxlength="200" autocomplete="off"
+                  aria-describedby="noteHint" placeholder="Örn. Akşam teslim alabilirim."
+                  class="block w-full resize-y rounded-xl bg-void border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500"></textarea>
+                <div class="flex justify-between gap-3 mt-1.5 text-xs text-slate-400">
+                  <span id="noteHint">Teslimat tercihinizi yazabilirsiniz. Rakam, şifre veya giriş kodu paylaşmayın.</span>
+                  <span id="noteCount" class="shrink-0">0/200</span>
+                </div>
+              </div>
+
               <!-- Submit Error -->
               <p id="requestFormError" class="hidden text-xs font-medium text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3.5 py-2.5"></p>
 
@@ -824,6 +837,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=11"></script>
+  <script type="module" src="./js/app.js?v=12"></script>
 </body>
 </html>

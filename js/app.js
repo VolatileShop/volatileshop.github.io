@@ -1,4 +1,4 @@
-import { normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=11';
+import { normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=12';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -110,6 +110,8 @@ const els = {
   keyFeedbackText: document.getElementById('keyFeedbackText'),
   formLockBanner: document.getElementById('formLockBanner'),
   lockedFieldsContainer: document.getElementById('lockedFieldsContainer'),
+  customerNote: document.getElementById('customerNote'),
+  noteCount: document.getElementById('noteCount'),
   itemsatisUsernameInput: document.getElementById('itemsatisUsernameInput'),
   selectedGameSelect: document.getElementById('selectedGameSelect'),
   requestFormError: document.getElementById('requestFormError'),
@@ -507,6 +509,7 @@ function getSelectedGameObject() {
 
 function setRequestFormLocked(locked) {
   state.isKeyVerified = !locked;
+  els.customerNote.disabled = locked;
 
   if (locked) {
     els.formLockBanner.classList.remove('hidden');
@@ -546,6 +549,8 @@ function resetRequestModalState(preferredGameId = null) {
 
   els.accessKeyInput.value = '';
   els.itemsatisUsernameInput.value = '';
+  els.customerNote.value = '';
+  els.noteCount.textContent = '0/200';
   els.keyVerifyBadge.classList.add('hidden');
   els.keyFeedbackText.textContent = 'Geçerli ve kullanılmamış bir Key doğrulanmadan aşağıdaki alanlar kilitli kalır.';
   els.keyFeedbackText.className = 'text-xs text-slate-400';
@@ -651,6 +656,7 @@ async function handleCustomerRequestSubmit(e) {
     const saved = await dbService.submitCustomerRequest({
       keyCode: state.verifiedKeyCode,
       itemsatisUsername,
+      customerNote: els.customerNote.value,
       game,
     });
 
@@ -1058,6 +1064,12 @@ function renderAdminRequests() {
               <p class="font-display text-base font-bold text-white">${escapeHtml(req.gameName)}</p>
             </div>
 
+            ${req.customerNote ? `
+              <div class="rounded-xl bg-sky-500/10 px-3 py-2.5">
+                <p class="text-xs font-semibold text-sky-300">Müşteri Notu</p>
+                <p class="mt-1 text-sm text-slate-200 break-words" style="overflow-wrap:anywhere">${escapeHtml(req.customerNote)}</p>
+              </div>` : ''}
+
             <!-- Copyable Fields -->
             <div class="space-y-2 text-xs">
               <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-void border border-slate-800">
@@ -1405,6 +1417,9 @@ async function handleAddGameSubmit(e) {
 // EVENT BINDINGS & INIT
 // ============================================================================
 function bindEvents() {
+  els.customerNote.addEventListener('input', () => {
+    els.noteCount.textContent = els.customerNote.value.length + '/200';
+  });
 
   // Search games
   els.searchGamesInput.addEventListener('input', (e) => {

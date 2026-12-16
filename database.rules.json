@@ -75,6 +75,9 @@
         "shopMatched": {
           ".write": "!data.exists() && newData.val() === true && data.parent().child('category').val() === 'PSN' && data.parent().child('status').val() === 'pending' && data.parent().child('receipt').exists() && !data.parent().child('confirmedCode').exists() && now < data.parent().child('createdAt').val() + 180000",
           ".validate": "newData.val() === true && !data.exists() && data.parent().child('category').val() === 'PSN' && now < data.parent().child('createdAt').val() + 180000"
+        },
+        "customerNote": {
+          ".validate": "newData.isString() && newData.val().length <= 200 && newData.val().matches(/^[A-Za-zÇĞİÖŞÜçğıöşüÂâÎîÛû .,!?;:’()–-]+$/) && !newData.val().matches(/.*([şŞsS][iİıI][fF][rR][eE]|[pP][aA][rR][oO][lL][aA]|[pP][aA][sS][sS][wW][oO][rR][dD]|[kK][oO][dD]|[cC][oO][dD][eE]|[oO][tT][pP]|[pP][iİI][nN]|[qQ][rR]).*/)"
         }
       }
     }
