@@ -9,10 +9,10 @@ concurrency: calendar
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - run: python -m pip install beautifulsoup4==4.13.5
+      - run: python -m pip install beautifulsoup4==4.13.5 Pillow==12.2.0
       - run: python scripts/releases.py
       - name: Publish snapshot
         run: |

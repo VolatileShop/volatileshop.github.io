@@ -1,3 +1,4 @@
+from covers import queue, check, consoles
 """Collect factual release metadata. No store descriptions, user data or API keys."""
 import datetime as dt, hashlib, json, re, time, urllib.request, urllib.parse
 from pathlib import Path
@@ -19,7 +20,7 @@ genres.update({'visual novel':'Görsel roman','role-playing':'Rol yapma','real-t
 
 def fetch(url):
     req = urllib.request.Request(url, headers={'User-Agent':'VolatileShopCalendar/1.0 (https://github.com/VolatileShop/volatileshop.github.io)'})
-    with urllib.request.urlopen(req,timeout=22) as resp:
+    with urllib.request.urlopen(req,timeout=10) as resp:
         return resp.read().decode()
 
 def key(name):
@@ -92,8 +93,8 @@ for year in (today.year,today.year+1):
 if len(games)<max(30,len(old)*0.55): raise ValueError('Incomplete source, keeping previous snapshot')
 for item in old:
     g=games.get(key(item['name']))
-    if g and item.get('steam'):
-        for field in ('steam','art','trailer','rank'):
+    if g:
+        for field in ('steam','art','trailer','artPage','attempt','lookup','checked','consoleTry','misses'):
             if field in item: g[field]=item[field]
 for start in range(0,600,100):
     try:
@@ -107,7 +108,8 @@ for start in range(0,600,100):
         time.sleep(1)
     except Exception as e: print('Wishlist unavailable',type(e).__name__)
 ordered=sorted(games.values(),key=lambda g:(g['date'] or '9999',g.get('rank',100000),g['name']))
-for g in [g for g in ordered if 'PC' in g['platforms'] and not g.get('steam')][:35]:
+stamp=int(now.timestamp())
+for g in queue([g for g in ordered if 'PC' in g['platforms'] and not g.get('steam')],'lookup',35,stamp):
     try:
         time.sleep(1)
         results=json.loads(fetch('https://store.steampowered.com/api/storesearch/?term='+urllib.parse.quote(g['name'],safe='')+'&l=english&cc=us'))
@@ -118,15 +120,25 @@ for g in [g for g in ordered if 'PC' in g['platforms'] and not g.get('steam')][:
     except Exception: pass
 file.parent.mkdir(exist_ok=True)
 priority=sorted(ordered,key=lambda g:g.get('rank',99999))
-for g in [g for g in priority if g.get('steam') and not g.get('art')][:40]:
+for g in queue([g for g in priority if g.get('art')],'checked',45,stamp):
+    result=check(g['art'])
+    if result:
+        g.pop('misses',None)
+    elif result is False:
+        g['misses']=g.get('misses',0)+1
+        if g['misses']>=2:
+            for field in ('art','artPage','misses'): g.pop(field,None)
+for g in queue([g for g in priority if g.get('steam') and not g.get('art')],'attempt',40,stamp):
     try:
         time.sleep(1)
         app=str(g['steam'])
         details=json.loads(fetch(f'https://store.steampowered.com/api/appdetails?appids={app}&l=english&cc=us'))[app]['data']
         if key(details['name'])!=key(g['name']): continue
-        if re.match(r'https://[a-z.]+\.steamstatic\.com/',details['header_image']):
+        if check(details['header_image']):
             g['art']=details['header_image']
         if details.get('movies'): g['trailer']=True
     except Exception: pass
+for g in queue([g for g in ordered if not g.get('art') and set(g['platforms']) & {'PS5','PS4','Switch','Switch 2'}],'consoleTry',30,stamp):
+    consoles(g,fetch,key)
 print(len(ordered),sum('steam' in g for g in ordered),sum(bool(g['date']) for g in ordered))
 file.write_text(json.dumps(dict(updated=now.isoformat(),games=ordered),ensure_ascii=False,indent=1)+'\n')
