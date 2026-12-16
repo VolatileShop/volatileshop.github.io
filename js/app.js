@@ -1,8 +1,7 @@
-import { dbService, sanitizeKeyInput } from './db-service.js';
+import { normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=10';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
-const VALID_CATEGORIES = ['Tümü', 'PSN', 'Steam'];
 const CATEGORY_STORAGE_KEY = 'volatileshop_active_category';
 const BG_CACHE_STORAGE_KEY = 'volatileshop_cached_bg_v1';
 
@@ -10,11 +9,11 @@ function loadInitialCategory() {
   try {
     const params = new URLSearchParams(window.location.search);
     const fromUrl = params.get('kategori');
-    if (fromUrl && VALID_CATEGORIES.includes(fromUrl)) {
+    if (fromUrl && fromUrl.length <= 40) {
       return fromUrl;
     }
     const fromStorage = localStorage.getItem(CATEGORY_STORAGE_KEY);
-    if (fromStorage && VALID_CATEGORIES.includes(fromStorage)) {
+    if (fromStorage && fromStorage.length <= 40) {
       return fromStorage;
     }
   } catch {
@@ -113,8 +112,6 @@ const els = {
   lockedFieldsContainer: document.getElementById('lockedFieldsContainer'),
   itemsatisUsernameInput: document.getElementById('itemsatisUsernameInput'),
   selectedGameSelect: document.getElementById('selectedGameSelect'),
-  psnCodeGroup: document.getElementById('psnCodeGroup'),
-  psnCodeInput: document.getElementById('psnCodeInput'),
   requestFormError: document.getElementById('requestFormError'),
   submitRequestBtn: document.getElementById('submitRequestBtn'),
   requestSuccessView: document.getElementById('requestSuccessView'),
@@ -310,15 +307,85 @@ function showToast(message, type = 'info') {
 // ============================================================================
 // STOREFRONT RENDERING
 // ============================================================================
+let categories = normalizeCategories();
+let gamesReady = false;
+let settingsReady = false;
+const nav = document.getElementById('categoryFilterNav');
+const tabTemplate = nav.firstElementChild.cloneNode(true);
+const categoryList = document.getElementById('adminCategoriesList');
+const categoryInput = document.getElementById('newCategoryName');
+
+function allNames() {
+  return [...new Set([...categories.map(c => c.name), ...state.games.map(g => g.category)])];
+}
+
+function renderCategories() {
+  const names = allNames();
+  const previous = els.newGameCategory.value;
+  if (gamesReady && settingsReady && !['Tümü', ...names].includes(state.activeCategory)) {
+    state.activeCategory = 'Tümü';
+    persistActiveCategory('Tümü');
+  }
+  nav.replaceChildren();
+  categoryList.replaceChildren();
+  els.newGameCategory.replaceChildren();
+  for (const name of ['Tümü', ...names]) {
+    const tab = tabTemplate.cloneNode(true);
+    tab.dataset.category = name;
+    tab.firstElementChild.textContent = name;
+    tab.lastElementChild.dataset.catCount = name;
+    tab.addEventListener('click', () => {
+      state.activeCategory = name;
+      persistActiveCategory(name);
+      updateCategoryTabsUI();
+      renderGamesGrid();
+    });
+    nav.append(tab);
+    if (name === 'Tümü') continue;
+    els.newGameCategory.add(new Option(name, name));
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'rounded-xl px-3 py-2 bg-slate-800 text-xs text-white';
+    const count = state.games.filter(g => g.category === name).length;
+    button.textContent = count ? `${name} · ${count} oyun` : `${name} · Sil ×`;
+    button.disabled = !!count || names.length === 1 || !gamesReady || !settingsReady;
+    if (button.disabled) button.textContent = count ? button.textContent : name;
+    button.onclick = () => {
+      if (confirm(name + ' kategorisi silinsin mi?')) saveNames(names.filter(n => n !== name));
+    };
+    categoryList.append(button);
+  }
+  if (names.includes(previous)) els.newGameCategory.value = previous;
+  els.categoryTabs = nav.querySelectorAll('button');
+  updateCategoryTabsUI();
+  renderGamesGrid();
+}
+
+async function saveNames(names) {
+  try {
+    await dbService.saveCategories(names.map(name => categories.find(c => c.name === name) || {name}));
+    categoryInput.value = '';
+    showToast('Kategoriler kaydedildi.', 'success');
+  } catch {
+    showToast('Kategori kaydedilemedi. Bağlantıyı ve yetkileri kontrol edin.', 'error');
+  }
+}
+
+document.getElementById('addCategoryForm').onsubmit = e => {
+  e.preventDefault();
+  if (!settingsReady || !gamesReady) return showToast('Veriler henüz yüklenmedi.', 'warning');
+  const name = categoryInput.value.normalize('NFC').trim().replace(/\s+/g, ' ');
+  const names = allNames();
+  if (!name || name.length > 40 || ['Tümü', ...names].some(n => n.localeCompare(name, 'tr', {sensitivity:'accent'}) === 0)) {
+    return showToast('Farklı ve geçerli bir kategori adı girin.', 'warning');
+  }
+  saveNames([...names, name]);
+};
+
 function updateCategoryCounts() {
-  const counts = {
-    'Tümü': state.games.length,
-    PSN: state.games.filter((g) => g.category === 'PSN').length,
-    Steam: state.games.filter((g) => g.category === 'Steam').length
-  };
   document.querySelectorAll('[data-cat-count]').forEach((el) => {
     const cat = el.dataset.catCount;
-    el.textContent = String(counts[cat] ?? 0);
+    el.textContent = String(cat === 'Tümü' ? state.games.length : state.games.filter(g => g.category === cat).length);
   });
 }
 
@@ -430,7 +497,6 @@ function populateGameSelect(preferredGameId = null) {
     els.selectedGameSelect.selectedIndex = 0;
   }
 
-  syncPsnCodeField();
 }
 
 function getSelectedGameObject() {
@@ -438,21 +504,6 @@ function getSelectedGameObject() {
   return state.games.find((g) => g.id === id) || null;
 }
 
-function syncPsnCodeField() {
-  const game = getSelectedGameObject();
-  const isPsn = Boolean(game && game.category === 'PSN');
-
-  if (isPsn) {
-    els.psnCodeGroup.classList.remove('hidden');
-    els.psnCodeInput.required = true;
-    els.psnCodeInput.disabled = !state.isKeyVerified;
-  } else {
-    els.psnCodeGroup.classList.add('hidden');
-    els.psnCodeInput.required = false;
-    els.psnCodeInput.disabled = true;
-    els.psnCodeInput.value = '';
-  }
-}
 
 function setRequestFormLocked(locked) {
   state.isKeyVerified = !locked;
@@ -463,7 +514,6 @@ function setRequestFormLocked(locked) {
     els.lockedFieldsContainer.classList.remove('form-unlocked');
     els.itemsatisUsernameInput.disabled = true;
     els.selectedGameSelect.disabled = true;
-    els.psnCodeInput.disabled = true;
     els.submitRequestBtn.disabled = true;
 
     els.accessKeyInput.readOnly = false;
@@ -482,7 +532,6 @@ function setRequestFormLocked(locked) {
     els.accessKeyInput.classList.add('border-emerald-500/60', 'text-emerald-300');
     els.verifyKeyBtn.classList.add('hidden');
     els.resetKeyBtn.classList.remove('hidden');
-    syncPsnCodeField();
   }
 }
 
@@ -497,7 +546,6 @@ function resetRequestModalState(preferredGameId = null) {
 
   els.accessKeyInput.value = '';
   els.itemsatisUsernameInput.value = '';
-  els.psnCodeInput.value = '';
   els.keyVerifyBadge.classList.add('hidden');
   els.keyFeedbackText.textContent = 'Geçerli ve kullanılmamış bir Key doğrulanmadan aşağıdaki alanlar kilitli kalır.';
   els.keyFeedbackText.className = 'text-xs text-slate-400';
@@ -580,7 +628,6 @@ async function handleCustomerRequestSubmit(e) {
 
   const itemsatisUsername = els.itemsatisUsernameInput.value.trim();
   const game = getSelectedGameObject();
-  const psnCode = els.psnCodeInput.value.trim();
 
   if (!itemsatisUsername) {
     els.requestFormError.textContent = 'İtemSatış kullanıcı adı alanı zorunludur.';
@@ -595,12 +642,6 @@ async function handleCustomerRequestSubmit(e) {
     return;
   }
 
-  if (game.category === 'PSN' && !/^\d{6}$/.test(psnCode)) {
-    els.requestFormError.textContent = 'PSN oyunları için tam olarak 6 rakamdan oluşan PSN QR Giriş Kodu girmelisiniz.';
-    els.requestFormError.classList.remove('hidden');
-    els.psnCodeInput.focus();
-    return;
-  }
 
   els.submitRequestBtn.disabled = true;
   els.submitRequestBtn.innerHTML = '<span>Gönderiliyor...</span>';
@@ -610,17 +651,34 @@ async function handleCustomerRequestSubmit(e) {
       keyCode: state.verifiedKeyCode,
       itemsatisUsername,
       game,
-      psnCode
     });
 
     els.customerRequestForm.classList.add('hidden');
     els.requestSuccessView.classList.remove('hidden');
     els.requestSuccessSummary.innerHTML = `
+      <div class="rounded-xl bg-sky-500/10 p-4 text-center space-y-2">
+        <strong class="text-sky-300">VolatileShop sipariş kodu</strong>
+        <div class="font-mono-code text-2xl text-white tracking-widest" id="receiptCode">${saved.receipt}</div>
+        <p id="receiptClock"></p>
+        <p>Bu kodu yalnızca İtemSatış sipariş sohbetinden mağazaya iletin. Hesap giriş kodu paylaşmayın.</p>
+      </div>
       <div class="flex justify-between gap-2"><span class="text-slate-400">İtemSatış Adı:</span><span class="font-semibold text-white">${escapeHtml(saved.itemsatisUsername)}</span></div>
       <div class="flex justify-between gap-2"><span class="text-slate-400">Oyun:</span><span class="font-semibold text-white">${escapeHtml(saved.gameName)} (${escapeHtml(saved.category)})</span></div>
       <div class="flex justify-between gap-2"><span class="text-slate-400">Kullanılan Key:</span><span class="font-mono-code font-semibold text-emerald-300">${escapeHtml(saved.key)}</span></div>
-      ${saved.category === 'PSN' && saved.psnCode ? `<div class="flex justify-between gap-2"><span class="text-slate-400">PSN QR Kodu:</span><span class="font-mono-code font-bold text-sky-300">${escapeHtml(saved.psnCode)}</span></div>` : ''}
     `;
+    const clock = document.getElementById('receiptClock');
+    function tick() {
+      if (!clock.isConnected) return;
+      const seconds = Math.ceil((saved.createdAt + 180000 - Date.now() - (dbService.offset || 0)) / 1000);
+      if (seconds <= 0) {
+        document.getElementById('receiptCode').textContent = 'Süre doldu';
+        clock.textContent = 'Siparişiniz kayıtlı. Mağazayla iletişime geçin.';
+        return;
+      }
+      clock.textContent = 'Kalan süre ' + Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+      setTimeout(tick, 500);
+    }
+    tick();
     showToast('Sipariş talebiniz başarıyla gönderildi!', 'success');
   } catch (err) {
     console.error('Talep gönderme hatası:', err);
@@ -963,21 +1021,13 @@ function renderAdminRequests() {
                   Kopyala
                 </button>
               </div>
+              ${!req.receipt ? '' : req.confirmedCode ? '<p class="text-emerald-300">✓ Sipariş doğrulandı</p>' :
+                `<form data-receipt="${escapeHtml(req.id)}" class="flex gap-2 items-center">
+                  <input aria-label="VolatileShop sipariş kodu" placeholder="Sipariş kodu" inputmode="numeric" required pattern="[0-9]{6}" maxlength="6" class="bg-void rounded-xl p-2 min-w-0 flex-1 text-white">
+                  <button class="neon-btn-primary rounded-xl px-3 py-2 text-white">Doğrula</button>
+                </form>`}
 
-              ${
-                req.category === 'PSN' && req.psnCode
-                  ? `
-                <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-sky-500/10 border border-sky-400/40">
-                  <div>
-                    <span class="text-[10px] uppercase text-sky-300 font-semibold block">6 Haneli PSN QR Kodu</span>
-                    <span class="font-mono-code text-lg font-bold tracking-[0.25em] text-sky-200">${escapeHtml(req.psnCode)}</span>
-                  </div>
-                  <button type="button" data-copy="${escapeHtml(req.psnCode)}" class="shrink-0 px-3 py-1.5 rounded-lg bg-sky-500/25 hover:bg-sky-500/40 text-sky-100 font-semibold border border-sky-400/40 transition-colors">
-                    Kodu Kopyala
-                  </button>
-                </div>`
-                  : ''
-              }
+
             </div>
           </div>
 
@@ -1289,15 +1339,6 @@ async function handleAddGameSubmit(e) {
 // EVENT BINDINGS & INIT
 // ============================================================================
 function bindEvents() {
-  // Storefront category tabs
-  els.categoryTabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.activeCategory = btn.dataset.category;
-      persistActiveCategory(state.activeCategory);
-      updateCategoryTabsUI();
-      renderGamesGrid();
-    });
-  });
 
   // Search games
   els.searchGamesInput.addEventListener('input', (e) => {
@@ -1345,13 +1386,6 @@ function bindEvents() {
     els.keyFeedbackText.className = 'text-xs text-slate-400';
     setRequestFormLocked(true);
     els.accessKeyInput.focus();
-  });
-
-  els.selectedGameSelect.addEventListener('change', syncPsnCodeField);
-
-  // Enforce strictly 6 numeric digits for PSN QR code
-  els.psnCodeInput.addEventListener('input', (e) => {
-    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
   });
 
   els.customerRequestForm.addEventListener('submit', handleCustomerRequestSubmit);
@@ -1427,6 +1461,25 @@ function bindEvents() {
   // Admin tabs
   els.adminTabBtns.forEach((btn) => {
     btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab));
+  });
+
+  els.requestsList.addEventListener('submit', async e => {
+    const form = e.target;
+    if (!form.dataset.receipt) return;
+    e.preventDefault();
+    const order = state.requests.find(r => r.id === form.dataset.receipt);
+    if (!order || order.confirmedCode) return;
+    if (Date.now() + (dbService.offset || 0) >= order.createdAt + 180000) {
+      return showToast('Kodun üç dakikalık süresi doldu.', 'warning');
+    }
+    const value = form.querySelector('input').value;
+    if (value !== order.receipt) return showToast('Sipariş kodu yanlış.', 'error');
+    try {
+      await dbService.verifyReceipt(order.id, value);
+      showToast('Sipariş doğrulandı.', 'success');
+    } catch {
+      showToast('Kod doğrulanamadı. Süreyi ve bağlantıyı kontrol edin.', 'error');
+    }
   });
 
   // Request filters & actions
@@ -1587,7 +1640,8 @@ async function bootstrap() {
     dbService.subscribeGames(
       (games) => {
         state.games = games;
-        renderGamesGrid();
+        gamesReady = true;
+        renderCategories();
         if (state.isRequestModalOpen && !state.isKeyVerified) {
           populateGameSelect(state.preselectedGameId);
         }
@@ -1605,6 +1659,9 @@ async function bootstrap() {
 
     dbService.subscribeSiteSettings(
       (settings) => {
+        categories = normalizeCategories(settings?.categories);
+        settingsReady = true;
+        renderCategories();
         applySiteBackground(settings?.background || null);
         if (state.adminUser && !state.isAdminModalOpen) {
           syncAdminThemeTab();

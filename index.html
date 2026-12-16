@@ -32,7 +32,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./css/styles.css?v=8" />
+  <link rel="stylesheet" href="./css/styles.css?v=10" />
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col bg-void">
 
@@ -173,18 +173,10 @@
       <aside aria-label="Kategori Filtreleri" class="w-full lg:w-60 shrink-0 lg:sticky lg:top-24">
         <div class="rounded-2xl bg-abyss/85 border border-purple-500/25 p-3 sm:p-4 backdrop-blur-md">
           <h2 class="hidden lg:block text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-2.5">Kategoriler</h2>
-          <nav class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible no-scrollbar">
+          <nav id="categoryFilterNav" class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible no-scrollbar">
             <button type="button" data-category="Tümü" class="category-tab shrink-0 flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
               <span>Tümü</span>
               <span data-cat-count="Tümü" class="cat-count-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800/90 text-slate-300">0</span>
-            </button>
-            <button type="button" data-category="PSN" class="category-tab shrink-0 flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
-              <span>PSN</span>
-              <span data-cat-count="PSN" class="cat-count-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800/90 text-slate-300">0</span>
-            </button>
-            <button type="button" data-category="Steam" class="category-tab shrink-0 flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
-              <span>Steam</span>
-              <span data-cat-count="Steam" class="cat-count-badge px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800/90 text-slate-300">0</span>
             </button>
           </nav>
         </div>
@@ -343,29 +335,6 @@
                   disabled
                   class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-slate-700 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 text-sm text-white"
                 ></select>
-              </div>
-
-              <!-- Dynamic 6-Digit PSN QR Login Code (Shown ONLY when selected game is PSN) -->
-              <div id="psnCodeGroup" class="hidden p-4 rounded-xl bg-sky-500/10 border border-sky-400/35 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <label for="psnCodeInput" class="block text-sm font-semibold text-sky-300">
-                    6 Haneli PSN QR Giriş Kodu <span class="text-rose-400">*</span>
-                  </label>
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">PSN Zorunlu</span>
-                </div>
-                <input
-                  id="psnCodeInput"
-                  type="text"
-                  inputmode="numeric"
-                  pattern="\d{6}"
-                  maxlength="6"
-                  disabled
-                  placeholder="000000"
-                  class="w-full px-4 py-3 rounded-xl bg-void border border-sky-500/40 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/25 font-mono-code text-center text-xl tracking-[0.45em] text-sky-200 placeholder-slate-600"
-                />
-                <p class="text-xs text-sky-200/75">
-                  PlayStation App veya konsol ekranındaki 6 rakamdan oluşan QR giriş kodunu girin.
-                </p>
               </div>
 
               <!-- Submit Error -->
@@ -610,6 +579,32 @@
 
             <!-- TAB 3: Oyun Yönetimi -->
             <div id="adminTabGames" class="hidden space-y-6">
+              <!-- Category Management Card -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-panel/80 border border-purple-500/25 space-y-4">
+                <div>
+                  <h3 class="font-display text-base font-bold text-white">Kategori Yönetimi</h3>
+                  <p class="text-xs text-slate-400 mt-0.5">
+                    Vitrin sol menüsünde ve oyun ekleme listesinde görünecek kategorileri buradan oluşturabilir veya silebilirsiniz.
+                  </p>
+                </div>
+
+                <form id="addCategoryForm" class="flex flex-col sm:flex-row sm:items-center gap-3">
+                  <input
+                    id="newCategoryName" aria-label="Kategori adı"
+                    type="text"
+                    required
+                    maxlength="40"
+                    placeholder="Örn: Xbox, Epic Games, Nintendo"
+                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-void border border-slate-700 focus:border-purple-500 focus:outline-none text-sm text-white placeholder-slate-500"
+                  />
+                  <button type="submit" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white neon-btn-primary shrink-0">
+                    + Kategori Oluştur
+                  </button>
+                </form>
+
+                <div id="adminCategoriesList" class="flex flex-wrap gap-2"></div>
+              </div>
+
               <!-- Add Game Form -->
               <form id="addGameForm" class="p-4 sm:p-5 rounded-2xl bg-panel/80 border border-slate-800 space-y-4">
                 <h3 class="font-display text-base font-bold text-white">Vitrine Yeni Oyun Ekle</h3>
@@ -643,7 +638,6 @@
                     >
                       <option value="PSN">PSN</option>
                       <option value="Steam">Steam</option>
-                      <option value="Diğer">Diğer</option>
                     </select>
                   </div>
                 </div>
@@ -830,6 +824,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=8"></script>
+  <script type="module" src="./js/app.js?v=10"></script>
 </body>
 </html>

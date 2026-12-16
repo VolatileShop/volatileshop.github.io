@@ -95,6 +95,24 @@ const DEFAULT_DEMO_STATE = {
   requests: {}
 };
 
+export const DEFAULT_CATEGORIES = [
+  { id: 'cat_psn', name: 'PSN', createdAt: 1765000000001 },
+  { id: 'cat_steam', name: 'Steam', createdAt: 1765000000002 }
+];
+
+export function normalizeCategories(rawCategories) {
+  if (!rawCategories) return DEFAULT_CATEGORIES.map((c) => ({ ...c }));
+  const list = Array.isArray(rawCategories) ? rawCategories : Object.values(rawCategories);
+  const cleaned = list
+    .filter((c) => c && typeof c.name === 'string' && c.name.trim())
+    .map((c, idx) => ({
+      id: c.id || `cat_${idx}_${c.name.trim().toLowerCase()}`,
+      name: c.name.trim(),
+      createdAt: Number(c.createdAt || idx)
+    }));
+  return cleaned;
+}
+
 /**
  * Firebase key path'i için geçersiz karakterleri engeller (., #, $, [, ], /).
  */
@@ -173,6 +191,7 @@ class DbService {
     this.app = appMod.initializeApp(firebaseConfig);
     this.auth = authMod.getAuth(this.app);
     this.db = dbMod.getDatabase(this.app);
+    dbMod.onValue(dbMod.ref(this.db, '.info/serverTimeOffset'), snap => { this.offset = snap.val() || 0; });
   }
 
   // ---------------- DEMO STORAGE HELPERS ----------------
@@ -337,12 +356,15 @@ class DbService {
   /**
    * Talebi kaydeder ve kullanılan Key'i atomik olarak 'Kullanıldı' (used: true) durumuna geçirir.
    */
-  async submitCustomerRequest({ keyCode, itemsatisUsername, game, psnCode }) {
+  async submitCustomerRequest({ keyCode, itemsatisUsername, game }) {
     const code = sanitizeKeyInput(keyCode);
     if (!isValidFirebasePathSegment(code)) {
       throw new Error('Geçersiz erişim anahtarı.');
     }
 
+    const random = new Uint32Array(1);
+    do { crypto.getRandomValues(random); } while (random[0] >= 4294000000);
+    const receipt = String(random[0] % 1000000).padStart(6, '0');
     const cleanUser = String(itemsatisUsername || '').trim().slice(0, 80);
     if (!cleanUser) {
       throw new Error('İtemSatış kullanıcı adı boş olamaz.');
@@ -365,6 +387,7 @@ class DbService {
         requestId: reqId
       };
       const reqPayload = {
+        receipt,
         itemsatisUsername: cleanUser,
         gameId: game.id,
         gameName: String(game.name || '').slice(0, 150),
@@ -373,9 +396,6 @@ class DbService {
         createdAt: now,
         status: 'pending'
       };
-      if (game.category === 'PSN') {
-        reqPayload.psnCode = psnCode;
-      }
       state.requests[reqId] = reqPayload;
       this._writeDemo(state);
       this._notifyDemoListeners('keys');
@@ -400,24 +420,32 @@ class DbService {
       createdAt: now,
       status: 'pending'
     };
-    if (game.category === 'PSN') {
-      payload.psnCode = psnCode;
-    }
-
-    // Adım 1: Anahtarı yalnızca bu requestId'ye kalıcı olarak kilitle (tek seferlik)
-    await this.sdk.update(this.sdk.ref(this.db, `keys/${code}`), {
-      used: true,
-      usedAt: now,
-      requestId: reqId
+    payload.receipt = receipt;
+    payload.createdAt = this.sdk.serverTimestamp();
+    // One atomic write keeps the key usable if the order is rejected.
+    await this.sdk.update(this.sdk.ref(this.db), {
+      [`keys/${code}/used`]: true,
+      [`keys/${code}/usedAt`]: this.sdk.serverTimestamp(),
+      [`keys/${code}/requestId`]: reqId,
+      [`requests/${reqId}`]: payload
     });
+    return { id: reqId, ...payload, createdAt: now + (this.offset || 0) };
+  }
 
-    // Adım 2: Talebi kaydet (geçici ağ hatasında 1 kez yeniden dene)
-    try {
-      await this.sdk.set(newReqRef, payload);
-    } catch {
-      await this.sdk.set(newReqRef, payload);
+  async verifyReceipt(id, value) {
+    if (!/^[0-9]{6}$/.test(value)) throw new Error('Altı rakam girin.');
+    if (this.isLive) {
+      await this.sdk.set(this.sdk.ref(this.db, `requests/${id}/confirmedCode`), value);
+      return;
     }
-    return { id: reqId, ...payload };
+    const state = this._readDemo();
+    const order = state.requests[id];
+    if (!order || order.confirmedCode || order.receipt !== value || Date.now() >= order.createdAt + 180000) {
+      throw new Error('Geçersiz kod');
+    }
+    order.confirmedCode = value;
+    this._writeDemo(state);
+    this._notifyDemoListeners('requests');
   }
 
   // ---------------- ADMIN OPERATIONS ----------------
@@ -626,6 +654,25 @@ class DbService {
     }
 
     await this.sdk.remove(this.sdk.ref(this.db, 'settings/background'));
+  }
+
+  async saveCategories(categoriesList) {
+    const cleanList = (categoriesList || []).map((c, idx) => ({
+      id: c.id || `cat_${Date.now()}_${idx}`,
+      name: String(c.name || '').trim().slice(0, 40),
+      createdAt: Number(c.createdAt || Date.now() + idx)
+    }));
+
+    if (!this.isLive) {
+      const state = this._readDemo();
+      state.settings = { ...(state.settings || {}), categories: cleanList };
+      this._writeDemo(state);
+      this._notifyDemoListeners('settings');
+      return cleanList;
+    }
+
+    await this.sdk.set(this.sdk.ref(this.db, 'settings/categories'), cleanList);
+    return cleanList;
   }
 }
 
