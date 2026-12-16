@@ -32,7 +32,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./css/styles.css?v=10" />
+  <link rel="stylesheet" href="./css/styles.css?v=14" />
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col bg-void">
 
@@ -82,8 +82,8 @@
   </script>
 
   <!-- Demo / Setup Info Banner (Sadece Firebase Config girilmediğinde görünür) -->
-  <div id="demoBanner" class="hidden bg-gradient-to-r from-amber-500/15 via-purple-600/20 to-sky-500/15 border-b border-amber-400/30 px-4 py-2 text-xs sm:text-sm text-amber-200">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+  <div id="demoBanner" class="hidden bg-gradient-to-r from-amber-500/15 via-purple-600/20 to-sky-500/15 border-b border-amber-400/30 py-2 text-xs sm:text-sm text-amber-200">
+    <div class="store-shell mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="inline-flex h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
         <span>
@@ -95,7 +95,7 @@
 
   <!-- Sticky Header -->
   <header class="sticky top-0 z-40 backdrop-blur-xl bg-void/80 border-b border-purple-500/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="store-shell mx-auto">
       <div class="h-16 sm:h-18 flex items-center justify-between gap-3">
         <!-- Brand Logo -->
         <a href="./" class="flex items-center gap-3 group shrink-0">
@@ -113,14 +113,14 @@
         <!-- Right Status Pill (Public - Admin button hidden) -->
         <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-panel/70 border border-purple-500/25 text-xs text-slate-300">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>7/24 Otomatik Talep</span>
+          <span>7/24<span class="hidden sm:inline"> Otomatik Talep</span></span>
         </div>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
+  <main class="flex-1 store-shell w-full mx-auto py-4 sm:py-7 xl:py-9">
     <!-- Themed Hero Banner (Circled Area Only) -->
     <section class="relative overflow-hidden rounded-2xl border border-purple-500/35 bg-abyss shadow-2xl shadow-purple-950/50 mb-6">
       <img
@@ -168,9 +168,9 @@
     </div>
 
     <!-- Storefront Layout: Left Category Sidebar + Games Grid -->
-    <div class="flex flex-col lg:flex-row gap-6 items-start">
+    <div class="flex flex-col lg:flex-row gap-4 xl:gap-6 items-start">
       <!-- Left Category Sidebar -->
-      <aside aria-label="Kategori Filtreleri" class="w-full lg:w-60 shrink-0 lg:sticky lg:top-24">
+      <aside aria-label="Kategori Filtreleri" class="w-full lg:w-[clamp(12rem,15vw,15rem)] shrink-0 lg:sticky lg:top-24">
         <div class="rounded-2xl bg-abyss/85 border border-purple-500/25 p-3 sm:p-4 backdrop-blur-md">
           <h2 class="hidden lg:block text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-2.5">Kategoriler</h2>
           <nav id="categoryFilterNav" class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible no-scrollbar">
@@ -185,7 +185,7 @@
       <!-- Games Grid -->
       <section aria-label="Oyun Vitrini" class="flex-1 min-w-0 w-full">
         <!-- Loading Skeleton -->
-        <div id="gamesLoading" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+        <div id="gamesLoading" class="grid catalog-grid">
           <div class="rounded-2xl bg-panel/60 border border-slate-800/80 overflow-hidden animate-pulse">
             <div class="aspect-[16/10] bg-slate-800/70"></div>
             <div class="p-4 space-y-3">
@@ -193,24 +193,31 @@
               <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
             </div>
           </div>
-          <div class="rounded-2xl bg-panel/60 border border-slate-800/80 overflow-hidden animate-pulse hidden sm:block">
+          <div class="rounded-2xl bg-panel/60 border border-slate-800/80 overflow-hidden animate-pulse">
             <div class="aspect-[16/10] bg-slate-800/70"></div>
             <div class="p-4 space-y-3">
               <div class="h-4 bg-slate-800 rounded w-2/3"></div>
               <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
             </div>
           </div>
-          <div class="rounded-2xl bg-panel/60 border border-slate-800/80 overflow-hidden animate-pulse hidden xl:block">
+          <div class="rounded-2xl bg-panel/60 border border-slate-800/80 overflow-hidden animate-pulse">
             <div class="aspect-[16/10] bg-slate-800/70"></div>
             <div class="p-4 space-y-3">
               <div class="h-4 bg-slate-800 rounded w-4/5"></div>
               <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
             </div>
           </div>
+          <div class="rounded-2xl bg-panel/60 border border-slate-800/80 overflow-hidden animate-pulse">
+            <div class="aspect-[16/10] bg-slate-800/70"></div>
+            <div class="p-4 space-y-3">
+              <div class="h-4 bg-slate-800 rounded w-3/4"></div>
+              <div class="h-9 bg-slate-800 rounded-xl w-full"></div>
+            </div>
+          </div>
         </div>
 
         <!-- Populated Grid -->
-        <div id="gamesGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+        <div id="gamesGrid" class="hidden grid catalog-grid"></div>
 
         <!-- Empty State -->
         <div id="gamesEmptyState" class="hidden py-16 px-6 text-center rounded-2xl bg-abyss/70 border border-dashed border-slate-800">
@@ -230,8 +237,8 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-void/70 py-5 px-4 text-center text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+  <footer class="border-t border-slate-800/80 bg-void/70 py-5 text-center text-xs text-slate-500">
+    <div class="store-shell mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <span>&copy; <span id="footerYear">2026</span> <strong id="secretAdminTrigger" class="text-slate-300 select-none">VolatileShop</strong> — Dijital Oyun Mağazası</span>
       <span class="text-slate-600">PSN &bull; Steam &bull; Dijital Platformlar</span>
     </div>
