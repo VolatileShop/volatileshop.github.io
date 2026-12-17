@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="./css/motion.css?v=34">
   <link rel="stylesheet" href="./css/player.css?v=35">
   <link rel="stylesheet" href="./css/discover.css?v=36">
+  <link rel="stylesheet" href="./css/quiz.css?v=37">
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col bg-void">
 
@@ -109,6 +110,7 @@
     <section id="discover" aria-label="Sana özel" hidden>
       <div class="pickHead"><h2><span aria-hidden="true">✦</span> Sana Özel</h2>
         <div class="pickTabs"><button aria-pressed="true">Senin için seçtiklerimiz</button><button aria-pressed="false">Son incelediklerin</button></div>
+        <button id="quizStart" aria-haspopup="dialog">✧ Bugün Ne Oynasam?</button>
         <button id="pickClear" hidden>Geçmişi temizle</button>
         <div class="pickNav"><button aria-label="Önceki öneriler">‹</button><button aria-label="Sonraki öneriler">›</button></div>
       </div>
@@ -230,6 +232,7 @@
       <form method="dialog"><button aria-label="Kapat" autofocus>×</button></form>
     </header>
     <div class="newsList">
+      <article><div class="releaseMeta"><b>v2.2.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Bugün Ne Oynasam?</h3><p>Sana Özel bölümünde dört kısa soruyu yanıtla. Platformuna uygun oyunları tercihlerinle karşılaştır, eşleşme nedenlerini gör ve detaylara geç.</p></article>
       <article><div class="releaseMeta"><b>v2.1.0</b><time datetime="2026-12-17">17 Ara 2026</time></div>
         <h3>Sana Özel</h3><p>Favorilerine, kütüphanene ve incelediğin oyunlara göre önerileri keşfet. Son incelediğin mağaza oyunlarına tek dokunuşla dön. İnceleme geçmişin bu tarayıcıda kalır ve istediğinde temizleyebilirsin.</p></article>
       <article>
@@ -900,6 +903,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=36"></script>
+  <script type="module" src="./js/app.js?v=37"></script>
 </body>
 </html>

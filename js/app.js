@@ -1,3 +1,4 @@
+import {initQuiz} from './quiz.js?v=37';
 import {discover,remember} from './discover.js?v=36';
 import {burst,transitionGrid,observeCards} from './motion.js?v=34';
 import {setAtmosphere} from './atmosphere.js?v=33';
@@ -1549,6 +1550,7 @@ function openGameDetails(gameId,origin) {
 }
 
 function bindEvents() {
+  initQuiz(gameGroups,openGameDetails,sanitizeImageUrl);
   observeCards(els.gamesGrid);
   els.customerNote.addEventListener('input', () => {
     els.noteCount.textContent = els.customerNote.value.length + '/200';

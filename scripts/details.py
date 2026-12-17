@@ -31,6 +31,8 @@ def steam(name,app,curated):
     if (not curated and key(d['name'])!=key(name)) or d.get('type')!='game':return {}
     item=dict(steam=app,source=f'https://store.steampowered.com/app/{app}/',platform='PC')
     if d.get('developers'):item['dev']=', '.join(d['developers'][:2])
+    categories={c.get('id') for c in d.get('categories',[])}
+    item['modes']=[mode for mode,ids in [('solo',{2}),('multi',{1,9,36,37,38,39})] if categories & ids]
     if d.get('genres'):item['genre']=' · '.join(g['description'] for g in d['genres'][:2])
     if d.get('supported_languages'):item['tr']=bool(re.search('Türkçe|Turkish',d['supported_languages'],re.I))
     shots=[s['path_full'] for s in d.get('screenshots',[]) if re.match(r'https://[a-z0-9.-]+\.steamstatic\.com/',s.get('path_full',''))]
