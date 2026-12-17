@@ -1,5 +1,5 @@
 import {tiers} from './prestige.js?v=41';
-import {isAdmin} from './db-service.js?v=46';
+import {isAdmin} from './db-service.js?v=47';
 
 const types={
   games:['✦','Oyun çıkışları ve mağazaya eklenenler'],
