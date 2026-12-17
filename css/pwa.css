@@ -1,0 +1,24 @@
+#installApp:not([hidden]){display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 13px;border-radius:12px;background:linear-gradient(120deg,#30214e,#122549);border:1px solid #7d9aec85;color:#cef6ff;font-size:13px;font-weight:700;white-space:nowrap}
+#installApp svg{color:#70e5ff}
+#installApp:hover{border-color:#74e5ff;box-shadow:0 0 20px #7341ff44}
+#appSetup,#appUpdate,.vsOffline main{box-sizing:border-box;color:#f7f8ff;background:radial-gradient(ellipse at top left,#392264,transparent 56%),#0d142b;border:1px solid #9480e95e;border-radius:24px;padding:clamp(18px,5vw,32px);box-shadow:0 32px 100px #030519a8;line-height:1.55}
+#appSetup{margin:auto;width:min(92vw,460px);max-height:90dvh;overflow:auto}
+#appSetup::backdrop{background:#030512be;backdrop-filter:blur(8px)}
+#appSetup img,.vsOffline img{border-radius:23%;box-shadow:0 0 28px #813cfe60;display:block;margin:0 0 18px}
+#appSetup small,.vsOffline small{font:bold 12px system-ui;color:#8eeaff;letter-spacing:.18em}
+#appSetup h2,.vsOffline h1{font-size:clamp(23px,5vw,30px);font-weight:800;letter-spacing:-.035em;line-height:1.2;margin:8px 0}
+#appSetup p,#appUpdate p,.vsOffline p{font-size:14px;color:#c4cce4;margin:12px 0}
+#appSetup ol{list-style:decimal;padding:12px 16px 12px 34px;background:#060b1e80;border-radius:14px;font-size:14px}
+#appSetup li{padding:5px}
+#appSetup button,#appUpdate button,.vsOffline a{display:inline-block;background:linear-gradient(120deg,#7133dc,#1575ba);font-size:14px;font-weight:700;color:white;text-decoration:none;border-radius:12px;padding:12px 15px}
+#appSetup [hidden],#appUpdate[hidden],#installApp[hidden]{display:none}
+#appSetup button:first-child{float:right;background:#ffffff10;font:24px/1 system-ui;padding:10px 14px}
+#appSetup button:last-of-type{width:100%}
+#appUpdate{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:16px;z-index:45;width:min(380px,calc(100vw - 32px));padding:18px}
+#appUpdate div{display:flex;gap:6px;flex-wrap:wrap}
+#appUpdate button+button{background:#ffffff12}
+.vsOffline{margin:0;background:radial-gradient(circle at 80% 20%,#21224b,transparent 60%),#090d20;display:grid;place-items:center;min-height:100vh;min-height:100dvh;font-family:system-ui,sans-serif}
+.vsOffline main{width:min(92vw,440px)}
+@media(max-width:940px){.ambientTools{justify-content:flex-start}.ambientTools #installApp:not([hidden]){flex:1;min-width:140px}.ambientTools #compareStart{flex:1}}
+@media(max-width:400px){#installApp:not([hidden]){font-size:12px;padding:0 7px}}
+@media(display-mode:standalone){#installApp{display:none!important}body{padding-bottom:env(safe-area-inset-bottom)}}
