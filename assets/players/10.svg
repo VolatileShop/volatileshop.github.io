@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 96 96">
+<defs><linearGradient id="metal" x2=".4" y2="1"><stop stop-color="white"/><stop offset=".45" stop-color="#56cfff"/><stop offset="1" stop-color="#4350f9"/></linearGradient></defs>
+<rect width="96" height="96" fill="#090e23"/>
+<circle cx="48" cy="48" r="43" fill="#4350f9" fill-opacity=".26" stroke="#56cfff" stroke-opacity=".6"/>
+<path fill="url(#metal)" d="M48 9L59 29L84 5L75 39L92 33L72 63L80 69L48 90L16 69L24 63L4 33L21 39L12 5L37 29Z"/>
+<path fill="#080e25" d="M20 37L48 48L76 37L66 64L48 80L30 64Z"/>
+<path fill="#4350f9" d="M48 25L62 35L48 52L34 35Z M24 48L43 55L40 63L32 60Z M72 48L53 55L56 63L64 60Z"/>
+<path fill="#fff" d="M48 25L52 35L48 43L44 35Z M26 48L43 55L39 58L32 56Z M70 48L53 55L57 58L64 56Z"/>
+<path fill="url(#metal)" d="M48 52L55 65L48 82L41 65Z"/>
+<path fill="#10102c" opacity=".25" d="M48 25V82L55 65L48 52L62 35Z"/>
+</svg>
