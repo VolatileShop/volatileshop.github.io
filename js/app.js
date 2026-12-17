@@ -1,13 +1,14 @@
-import {initCompare} from './compare.js?v=40';
+import {initInbox,announcements} from './inbox.js?v=42';
+import {initCompare} from './compare.js?v=42';
 import * as reviews from './reviews.js?v=39';
-import {startTrends,displayTrends,receiveTrends} from './trends.js?v=38';
+import {startTrends,displayTrends,receiveTrends} from './trends.js?v=42';
 import {initQuiz} from './quiz.js?v=40';
-import {discover,remember} from './discover.js?v=41';
+import {discover,remember} from './discover.js?v=42';
 import {burst,transitionGrid,observeCards} from './motion.js?v=34';
 import {setAtmosphere} from './atmosphere.js?v=33';
 import { showDetails, refreshHeart } from './details.js?v=36';
-import * as calendar from './calendar.js?v=38';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=41';
+import * as calendar from './calendar.js?v=42';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=42';
 import { showLatest, introFor } from './spotlight.js?v=36';
 import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=25';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
@@ -848,6 +849,7 @@ function closeAdminModal() {
 
 function switchAdminTab(tabName) {
   document.getElementById("adminReviews").hidden=tabName!=="reviews";
+  document.getElementById('adminNews').hidden=tabName!=='announcements';
   state.activeAdminTab = tabName;
   els.adminTabBtns.forEach((btn) => {
     const active = btn.dataset.adminTab === tabName;
@@ -1561,6 +1563,7 @@ function openGameDetails(gameId,origin) {
 }
 
 function bindEvents() {
+  initInbox(dbService,showToast);
   initCompare(gameGroups,openGameDetails,sanitizeImageUrl,()=>state.activeCategory==='Yakında');
   initQuiz(gameGroups,openGameDetails,sanitizeImageUrl);
   observeCards(els.gamesGrid);
@@ -1910,6 +1913,7 @@ async function bootstrap() {
 
     dbService.subscribeSiteSettings(
       (settings) => {
+        announcements(settings?.announcements);
         receiveTrends(settings?.trends);
         reviews.receive(settings?.reviews,gameGroups);
         calendar.settings(settings?.calendar);

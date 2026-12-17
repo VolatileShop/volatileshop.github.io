@@ -1,8 +1,9 @@
+import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=42';
 import {prestige,track} from './prestige.js?v=41';
 import {writeReview,reviewLabel,watchMine} from './reviews.js?v=39';
-import {isPortrait,collection,progress,library,styleFor,styledPhoto,customize,preview,share,unlocked} from './player.js?v=41';
+import {isPortrait,collection,achievements,progress,library,styleFor,styledPhoto,customize,preview,share,unlocked} from './player.js?v=42';
 import {burst} from './motion.js?v=34';
-import * as calendar from './calendar.js?v=38';
+import * as calendar from './calendar.js?v=42';
 import { isAdmin } from './db-service.js?v=25';
 
 const el = id => document.getElementById(id);
@@ -65,6 +66,7 @@ function listen(account) {
   user = account;
   favorites = {};
   history = [];
+  switchInbox(user?.uid);
   track(null);
   watchMine(null);
   header();
@@ -78,6 +80,7 @@ function listen(account) {
   subscriptions.push(sdk.onValue(ref('favorites/' + user.uid), snapshot => {
     if (account !== user) return;
     favorites = snapshot.val() || {};
+    favoriteEvents(favorites,games);
     if (games().length) redraw();
     if (box.open && page === 'favorites') show(page);
     else updateCount('favorites', games().filter(g => favorites[g.id]).length);
@@ -95,6 +98,7 @@ function listen(account) {
     document.dispatchEvent(new Event("librarychange"));
     const owned=collection(history);
     updateCount('library',owned.length);
+    orderEvents(history,achievements(owned),prestige(owned));
     track(user.uid,prestige(owned));
     header();
     if(box.open && page==='profile' && el('playerProgress')){

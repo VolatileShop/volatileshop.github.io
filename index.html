@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="./css/reviews.css?v=39">
   <link rel="stylesheet" href="./css/compare.css?v=40">
   <link rel="stylesheet" href="./css/prestige.css?v=41">
+  <link rel="stylesheet" href="./css/inbox.css?v=42">
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col bg-void">
 
@@ -83,6 +84,7 @@
         <p class="store-slogan font-display"><span>Uygun fiyata <strong class="neon-text-gradient">yüksek oyun deneyimi</strong></span></p>
 
         <div class="memberBar">
+          <button id="inboxBell" type="button" aria-label="Bildirimler" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8ZM10 21q2 2 4 0M12 1v2"/></svg><b hidden></b></button>
           <div id="memberButtons" hidden></div>
         </div>
       </div>
@@ -241,6 +243,7 @@
       <form method="dialog"><button aria-label="Kapat" autofocus>×</button></form>
     </header>
     <div class="newsList">
+      <article><div class="releaseMeta"><b>v2.7.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Bildirim merkezi</h3><p>Üst menüdeki zilden oyun, teslimat, rozet ve rütbe haberlerini takip et. Kampanyaları ve mağaza duyurularını gör, hangi bildirimleri almak istediğini seç.</p></article>
       <article><div class="releaseMeta"><b>v2.6.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Oyuncu prestiji</h3><p>Profilinde Bronz’dan Efsane’ye yüksel, rütbe avatarlarının ve özel rozetlerin kilidini aç. Rütbe çerçeveni seç ve oyuncu kartını indir ya da paylaş.</p></article>
       <article><div class="releaseMeta"><b>v2.5.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Oyunları karşılaştır</h3><p>Arama çubuğunun yanındaki Karşılaştır düğmesinden mağaza ve Yakında oyunları arasından iki veya üç oyun seç. Platformları, puanları ve minimum sistem gereksinimlerini yan yana incele.</p></article>
       <article><div class="releaseMeta"><b>v2.4.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Doğrulanmış değerlendirmeler</h3><p>Hesabım → Siparişler bölümünde tamamlanan siparişini yıldızlarla değerlendir. Onaylanan yorumlar oyun detaylarında, ortalama puanlar mağaza kartlarında görünür.</p></article>
@@ -578,6 +581,7 @@
               <span id="totalGamesBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-700 text-slate-300">0</span>
             </button>
             <button type="button" data-admin-tab="calendar" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap">Yakında</button>
+            <button type="button" data-admin-tab="announcements" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap">Duyurular</button>
             <button type="button" data-admin-tab="reviews" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap">Yorumlar</button>
             <button type="button" data-admin-tab="theme" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2">
               <span>Arka Plan &amp; Tema</span>
@@ -589,6 +593,7 @@
           <div class="flex-1 overflow-y-auto p-4 sm:p-6">
 
             <!-- TAB 1: Gelen Talepler -->
+            <section id="adminNews" hidden></section>
             <section id="adminReviews" hidden></section>
             <div id="adminTabRequests" class="space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -918,6 +923,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=41"></script>
+  <script type="module" src="./js/app.js?v=42"></script>
 </body>
 </html>

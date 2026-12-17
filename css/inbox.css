@@ -1,0 +1,37 @@
+#inboxBell{position:relative;display:grid;place-items:center;width:41px;height:41px;flex:none;border:1px solid #9085f565;background:linear-gradient(135deg,#30204f,#121d38);border-radius:14px;color:#e4e4ff}
+#inboxBell:hover,#inboxBell.hasNews{color:#89efff;border-color:#56c9ff99;box-shadow:0 0 17px #6643f043}
+#inboxBell b{position:absolute;top:-6px;right:-6px;min-width:18px;border-radius:20px;padding:2px 4px;font:bold 11px/14px system-ui;background:linear-gradient(120deg,#a03dea,#4851ed);color:white;box-shadow:0 0 0 2px #11162e}
+@media(prefers-reduced-motion:no-preference){
+#inboxBell.hasNews svg{transform-origin:50% 12%;animation:chime 5s ease-in-out infinite}
+@keyframes chime{0%,20%,100%{transform:rotate(0)}4%,12%{transform:rotate(-17deg)}8%,16%{transform:rotate(15deg)}}
+#inbox[open]{animation:inboxIn .22s ease-out}
+@keyframes inboxIn{from{opacity:0;transform:translateY(-12px)}}
+}
+#inbox{margin:auto;width:min(94vw,510px);max-height:86dvh;border-radius:22px;border:1px solid #978aff5e;color:#fff;background:radial-gradient(ellipse at 0 0,#342562,transparent 50%),#0b1024;box-shadow:0 28px 100px #0009;overflow:hidden}
+#inbox[open]{display:flex;flex-direction:column}
+#inbox::backdrop{background:#060919bb;backdrop-filter:blur(7px)}
+#inbox header,#inbox nav,#inbox label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 18px}
+#inbox header small{font-weight:800;font-size:11px;letter-spacing:.15em;color:#88eaff}
+#inbox h2,#adminNews h3{font-weight:800;font-size:23px;letter-spacing:-.03em}
+#inbox nav{padding-top:0;justify-content:flex-start;flex-wrap:wrap}
+#inbox button,#adminNews button{background:#1b2441;border:1px solid #58678a66;padding:9px 12px;border-radius:11px;font-weight:700;font-size:13px}
+#inbox button:hover,#adminNews button:hover{border-color:#78e3ff}
+#inbox header button{font:22px/1 system-ui}
+#inbox nav button:last-child{margin-left:auto;font-size:12px;color:#9aeaff}
+#inbox nav [aria-pressed=true],#adminNews form button{background:linear-gradient(115deg,#7640dc,#236bbd);color:#fff}
+#inbox section{overflow:auto;overscroll-behavior:contain;padding:0 14px}
+#inbox section button,#inbox label,#adminNews article{display:flex;align-items:center;gap:12px;text-align:left;width:100%;margin-bottom:8px;border-radius:14px;color:#c6cee6;background:#131a32;padding:13px;font-size:14px;font-weight:500;overflow-wrap:anywhere}
+#inbox section button.fresh{background:linear-gradient(115deg,#302659,#142644);border-left:3px solid #78dbff}
+#inbox section b{font-size:20px;color:#8feaff;flex:none;min-width:28px;text-align:center}
+#inbox section strong,#adminNews strong{color:white;font-weight:750;display:block}
+#inbox section small{display:block;color:#acb8d6;margin-top:5px}
+#inbox section .fresh small{color:#8ee6ff}
+#inbox input{width:20px;height:20px;accent-color:#8859ff;flex:none}
+#inbox footer,#inbox p,#adminNews p{padding:14px;color:#a9b7d2;font-size:13px}
+#inbox footer{border-top:1px solid #ffffff14;text-align:center}
+#adminNews article{display:block}
+#adminNews form{display:grid;gap:12px;margin-bottom:20px}
+#adminNews p{padding:4px 0 10px}
+#adminNews input,#adminNews textarea{display:block;width:100%;margin-top:5px;padding:12px;border:1px solid #39476d;background:#090f23;border-radius:12px;color:white}
+@media(max-width:600px){.memberBar{gap:6px}#inboxBell{width:34px;height:36px;border-radius:11px}#inbox nav{gap:4px;padding:0 10px 10px}#inbox nav button{padding:8px 6px;font-size:12px}}
+@media(max-width:405px){header .store-header>a>div:first-child{display:none}#memberButtons button{padding:9px 5px;font-size:11px}header .store-header>a span{font-size:15px}}

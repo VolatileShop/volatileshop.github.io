@@ -1,3 +1,4 @@
+import {releaseEvents} from './inbox.js?v=42';
 import {burst,observeCards,transitionGrid} from './motion.js?v=34';
 import {showDetails,refreshHeart} from './details.js?v=36';
 import { isAdmin } from './db-service.js?v=25';
@@ -66,23 +67,20 @@ function refresh() {
   document.dispatchEvent(new Event('calendar-update'));
   notify();
 }
-const announced=new Set();
-function notify() {
-  if (!catalog || !followCount()) return;
+function notify(){
+  if(!catalog)return;
+  const records=new Map(followCount()?all().map(g=>[g.id,g]):[]);
   const available=new Set(catalog().map(g=>norm(g.name)));
-  const records=new Map(all().map(g=>[g.id,g]));
-  for (const [id,w] of Object.entries(watch)) {
-    if (!w.alert) continue;
-    const date=records.get(id)?.date || w.date;
-    const status=available.has(norm(w.name)) ? 'mağazaya eklendi' :
-      date?.length===10 && date<=today() ? 'için duyurulan çıkış tarihi geldi' : '';
-    if (status && !announced.has(id+status)) {
-      announced.add(id+status);
-      toast(w.name+' '+status+'.','success');
-    }
+  const events=[];
+  for(const [id,w] of Object.entries(watch)){
+    if(!w.alert)continue;
+    const date=records.get(id)?.date||w.date;
+    if(date?.length===10&&date<=today())events.push(['release:'+id,w.name+' için duyurulan çıkış tarihi geldi.']);
+    if(available.has(norm(w.name)))events.push(['store:'+id,w.name+' mağazaya eklendi.']);
   }
+  releaseEvents(events);
 }
-export function setWatch(value) { watch=value; refreshHeart(); if(!followCount()) announced.clear(); refresh(); }
+export function setWatch(value) { watch=value; refreshHeart();  refresh(); }
 export function settings(value) { config=value || {}; refresh(); }
 async function load() {
   const files=['./data/releases.json','https://raw.githubusercontent.com/VolatileShop/volatileshop.github.io/main/data/releases.json'];

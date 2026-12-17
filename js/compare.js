@@ -1,5 +1,5 @@
 import {metadata,loaded} from './details.js?v=36';
-import {upcoming,calendarDetails} from './calendar.js?v=38';
+import {upcoming,calendarDetails} from './calendar.js?v=42';
 import {info} from './quiz.js?v=40';
 import {rating} from './reviews.js?v=39';
 

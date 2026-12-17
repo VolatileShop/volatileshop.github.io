@@ -39,9 +39,7 @@ export function library(owned,catalog,cover,esc){
 export function progress(owned){
   const stats=prestige(owned),{count,xp,level,index}=stats;
   const platforms=new Set(owned.flatMap(g=>[...g.platforms])).size;
-  const badges=[['İlk adım','Üyelik doğrulandı',true],['Oyuncu','İlk teslimat',count>0],
-    ['Koleksiyoncu','5 farklı oyun',owned.length>=5],['Gezgin','2 platform',platforms>=2],
-    ['Usta','Altın rütbe',index>=2],['Öncü','Platin rütbe',index>=3],['Kristal','Elmas rütbe',index>=4],['Ölümsüz','Efsane rütbe',index>=5]];
+  const badges=achievements(owned);
   return `<div class="xpRow"><strong>Seviye ${level}</strong><span>${xp} XP</span></div>
     <progress max="250" value="${xp%250}" aria-label="Seviye ilerlemesi"></progress>
     <small>Sonraki seviyeye ${250-xp%250} XP · Her tamamlanan sipariş +100 XP</small>
@@ -76,4 +74,12 @@ export function preview(form,selected){
   form.querySelectorAll('[data-portrait]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.portrait===form.elements.photo.value));
   banner.dataset.sky=form.elements.sky.value;
   banner.dataset.frame=form.elements.frame.value;
+}
+
+export function achievements(owned){
+  const {count,index}=prestige(owned);
+  const platforms=new Set(owned.flatMap(g=>[...g.platforms])).size;
+  return [['İlk adım','Üyelik doğrulandı',true],['Oyuncu','İlk teslimat',count>0],
+    ['Koleksiyoncu','5 farklı oyun',owned.length>=5],['Gezgin','2 platform',platforms>=2],
+    ['Usta','Altın rütbe',index>=2],['Öncü','Platin rütbe',index>=3],['Kristal','Elmas rütbe',index>=4],['Ölümsüz','Efsane rütbe',index>=5]];
 }
