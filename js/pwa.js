@@ -2,6 +2,7 @@
   const trigger=document.getElementById('installApp');
   const standalone=matchMedia('(display-mode: standalone)');
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const mobile=ios||/Android|Mobile/i.test(navigator.userAgent)||navigator.userAgentData?.mobile;
   const modal=document.createElement('dialog');
   modal.id='appSetup';modal.setAttribute('aria-labelledby','appHeading');
   modal.innerHTML=`<button aria-label="Kapat">×</button><img src="/assets/app/icon-192.png" alt="" width="80" height="80">
@@ -10,6 +11,13 @@
     <ol></ol><button hidden>Uygulamayı yükle</button><p>Mağaza için internet gerekir. İlk açılışta tekrar giriş yapman gerekebilir.</p>`;
   document.body.append(modal);
   const [close,install]=modal.querySelectorAll('button'),steps=modal.querySelector('ol');
+  if(!mobile){
+    const qr=document.createElement('div');
+    qr.className='phoneQR';
+    qr.innerHTML='<img src="/assets/app/mobile-qr.png" alt="Telefonda VolatileShop kurulumunu açan QR kodu"><strong>Telefonunla okut</strong><p>Kameranı QR koduna tut ve bağlantıyı aç.</p>';
+    steps.before(qr);
+    install.textContent='Bu bilgisayara yükle';
+  }
   let prompt,installed=false;
   function sync(){
     trigger.hidden=installed||standalone.matches||!!navigator.standalone||!window.isSecureContext;
@@ -23,19 +31,28 @@
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;sync();});
   window.addEventListener('appinstalled',()=>{installed=true;prompt=null;modal.close();sync();});
   standalone.addEventListener?.('change',sync);
-  trigger.onclick=()=>modal.showModal();
+  trigger.onclick=()=>{
+    if(mobile&&prompt)requestInstall();
+    else modal.showModal();
+  };
   close.onclick=()=>modal.close();
-  install.onclick=async()=>{
+  async function requestInstall(){
     const event=prompt;
     if(!event)return;
     prompt=null;
     try{
       await event.prompt();
       if((await event.userChoice).outcome==='accepted')modal.close();
-    }catch{ /* Manual installation steps remain available. */ }
+    }catch{if(!modal.open)modal.showModal();}
     sync();
-  };
+  }
+  install.onclick=requestInstall;
   sync();
+  if(mobile&&!trigger.hidden&&new URLSearchParams(location.search).get('install')==='1'){
+    modal.showModal();
+    const url=new URL(location.href);url.searchParams.delete('install');
+    history.replaceState(history.state,'',url);
+  }
   if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
   const banner=document.createElement('aside');
   banner.id='appUpdate';banner.hidden=true;banner.setAttribute('role','status');

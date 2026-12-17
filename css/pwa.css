@@ -1,6 +1,3 @@
-#installApp:not([hidden]){display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 13px;border-radius:12px;background:linear-gradient(120deg,#30214e,#122549);border:1px solid #7d9aec85;color:#cef6ff;font-size:13px;font-weight:700;white-space:nowrap}
-#installApp svg{color:#70e5ff}
-#installApp:hover{border-color:#74e5ff;box-shadow:0 0 20px #7341ff44}
 #appSetup,#appUpdate,.vsOffline main{box-sizing:border-box;color:#f7f8ff;background:radial-gradient(ellipse at top left,#392264,transparent 56%),#0d142b;border:1px solid #9480e95e;border-radius:24px;padding:clamp(18px,5vw,32px);box-shadow:0 32px 100px #030519a8;line-height:1.55}
 #appSetup{margin:auto;width:min(92vw,460px);max-height:90dvh;overflow:auto}
 #appSetup::backdrop{background:#030512be;backdrop-filter:blur(8px)}
@@ -19,6 +16,17 @@
 #appUpdate button+button{background:#ffffff12}
 .vsOffline{margin:0;background:radial-gradient(circle at 80% 20%,#21224b,transparent 60%),#090d20;display:grid;place-items:center;min-height:100vh;min-height:100dvh;font-family:system-ui,sans-serif}
 .vsOffline main{width:min(92vw,440px)}
-@media(max-width:940px){.ambientTools{justify-content:flex-start}.ambientTools #installApp:not([hidden]){flex:1;min-width:140px}.ambientTools #compareStart{flex:1}}
-@media(max-width:400px){#installApp:not([hidden]){font-size:12px;padding:0 7px}}
 @media(display-mode:standalone){#installApp{display:none!important}body{padding-bottom:env(safe-area-inset-bottom)}}
+.store-header>.brandInstall{display:flex;align-items:center;gap:15px;justify-self:start}
+#installApp:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 12px 0 9px;border:1px solid transparent;border-radius:13px;background:linear-gradient(115deg,#322063,#102b4a) padding-box,linear-gradient(120deg,#b294ff,#44d8ff) border-box;box-shadow:0 3px 18px #633bdf33,inset 0 1px 9px #9688ff17;color:#f3f5ff;font-size:12px;font-weight:750;white-space:nowrap;flex:none}
+#installApp svg{color:#85eeff;filter:drop-shadow(0 0 5px #5ddcff66)}
+#installApp:hover,#installApp:focus-visible{box-shadow:0 0 19px #605dff66,inset 0 0 18px #af9fff2b}
+@media(prefers-reduced-motion:no-preference){#installApp{transition:box-shadow .25s}#installApp svg path{animation:phoneHint 4s ease-in-out infinite}@keyframes phoneHint{0%,22%,100%{opacity:1}11%{opacity:.45}}}
+#appSetup .phoneQR{margin:16px 0;display:grid;justify-items:center;text-align:center;background:#080e21aa;border:1px solid #7489ed55;border-radius:18px;padding:14px}
+#appSetup .phoneQR img{width:min(185px,100%);border-radius:10px;image-rendering:pixelated;margin:0 0 12px}
+#appSetup .phoneQR p{margin:4px 0}
+@media(min-width:960px) and (max-width:1240px){.store-header .store-slogan:before,.store-header .store-slogan:after{display:none}}
+@media(max-width:1170px){#installApp span span{display:none}.store-header>.brandInstall{gap:9px}}
+@media(max-width:540px),(min-width:960px) and (max-width:1030px){#installApp span{display:none}#installApp:not([hidden]){width:40px;padding:0;min-height:40px}.store-header>.brandInstall{gap:6px}}
+@media(min-width:390px) and (max-width:460px){header .store-header .brandInstall>a>div:first-child{display:block;width:25px;height:25px}}
+@media(max-width:355px){.store-header .brandInstall>a span{font-size:13px}#installApp:not([hidden]){width:33px;min-height:37px}.store-header>.brandInstall{gap:3px}}

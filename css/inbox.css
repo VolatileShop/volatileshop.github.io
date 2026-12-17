@@ -34,4 +34,4 @@
 #adminNews p{padding:4px 0 10px}
 #adminNews input,#adminNews textarea{display:block;width:100%;margin-top:5px;padding:12px;border:1px solid #39476d;background:#090f23;border-radius:12px;color:white}
 @media(max-width:600px){.memberBar{gap:6px}#inboxBell{width:34px;height:36px;border-radius:11px}#inbox nav{gap:4px;padding:0 10px 10px}#inbox nav button{padding:8px 6px;font-size:12px}}
-@media(max-width:405px){header .store-header>a>div:first-child{display:none}#memberButtons button{padding:9px 5px;font-size:11px}header .store-header>a span{font-size:15px}}
+@media(max-width:405px){header .brandInstall>a>div:first-child{display:none}#memberButtons button{padding:9px 5px;font-size:11px}header .brandInstall>a span{font-size:15px}}

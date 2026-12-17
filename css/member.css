@@ -42,11 +42,11 @@
 @media(max-width:460px) {
   #memberButtons { gap:4px }
   #memberButtons button { font-size:12px; padding:9px 7px; gap:5px }
-  header .store-header > a { gap:5px }
-  header .store-header > a > div:first-child { width:30px; height:30px }
-  header .store-header > a span { font-size:16px }
+  header .brandInstall > a { gap:5px }
+  header .brandInstall > a > div:first-child { width:30px; height:30px }
+  header .brandInstall > a span { font-size:16px }
 }
-@media(max-width:350px) { header .store-header > a > div:first-child { display:none } }
+@media(max-width:350px) { header .brandInstall > a > div:first-child { display:none } }
 
 /* Signed-in account */
 #memberBox.dashboard {
