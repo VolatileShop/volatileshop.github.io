@@ -61,3 +61,43 @@ html:has(#gameDetails[open]){overflow:hidden}
 .gdSources a{color:var(--tone);padding:12px 12px 0 0}
 .gdBlank,.gdHero:has(.gdArt[hidden]){background:radial-gradient(ellipse at 75% 20%,color-mix(in srgb,var(--tone) 45%,transparent),transparent 65%),repeating-linear-gradient(125deg,#141937 0 1px,#10132a 1px 30px)}
 .gdBlank{display:grid;place-items:center;aspect-ratio:16/9;margin-bottom:9px;border-radius:12px;font-size:30px;color:var(--tone)}
+
+/* Cinematic detail view */
+.gdMark{position:absolute;top:34px;left:var(--edge);z-index:1;font:800 11px system-ui;letter-spacing:.16em;text-shadow:0 1px 6px #000}
+.gdMark i{display:inline-block;width:5px;height:11px;transform:skew(-25deg);background:var(--tone);box-shadow:7px 0 #fff;margin-right:13px}
+.gdHero{min-height:72svh;overflow:clip}
+.gdHero:after{background:linear-gradient(0deg,#080b18,transparent 55%),linear-gradient(90deg,#070b19f5,#080c1db0 34%,transparent 82%),linear-gradient(#05091399,transparent 26%)}
+.gdLogo{width:min(365px,85%);height:clamp(105px,19vh,200px);object-fit:contain;object-position:left center;filter:drop-shadow(0 4px 10px #0009);margin-top:12px}
+.gdLogo:not([hidden])+#detailTitle{font:700 17px/1.3 'Space Grotesk',sans-serif;letter-spacing:0;margin:8px 0}
+.gdScenes{position:absolute;bottom:44px;right:var(--edge);display:flex;align-items:center;gap:15px}
+.gdScenes button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff60;background:#070d20a8;backdrop-filter:blur(12px);font:26px/1 system-ui}
+.gdScenes button:hover{border-color:var(--tone);color:var(--tone)}
+.gdScenes output{font:700 13px monospace;text-shadow:0 1px 4px black}
+.gdOverview{margin-bottom:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:1px;background:#ffffff1c;border:1px solid #ffffff1c;border-radius:18px;overflow:hidden}
+.gdOverview>div{padding:22px;background:linear-gradient(125deg,color-mix(in srgb,var(--tone) 6%,#0c1122),#0d1225)}
+.gdOverview small{display:block;font-size:11px;font-weight:800;color:var(--tone);margin-bottom:7px;letter-spacing:.07em;text-transform:uppercase}
+.gdOverview strong{display:block;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.gdGallery button{position:relative;border-radius:13px;overflow:hidden}
+.gdGallery button img{margin:0;transition:transform .3s}
+.gdGallery button:after{content:'↗';position:absolute;right:8px;bottom:8px;background:#06091bc9;border-radius:50%;width:26px;line-height:26px;text-align:center}
+@media(prefers-reduced-motion:no-preference){
+ .gdGallery button:hover img{transform:scale(1.06)}
+ .gdArt{animation:gdSettle 1.5s ease-out}
+ @keyframes gdSettle{from{transform:scale(1.045)}}
+}
+@media(max-width:1050px){.gdOverview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){
+ .gdHero{min-height:0;overflow:visible}
+ .gdHero:after{background:linear-gradient(#0408169c,transparent 30%,#080b18 99%)}
+ .gdMark{top:27px;font-size:10px}
+ .gdScenes{bottom:auto;top:clamp(135px,37vw,250px);gap:8px}
+ .gdLogo{height:100px;width:min(75%,250px)}
+ .gdOverview>div{padding:14px}
+ .gdOverview strong{font-size:13px}
+ .gdOverview small{font-size:10px}
+ .gdOverview>div:last-child:nth-child(odd){grid-column:1/-1}
+ .gdStore .gdOrder{position:fixed;left:0;bottom:0;width:100%;z-index:3;border-radius:16px 16px 0 0;padding:16px 0 calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px #060819aa;font-size:16px}
+ .gdStore .gdBody{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ .gdGallery{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+ .gdGallery button{flex:0 0 72%;scroll-snap-align:start}
+}

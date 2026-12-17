@@ -20,6 +20,14 @@ def fetch(url):
 def key(s):
     return re.sub(r'[\W_]+','',s.lower().replace('™','').replace('®',''))
 
+def turkish_support(app):
+    page=BeautifulSoup(fetch(f'https://store.steampowered.com/app/{app}/?l=english'),'html.parser')
+    for row in page.select('table.game_language_options tr'):
+        cells=row.select('td')
+        if len(cells)==4 and cells[0].get_text(strip=True) in ('Turkish','Türkçe'):
+            return [label for cell,label in zip(cells[1:],['Arayüz','Seslendirme','Altyazı'])
+                    if '✔' in cell.get_text()]
+
 def steam(name,app,curated):
     if not app:
         rows=json.loads(fetch('https://store.steampowered.com/api/storesearch/?term='+urllib.parse.quote(name,safe='')+'&l=english&cc=us'))['items']
@@ -34,9 +42,15 @@ def steam(name,app,curated):
     if release.get('date'):item['steamDate']=release['date'][:80]
     if d.get('developers'):item['dev']=', '.join(d['developers'][:2])
     categories={c.get('id') for c in d.get('categories',[])}
-    item['modes']=[mode for mode,ids in [('solo',{2}),('multi',{1,9,36,37,38,39})] if categories & ids]
+    item['modes']=[mode for mode,ids in [('solo',{2}),('multi',{1,9,36,37,38,39,47,48,49}),('coop',{9,38,39,48})] if categories & ids]
     if d.get('genres'):item['genre']=' · '.join(g['description'] for g in d['genres'][:2])
     if d.get('supported_languages'):item['tr']=bool(re.search('Türkçe|Turkish',d['supported_languages'],re.I))
+    if item.get('tr'):
+        try:
+            support=turkish_support(app)
+            if support:item['turkishSupport']=support
+        except Exception as exc:
+            print('Language table unavailable',app,type(exc).__name__)
     shots=[s['path_full'] for s in d.get('screenshots',[]) if re.match(r'https://[a-z0-9.-]+\.steamstatic\.com/',s.get('path_full',''))]
     if shots:item['shots']=shots[:6]
     movies=[x for x in d.get('movies',[]) if re.match(r'https://video\.akamai\.steamstatic\.com/',x.get('hls_h264',''))]

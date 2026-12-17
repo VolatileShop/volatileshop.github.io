@@ -92,6 +92,7 @@
     }
   },
   "Uncharted Legacy of Thieves Collection": {
+    "storyTime": "Yaklaşık 22 saat · İki oyun toplamı",
     "genre": "Macera",
     "description": "Nathan Drake ve Chloe Frazer’ın iki ayrı macerasında kayıp hazinelerin peşine düş, antik kalıntılardaki bulmacaları çöz.",
     "color": "#ffce88",
@@ -117,6 +118,7 @@
     }
   },
   "Mortal Kombat 11 Ultimate Edition": {
+    "storyTime": "Yaklaşık 6 saat · Ana oyun",
     "genre": "Dövüş",
     "description": "Zamanın kırıldığı bir evrende geçmiş ve gelecek karşı karşıya geliyor. Favori dövüşçünü seç ve kendi stilini oluştur.",
     "color": "#ffc446",

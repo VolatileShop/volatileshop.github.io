@@ -1,7 +1,7 @@
-import {metadata,loaded} from './details.js?v=47';
-import {upcoming,calendarDetails} from './calendar.js?v=47';
-import {info} from './quiz.js?v=47';
-import {rating} from './reviews.js?v=39';
+import {metadata,loaded} from './details.js?v=48';
+import {upcoming,calendarDetails} from './calendar.js?v=48';
+import {info} from './quiz.js?v=48';
+import {rating} from './reviews.js?v=48';
 
 const node=(tag,text='')=>{const el=document.createElement(tag);el.textContent=text;return el;};
 const norm=s=>s.toLowerCase().normalize('NFKD').replace(/ı/g,'i').replace(/[^\p{L}\p{N}]/gu,'');
@@ -22,7 +22,7 @@ function fields({game:g,soon,calendar}){
     'Tür':m.genre,'Geliştirici':m.dev,
     'Çıkış tarihi':release(calendar||g,m),
     'Türkçe · Steam':typeof m.tr==='boolean'?(m.tr?'Destekleniyor':'Listelenmiyor'):'',
-    'Oyuncu modu':modes.map(x=>x==='solo'?'Tek oyunculu':'Çok oyunculu').join(' · ')+(m.modes?.length?' (Steam)':''),
+    'Oyuncu modu':modes.map(x=>x==='solo'?'Tek oyunculu':x==='coop'?'Eşli oyun':'Çok oyunculu').join(' · ')+(m.modes?.length?' (Steam)':''),
     'Mağaza puanı':score.textContent||(soon?'Henüz satışta değil':'Henüz puan yok'),
     ...Object.fromEntries(['İşletim sistemi','İşlemci','Bellek','Ekran kartı','Depolama'].map(k=>[k,pc[k]]))
   };

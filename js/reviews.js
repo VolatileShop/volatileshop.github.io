@@ -80,7 +80,7 @@ export function details(game){
     }
     shown+=5;if(shown<rows.length)list.append(more);
   }
-  more.onclick=page;page();body.prepend(list);
+  more.onclick=page;page();body.insertBefore(list,body.querySelector('.gdOthers')?.previousElementSibling || null);
 }
 
 export function manage(service,user,catalog,toast){

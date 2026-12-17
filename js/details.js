@@ -8,7 +8,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const key=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const info=new Map();
 const curated=new Map();
-const loaded=fetch('./data/details.json?v=29').then(r=>r.json()).then(data=>{
+const loaded=fetch('./data/details.json?v=48').then(r=>r.json()).then(data=>{
   for (const [name,entry] of Object.entries(data)) curated.set(key(name),entry);
 }).catch(()=>{});
 let stamp=0;
@@ -32,7 +32,7 @@ setInterval(syncMedia,3600000);
 function metadata(g){
   const fixed=curated.get(key(g.name))||{};
   const auto=info.get(key(g.name))||{};
-  const data={genre:g.genre,dev:g.dev,...fixed,...auto};
+  const data={genre:g.genre,dev:g.dev,steam:g.steam,...fixed,...auto};
   if(fixed.description)data.description=fixed.description;
   if(fixed.genre)data.genre=fixed.genre;
   if(fixed.platform==='PS5')data.platform='PS5';
@@ -94,12 +94,26 @@ export async function showDetails(id,origin,api){
   const text=game.customIntro||(!api.upcoming&&game.intro)||m.description||api.intro(game);
   const dates=api.upcoming?api.dates(game):'';
   const cats=game.variants.map(v=>v.category);
-  const score=g=>Number(!!m.genre&&metadata(g).genre===m.genre)*3+Number(g.variants.some(v=>cats.includes(v.category)));
+  const genres=m.genre?.toLocaleLowerCase('tr').split(' · ')||[];
+  const score=g=>{
+    const other=metadata(g);
+    const common=other.genre?.toLocaleLowerCase('tr').split(' · ').filter(x=>genres.includes(x))||[];
+    return common.length*6 + (m.dev&&m.dev===other.dev?4:0)
+      + Number(g.variants.some(v=>cats.includes(v.category))) + (other.modes?.filter(x=>m.modes?.includes(x)).length||0);
+  };
   const others=games.filter(g=>g.id!==id).map(g=>({game:g,rank:score(g)}))
     .sort((a,b)=>b.rank-a.rank).slice(0,4).map(item=>item.game);
   const cover=api.image(game.imageUrl);
   const shots=m.shots||[];
   const source=m.platform==='PC'?'Steam':m.platform==='Nintendo'?'Nintendo':'PlayStation';
+  const modeNames={solo:'Tek oyunculu',multi:'Çok oyunculu',coop:'Eşli oyun'};
+  const facts=[
+    ['Oyun modu',m.modes?.map(x=>modeNames[x]).filter(Boolean).join(' · ')],
+    ['Türkçe',m.tr===false?'Listelenmiyor':m.turkishSupport?.join(' · ')||(m.tr?'Destekleniyor':'')],
+    ['Ana hikâye · Tahmini',m.storyTime],
+    ['Geliştirici',m.dev]
+  ].filter(([,value])=>value);
+  const logo=/^\d+$/.test(m.steam)?'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/'+m.steam+'/logo.png':'';
   const bounds=origin?.getBoundingClientRect();
   if(!m.color && cover && !api.upcoming) {
     window.shopIntro?.analyze(cover,game.name,'auto').then(result=>{
@@ -109,28 +123,38 @@ export async function showDetails(id,origin,api){
   panel.style.setProperty('--tone',m.color||(api.upcoming?'hsl('+(parseInt(id.slice(-3),36)%310 || 230)+',85%,75%)':'#9aaaff'));
   panel.innerHTML=`
     <button class="gdClose" aria-label="Detayları kapat" autofocus>×</button>
+    <div class="gdMark" aria-hidden="true"><i></i> VOLATILESHOP　 /　 ${api.upcoming?'YAKINDA':'VİTRİN'}</div>
     <section class="gdHero">
       <img class="gdArt" alt="" ${shots[0]||cover?`src="${esc(shots[0]||cover)}"`:'hidden'}>
       <video muted playsinline loop preload="none" aria-hidden="true"></video>
       <div class="gdCopy">
         <div class="gdTags">${cats.map(c=>`<span>${esc(c)}</span>`).join('')}${esc(m.genre||'')}</div>
+        ${logo?'<img class="gdLogo" hidden alt="" referrerpolicy="no-referrer">':''}
         <h2 id="detailTitle">${esc(game.name)}</h2>
-        ${m.dev?`<div class="gdStudio">${esc(m.dev)}</div>`:''}
+
         <p>${esc(text||game.name+' için mağazadaki platformları incele ve İtemSatış ilanına git.')}</p>
         ${dates}
         <div class="gdActions"><button class="gdOrder">Satın Al &nbsp; →</button><button class="gdHeart"></button>
-        ${m.video?'<button class="gdPlay">▶ Fragman</button>':''}</div>
+        ${m.video?'<button class="gdPlay">▷ Fragman</button>':''}</div>
       </div>
+      ${shots.length>1?`<div class="gdScenes"><button aria-label="Önceki sahne">‹</button><output></output><button aria-label="Sonraki sahne">›</button></div>`:''}
     </section>
     <div class="gdBody">
+      ${facts.length?`<div class="gdOverview">${facts.map(([k,v])=>`<div><small>${k}${m.steam&&['Türkçe','Oyun modu'].includes(k)?' · Steam PC':''}</small><strong>${esc(v)}</strong></div>`).join('')}</div>`:''}
       ${api.upcoming?api.links(game,m):''}
       ${shots.length?`<h3>Oyun içinden</h3><div class="gdGallery">${shots.map((src,i)=>`<button aria-label="Görsel ${i+1}"><img loading="lazy" alt="" src="${esc(src.replace('.1920x1080.', '.600x338.'))}"></button>`).join('')}</div>`:''}
       ${m.source?`<div class="gdFacts"><a href="${esc(m.source)}" target="_blank" rel="noopener noreferrer">${source} sayfası ↗</a>
-      <span>${m.platform==='PC'?(typeof m.tr==='boolean'?'Türkçe · Steam (PC) — '+(m.tr?'Destekleniyor':'Listelenmiyor'):'PC'):esc(m.platform)}</span></div>`:''}
+</div>`:''}
       ${m.pc?`<details><summary>Minimum sistem gereksinimleri · PC</summary><dl>${Object.entries(m.pc).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details>`:''}
       ${others.length?`<h3>Bunlar da ilgini çekebilir</h3><div class="gdOthers">${others.map(g=>`<button>${api.image(g.imageUrl)?`<img loading="lazy" alt="" src="${esc(api.image(g.imageUrl))}">`:'<span class="gdBlank" aria-hidden="true">✦</span>'}${esc(g.name)}</button>`).join('')}</div>`:''}
     </div>
     <dialog class="gdZoom" aria-label="Ekran görüntüleri"><img alt=""><button aria-label="Galeriyi kapat">×</button><button aria-label="Önceki">‹</button><button aria-label="Sonraki">›</button><output></output></dialog>`;
+  panel.classList.toggle('gdStore',!api.upcoming);
+  if(logo){
+    const brand=$('.gdLogo');
+    brand.onload=()=>{brand.hidden=false;};
+    brand.src=logo;
+  }
   if(!panel.open)panel.showModal();
   api.viewed?.(game);
   panel.scrollTop=0;
@@ -141,6 +165,24 @@ export async function showDetails(id,origin,api){
     if(cover && art.src!==cover)art.src=cover;
     else art.hidden=true;
   };
+  if(shots.length>1){
+    const [back,forward]=panel.querySelectorAll('.gdScenes button');
+    const counter=$('.gdScenes output');
+    let scene=0;
+    const two=n=>String(n).padStart(2,'0');
+    counter.textContent='01 / '+two(shots.length);
+    function step(delta){
+      video.pause();
+      hero.classList.remove('playing');
+      scene=(scene+delta+shots.length)%shots.length;
+      art.hidden=false;
+      art.src=shots[scene];
+      counter.textContent=two(scene+1)+' / '+two(shots.length);
+      if(!reduce.matches)art.animate([{opacity:.4},{opacity:1}],{duration:420});
+    }
+    back.onclick=()=>step(-1);
+    forward.onclick=()=>step(1);
+  }
   if(art.complete&&!art.naturalWidth)art.onerror();
   if(!reduce.matches&&bounds){
     const {left,top,width,height}=bounds;
@@ -173,7 +215,7 @@ export async function showDetails(id,origin,api){
     };
     video.onerror=fail;
     video.onplaying=()=>{hero.classList.add('playing');play.textContent='Ⅱ Durdur';};
-    video.onpause=()=>{hero.classList.remove('playing');play.textContent='▶ Fragman';};
+    video.onpause=()=>{hero.classList.remove('playing');play.textContent='▷ Fragman';};
     play.onclick=()=>{
       if(!started){started=true;startVideo(m.video,video,fail);}
       else if(video.paused)video.play().catch(fail);
@@ -189,6 +231,14 @@ export async function showDetails(id,origin,api){
     zoom.querySelector('img').alt=game.name+' · '+(selected+1);
     zoom.querySelector('output').textContent=(selected+1)+' / '+shots.length;
   }
+  let start;
+  zoom.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null;};
+  zoom.ontouchend=e=>{
+    if(!start||e.touches.length)return;
+    const dx=e.changedTouches[0].clientX-start.clientX;
+    if(Math.abs(dx)>Math.max(45,Math.abs(e.changedTouches[0].clientY-start.clientY)))slide(selected+(dx<0?1:-1));
+    start=null;
+  };
   const [exit,prev,next]=zoom.querySelectorAll('button');
   exit.onclick=()=>zoom.close();prev.onclick=()=>slide(selected-1);next.onclick=()=>slide(selected+1);
   zoom.onkeydown=e=>{if(e.key==='ArrowLeft')prev.click();if(e.key==='ArrowRight')next.click();};
