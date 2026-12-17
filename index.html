@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="./css/intro.css?v=25">
   <link rel="stylesheet" href="./css/news.css?v=28">
   <link rel="stylesheet" href="./css/details.css?v=48">
+  <link rel="stylesheet" href="./css/experience.css?v=50">
   <link rel="stylesheet" href="./css/search.css?v=49">
   <link rel="stylesheet" href="./css/previews.css?v=31">
   <link rel="stylesheet" href="./css/atmosphere.css?v=33">
@@ -60,7 +61,7 @@
   <div id="atmosphere" aria-hidden="true" hidden></div>
 
   <!-- Pre-paint instant background restore (F5 sırasında eski arka plan sıçramasını tamamen önler) -->
-  <script src="./js/intro.js?v=33"></script>
+  <script src="./js/intro.js?v=50"></script>
   <script src="./js/background.js"></script>
 
   <!-- Demo / Setup Info Banner (Sadece Firebase Config girilmediğinde görünür) -->
@@ -259,6 +260,7 @@
       <form method="dialog"><button aria-label="Kapat" autofocus>×</button></form>
     </header>
     <div class="newsList">
+      <article><div class="releaseMeta"><b>v2.12.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Oyununa özel atmosfer ve takip</h3><p>Detay ekranında oyuna göre değişen ışıkları keşfet. Beklediklerim’de zili açarak tarih değişikliklerini ve yeni fragmanları bildirim merkezinde takip et. Mağaza detay açılışları kimlik bilgisi eklenmeden toplu sayılır.</p></article>
       <article><div class="releaseMeta"><b>v2.11.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Akıllı arama</h3><p>Oyun adı, tür veya platform yazarak mağaza ve Yakında sonuçlarını birlikte keşfet. Son aramalarını bu cihazda görebilir ve temizleyebilirsin.</p></article>
       <article><div class="releaseMeta"><b>v2.10.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Oyunları tam ekranda keşfet</h3><p>Sahneler arasında geçiş yap, desteklenen oyunlarda Türkçe dil seçeneklerini ve oyun modlarını incele. Mobilde galeriye dokunup kaydırabilirsin.</p></article>
       <article><div class="releaseMeta"><b>v2.9.2</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>İlan seçenekleri yenilendi</h3><p>Satın Al ekranında ilanları açıklamaları ve rozetleriyle incele, sana uygun seçeneği işaretleyip İtemSatış’a geç.</p></article>
@@ -446,6 +448,7 @@
               <span>Satış Takibi</span>
               <span id="pendingRequestsBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/25 text-purple-200">0</span>
             </button>
+            <button type="button" data-admin-tab="insights" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2">Analizler</button>
             <button type="button" data-admin-tab="games" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2">
               <span>Oyun Yönetimi</span>
               <span id="totalGamesBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-700 text-slate-300">0</span>
@@ -465,6 +468,11 @@
             <!-- TAB 1: Satış Takibi -->
             <section id="adminNews" hidden></section>
             <section id="adminReviews" hidden></section>
+            <section id="insights" hidden>
+              <header><h3>Mağaza performansı</h3><select aria-label="Analiz dönemi"><option value="1">Bugün</option><option value="7" selected>Son 7 gün</option><option value="30">Son 30 gün</option></select></header>
+              <article></article>
+              <p>UTC günlerine ve yönlendirme tarihine göre hesaplanır. Dönüşüm, kayıtlı İtemSatış yönlendirmeleri içinde onayladığın satışların payıdır. Silinen kayıtlar hariçtir. Mağaza detay açılışları bu sürümden itibaren sayılır. Tekrarlar olabilir.</p>
+            </section>
             <div id="adminTabRequests" class="space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-center gap-1.5 bg-void/80 p-1 rounded-xl border border-slate-800 w-fit">
@@ -742,6 +750,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=49"></script>
+  <script type="module" src="./js/app.js?v=50"></script>
 </body>
 </html>

@@ -54,6 +54,8 @@ def steam(name,app,curated):
     shots=[s['path_full'] for s in d.get('screenshots',[]) if re.match(r'https://[a-z0-9.-]+\.steamstatic\.com/',s.get('path_full',''))]
     if shots:item['shots']=shots[:6]
     movies=[x for x in d.get('movies',[]) if re.match(r'https://video\.akamai\.steamstatic\.com/',x.get('hls_h264',''))]
+    if movies:
+        item['trailerIds']=sorted({str(x['id']) for x in movies if str(x.get('id','')).isdigit()})
     if movies:item['video']=next((x for x in movies if 'launch' in x['name'].lower()),movies[0])['hls_h264']
     desc=BeautifulSoup(d.get('short_description',''),'html.parser').get_text(' ',strip=True)
     if re.search('[ğışİĞŞ]',desc):item['description']=desc[:480]

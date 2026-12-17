@@ -1,8 +1,8 @@
 import {tiers} from './prestige.js?v=41';
-import {isAdmin} from './db-service.js?v=49';
+import {isAdmin} from './db-service.js?v=50';
 
 const types={
-  games:['✦','Oyun çıkışları ve mağazaya eklenenler'],
+  games:['✦','Tarih, erteleme, fragman ve mağaza bildirimleri'],
   favorite:['♥','Favorilerde yeni platformlar'],
   orders:['✓','Tamamlanan siparişler'],
   rewards:['◆','Rozetler ve rütbeler'],
@@ -83,7 +83,28 @@ prefs.onclick=()=>{settings=true;draw();};
 history.onclick=()=>{settings=false;draw();};
 readAll.onclick=()=>{for(const row of visible())state.read[row.id]=true;save();draw();};
 export function releaseEvents(rows){
-  replace('games',rows.map(([key,text])=>[key,key.startsWith('store:')?'Mağazada yerini aldı':'Çıkış günü',text]));
+  replace('games',rows);
+}
+// Store only the last observed public schedule and trailer signature per followed game.
+export function trackChanges(id,name,initial,date,video,format,trailers){
+  state.followed??={};
+  const key='game:'+id;
+  const previous=state.followed[key]||{date:initial,video:null,changes:[]};
+  const changes=[...previous.changes];
+  const push=(kind,title,body)=>changes.unshift([kind+':'+id+':'+Date.now(),title,name+' · '+body]);
+  if(date!==previous.date){
+    const exact=date.length===10,wasExact=previous.date?.length===10;
+    const label=exact&&!wasExact?'Çıkış günü belli oldu':wasExact&&exact&&date>previous.date?'Çıkış ertelendi':'Çıkış takvimi değişti';
+    push('date',label,(previous.date?format(previous.date)+' → ':'')+format(date));
+  }
+  if(video===null)video=previous.video;
+  const added=Array.isArray(trailers)&&Array.isArray(previous.trailers)&&trailers.some(t=>!previous.trailers.includes(t));
+  if(added||(video&&previous.video!=null&&previous.video!==video))push('video','Yeni fragman','Beklediklerim bölümünden fragmana ulaşabilirsin.');
+  if(!state.followed[key]||date!==previous.date||video!==previous.video||JSON.stringify(trailers)!==JSON.stringify(previous.trailers)){
+    state.followed[key]={date,video,trailers,changes:changes.slice(0,5)};
+    save();
+  }
+  return changes.slice(0,5);
 }
 export function orderEvents(orders,badges,stats){
   const done=orders.filter(r=>r.status==='completed');

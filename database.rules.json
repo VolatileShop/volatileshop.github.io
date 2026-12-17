@@ -140,6 +140,14 @@
           }
         }
       }
+    },
+    "views": {
+      ".read": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2')",
+      "$day": {
+        "$game": {
+          ".write": "root.child('games').child($game).exists() && $day === '' + ((now - now % 86400000) / 86400000) && newData.isNumber() && ((!data.exists() && newData.val() === 1) || newData.val() === data.val() + 1)"
+        }
+      }
     }
   }
 }

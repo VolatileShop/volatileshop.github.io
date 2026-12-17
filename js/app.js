@@ -1,18 +1,19 @@
-import {initSearch,matchesSearch} from './search.js?v=49';
-import {offers,editOffers,readOffers,checkout} from './buy.js?v=49';
-import {initInbox,announcements} from './inbox.js?v=49';
-import {initCompare} from './compare.js?v=49';
-import * as reviews from './reviews.js?v=49';
-import {startTrends,displayTrends,receiveTrends} from './trends.js?v=49';
-import {initQuiz} from './quiz.js?v=49';
-import {discover,remember} from './discover.js?v=49';
+import {recordView,showInsights,stopInsights} from './insights.js?v=50';
+import {initSearch,matchesSearch} from './search.js?v=50';
+import {offers,editOffers,readOffers,checkout} from './buy.js?v=50';
+import {initInbox,announcements} from './inbox.js?v=50';
+import {initCompare} from './compare.js?v=50';
+import * as reviews from './reviews.js?v=50';
+import {startTrends,displayTrends,receiveTrends} from './trends.js?v=50';
+import {initQuiz} from './quiz.js?v=50';
+import {discover,remember} from './discover.js?v=50';
 import {burst,transitionGrid,observeCards} from './motion.js?v=34';
-import {setAtmosphere} from './atmosphere.js?v=33';
-import { showDetails, refreshHeart } from './details.js?v=49';
-import * as calendar from './calendar.js?v=49';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=49';
-import { showLatest, introFor } from './spotlight.js?v=49';
-import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=49';
+import {setAtmosphere} from './atmosphere.js?v=50';
+import { showDetails, refreshHeart } from './details.js?v=50';
+import * as calendar from './calendar.js?v=50';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=50';
+import { showLatest, introFor } from './spotlight.js?v=50';
+import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=50';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -520,18 +521,22 @@ function updateSoundToggleUI() {
 function openAdminModal() {
   unlockAudio();
   state.isAdminModalOpen = true;
+  if(state.activeAdminTab==='insights'&&state.adminUser)showInsights(dbService,state,gameGroups);
   els.adminModal.classList.remove('hidden');
   document.body.classList.add('overflow-hidden');
   updateSoundToggleUI();
 }
 
 function closeAdminModal() {
+  stopInsights();
   state.isAdminModalOpen = false;
   els.adminModal.classList.add('hidden');
   document.body.classList.remove('overflow-hidden');
 }
 
 function switchAdminTab(tabName) {
+  if(tabName==='insights')showInsights(dbService,state,gameGroups);
+  else stopInsights();
   document.getElementById("adminReviews").hidden=tabName!=="reviews";
   document.getElementById('adminNews').hidden=tabName!=='announcements';
   state.activeAdminTab = tabName;
@@ -938,6 +943,7 @@ function renderAdminGames() {
 
 let stopTrends;
 function detachAdminSubscriptions() {
+  stopInsights();
   stopTrends?.();stopTrends=null;
   if (state.unsubRequests) {
     state.unsubRequests();
@@ -998,8 +1004,8 @@ function handleAdminAuthChange(user) {
     els.adminDashboardView.classList.remove('hidden');
     els.adminLoginError.classList.add('hidden');
 
-    switchAdminTab(state.activeAdminTab);
     attachAdminSubscriptions();
+    switchAdminTab(state.activeAdminTab);
     renderAdminGames();
   } else {
     els.adminUserEmailDisplay.textContent = 'Yetkili Girişi Gerekli';
@@ -1111,7 +1117,7 @@ function buyGame(id){
 }
 function openGameDetails(gameId,origin) {
     showDetails(gameId, origin, {
-       viewed:g=>{remember(g);reviews.details(g);}, games:gameGroups, category:state.activeCategory, esc:escapeHtml,
+       viewed:g=>{if(!state.adminUser)recordView(dbService,g);remember(g);reviews.details(g);}, games:gameGroups, category:state.activeCategory, esc:escapeHtml,
       image:url=>sanitizeImageUrl(url)||FALLBACK_GAME_IMG, intro:introFor,
       favoriteButton, toggle:toggleFavorite, order:buyGame
     });

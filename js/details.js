@@ -1,3 +1,4 @@
+import {gameLight} from './atmosphere.js?v=50';
 import { installPreviews } from './previews.js?v=32';
 const panel=document.createElement('dialog');
 panel.id='gameDetails';
@@ -8,7 +9,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const key=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const info=new Map();
 const curated=new Map();
-const loaded=fetch('./data/details.json?v=49').then(r=>r.json()).then(data=>{
+const loaded=fetch('./data/details.json?v=50').then(r=>r.json()).then(data=>{
   for (const [name,entry] of Object.entries(data)) curated.set(key(name),entry);
 }).catch(()=>{});
 let stamp=0;
@@ -115,11 +116,6 @@ export async function showDetails(id,origin,api){
   ].filter(([,value])=>value);
   const logo=/^\d+$/.test(m.steam)?'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/'+m.steam+'/logo.png':'';
   const bounds=origin?.getBoundingClientRect();
-  if(!m.color && cover && !api.upcoming) {
-    window.shopIntro?.analyze(cover,game.name,'auto').then(result=>{
-      if(turn===serial)panel.style.setProperty('--tone',Number.isInteger(result.hue)?'hsl('+result.hue+',90%,75%)':window.shopIntro.types[result.scene]?.[1]||'#9aaaff');
-    });
-  }
   panel.style.setProperty('--tone',m.color||(api.upcoming?'hsl('+(parseInt(id.slice(-3),36)%310 || 230)+',85%,75%)':'#9aaaff'));
   panel.innerHTML=`
     <button class="gdClose" aria-label="Detayları kapat" autofocus>×</button>
@@ -149,6 +145,7 @@ export async function showDetails(id,origin,api){
       ${others.length?`<h3>Bunlar da ilgini çekebilir</h3><div class="gdOthers">${others.map(g=>`<button>${api.image(g.imageUrl)?`<img loading="lazy" alt="" src="${esc(api.image(g.imageUrl))}">`:'<span class="gdBlank" aria-hidden="true">✦</span>'}${esc(g.name)}</button>`).join('')}</div>`:''}
     </div>
     <dialog class="gdZoom" aria-label="Ekran görüntüleri"><img alt=""><button aria-label="Galeriyi kapat">×</button><button aria-label="Önceki">‹</button><button aria-label="Sonraki">›</button><output></output></dialog>`;
+  gameLight(panel,game,m,cover);
   panel.classList.toggle('gdStore',!api.upcoming);
   if(logo){
     const brand=$('.gdLogo');

@@ -86,3 +86,39 @@ document.documentElement.addEventListener('pointerleave',resetDepth);
 window.addEventListener('blur',resetDepth);
 document.addEventListener('visibilitychange',()=>{layer.classList.toggle('sleeping',document.hidden);});
 for(const query of [motion,small])query.addEventListener('change',draw);
+
+const colors=new Map();
+export function gameLight(panel,game,meta,cover){
+  const intro=window.shopIntro;
+  panel.querySelector('.gdHero').removeAttribute('data-light');
+  if(!intro||!enabled())return;
+  const genre=(game.name+' '+(meta.genre||'')).toLowerCase();
+  const scene=intro.detect(game.name)||(/korku|survival|horror/.test(genre)?'mist':
+    /yarış|racing/.test(genre)?'race':/spor|sport/.test(genre)?'pitch':
+    /aksiyon|action/.test(genre)?'city':/macera|adventure/.test(genre)?'coast':'orbit');
+  const hero=panel.querySelector('.gdHero');
+  const light=document.createElement('div');
+  light.className='gameLight';light.setAttribute('aria-hidden','true');
+  hero.dataset.light=scene;
+  hero.append(light);
+  const lite=motion.matches||navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2;
+  panel.style.setProperty('--tone',meta.color||intro.types[scene][1]);
+  hero.style.setProperty('--halo',intro.types[scene][0]);
+  if(lite)return;
+  for(let i=0;i<(small.matches?6:15);i++){
+    const spark=document.createElement('i');
+    spark.style.left=(i*37%97)+'%';spark.style.top=(i*53%99)+'%';
+    spark.style.animationDelay=(-i*1.37)+'s';
+    light.append(spark);
+  }
+  if(!cover)return;
+  if(!colors.has(cover)){
+    if(colors.size>=24)colors.delete(colors.keys().next().value);
+    colors.set(cover,intro.palette(cover).catch(()=>null));
+  }
+  colors.get(cover).then(result=>{
+    if(!Number.isInteger(result?.hue)||!hero.isConnected)return;
+    panel.style.setProperty('--tone','hsl('+result.hue+' 93% 77%)');
+    hero.style.setProperty('--halo','hsl('+((result.hue+38)%360)+' 88% 60%)');
+  });
+}

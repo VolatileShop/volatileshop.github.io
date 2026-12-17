@@ -1,8 +1,8 @@
-import {matchesSearch} from './search.js?v=49';
-import {releaseEvents} from './inbox.js?v=49';
+import {matchesSearch} from './search.js?v=50';
+import {releaseEvents,trackChanges} from './inbox.js?v=50';
 import {burst,observeCards,transitionGrid} from './motion.js?v=34';
-import {showDetails,refreshHeart} from './details.js?v=49';
-import { isAdmin } from './db-service.js?v=49';
+import {showDetails,refreshHeart,metadata} from './details.js?v=50';
+import { isAdmin } from './db-service.js?v=50';
 
 const $ = id => document.getElementById(id);
 const panel = $('calendar'), manager = $('calendarAdmin');
@@ -70,17 +70,28 @@ function refresh() {
 }
 function notify(){
   if(!catalog)return;
-  const records=new Map(followCount()?all().map(g=>[g.id,g]):[]);
-  const available=new Set(catalog().map(g=>norm(g.name)));
+  const records=new Map(followCount()?all().filter(g=>!g.hidden).map(g=>[g.id,g]):[]);
+  const title=s=>norm(s.replace(/\s+(deluxe|ultimate|standard|standart) edition$/i,''));
+  const available=new Set(catalog().map(g=>title(g.name)));
   const events=[];
   for(const [id,w] of Object.entries(watch)){
     if(!w.alert)continue;
-    const date=records.get(id)?.date||w.date;
-    if(date?.length===10&&date<=today())events.push(['release:'+id,w.name+' için duyurulan çıkış tarihi geldi.']);
-    if(available.has(norm(w.name)))events.push(['store:'+id,w.name+' mağazaya eklendi.']);
+    const g=records.get(id);
+    let date=w.date;
+    if(g){
+      date=g.date||g.month||String(g.year||'');
+      const media=metadata(g);
+      const clip=g.video||media.video||'';
+      const video=clip?clip.split('?')[0]+(clip.includes('watch?v=')?clip.split('watch?v=')[1].split('&')[0]:''):mediaReady?'':null;
+      events.push(...trackChanges(id,w.name,w.date,date,video,dateLabel,media.trailerIds));
+    }
+    if(date?.length===10&&date<=today())events.push(['release:'+id+':'+date,'Çıkış günü',w.name+' için duyurulan çıkış tarihi geldi.']);
+    if(available.has(title(w.name)))events.push(['store:'+id,'Mağazada yerini aldı',w.name+' mağazaya eklendi.']);
   }
   releaseEvents(events);
 }
+let mediaReady=false;
+document.addEventListener('catalogmedia',()=>{mediaReady=true;notify();});
 export function setWatch(value) { watch=value; refreshHeart();  refresh(); }
 export function settings(value) { config=value || {}; refresh(); }
 async function load() {
@@ -192,11 +203,14 @@ export function personal() {
   const rows=Object.entries(watch).map(([id,w])=>{
     const g=map.get(id);
     const date=g ? next(g) ?? g.date : w.date;
-    return {...w,id,date,image:g?.image,fallbacks:g?.fallbacks};
+    const media=metadata(w);
+    const left=date?.length===10?days(date):null;
+    const countdown=left===0?'Bugün':left>0?left+' gün kaldı':'';
+    return {...w,id,date,countdown,video:g?.video||(media.video&&media.source),image:g?.image,fallbacks:g?.fallbacks};
   }).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
-  return `<p>Bildirimler giriş yaptığında ve site açıkken görünür. Tarihler değişebilir.</p>`+
+  return `<p>Zili açtığın oyunların çıkış, erteleme, fragman ve mağaza haberleri giriş yaptığında bildirim merkezinde görünür. Değişiklikler bu tarayıcıdaki son kontrole göre belirlenir.</p>`+
     (rows.length ? '<button data-ics>Kesinleşen tarihleri takvime indir (.ics)</button>' : '<button data-explore>Yakındaki oyunları keşfet</button>')+
-    rows.map(g=>`<article class="libraryItem calPersonal">${art(g)}<div><small>${dateLabel(g.date)}</small><h3>${esc(g.name)}</h3></div><div class="calButtons">${buttons(g)}</div></article>`).join('');
+    rows.map(g=>`<article class="libraryItem calPersonal">${art(g)}<div><small>${dateLabel(g.date)} ${g.countdown}</small><h3>${esc(g.name)}</h3><small>${g.alert?"Bildirimler açık":"Bildirimler kapalı"}</small>${g.video?link(g.video,"Fragman ↗"):""}</div><div class="calButtons">${buttons(g)}</div></article>`).join('');
 }
 async function follow(id,alertOnly) {
   const account=db.auth?.currentUser;
@@ -207,11 +221,11 @@ async function follow(id,alertOnly) {
   }
   const g=all().find(item=>item.id===id) || watch[id];
   if(!g) return;
-  const value=!alertOnly && watch[id] ? null : {name:g.name,date:g.date || '',alert:alertOnly && !watch[id]?.alert};
+  const value=!alertOnly && watch[id] ? null : {name:g.name,date:g.date||g.month||String(g.year||''),alert:alertOnly && !watch[id]?.alert};
   try {
     await db.sdk.set(db.sdk.ref(db.db,'watchlist/'+account.uid+'/'+id),value);
     if(value && !alertOnly)burst(document.querySelector('#gameDetails[open] .gdHeart') || document.querySelector('[data-follow="'+CSS.escape(id)+'"]'),true);
-    if(!$('memberBox').open) toast(!value?'Takipten çıkarıldı.':value.alert?'Çıkış ve mağaza bildirimleri site içinde açık.':'Beklediklerim listene kaydedildi.','success');
+    if(!$('memberBox').open) toast(!value?'Takipten çıkarıldı.':value.alert?'Tarih, fragman ve mağaza bildirimleri açık.':'Beklediklerim listene kaydedildi.','success');
   } catch { toast('Takip tercihi kaydedilemedi.','error'); }
 }
 
