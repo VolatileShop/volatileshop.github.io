@@ -1,8 +1,8 @@
-import {metadata,bulletins} from './details.js?v=53';
-import {preferences,memberScope} from './member.js?v=53';
-import {upcoming,calendarDetails,followedNames} from './calendar.js?v=53';
-import {offers} from './buy.js?v=53';
-import {connect,pulse,pushOptions,leaderboard,eventFans} from './live.js?v=53';
+import {metadata,bulletins} from './details.js?v=54';
+import {preferences,memberScope} from './member.js?v=54';
+import {upcoming,calendarDetails,followedNames} from './calendar.js?v=54';
+import {offers} from './buy.js?v=54';
+import {connect,pulse,pushOptions,leaderboard,eventFans} from './live.js?v=54';
 const $=s=>document.querySelector(s),root=document.documentElement;
 function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
 function btn(label,fn){const n=el('button',label);n.type='button';n.onclick=fn;return n}
@@ -50,6 +50,9 @@ function assistant(){
  for(const t of ['GTA gibi','Arkadaşımla oynayacağım','Türkçe korku'])chips.append(btn(t,()=>{input.value=t;form.requestSubmit()}));
  form.onsubmit=e=>{
   e.preventDefault();results.replaceChildren();const q=norm(input.value),fav=preferences().saved;
+  if(/online|cevrim ici|arkadas|birlikte|coop|iki kisi/.test(q)){
+   results.append(el('p','Satışlarımız çevrim içi özellikleri desteklemiyor. Mağazada tek oyunculu bir oyun veya tür arayabilirsin.'));return;
+  }
   const requested=topics.filter(([test])=>test.test(q)),words=q.split(/\W+/).filter(w=>w.length>2);
   const taste=new Set(games().filter(g=>fav.has(g.id)).map(g=>metadata(g).genre).filter(Boolean));
   const rows=[];
@@ -71,7 +74,7 @@ function assistant(){
   else task('ask');
  };input.focus();
 }
-const quests={ask:['Asistanla oyun bul',20],view:['Bir oyunu incele',25],trailer:['Fragman izle',30],event:['Çıkışları keşfet',15],favorite:['Favorine ekle',30]};
+const quests={chest:['Sandık aç',10],riddle:['Günlük tahmini çöz',15],ask:['Asistanla oyun bul',20],view:['Bir oyunu incele',25],trailer:['Fragman izle',30],event:['Çıkışları keşfet',15],favorite:['Favorine ekle',30]};
 function progress(){
  const d=data();if(d.month!==season()){d.month=season();d.days={};d.xp=0;d.reward=0}
  return d;
@@ -177,8 +180,7 @@ export function studio(service,catalog,detail,safe){
  $('#club').addEventListener('close',welcome);
  document.addEventListener('catalogmedia',()=>{if(mode==='event'&&box.open)open('event')});
  document.addEventListener('club-log',e=>task(e.detail.type));
- const dock=el('nav');dock.id='dock4';dock.setAttribute('aria-label','Hızlı erişim');
- dock.append(btn('⌂ Vitrin',()=>window.scrollTo(0,0)),btn('✧ Bul',()=>open('ask')),btn('▶ Keşfet',()=>$('#clubNav button').click()),btn('✦ Pass',()=>open('pass')),btn('Destek',()=>open('help')));
- document.body.append(dock);welcome();connect(games);
+ welcome();connect(games);
 }
 function trackedNames(){try{return Object.keys(JSON.parse(localStorage.getItem('vs.club.1.'+memberScope())||'{}').tracked||{})}catch{return []}}
+export {task,progress,today,save,open as studioOpen};

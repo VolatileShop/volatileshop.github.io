@@ -1,21 +1,22 @@
-import {studio,personalOrder} from './studio.js?v=53';
-import {initClub,adminClub,setWishes,followStore} from './club.js?v=53';
-import {recordView,showInsights,stopInsights} from './insights.js?v=53';
-import {initSearch,matchesSearch} from './search.js?v=53';
-import {offers,editOffers,readOffers,checkout} from './buy.js?v=53';
-import {initInbox,announcements} from './inbox.js?v=53';
-import {initCompare} from './compare.js?v=53';
-import * as reviews from './reviews.js?v=53';
-import {risingIds,startTrends,displayTrends,receiveTrends} from './trends.js?v=53';
-import {initQuiz} from './quiz.js?v=53';
-import {discover,remember} from './discover.js?v=53';
+import {mountOS} from './os.js?v=54';
+import {studio,personalOrder} from './studio.js?v=54';
+import {initClub,adminClub,setWishes,followStore} from './club.js?v=54';
+import {recordView,showInsights,stopInsights} from './insights.js?v=54';
+import {initSearch,matchesSearch} from './search.js?v=54';
+import {offers,editOffers,readOffers,checkout} from './buy.js?v=54';
+import {initInbox,announcements} from './inbox.js?v=54';
+import {initCompare} from './compare.js?v=54';
+import * as reviews from './reviews.js?v=54';
+import {risingIds,startTrends,displayTrends,receiveTrends} from './trends.js?v=54';
+import {initQuiz} from './quiz.js?v=54';
+import {discover,remember} from './discover.js?v=54';
 import {burst,transitionGrid,observeCards} from './motion.js?v=34';
-import {setAtmosphere} from './atmosphere.js?v=53';
-import { showDetails, refreshHeart } from './details.js?v=53';
-import * as calendar from './calendar.js?v=53';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=53';
-import { showLatest, introFor } from './spotlight.js?v=53';
-import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=53';
+import {setAtmosphere} from './atmosphere.js?v=54';
+import { showDetails, refreshHeart } from './details.js?v=54';
+import * as calendar from './calendar.js?v=54';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=54';
+import { showLatest, introFor } from './spotlight.js?v=54';
+import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=54';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -1344,6 +1345,7 @@ async function bootstrap() {
     await dbService.init();
     studio(dbService,gameGroups,openGameDetails,sanitizeImageUrl);
     initClub(dbService,gameGroups,openGameDetails,buyGame,sanitizeImageUrl);
+    mountOS(gameGroups,openGameDetails,sanitizeImageUrl,dbService,state.activeCategory);
 
     if (!dbService.isLive) {
       els.demoBanner.classList.remove('hidden');

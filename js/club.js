@@ -1,9 +1,9 @@
-import {metadata,startVideo,bulletins} from './details.js?v=53';
-import {preferences,memberScope,toggleFavorite,earned} from './member.js?v=53';
-import {offers} from './buy.js?v=53';
-import * as cal from './calendar.js?v=53';
-import {clubEvents} from './inbox.js?v=53';
-import {community,moderate} from './community.js?v=53';
+import {metadata,startVideo,bulletins} from './details.js?v=54';
+import {preferences,memberScope,toggleFavorite,earned} from './member.js?v=54';
+import {offers} from './buy.js?v=54';
+import * as cal from './calendar.js?v=54';
+import {clubEvents} from './inbox.js?v=54';
+import {community,moderate} from './community.js?v=54';
 
 const dialog=document.createElement('dialog');
 dialog.id='club';
@@ -204,7 +204,7 @@ function profile(){
   const type=stats.length?stats[0][0]+' tutkunu':'Yeni kaşif';
   const snapshot={title:d.nick||'Oyuncu',subtitle:type,items:d.private?[]:items.slice(0,4),sky:d.sky,face:d.face};
   const banner=card(snapshot);
-  banner.append(node('small',document.documentElement.dataset.pass||'','crest4'));
+  banner.append(node('small',[document.documentElement.dataset.pass,document.documentElement.dataset.prize].filter(Boolean).join(' · '),'crest4'));
   main.append(banner);
   const controls=node('div',null,'clRow'),nick=node('input');
   nick.maxLength=26;nick.placeholder='Oyuncu takma adı';nick.value=d.nick||'';

@@ -1,8 +1,8 @@
-import {matchesSearch} from './search.js?v=53';
-import {releaseEvents,trackChanges} from './inbox.js?v=53';
+import {matchesSearch} from './search.js?v=54';
+import {releaseEvents,trackChanges} from './inbox.js?v=54';
 import {burst,observeCards,transitionGrid} from './motion.js?v=34';
-import {showDetails,refreshHeart,metadata} from './details.js?v=53';
-import { isAdmin } from './db-service.js?v=53';
+import {showDetails,refreshHeart,metadata} from './details.js?v=54';
+import { isAdmin } from './db-service.js?v=54';
 
 const $ = id => document.getElementById(id);
 const panel = $('calendar'), manager = $('calendarAdmin');
@@ -356,3 +356,4 @@ export function setup(service, getCatalog, showToast, importGame) {
   setInterval(load,3600000);
 }
 export {upcoming,calendarDetails};
+export const waitNames=()=>Object.values(watch).map(g=>g.name);

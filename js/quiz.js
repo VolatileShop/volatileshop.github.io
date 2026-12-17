@@ -1,4 +1,4 @@
-import {metadata,loaded} from './details.js?v=53';
+import {metadata,loaded} from './details.js?v=54';
 
 const moods=[
   ['Adrenalin','ϟ',/aksiyon|action|dövüş|yarış|shooter/i],
@@ -7,7 +7,7 @@ const moods=[
   ['Gerilim','☾',/korku|horror|survival|hayatta kalma/i],
   ['Keyif','☀',/platform|casual|bulmaca|simülasyon/i]
 ];
-const modes=[['Tek başıma','♙','solo'],['Birlikte','♙♙','multi']];
+const modes=[['Tek başıma','♙','solo'],['Türkçe destekli','TR','tr']];
 export function info(game,platform){
   const data=metadata(game);
   const tags=String(data.genre||'').split(/[·,|/]/).map(x=>x.trim()).filter(Boolean);
@@ -15,6 +15,7 @@ export function info(game,platform){
   if(/^(Mortal Kombat 11( Ultimate( Edition)?)?|EA Sports FC 26)$/i.test(game.name))players=['solo','multi'];
   if(/^(Uncharted Legacy of Thieves Collection|God of War Ragnarök|Spider-Man 2)$/i.test(game.name))players=['solo'];
   if(platform==='Steam'&&data.modes?.length)players=data.modes;
+  if(data.tr)players=[...players,'tr'];
   return {game,tags,players};
 }
 export function initQuiz(games,openGame,clean){
@@ -43,7 +44,7 @@ export function initQuiz(games,openGame,clean){
     main.innerHTML='<div class="qSteps"></div><h2 id="qTitle" tabindex="-1"></h2><p></p><div class="qList"></div>';
     const list=main.lastChild;
     const title=main.querySelector('h2');
-    title.textContent=['Hangi platformda oynuyorsun?','Bugün nasıl bir oyun istiyorsun?','Hangi tür sana daha yakın?','Nasıl oynamak istersin?','Senin için seçtiklerimiz'][step];
+    title.textContent=['Hangi platformda oynuyorsun?','Bugün nasıl bir oyun istiyorsun?','Hangi tür sana daha yakın?','Hangisi önceliğin?','Senin için seçtiklerimiz'][step];
     for(let i=0;i<4;i++)main.firstChild.append(document.createElement(i<=step?'b':'i'));
     const note=main.querySelector('p');
     if(step<4){

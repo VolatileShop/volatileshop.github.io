@@ -1,8 +1,8 @@
-import {offers} from './buy.js?v=53';
+import {offers} from './buy.js?v=54';
 let headlines=[];
 export const bulletins=()=>headlines;
-import {gameLight} from './atmosphere.js?v=53';
-import { installPreviews } from './previews.js?v=53';
+import {gameLight} from './atmosphere.js?v=54';
+import { installPreviews } from './previews.js?v=54';
 const panel=document.createElement('dialog');
 panel.id='gameDetails';
 panel.setAttribute('aria-labelledby','detailTitle');
@@ -12,7 +12,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const key=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const info=new Map();
 const curated=new Map();
-const loaded=fetch('./data/details.json?v=53').then(r=>r.json()).then(data=>{
+const loaded=fetch('./data/details.json?v=54').then(r=>r.json()).then(data=>{
   for (const [name,entry] of Object.entries(data)) curated.set(key(name),entry);
 }).catch(()=>{});
 let stamp=0;
@@ -29,7 +29,7 @@ async function loadMedia(path){
   }
 }
 function syncMedia(){
-  const raw='https://raw.githubusercontent.com/VolatileShop/volatileshop.github.io/main/data/game-media.json?v=53';
+  const raw='https://raw.githubusercontent.com/VolatileShop/volatileshop.github.io/main/data/game-media.json?v=54';
   return loadMedia(raw).catch(()=>loadMedia('./data/game-media.json')).catch(()=>{});
 }
 const ready=syncMedia();
@@ -113,7 +113,7 @@ export async function showDetails(id,origin,api){
   const source=m.platform==='PC'?'Steam':m.platform==='Nintendo'?'Nintendo':'PlayStation';
   const modeNames={solo:'Tek oyunculu',multi:'Çok oyunculu',coop:'Eşli oyun'};
   const facts=[
-    ['Oyun modu',m.modes?.map(x=>modeNames[x]).filter(Boolean).join(' · ')],
+    ['Oyun modu',!api.upcoming?'Çevrim içi özellikler yok':m.modes?.map(x=>modeNames[x]).filter(Boolean).join(' · ')],
     ['Türkçe',m.tr===false?'Listelenmiyor':m.turkishSupport?.join(' · ')||(m.tr?'Destekleniyor':'')],
     ['Ana hikâye · Tahmini',m.storyTime],
     ['Geliştirici',m.dev]
@@ -159,6 +159,7 @@ export async function showDetails(id,origin,api){
     brand.src=logo;
   }
   if(!panel.open)panel.showModal();
+  document.dispatchEvent(new CustomEvent('guide5',{detail:{game,m,panel}}));
   document.dispatchEvent(new CustomEvent('club-log',{detail:{game,type:'view'}}));
   api.viewed?.(game);
   panel.scrollTop=0;

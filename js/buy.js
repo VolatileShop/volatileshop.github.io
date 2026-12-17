@@ -22,7 +22,7 @@ box.innerHTML=`<form autocomplete="off">
   </header>
   <div class="buyBody">
     <fieldset id="buyOptions"></fieldset>
-    <label class="buyUser">İtemSatış kullanıcı adın<input required maxlength="40" autocapitalize="off" spellcheck="false" placeholder="Kullanıcı adını yaz" autocomplete="off"></label>
+    <p class="offline5">Bu ilanlarda çevrim içi oyun özellikleri desteklenmez.</p><label class="buyUser">İtemSatış kullanıcı adın<input required maxlength="40" autocapitalize="off" spellcheck="false" placeholder="Kullanıcı adını yaz" autocomplete="off"></label>
     <p>Kullanıcı adın ve seçimin satış kontrolü için kaydedilir. Şifre veya giriş kodu paylaşma.</p>
     <output role="alert"></output>
     <button type="submit">İtemSatış’a devam et　↗</button>
@@ -55,6 +55,22 @@ export function checkout(game,current,service,toast){
     card.querySelector('small').textContent=item.description;
     panel.append(card);
   });
+  if(items.length>1){
+    const table=document.createElement('table'),wrap=document.createElement('div');
+    wrap.className='editions5';wrap.append(table);
+    const features=items.map(i=>i.description.split(/[;\n]/).map(x=>x.trim()).filter(Boolean));
+    function row(values){const tr=table.insertRow();for(const v of values)tr.insertCell().textContent=v;return tr;}
+    row(['Sürüm',...items.map(i=>i.name)]);
+    for(const f of new Set(features.flat()))row([f,...features.map(a=>a.includes(f)?'✓':'—')]);
+    const actions=row(['İlan',...items.map(()=> '')]);
+    items.forEach((item,i)=>{
+      const b=document.createElement('button');b.type='button';b.textContent='Seç';
+      b.onclick=()=>{panel.querySelectorAll('input')[i].click();field.focus()};
+      actions.cells[i+1].append(b);
+    });
+    panel.append(wrap);
+    const note=document.createElement('p');note.textContent='✓ İlanda belirtilmiş　— Bilgi verilmemiş';panel.append(note);
+  }
   const img=box.querySelector('img');
   img.onerror=()=>{img.onerror=null;img.src='./assets/logo.jpg';};
   img.src=/^https:\/\//.test(game.imageUrl)?game.imageUrl:'./assets/logo.jpg';
@@ -111,10 +127,10 @@ const rows=document.getElementById('linksEditor');
 function addRow(item={}){
   const row=document.createElement('div');
   row.innerHTML=`<label>İlan adı<input maxlength="60" placeholder="Örn. Deluxe Edition"></label>
-    <div id="buyOptions"></div>
+
   <label>İtemSatış bağlantısı<input type="url" maxlength="1200" placeholder="https://www.itemsatis.com/…" autocomplete="off"></label>
     <label>Rozet<select><option value="">Rozetsiz</option><option>Önerilen</option><option>Popüler</option></select></label>
-    <label>Kısa açıklama<textarea rows="2" maxlength="140" placeholder="Bu seçeneğe neler dahil?"></textarea></label>
+    <label>Sürüm içeriği · her satıra bir özellik<textarea rows="2" maxlength="140" placeholder="Ana oyun&#10;Ek kostüm paketi"></textarea></label>
     <button type="button">Kaldır</button>`;
   const [name,url]=row.querySelectorAll('input');
   row.querySelector('select').value=item.badge||'';
