@@ -1,6 +1,7 @@
+import {initCompare} from './compare.js?v=40';
 import * as reviews from './reviews.js?v=39';
 import {startTrends,displayTrends,receiveTrends} from './trends.js?v=38';
-import {initQuiz} from './quiz.js?v=37';
+import {initQuiz} from './quiz.js?v=40';
 import {discover,remember} from './discover.js?v=39';
 import {burst,transitionGrid,observeCards} from './motion.js?v=34';
 import {setAtmosphere} from './atmosphere.js?v=33';
@@ -1560,6 +1561,7 @@ function openGameDetails(gameId,origin) {
 }
 
 function bindEvents() {
+  initCompare(gameGroups,openGameDetails,sanitizeImageUrl,()=>state.activeCategory==='Yakında');
   initQuiz(gameGroups,openGameDetails,sanitizeImageUrl);
   observeCards(els.gamesGrid);
   els.customerNote.addEventListener('input', () => {

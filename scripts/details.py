@@ -30,6 +30,8 @@ def steam(name,app,curated):
     d=json.loads(fetch(f'https://store.steampowered.com/api/appdetails?appids={app}&l=turkish&cc=us'))[str(app)]['data']
     if (not curated and key(d['name'])!=key(name)) or d.get('type')!='game':return {}
     item=dict(steam=app,source=f'https://store.steampowered.com/app/{app}/',platform='PC')
+    release=d.get('release_date') or {}
+    if release.get('date'):item['steamDate']=release['date'][:80]
     if d.get('developers'):item['dev']=', '.join(d['developers'][:2])
     categories={c.get('id') for c in d.get('categories',[])}
     item['modes']=[mode for mode,ids in [('solo',{2}),('multi',{1,9,36,37,38,39})] if categories & ids]

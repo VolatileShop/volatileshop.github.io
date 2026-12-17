@@ -8,7 +8,7 @@ const moods=[
   ['Keyif','☀',/platform|casual|bulmaca|simülasyon/i]
 ];
 const modes=[['Tek başıma','♙','solo'],['Birlikte','♙♙','multi']];
-function info(game,platform){
+export function info(game,platform){
   const data=metadata(game);
   const tags=String(data.genre||'').split(/[·,|/]/).map(x=>x.trim()).filter(Boolean);
   let players=[];
