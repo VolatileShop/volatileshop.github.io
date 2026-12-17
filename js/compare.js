@@ -1,6 +1,6 @@
-import {metadata,loaded} from './details.js?v=45';
-import {upcoming,calendarDetails} from './calendar.js?v=45';
-import {info} from './quiz.js?v=45';
+import {metadata,loaded} from './details.js?v=46';
+import {upcoming,calendarDetails} from './calendar.js?v=46';
+import {info} from './quiz.js?v=46';
 import {rating} from './reviews.js?v=39';
 
 const node=(tag,text='')=>{const el=document.createElement(tag);el.textContent=text;return el;};

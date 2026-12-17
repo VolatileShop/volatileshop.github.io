@@ -271,9 +271,10 @@ class DbService {
     );
   }
 
-  async recordVisit(game,itemsatisUsername,listingUrl){
+  async recordVisit(game,itemsatisUsername,listingUrl,choice){
     const entry={gameId:game.id,gameName:game.name,category:game.category,listingUrl,
       itemsatisUsername,source:'itemsatis',status:'pending',createdAt:Date.now()};
+    if(choice?.index!=null)Object.assign(entry,{listingName:choice.name,listingIndex:choice.index});
     if(!this.isLive){
       const demo=this._readDemo();
       demo.requests[crypto.randomUUID()]=entry;
@@ -333,7 +334,7 @@ class DbService {
   }
 
   // Each platform keeps a valid order ID. A shared groupId links the cards.
-  async saveGame({ name, imageUrl, listingUrl = '', intro = '', categories }, previous = []) {
+  async saveGame({ name, imageUrl, listings = [], intro = '', categories }, previous = []) {
     const chosen = [...new Set(categories)];
     if (!chosen.length || !chosen.every(c => c && c.length <= 40)) throw new Error('Kategori seçin.');
     const newId = () => this.isLive
@@ -345,7 +346,7 @@ class DbService {
     const replacements = chosen.map((category, i) => {
       const existing = previous.find(g => g.category === category) || unused.shift();
       const id = existing?.id || (!previous.length && !i ? groupId : newId());
-      return { id, name, imageUrl, listingUrl, intro, category, createdAt, groupId };
+      return { id, name, imageUrl, listings, listingUrl:listings[0]?.url || "", intro, category, createdAt, groupId };
     });
     await this.writeGameGroup(previous, replacements);
   }

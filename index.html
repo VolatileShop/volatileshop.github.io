@@ -15,9 +15,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="VolatileShop">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="./css/buy.css?v=45">
+  <link rel="stylesheet" href="./css/buy.css?v=46">
   <link rel="stylesheet" href="/css/pwa.css?v=44">
-  <script defer src="/js/pwa.js?v=45"></script>
+  <script defer src="/js/pwa.js?v=46"></script>
 
   <link rel="preload" as="fetch" href="https://volatileshop-app-default-rtdb.firebaseio.com/settings/background.json" crossorigin>
   <link rel="preload" as="image" href="./assets/logo.jpg">
@@ -258,6 +258,7 @@
       <form method="dialog"><button aria-label="Kapat" autofocus>×</button></form>
     </header>
     <div class="newsList">
+      <article><div class="releaseMeta"><b>v2.9.1</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>İlanını seç</h3><p>Birden fazla seçeneği olan oyunlarda sana uygun ilanı seçip İtemSatış’a geçebilirsin.</p></article>
       <article><div class="releaseMeta"><b>v2.9.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>İtemSatış üzerinden satın al</h3><p>Oyunu seç, İtemSatış kullanıcı adını yaz ve doğrudan ilana git. Ödeme yalnızca İtemSatış’ta yapılır. Satış kontrol edildikten sonra siparişin onaylanır.</p></article>
       <article><div class="releaseMeta"><b>v2.8.1</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Mobil uygulama tek dokunuş uzakta</h3><p>Logonun yanındaki telefon simgesinden kurulumu başlat. Bilgisayardaysan QR kodunu telefonunla okut.</p></article>
       <article><div class="releaseMeta"><b>v2.8.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>VolatileShop artık ana ekranında</h3><p>Uygulamayı yükle düğmesiyle mağazayı telefonuna veya bilgisayarına ekle. Yeni sürümler çevrimiçi açılışta gelir. İşlemin sürüyorsa güncellemeyi erteleyebilirsin.</p></article>
@@ -530,10 +531,12 @@
                       class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-slate-700 focus:border-purple-500 focus:outline-none text-sm text-white placeholder-slate-500"
                     />
                   </div>
-                  <label class="md:col-span-12 text-xs font-semibold text-slate-300">Yönlendirilecek link · İtemSatış ilanı
-                    <input type="url" id="listingUrl" maxlength="1200" autocomplete="off" placeholder="https://www.itemsatis.com/…" class="mt-2 w-full px-3.5 py-2.5 rounded-xl bg-void border border-slate-700 text-sm text-white">
-                    <span class="listingHint">Oyunun tüm kategorilerinde aynı ilan açılır. Boş bırakırsan satın alma kapalı kalır.</span>
-                  </label>
+                  <fieldset class="md:col-span-12 min-w-0">
+                    <legend class="text-sm font-bold">İtemSatış ilanları</legend>
+                    <small class="listingHint">İlan adları müşteriye görünür. Tüm kategoriler aynı listeyi kullanır. Boş bırakırsan satış kapanır.</small>
+                    <div id="linksEditor"></div>
+                    <button type="button" id="addListing">＋ Bağlantı ekle</button>
+                  </fieldset>
                   <label class="md:col-span-12 text-xs font-semibold text-slate-300">Vitrin açıklaması (isteğe bağlı)
                     <input id="gameIntro" maxlength="120" placeholder="Oyunu tek cümlede tanıtın" class="mt-2 w-full px-3.5 py-2.5 rounded-xl bg-void border border-slate-700 text-sm text-white">
                   </label>
@@ -735,6 +738,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=45"></script>
+  <script type="module" src="./js/app.js?v=46"></script>
 </body>
 </html>

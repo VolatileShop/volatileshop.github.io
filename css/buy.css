@@ -16,3 +16,12 @@
 #buyBox [type=submit]:disabled{opacity:.65}
 #buyBox small:last-child{text-align:center}
 @media(prefers-reduced-motion:no-preference){#buyBox[open]{animation:inboxIn .2s ease-out}}
+#linksEditor>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;gap:8px;margin:10px 0;padding:12px;background:#131b34;border:1px solid #334368;border-radius:15px;align-items:end}
+#linksEditor label,#addListing{color:#c9c5ff;font-size:13px;font-weight:650}
+#linksEditor input,#buyBox select{display:block;width:100%;min-width:0;margin-top:5px;background:#080e22;color:white;border:1px solid #44517a;border-radius:10px;padding:10px;font-size:16px}
+#addListing,#linksEditor button{padding:11px 14px;border-radius:10px;background:#7057df30;border:1px solid #826aff70}
+#linksEditor button{background:#ff467915;color:#ffa1bd;border-color:#ff467950;font-size:13px}
+#buyBox select,#buyBox strong{margin:6px 0 16px;border-color:#9474ff}
+#buyBox strong{display:block;color:#85dbff;overflow-wrap:anywhere}
+#linksEditor input:focus,#buyBox select:focus{outline:2px solid #937aff}
+@media(max-width:720px){#linksEditor>div{grid-template-columns:minmax(0,1fr) auto}#linksEditor label:last-of-type{grid-area:2/1/3/3}}

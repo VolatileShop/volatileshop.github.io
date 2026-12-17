@@ -1,17 +1,17 @@
-import {listing,checkout} from './buy.js?v=45';
-import {initInbox,announcements} from './inbox.js?v=45';
-import {initCompare} from './compare.js?v=45';
+import {offers,editOffers,readOffers,checkout} from './buy.js?v=46';
+import {initInbox,announcements} from './inbox.js?v=46';
+import {initCompare} from './compare.js?v=46';
 import * as reviews from './reviews.js?v=39';
-import {startTrends,displayTrends,receiveTrends} from './trends.js?v=45';
-import {initQuiz} from './quiz.js?v=45';
-import {discover,remember} from './discover.js?v=45';
+import {startTrends,displayTrends,receiveTrends} from './trends.js?v=46';
+import {initQuiz} from './quiz.js?v=46';
+import {discover,remember} from './discover.js?v=46';
 import {burst,transitionGrid,observeCards} from './motion.js?v=34';
 import {setAtmosphere} from './atmosphere.js?v=33';
-import { showDetails, refreshHeart } from './details.js?v=45';
-import * as calendar from './calendar.js?v=45';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=45';
-import { showLatest, introFor } from './spotlight.js?v=45';
-import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=45';
+import { showDetails, refreshHeart } from './details.js?v=46';
+import * as calendar from './calendar.js?v=46';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=46';
+import { showLatest, introFor } from './spotlight.js?v=46';
+import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=46';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -836,6 +836,7 @@ function renderAdminRequests() {
             <div>
               <p class="text-[11px] uppercase tracking-wider text-slate-400">Seçilen Oyun</p>
               <p class="font-display text-base font-bold text-white">${escapeHtml(req.gameName)}</p>
+              ${req.listingName ? '<small class="listingHint break-all">İlan · '+escapeHtml(req.listingName)+'</small>' : ''}
             </div>
 
             ${req.source==='itemsatis'?'<small class="listingHint">İtemSatış yönlendirmesi · Ödemeyi ayrıca kontrol et</small>':'<small>Önceki sipariş</small>'}
@@ -914,7 +915,7 @@ function renderAdminGames() {
             />
             <div class="min-w-0">
               <p class="font-semibold text-sm text-white break-words line-clamp-2">${escapeHtml(g.name)}</p>
-              <div class="flex flex-wrap gap-1 mt-1">${badges(g)}</div><small class="listingHint">${listing(g.listingUrl)?"İlan bağlı ↗":"İlan linki eksik"}</small>
+              <div class="flex flex-wrap gap-1 mt-1">${badges(g)}</div><small class="listingHint">${offers(g).length?offers(g).length+" ilan bağlı ↗":"İlan linki eksik"}</small>
             </div>
           </div>
           <div class="flex justify-end gap-1.5">
@@ -1052,7 +1053,7 @@ function fillGameForm(group = null) {
   }
   document.getElementById('gameIntro').value = group ? introFor(group) : '';
   els.newGameName.value = group?.name || '';
-  document.getElementById('listingUrl').value=group?.listingUrl||'';
+  editOffers(group);
   els.newGameImage.value = group?.imageUrl || '';
   els.newGameImage.dispatchEvent(new Event('input'));
   if (group) {
@@ -1071,9 +1072,9 @@ async function handleAddGameSubmit(e) {
   if (!name || name.length > 150 || !sanitizeImageUrl(imageUrl, false)) {
     return showToast('Oyun adı ve geçerli bir görsel URL girin.', 'error');
   }
-  const raw=document.getElementById('listingUrl').value.trim();
-  const listingUrl=listing(raw);
-  if(raw&&!listingUrl)return showToast('Geçerli bir https://www.itemsatis.com/ ilan adresi girin.','error');
+  let listings;
+  try { listings=readOffers(); }
+  catch(error){ return showToast(error.message,'error'); }
   const updating = editing.length > 0;
   if (updating) {
     const current = gameGroups().find(g => groupKey(g) === groupKey(editing[0]));
@@ -1083,7 +1084,7 @@ async function handleAddGameSubmit(e) {
   }
   saveGame.disabled = true;
   try {
-    await dbService.saveGame({name, imageUrl, listingUrl, intro:document.getElementById('gameIntro').value.trim(), categories:chosen}, editing);
+    await dbService.saveGame({name, imageUrl, listings, intro:document.getElementById('gameIntro').value.trim(), categories:chosen}, editing);
     fillGameForm();
     showToast(name + (updating ? ' güncellendi.' : ' vitrine eklendi.'), 'success');
   } catch {

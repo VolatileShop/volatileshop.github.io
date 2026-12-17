@@ -7,6 +7,20 @@
         ".validate": "newData.hasChildren(['name', 'imageUrl', 'category', 'createdAt']) && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 150 && newData.child('imageUrl').isString() && newData.child('imageUrl').val().length <= 2000 && newData.child('category').isString() && newData.child('category').val().length >= 1 && newData.child('category').val().length <= 40 && newData.child('createdAt').isNumber()",
         "listingUrl": {
           ".validate": "newData.val() === '' || (newData.isString() && newData.val().length <= 1200 && (newData.val().beginsWith('https://www.itemsatis.com/') || newData.val().beginsWith('https://itemsatis.com/')))"
+        },
+        "listings": {
+          "$i": {
+            ".validate": "newData.hasChildren(['name','url'])",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+            },
+            "url": {
+              ".validate": "newData.isString() && newData.val().length <= 1200 && (newData.val().beginsWith('https://www.itemsatis.com/') || newData.val().beginsWith('https://itemsatis.com/'))"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
         }
       }
     },
@@ -43,7 +57,7 @@
         "$other": {
           ".validate": false
         },
-        ".validate": "data.exists() || (newData.hasChildren(['gameId','gameName','category','itemsatisUsername','listingUrl','createdAt','status','source']) && newData.child('gameId').val().matches(/^[A-Za-z0-9_-]+$/) && newData.child('gameName').val() === root.child('games').child(newData.child('gameId').val()).child('name').val() && newData.child('category').val() === root.child('games').child(newData.child('gameId').val()).child('category').val() && newData.child('listingUrl').val() === root.child('games').child(newData.child('gameId').val()).child('listingUrl').val())",
+        ".validate": "data.exists() || (newData.hasChildren(['gameId','gameName','category','itemsatisUsername','listingUrl','createdAt','status','source']) && newData.child('gameId').val().matches(/^[A-Za-z0-9_-]+$/) && newData.child('gameName').val() === root.child('games').child(newData.child('gameId').val()).child('name').val() && newData.child('category').val() === root.child('games').child(newData.child('gameId').val()).child('category').val() && ((!newData.child('listingIndex').exists() && !newData.child('listingName').exists() && newData.child('listingUrl').val() === root.child('games').child(newData.child('gameId').val()).child('listingUrl').val()) || (newData.hasChildren(['listingIndex','listingName']) && newData.child('listingName').val() === root.child('games').child(newData.child('gameId').val()).child('listings').child(newData.child('listingIndex').val()).child('name').val() && newData.child('listingUrl').val() === root.child('games').child(newData.child('gameId').val()).child('listings').child(newData.child('listingIndex').val()).child('url').val())))",
         "ownerUid": {
           ".validate": "auth != null && auth.token.email_verified === true && newData.val() === auth.uid && !data.exists() || (data.exists() && newData.val() === data.val())"
         },
@@ -52,6 +66,12 @@
         },
         "listingUrl": {
           ".validate": "newData.isString() && newData.val().length <= 1200 && (newData.val().beginsWith('https://www.itemsatis.com/') || newData.val().beginsWith('https://itemsatis.com/'))"
+        },
+        "listingName": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+        },
+        "listingIndex": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{1,5}$/)"
         }
       },
       ".indexOn": [
