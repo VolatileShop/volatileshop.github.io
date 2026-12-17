@@ -1,7 +1,8 @@
-import {releaseEvents} from './inbox.js?v=48';
+import {matchesSearch} from './search.js?v=49';
+import {releaseEvents} from './inbox.js?v=49';
 import {burst,observeCards,transitionGrid} from './motion.js?v=34';
-import {showDetails,refreshHeart} from './details.js?v=48';
-import { isAdmin } from './db-service.js?v=48';
+import {showDetails,refreshHeart} from './details.js?v=49';
+import { isAdmin } from './db-service.js?v=49';
 
 const $ = id => document.getElementById(id);
 const panel = $('calendar'), manager = $('calendarAdmin');
@@ -135,7 +136,7 @@ function draw() {
   const end=new Date(date);
   end.setUTCMonth(end.getUTCMonth()+3);
   const list=upcoming(device).filter(g=>{
-    if(!norm(g.name).includes(norm(query))) return false;
+    if(!matchesSearch(g,query)) return false;
     if(period==='all') return true;
     if(period==='unknown') return g.when.length!==10;
     if(g.when.length!==10) return false;

@@ -1,17 +1,18 @@
-import {offers,editOffers,readOffers,checkout} from './buy.js?v=48';
-import {initInbox,announcements} from './inbox.js?v=48';
-import {initCompare} from './compare.js?v=48';
-import * as reviews from './reviews.js?v=48';
-import {startTrends,displayTrends,receiveTrends} from './trends.js?v=48';
-import {initQuiz} from './quiz.js?v=48';
-import {discover,remember} from './discover.js?v=48';
+import {initSearch,matchesSearch} from './search.js?v=49';
+import {offers,editOffers,readOffers,checkout} from './buy.js?v=49';
+import {initInbox,announcements} from './inbox.js?v=49';
+import {initCompare} from './compare.js?v=49';
+import * as reviews from './reviews.js?v=49';
+import {startTrends,displayTrends,receiveTrends} from './trends.js?v=49';
+import {initQuiz} from './quiz.js?v=49';
+import {discover,remember} from './discover.js?v=49';
 import {burst,transitionGrid,observeCards} from './motion.js?v=34';
 import {setAtmosphere} from './atmosphere.js?v=33';
-import { showDetails, refreshHeart } from './details.js?v=48';
-import * as calendar from './calendar.js?v=48';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=48';
-import { showLatest, introFor } from './spotlight.js?v=48';
-import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=48';
+import { showDetails, refreshHeart } from './details.js?v=49';
+import * as calendar from './calendar.js?v=49';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=49';
+import { showLatest, introFor } from './spotlight.js?v=49';
+import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=49';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -425,7 +426,7 @@ function getFilteredGames() {
   const q = state.searchQuery.trim().toLowerCase();
   return gameGroups().filter((g) => {
     const catMatch = state.activeCategory === 'Tümü' || g.variants.some(v => v.category === state.activeCategory);
-    const searchMatch = !q || g.name.toLowerCase().includes(q) || g.variants.some(v => v.category.toLowerCase().includes(q));
+    const searchMatch = matchesSearch(g,q);
     return catMatch && searchMatch;
   });
 }
@@ -1122,6 +1123,7 @@ function bindEvents() {
   initQuiz(gameGroups,openGameDetails,sanitizeImageUrl);
   observeCards(els.gamesGrid);
   // Search games
+  initSearch(els.searchGamesInput,gameGroups,calendar,openGameDetails,sanitizeImageUrl);
   els.searchGamesInput.addEventListener('input', (e) => {
     state.searchQuery = e.target.value;
     renderGamesGrid();
@@ -1348,6 +1350,7 @@ async function bootstrap() {
     dbService.subscribeGames(
       (games) => {
         state.games = games;
+        document.dispatchEvent(new Event("store-update"));
         document.dispatchEvent(new Event("trend-orders"));
         showLatest(gameGroups().slice(0, 5), sanitizeImageUrl, openGameDetails);
         gamesReady = true;

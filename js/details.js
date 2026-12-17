@@ -8,7 +8,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const key=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const info=new Map();
 const curated=new Map();
-const loaded=fetch('./data/details.json?v=48').then(r=>r.json()).then(data=>{
+const loaded=fetch('./data/details.json?v=49').then(r=>r.json()).then(data=>{
   for (const [name,entry] of Object.entries(data)) curated.set(key(name),entry);
 }).catch(()=>{});
 let stamp=0;

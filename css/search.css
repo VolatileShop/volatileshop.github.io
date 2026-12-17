@@ -1,0 +1,28 @@
+.vsFind{position:absolute;top:calc(100% + 8px);left:0;width:min(690px,90vw);z-index:39;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#534f80 transparent;padding:18px;border:1px solid #474274;border-radius:20px;background:radial-gradient(ellipse at top left,#241b47,transparent 60%),#0c1124;box-shadow:0 24px 62px #010211ce;color:#f1f4ff;color-scheme:dark}
+.vsFind header,.vfControls,.vfHistory,.vfGame{display:flex;align-items:center;gap:8px}
+.vsFind header{justify-content:space-between;margin-bottom:12px;font-size:19px;letter-spacing:-.03em}
+.vsFind header b:before{content:"";display:inline-block;background:#a284ff;width:4px;height:14px;transform:skew(-23deg);margin-right:14px;box-shadow:6px 0 #46cbff}
+.vsFind header button{font:23px system-ui;border-radius:50%;width:36px;height:36px;background:#ffffff0e}
+.vfControls select{flex:1;min-width:0;background:#101731;border:1px solid #424971;border-radius:12px;font-size:14px;color:#e3e7ff;padding:10px}
+.vfHistory{flex-wrap:wrap;position:relative}
+.vfHistory small,.vfResults h3{display:block;width:100%;color:#94dfff;font-size:13px;font-weight:750;margin:15px 0 3px}
+.vfHistory button,.vfMore{border:1px solid #414569;border-radius:20px;font-size:13px;padding:8px 13px;color:#e2e5ff;background:#ffffff08;overflow-wrap:anywhere}
+.vfHistory .vfClear{position:absolute;top:8px;right:0;color:#c5b7ff;border:none;background:none}
+.vfResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vfGame{width:100%;padding:9px 5px;font-size:14px;text-align:left;border-bottom:1px solid #ffffff10;border-radius:10px}
+.vfGame img{width:68px;aspect-ratio:16/10;object-fit:cover;border-radius:8px;flex:none}
+.vfGame span{overflow-wrap:anywhere}
+.vfGame small,.vfCount,.vfResults p{display:block;color:#abb8d6;font-size:12px;margin-top:3px}
+.vfCount:not(:empty),.vfMore{margin-top:12px}
+.vsFind button:hover,.vsFind button:focus-visible{background:#7363e433;color:white}
+.vsFind :focus-visible{outline:2px solid #ac91ff}
+@media(max-width:639px){
+ .vsFind{width:100%;padding:12px}
+ .vfResults{grid-template-columns:1fr;gap:0}
+ .vfControls select{font-size:16px;padding:10px 5px}
+ .vfHistory button{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .vsFind:not([hidden]){animation:vfShow .18s ease-out}
+ @keyframes vfShow{from{opacity:0;transform:translateY(-5px)}}
+}
