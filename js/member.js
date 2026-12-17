@@ -1,3 +1,4 @@
+import {writeReview,reviewLabel,watchMine} from './reviews.js?v=39';
 import {isPortrait,collection,progress,library,styleFor,styledPhoto,customize,preview} from './player.js?v=35';
 import {burst} from './motion.js?v=34';
 import * as calendar from './calendar.js?v=38';
@@ -63,6 +64,7 @@ function listen(account) {
   user = account;
   favorites = {};
   history = [];
+  watchMine(null);
   header();
   if (games().length) redraw();
   if (box.open) {
@@ -82,10 +84,11 @@ function listen(account) {
     if (account !== user) return;
     calendar.setWatch(snapshot.val() || {});
   }, failed));
+  subscriptions.push(watchMine(user,sdk,db,()=>{if(account===user && box.open && page==="orders")show(page);}));
   const mine = sdk.query(ref('requests'), sdk.orderByChild('ownerUid'), sdk.equalTo(user.uid));
   subscriptions.push(sdk.onValue(mine, snapshot => {
     if (account !== user) return;
-    history = Object.values(snapshot.val() || {}).filter(r => r.ownerUid === user.uid)
+    history = Object.entries(snapshot.val() || {}).map(([id,r])=>({...r,id})).filter(r => r.ownerUid === user.uid)
       .sort((a,b) => b.createdAt - a.createdAt);
     document.dispatchEvent(new Event("librarychange"));
     const owned=collection(history);
@@ -156,7 +159,7 @@ function accountView(mode) {
     return `<article class="libraryItem purchase">
       ${cover(game)}
       <div><small>${escape(r.category)} · ${new Date(r.createdAt).toLocaleDateString('tr-TR',{dateStyle:'medium'})}</small>
-      <h3>${escape(r.gameName)}</h3></div>
+      <h3>${escape(r.gameName)}</h3>${done ? reviewLabel(r.id,escape) : ""}</div>
       <span class="orderState ${done ? 'done' : ''}">${done ? 'Tamamlandı' : 'Bekliyor'}</span>
     </article>`;
   }).join('') || emptyList(mode,'Doğrulanmış hesabınla verdiğin yeni siparişler burada görünecek.'));
@@ -333,6 +336,7 @@ export function initMembers(service, getGames, render, open, openAdmin) {
     const button = e.target.closest('button');
     if (!button || busy) return;
     const data = button.dataset;
+    if(data.review)return writeReview(history.find(r=>r.id===data.review),user,sdk,db);
     if(data.portrait)return preview(button.form,data.portrait);
     if (button.hasAttribute('data-store')) {
       document.querySelector('[data-category="Tümü"]')?.click();

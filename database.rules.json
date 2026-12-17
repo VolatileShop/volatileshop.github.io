@@ -87,6 +87,37 @@
         "ownerUid"
       ]
     },
+    "reviews": {
+      ".read": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') && auth.token.email_verified === true",
+      "$uid": {
+        ".read": "auth != null && auth.token.email_verified === true && auth.uid === $uid",
+        "$order": {
+          ".write": "((auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') && auth.token.email_verified === true) || (auth != null && auth.token.email_verified === true && auth.uid === $uid && !data.exists() && newData.exists() && root.child('requests').child($order).child('ownerUid').val() === $uid && root.child('requests').child($order).child('status').val() === 'completed' && root.child('requests').child($order).child('gameId').val() === newData.child('gameId').val() && newData.child('state').val() === 'pending' && !newData.child('publicId').exists() && newData.child('createdAt').val() <= now && newData.child('createdAt').val() >= now - 60000)",
+          ".validate": "newData.hasChildren(['stars','text','gameId','state','createdAt'])",
+          "stars": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5 && (newData.val() === 1 || newData.val() === 2 || newData.val() === 3 || newData.val() === 4 || newData.val() === 5)"
+          },
+          "text": {
+            ".validate": "newData.isString() && newData.val().length <= 400 && !newData.val().matches(/.*@.*/) && !newData.val().matches(/.*[0-9]{5,}.*/)"
+          },
+          "gameId": {
+            ".validate": "newData.isString()"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "state": {
+            ".validate": "newData.val() === 'pending' || newData.val() === 'approved' || newData.val() === 'rejected'"
+          },
+          "publicId": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{20}$/)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
     "favorites": {
       ".read": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') && auth.token.email_verified === true",
       "$uid": {

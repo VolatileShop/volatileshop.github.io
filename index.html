@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="./css/discover.css?v=36">
   <link rel="stylesheet" href="./css/quiz.css?v=37">
   <link rel="stylesheet" href="./css/trends.css?v=38">
+  <link rel="stylesheet" href="./css/reviews.css?v=39">
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col bg-void">
 
@@ -237,6 +238,7 @@
       <form method="dialog"><button aria-label="Kapat" autofocus>×</button></form>
     </header>
     <div class="newsList">
+      <article><div class="releaseMeta"><b>v2.4.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Doğrulanmış değerlendirmeler</h3><p>Hesabım → Siparişler bölümünde tamamlanan siparişini yıldızlarla değerlendir. Onaylanan yorumlar oyun detaylarında, ortalama puanlar mağaza kartlarında görünür.</p></article>
       <article><div class="releaseMeta"><b>v2.3.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>VolatileShop Trendler</h3><p>Haftanın öne çıkanlarını, en çok sipariş edilenleri, favorileri, beklenenleri ve yükselen oyunları keşfet. Yeterli etkinlik oluştuğunda ilk 10 oyun listelenir.</p></article>
       <article><div class="releaseMeta"><b>v2.2.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Bugün Ne Oynasam?</h3><p>Sana Özel bölümünde dört kısa soruyu yanıtla. Platformuna uygun oyunları tercihlerinle karşılaştır, eşleşme nedenlerini gör ve detaylara geç.</p></article>
       <article><div class="releaseMeta"><b>v2.1.0</b><time datetime="2026-12-17">17 Ara 2026</time></div>
@@ -571,6 +573,7 @@
               <span id="totalGamesBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-700 text-slate-300">0</span>
             </button>
             <button type="button" data-admin-tab="calendar" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap">Yakında</button>
+            <button type="button" data-admin-tab="reviews" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap">Yorumlar</button>
             <button type="button" data-admin-tab="theme" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2">
               <span>Arka Plan &amp; Tema</span>
               <span id="bgActiveBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">Aktif</span>
@@ -581,6 +584,7 @@
           <div class="flex-1 overflow-y-auto p-4 sm:p-6">
 
             <!-- TAB 1: Gelen Talepler -->
+            <section id="adminReviews" hidden></section>
             <div id="adminTabRequests" class="space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-center gap-1.5 bg-void/80 p-1 rounded-xl border border-slate-800 w-fit">
@@ -909,6 +913,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=38"></script>
+  <script type="module" src="./js/app.js?v=39"></script>
 </body>
 </html>

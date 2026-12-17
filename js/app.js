@@ -1,11 +1,12 @@
+import * as reviews from './reviews.js?v=39';
 import {startTrends,displayTrends,receiveTrends} from './trends.js?v=38';
 import {initQuiz} from './quiz.js?v=37';
-import {discover,remember} from './discover.js?v=38';
+import {discover,remember} from './discover.js?v=39';
 import {burst,transitionGrid,observeCards} from './motion.js?v=34';
 import {setAtmosphere} from './atmosphere.js?v=33';
 import { showDetails, refreshHeart } from './details.js?v=36';
 import * as calendar from './calendar.js?v=38';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=38';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=39';
 import { showLatest, introFor } from './spotlight.js?v=36';
 import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=25';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
@@ -522,6 +523,7 @@ function renderGamesGrid() {
             <h3 class="font-display text-base sm:text-lg font-bold text-white leading-snug line-clamp-2 group-hover:text-purple-200 transition-colors">
               ${safeName}
             </h3>
+            ${reviews.rating(game)}
 
             <button
               type="button"
@@ -844,6 +846,7 @@ function closeAdminModal() {
 }
 
 function switchAdminTab(tabName) {
+  document.getElementById("adminReviews").hidden=tabName!=="reviews";
   state.activeAdminTab = tabName;
   els.adminTabBtns.forEach((btn) => {
     const active = btn.dataset.adminTab === tabName;
@@ -1407,6 +1410,7 @@ function attachAdminSubscriptions() {
 }
 
 function handleAdminAuthChange(user) {
+  reviews.manage(dbService,user,gameGroups,showToast);
   state.adminUser = user || null;
 
   if (user) {
@@ -1549,7 +1553,7 @@ document.addEventListener("librarychange",renderDiscovery);
 document.addEventListener("catalogmedia",renderDiscovery);
 function openGameDetails(gameId,origin) {
     showDetails(gameId, origin, {
-       viewed:remember, games:gameGroups, category:state.activeCategory, esc:escapeHtml,
+       viewed:g=>{remember(g);reviews.details(g);}, games:gameGroups, category:state.activeCategory, esc:escapeHtml,
       image:url=>sanitizeImageUrl(url)||FALLBACK_GAME_IMG, intro:introFor,
       favoriteButton, toggle:toggleFavorite, order:openRequestModal
     });
@@ -1905,6 +1909,7 @@ async function bootstrap() {
     dbService.subscribeSiteSettings(
       (settings) => {
         receiveTrends(settings?.trends);
+        reviews.receive(settings?.reviews,gameGroups);
         calendar.settings(settings?.calendar);
         categories = normalizeCategories(settings?.categories);
         settingsReady = true;
