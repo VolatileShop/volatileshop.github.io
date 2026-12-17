@@ -31,3 +31,16 @@ self.addEventListener('fetch',event=>{
     event.respondWith(fetch(req,{cache:'no-cache'}));
   }
 });
+
+self.addEventListener('push',event=>{
+ const body=event.data?.text().slice(0,200)||'Yeni gelişmeler var.';
+ event.waitUntil(self.registration.showNotification('VolatileShop',{body,icon:'/assets/app/icon-192.png',tag:'volatile-updates'}));
+});
+self.addEventListener('notificationclick',event=>{
+ event.notification.close();
+ event.waitUntil((async()=>{
+  const pages=await self.clients.matchAll({type:'window'});
+  const page=pages.find(p=>new URL(p.url).origin===location.origin);
+  return page?page.focus():self.clients.openWindow('/');
+ })());
+});

@@ -1,4 +1,5 @@
-import {metadata,startVideo,loaded} from './details.js?v=52';
+import {offers} from './buy.js?v=53';
+import {metadata,startVideo,loaded} from './details.js?v=53';
 const intros = new Map([
   ['FC 27', 'İlk düdükten son dakikaya kadar sahanın ritmini sen belirle.'],
   ['Rayman Legends Retold', 'Rayman’la renkli dünyalarda ritmi yakala, engelleri tek hamlede aş.'],
@@ -67,7 +68,7 @@ function sync(){
     return;
   }
   const game=games[current], media=metadata(game);
-  if(!enabled||!media.video)return;
+  if(!enabled||!media.video||document.documentElement.classList.contains('lite4'))return;
   const video=document.createElement('video');
   const item=session={video};
   video.playsInline=true;
@@ -155,7 +156,7 @@ root.onpointerup = e => {
   if (Math.abs(dx) > Math.max(35, Math.abs(e.clientY - start.clientY))) select(current + (dx < 0 ? 1 : -1));
   start = null;
 };
-export function showLatest(list,safeUrl,openDetails) {
+export function showLatest(list,safeUrl,openDetails,buy) {
   progress?.cancel();
   release();
   games=list;
@@ -168,10 +169,10 @@ export function showLatest(list,safeUrl,openDetails) {
     item.innerHTML=`
       <div class="feature-art"><img alt="" draggable="false"></div>
       <div class="feature-copy">
-        <div class="feature-label">SON EKLENENLER <span></span></div>
+        <div class="feature-label">VOLATILE TV　/　YENİ <span></span></div>
         <h2><strong></strong> <span>şimdi mağazamızda</span></h2>
         <p></p>
-        <button type="button" class="featureMore" aria-haspopup="dialog">Oyunu incele <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></svg></button>
+        <button type="button" class="featureMore" aria-haspopup="dialog">Detaylar <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></svg></button>
       </div>`;
     item.querySelector('.feature-label span').textContent=game.variants.map(v=>v.category).join(' · ');
     item.querySelector('strong').textContent=game.name;
@@ -187,8 +188,39 @@ export function showLatest(list,safeUrl,openDetails) {
       img.onerror=()=>{img.onerror=null;img.src='./assets/hero-bg.jpg';};
       img.src=cover;
     }
+    const actions=document.createElement('div');
+    actions.className='tvActions';
+    const detail=item.querySelector('.featureMore');
+    detail.before(actions);actions.append(detail);
+    const trailer=document.createElement('button');
+    trailer.textContent='▶ Fragman';trailer.hidden=true;
+    trailer.onclick=async()=>{
+      await openDetails(game.id,item);
+      document.querySelector('#gameDetails[open] .gdPlay')?.click();
+    };
+    actions.prepend(trailer);
+    const variant=game.variants.find(v=>offers(v).length);
+    if(variant){
+      const cta=document.createElement('button');cta.textContent='Satın Al ↗';
+      cta.className='tvBuy';cta.onclick=()=>buy(variant.id);actions.append(cta);
+    }
+    function decorate(){
+      const m=metadata(game);trailer.hidden=!m.video;
+      if(/^\d+$/.test(m.steam)&&!item.querySelector('.tvLogo')){
+        const logo=new Image();logo.alt='';logo.className='tvLogo';logo.hidden=true;
+        logo.onload=()=>logo.hidden=false;
+        logo.src='https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/'+m.steam+'/logo.png';
+        item.querySelector('.feature-art').append(logo);
+      }
+    }
+    item.refreshTV=decorate;decorate();loaded.then(decorate);
     slides.append(item);steps.append(step);
   });
   select(0);
   loaded.then(()=>{if(games===list&&!session&&count()){root.style.setProperty('--accent',metadata(games[current]).color||root.style.getPropertyValue('--accent'));sync();}});
 }
+document.addEventListener('lite4',()=>{release();sync()});
+document.addEventListener('catalogmedia',()=>{
+ for(const slide of slides.children)slide.refreshTV?.();
+ if(count()&&!session)sync();
+});

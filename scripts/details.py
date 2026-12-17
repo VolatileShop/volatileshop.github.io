@@ -40,6 +40,11 @@ def steam(name,app,curated):
     if (not curated and key(d['name'])!=key(name)) or d.get('type')!='game':return {}
     item=dict(steam=app,source=f'https://store.steampowered.com/app/{app}/',platform='PC')
     if "is_free" in d:item["free"]=bool(d["is_free"])
+    pc=d.get('pc_requirements')
+    if isinstance(pc,dict):
+        for keypc in ('minimum','recommended'):
+            if pc.get(keypc):item[keypc]=BeautifulSoup(pc[keypc],'html.parser').get_text(' ',strip=True)[:1200]
+    if d.get('supported_languages'):item['languages']=BeautifulSoup(d['supported_languages'],'html.parser').get_text(' ',strip=True)[:750]
     release=d.get('release_date') or {}
     if release.get('date'):item['steamDate']=release['date'][:80]
     if d.get('developers'):item['dev']=', '.join(d['developers'][:2])
@@ -54,10 +59,12 @@ def steam(name,app,curated):
         except Exception as exc:
             print('Language table unavailable',app,type(exc).__name__)
     shots=[s['path_full'] for s in d.get('screenshots',[]) if re.match(r'https://[a-z0-9.-]+\.steamstatic\.com/',s.get('path_full',''))]
-    if shots:item['shots']=shots[:6]
+    if shots:item['shots']=shots[:12]
     movies=[x for x in d.get('movies',[]) if re.match(r'https://video\.akamai\.steamstatic\.com/',x.get('hls_h264',''))]
     if movies:
         item['trailerIds']=sorted({str(x['id']) for x in movies if str(x.get('id','')).isdigit()})
+    for movie in movies:
+        if re.search('gameplay|oynanış',movie['name'],re.I):item['gameplay']=movie['hls_h264'];break
     if movies:item['video']=next((x for x in movies if 'launch' in x['name'].lower()),movies[0])['hls_h264']
     desc=BeautifulSoup(d.get('short_description',''),'html.parser').get_text(' ',strip=True)
     if re.search('[ğışİĞŞ]',desc):item['description']=desc[:480]

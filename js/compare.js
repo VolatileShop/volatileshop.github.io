@@ -1,7 +1,7 @@
-import {metadata,loaded} from './details.js?v=52';
-import {upcoming,calendarDetails} from './calendar.js?v=52';
-import {info} from './quiz.js?v=52';
-import {rating} from './reviews.js?v=52';
+import {metadata,loaded} from './details.js?v=53';
+import {upcoming,calendarDetails} from './calendar.js?v=53';
+import {info} from './quiz.js?v=53';
+import {rating} from './reviews.js?v=53';
 
 const node=(tag,text='')=>{const el=document.createElement(tag);el.textContent=text;return el;};
 const norm=s=>s.toLowerCase().normalize('NFKD').replace(/ı/g,'i').replace(/[^\p{L}\p{N}]/gu,'');

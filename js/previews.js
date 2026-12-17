@@ -81,7 +81,7 @@ export function installPreviews(getMedia, startVideo) {
     card.style.setProperty('--glow',media.color||'hsl('+((name.codePointAt(0)*17+name.length*23)%360)+',88%,69%)');
     card.classList.add('liveCard');
     tilt(e);
-    const allow=touch || (!reduced.matches && !navigator.connection?.saveData);
+    const allow=!document.documentElement.classList.contains('lite4') && (touch || (!reduced.matches && !navigator.connection?.saveData));
     if(allow && media.video)card.classList.add('waitingPreview');
     item.timer=setTimeout(()=>{
       illuminate(item);

@@ -1,8 +1,8 @@
-import {offers} from './buy.js?v=52';
+import {offers} from './buy.js?v=53';
 let headlines=[];
 export const bulletins=()=>headlines;
-import {gameLight} from './atmosphere.js?v=52';
-import { installPreviews } from './previews.js?v=32';
+import {gameLight} from './atmosphere.js?v=53';
+import { installPreviews } from './previews.js?v=53';
 const panel=document.createElement('dialog');
 panel.id='gameDetails';
 panel.setAttribute('aria-labelledby','detailTitle');
@@ -12,7 +12,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const key=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const info=new Map();
 const curated=new Map();
-const loaded=fetch('./data/details.json?v=52').then(r=>r.json()).then(data=>{
+const loaded=fetch('./data/details.json?v=53').then(r=>r.json()).then(data=>{
   for (const [name,entry] of Object.entries(data)) curated.set(key(name),entry);
 }).catch(()=>{});
 let stamp=0;
@@ -29,7 +29,7 @@ async function loadMedia(path){
   }
 }
 function syncMedia(){
-  const raw='https://raw.githubusercontent.com/VolatileShop/volatileshop.github.io/main/data/game-media.json?v=52';
+  const raw='https://raw.githubusercontent.com/VolatileShop/volatileshop.github.io/main/data/game-media.json?v=53';
   return loadMedia(raw).catch(()=>loadMedia('./data/game-media.json')).catch(()=>{});
 }
 const ready=syncMedia();
@@ -142,6 +142,8 @@ export async function showDetails(id,origin,api){
     <div class="gdBody">
       ${facts.length?`<div class="gdOverview">${facts.map(([k,v])=>`<div><small>${k}${m.steam&&['Türkçe','Oyun modu'].includes(k)?' · Steam PC':''}</small><strong>${esc(v)}</strong></div>`).join('')}</div>`:''}
       ${api.upcoming?api.links(game,m):''}
+      ${[['Minimum sistem',m.minimum],['Önerilen sistem',m.recommended],['Desteklenen diller',m.languages]].filter(x=>x[1]).map(([k,v])=>`<details class="spec4"><summary>${k}</summary><p>${esc(v)}</p></details>`).join('')}
+      ${m.gameplay&&m.gameplay!==m.video?'<button class="spec4" id="play4">▶ Oynanış videosu</button>':''}
       ${shots.length?`<h3>Oyun içinden</h3><div class="gdGallery">${shots.map((src,i)=>`<button aria-label="Görsel ${i+1}"><img loading="lazy" alt="" src="${esc(src.replace('.1920x1080.', '.600x338.'))}"></button>`).join('')}</div>`:''}
       ${m.source?`<div class="gdFacts"><a href="${esc(m.source)}" target="_blank" rel="noopener noreferrer">${source} sayfası ↗</a>
 </div>`:''}
@@ -166,6 +168,12 @@ export async function showDetails(id,origin,api){
   art.onerror=()=>{
     if(cover && art.src!==cover)art.src=cover;
     else art.hidden=true;
+  };
+  if($('#play4'))$('#play4').onclick=()=>{
+    const v=document.createElement('video');v.controls=true;v.playsInline=true;v.autoplay=true;
+    video.pause();$('#play4').replaceWith(v);v.className='spec4';
+    const handle={};startVideo(m.gameplay,v,()=>v.replaceWith('Video şu anda açılamıyor.'),handle);
+    panel.addEventListener('close',()=>{v.pause();handle.stream?.destroy();v.remove();},{once:true});
   };
   if(shots.length>1){
     const [back,forward]=panel.querySelectorAll('.gdScenes button');

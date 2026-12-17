@@ -1,20 +1,21 @@
-import {initClub,adminClub,setWishes,followStore} from './club.js?v=52';
-import {recordView,showInsights,stopInsights} from './insights.js?v=52';
-import {initSearch,matchesSearch} from './search.js?v=52';
-import {offers,editOffers,readOffers,checkout} from './buy.js?v=52';
-import {initInbox,announcements} from './inbox.js?v=52';
-import {initCompare} from './compare.js?v=52';
-import * as reviews from './reviews.js?v=52';
-import {startTrends,displayTrends,receiveTrends} from './trends.js?v=52';
-import {initQuiz} from './quiz.js?v=52';
-import {discover,remember} from './discover.js?v=52';
+import {studio,personalOrder} from './studio.js?v=53';
+import {initClub,adminClub,setWishes,followStore} from './club.js?v=53';
+import {recordView,showInsights,stopInsights} from './insights.js?v=53';
+import {initSearch,matchesSearch} from './search.js?v=53';
+import {offers,editOffers,readOffers,checkout} from './buy.js?v=53';
+import {initInbox,announcements} from './inbox.js?v=53';
+import {initCompare} from './compare.js?v=53';
+import * as reviews from './reviews.js?v=53';
+import {risingIds,startTrends,displayTrends,receiveTrends} from './trends.js?v=53';
+import {initQuiz} from './quiz.js?v=53';
+import {discover,remember} from './discover.js?v=53';
 import {burst,transitionGrid,observeCards} from './motion.js?v=34';
-import {setAtmosphere} from './atmosphere.js?v=52';
-import { showDetails, refreshHeart } from './details.js?v=52';
-import * as calendar from './calendar.js?v=52';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=52';
-import { showLatest, introFor } from './spotlight.js?v=52';
-import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=52';
+import {setAtmosphere} from './atmosphere.js?v=53';
+import { showDetails, refreshHeart } from './details.js?v=53';
+import * as calendar from './calendar.js?v=53';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=53';
+import { showLatest, introFor } from './spotlight.js?v=53';
+import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=53';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -305,7 +306,7 @@ function gameGroups() {
 }
 
 function badges(game) {
-  return game.variants.map(v => `<span class="rounded-md px-2 py-0.5 text-[10px] font-bold border backdrop-blur-md break-all ${getPlatformBadgeClasses(v.category)}">${escapeHtml(v.category)}</span>`).join('');
+  return (risingIds().includes(game.groupId||game.id)?"<span class=rise4>↗ Yükselişte</span>":"")+game.variants.map(v => `<span class="rounded-md px-2 py-0.5 text-[10px] font-bold border backdrop-blur-md break-all ${getPlatformBadgeClasses(v.category)}">${escapeHtml(v.category)}</span>`).join('');
 }
 
 function selectedCategories() {
@@ -445,7 +446,7 @@ function renderGamesGrid() {
     els.gamesEmptyState.classList.add('hidden');
     return;
   }
-  const filtered = getFilteredGames();
+  const filtered = personalOrder(getFilteredGames());
   els.visibleGamesCount.textContent = String(filtered.length);
 
   if (filtered.length === 0) {
@@ -1122,7 +1123,7 @@ function buyGame(id){
   checkout(variant,()=>state.games.find(g=>g.id===variant?.id),dbService,showToast);
 }
 function openGameDetails(gameId,origin) {
-    showDetails(gameId, origin, {
+    return showDetails(gameId, origin, {
        viewed:g=>{if(!state.adminUser)recordView(dbService,g);remember(g);reviews.details(g);}, games:gameGroups, category:state.activeCategory, esc:escapeHtml,
       image:url=>sanitizeImageUrl(url)||FALLBACK_GAME_IMG, intro:introFor,
       favoriteButton, toggle:toggleFavorite, order:buyGame
@@ -1341,6 +1342,7 @@ async function bootstrap() {
 
   try {
     await dbService.init();
+    studio(dbService,gameGroups,openGameDetails,sanitizeImageUrl);
     initClub(dbService,gameGroups,openGameDetails,buyGame,sanitizeImageUrl);
 
     if (!dbService.isLive) {
@@ -1365,7 +1367,7 @@ async function bootstrap() {
         state.games = games;
         document.dispatchEvent(new Event("store-update"));
         document.dispatchEvent(new Event("trend-orders"));
-        showLatest(gameGroups().slice(0, 5), sanitizeImageUrl, openGameDetails);
+        showLatest(gameGroups().slice(0, 5), sanitizeImageUrl, openGameDetails,buyGame);
         gamesReady = true;
         renderCategories();
         if (state.adminUser) {

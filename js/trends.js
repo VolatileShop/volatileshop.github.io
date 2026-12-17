@@ -1,5 +1,5 @@
 import {rank} from './rank.js?v=38';
-import {upcoming,calendarDetails,total} from './calendar.js?v=52';
+import {upcoming,calendarDetails,total} from './calendar.js?v=53';
 
 const labels={
   weekly:['Haftanın popülerleri','Son 7 günde verilen ve tamamlanan siparişler'],
@@ -88,3 +88,4 @@ export function startTrends(service,state,catalog){
   events.forEach(e=>document.addEventListener(e,schedule));
   return ()=>{stopped=true;clearInterval(interval);clearTimeout(timer);off.forEach(f=>f());events.forEach(e=>document.removeEventListener(e,schedule));};
 }
+export function risingIds(){return Array.isArray(snapshot.rising)?snapshot.rising:[]}

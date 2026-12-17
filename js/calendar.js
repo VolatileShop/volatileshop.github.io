@@ -1,8 +1,8 @@
-import {matchesSearch} from './search.js?v=52';
-import {releaseEvents,trackChanges} from './inbox.js?v=52';
+import {matchesSearch} from './search.js?v=53';
+import {releaseEvents,trackChanges} from './inbox.js?v=53';
 import {burst,observeCards,transitionGrid} from './motion.js?v=34';
-import {showDetails,refreshHeart,metadata} from './details.js?v=52';
-import { isAdmin } from './db-service.js?v=52';
+import {showDetails,refreshHeart,metadata} from './details.js?v=53';
+import { isAdmin } from './db-service.js?v=53';
 
 const $ = id => document.getElementById(id);
 const panel = $('calendar'), manager = $('calendarAdmin');
@@ -55,6 +55,7 @@ function upcoming(filter='Tümü') {
   return all().filter(g=>!g.hidden).map(g=>({...g,when:next(g,filter)})).filter(g=>g.when!==undefined);
 }
 export const total=()=>updated || config.manual ? upcoming().length : '…';
+export const followedNames=()=>Object.values(watch).filter(w=>w.alert).map(w=>w.name);
 export const followCount=()=>Object.keys(watch).length;
 const stamp=()=>updated ? new Date(updated).toLocaleString('tr-TR',{dateStyle:'medium',timeStyle:'short'}) : 'Veriler yükleniyor';
 const badge = () => {

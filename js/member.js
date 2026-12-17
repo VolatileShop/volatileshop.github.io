@@ -1,11 +1,11 @@
-import {offers} from './buy.js?v=52';
-import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=52';
+import {offers} from './buy.js?v=53';
+import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=53';
 import {prestige,track} from './prestige.js?v=41';
-import {writeReview,reviewLabel,watchMine} from './reviews.js?v=52';
+import {writeReview,reviewLabel,watchMine} from './reviews.js?v=53';
 import {isPortrait,collection,achievements,progress,library,styleFor,styledPhoto,customize,preview,share,unlocked} from './player.js?v=42';
 import {burst} from './motion.js?v=34';
-import * as calendar from './calendar.js?v=52';
-import { isAdmin } from './db-service.js?v=52';
+import * as calendar from './calendar.js?v=53';
+import { isAdmin } from './db-service.js?v=53';
 
 const el = id => document.getElementById(id);
 const box = el('memberBox'), body = el('memberBody'), bar = el('memberButtons');
@@ -86,6 +86,7 @@ function listen(account) {
   subscriptions.push(sdk.onValue(ref('favorites/' + user.uid), snapshot => {
     if (account !== user) return;
     favorites = snapshot.val() || {};
+    document.dispatchEvent(new Event("fav4"));
     favoriteEvents(favorites,games);
     if (games().length) redraw();
     if (box.open && page === 'favorites') show(page);

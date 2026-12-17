@@ -1,9 +1,9 @@
-import {metadata,startVideo,bulletins} from './details.js?v=52';
-import {preferences,memberScope,toggleFavorite,earned} from './member.js?v=52';
-import {offers} from './buy.js?v=52';
-import * as cal from './calendar.js?v=52';
-import {clubEvents} from './inbox.js?v=52';
-import {community,moderate} from './community.js?v=52';
+import {metadata,startVideo,bulletins} from './details.js?v=53';
+import {preferences,memberScope,toggleFavorite,earned} from './member.js?v=53';
+import {offers} from './buy.js?v=53';
+import * as cal from './calendar.js?v=53';
+import {clubEvents} from './inbox.js?v=53';
+import {community,moderate} from './community.js?v=53';
 
 const dialog=document.createElement('dialog');
 dialog.id='club';
@@ -115,7 +115,7 @@ function feed(){
       if(shots.length<2){play.hidden=true;return;}
       timer=setInterval(()=>{if(!paused&&!document.hidden)art.src=shots[++shot%shots.length];},3400);
     }
-    if(m.video&&!navigator.connection?.saveData&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    if(m.video&&!document.documentElement.classList.contains('lite4')&&!navigator.connection?.saveData&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       clip=node('video');clip.muted=true;clip.loop=true;clip.playsInline=true;
       frame.prepend(clip);handle={};
       clip.onplaying=()=>{if(paused||document.hidden){clip.pause();return;}if(!art.hidden){art.hidden=true;log(g,'trailer');}};
@@ -203,7 +203,9 @@ function profile(){
   const stats=histogram(list.filter(g=>items.includes(g.name)||d.lists?.[g.name]).flatMap(genres));
   const type=stats.length?stats[0][0]+' tutkunu':'Yeni kaşif';
   const snapshot={title:d.nick||'Oyuncu',subtitle:type,items:d.private?[]:items.slice(0,4),sky:d.sky,face:d.face};
-  main.append(card(snapshot));
+  const banner=card(snapshot);
+  banner.append(node('small',document.documentElement.dataset.pass||'','crest4'));
+  main.append(banner);
   const controls=node('div',null,'clRow'),nick=node('input');
   nick.maxLength=26;nick.placeholder='Oyuncu takma adı';nick.value=d.nick||'';
   controls.append(nick,button('Kaydet',()=>{d.nick=nick.value.trim();save(d);open(3);}),button('Avatarı değiştir',()=>{d.face=((d.face||0)+1)%faces.length;save(d);open(3);}),button('Kapağı değiştir',()=>{d.sky=((d.sky||0)+1)%skies.length;save(d);open(3);}));
