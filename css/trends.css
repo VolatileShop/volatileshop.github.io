@@ -1,0 +1,23 @@
+#trends{padding:16px 18px;margin-bottom:24px;background:radial-gradient(ellipse at 0 0,#40215590,transparent 58%),#090d20f5;border:1px solid #a07eff45;border-radius:18px;color:#f7f6ff}
+.trendHead,#trendTabs,.trendNav,#trendRail{display:flex;align-items:center;gap:8px}
+.trendHead{flex-wrap:wrap;gap:12px}
+.trendHead h2{font-size:20px;font-weight:850;letter-spacing:-.04em}
+.trendHead h2 span{color:#ffbf72;text-shadow:0 0 18px #ff873a}
+#trendTabs,#trendRail{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+#trendTabs button,.trendNav button{padding:8px 12px;color:#d8d9ed;border-radius:10px;white-space:nowrap;font-size:13px;font-weight:700;scroll-snap-align:start;background:#ffffff08}
+#trendTabs [aria-pressed=true]{background:linear-gradient(115deg,#7038bd,#305bbe);color:white}
+.trendNav{margin-left:auto}
+.trendNav[hidden]{display:none}
+.trendNav button{font:22px/1 system-ui;border:1px solid #ffffff25}
+.trendNav button:disabled{opacity:.35}
+#trendNote{margin-top:8px;font-size:12px;color:#b6bad2}
+#trendRail{padding-top:10px;gap:16px;color:#cfd6ea;font-size:14px}
+#trendRail button{position:relative;flex:0 0 clamp(224px,18vw,300px);height:130px;overflow:hidden;border-radius:14px;isolation:isolate;scroll-snap-align:start;text-align:left;background:#111632;border:1px solid #9387df50}
+#trendRail img,#trendRail button:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#trendRail button:after{content:'';z-index:-1;background:linear-gradient(0deg,#060921 1%,transparent 75%),linear-gradient(90deg,#0d1026ed,transparent 75%)}
+#trendRail b{position:absolute;top:0;left:6px;font:italic 1000 88px/1 system-ui;letter-spacing:-.1em;color:#131231bc;-webkit-text-stroke:2px #97ccff;filter:drop-shadow(0 0 10px #6f46eb)}
+#trendRail button:first-child b{-webkit-text-stroke-color:#ffdf91;filter:drop-shadow(0 0 10px #fc9335)}
+#trendRail strong{position:absolute;bottom:10px;left:12px;right:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:15px;color:white}
+#trendRail button:is(:hover,:focus-visible){border-color:#72dbff;outline-offset:-3px}
+@media(prefers-reduced-motion:no-preference){#trendRail{scroll-behavior:smooth}#trendRail img{transition:transform .4s}#trendRail button:hover img{transform:scale(1.07)}}
+@media(max-width:940px){#trends{padding:12px}#trendTabs{order:3;width:100%}#trendRail button{height:116px}#trendRail b{font-size:76px}}

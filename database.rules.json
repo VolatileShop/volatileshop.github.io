@@ -88,6 +88,7 @@
       ]
     },
     "favorites": {
+      ".read": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') && auth.token.email_verified === true",
       "$uid": {
         ".read": "auth != null && auth.token.email_verified === true && auth.uid === $uid",
         ".write": "auth != null && auth.token.email_verified === true && auth.uid === $uid",
@@ -97,6 +98,7 @@
       }
     },
     "watchlist": {
+      ".read": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') && auth.token.email_verified === true",
       "$uid": {
         ".read": "auth != null && auth.token.email_verified === true && auth.uid === $uid",
         ".write": "auth != null && auth.token.email_verified === true && auth.uid === $uid",

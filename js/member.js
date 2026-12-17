@@ -1,6 +1,6 @@
 import {isPortrait,collection,progress,library,styleFor,styledPhoto,customize,preview} from './player.js?v=35';
 import {burst} from './motion.js?v=34';
-import * as calendar from './calendar.js?v=36';
+import * as calendar from './calendar.js?v=38';
 import { isAdmin } from './db-service.js?v=25';
 
 const el = id => document.getElementById(id);

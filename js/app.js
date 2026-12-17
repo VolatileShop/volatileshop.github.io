@@ -1,10 +1,11 @@
+import {startTrends,displayTrends,receiveTrends} from './trends.js?v=38';
 import {initQuiz} from './quiz.js?v=37';
-import {discover,remember} from './discover.js?v=36';
+import {discover,remember} from './discover.js?v=38';
 import {burst,transitionGrid,observeCards} from './motion.js?v=34';
 import {setAtmosphere} from './atmosphere.js?v=33';
 import { showDetails, refreshHeart } from './details.js?v=36';
-import * as calendar from './calendar.js?v=36';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=36';
+import * as calendar from './calendar.js?v=38';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=38';
 import { showLatest, introFor } from './spotlight.js?v=36';
 import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=25';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
@@ -1342,7 +1343,9 @@ function renderAdminGames() {
     .join('');
 }
 
+let stopTrends;
 function detachAdminSubscriptions() {
+  stopTrends?.();stopTrends=null;
   if (state.unsubRequests) {
     state.unsubRequests();
     state.unsubRequests = null;
@@ -1359,6 +1362,7 @@ function detachAdminSubscriptions() {
 
 function attachAdminSubscriptions() {
   detachAdminSubscriptions();
+  if(dbService.isLive)stopTrends=startTrends(dbService,state,gameGroups);
 
   state.unsubRequests = dbService.subscribeAdminRequests(
     (requests) => {
@@ -1380,6 +1384,7 @@ function attachAdminSubscriptions() {
       }
 
       state.requests = requests;
+      document.dispatchEvent(new Event("trend-orders"));
       renderAdminRequests();
       renderAdminKeys();
     },
@@ -1537,6 +1542,7 @@ async function handleAddGameSubmit(e) {
 // EVENT BINDINGS & INIT
 // ============================================================================
 function renderDiscovery(){
+  displayTrends(state.activeCategory==="Tümü" && !state.searchQuery.trim(),gameGroups,openGameDetails,sanitizeImageUrl);
   discover(state.activeCategory==="Tümü" && !state.searchQuery.trim() ? gameGroups() : [],openGameDetails,sanitizeImageUrl);
 }
 document.addEventListener("librarychange",renderDiscovery);
@@ -1877,6 +1883,7 @@ async function bootstrap() {
     dbService.subscribeGames(
       (games) => {
         state.games = games;
+        document.dispatchEvent(new Event("trend-orders"));
         showLatest(gameGroups().slice(0, 5), sanitizeImageUrl, openGameDetails);
         gamesReady = true;
         renderCategories();
@@ -1897,6 +1904,7 @@ async function bootstrap() {
 
     dbService.subscribeSiteSettings(
       (settings) => {
+        receiveTrends(settings?.trends);
         calendar.settings(settings?.calendar);
         categories = normalizeCategories(settings?.categories);
         settingsReady = true;

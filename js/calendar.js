@@ -107,8 +107,8 @@ function buttons(g) {
 function art(g) {
   return `<div class="calArt" style="--h:${parseInt(g.id.slice(-3),36)%310 || 230}"><strong>${esc(g.name)}</strong>${url(g.image)?`<img loading="lazy" referrerpolicy="no-referrer" data-backups="${esc(JSON.stringify(g.fallbacks || []))}" alt="" src="${url(g.image)}">`:''}</div>`;
 }
-function calendarDetails(id,origin){
-  const games=()=>upcoming(device).map(g=>({...g,imageUrl:g.image,variants:g.platforms.map(category=>({category}))}));
+function calendarDetails(id,origin,filter=device){
+  const games=()=>upcoming(filter).map(g=>({...g,imageUrl:g.image,variants:g.platforms.map(category=>({category}))}));
   showDetails(id,origin,{
     games,esc,upcoming:true,image:s=>url(s)?s:'',status:id=>watch[id],
     intro:g=>g.intro||'Çıkış ayrıntıları henüz açıklanmadı.',
@@ -341,3 +341,4 @@ export function setup(service, getCatalog, showToast, importGame) {
   setInterval(()=>{if(day!==today()){day=today();refresh();}},60000);
   setInterval(load,3600000);
 }
+export {upcoming,calendarDetails};
