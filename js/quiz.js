@@ -1,4 +1,4 @@
-import {metadata,loaded} from './details.js?v=36';
+import {metadata,loaded} from './details.js?v=45';
 
 const moods=[
   ['Adrenalin','ϟ',/aksiyon|action|dövüş|yarış|shooter/i],

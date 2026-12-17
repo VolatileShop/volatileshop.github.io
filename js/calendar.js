@@ -1,7 +1,7 @@
-import {releaseEvents} from './inbox.js?v=42';
+import {releaseEvents} from './inbox.js?v=45';
 import {burst,observeCards,transitionGrid} from './motion.js?v=34';
-import {showDetails,refreshHeart} from './details.js?v=36';
-import { isAdmin } from './db-service.js?v=25';
+import {showDetails,refreshHeart} from './details.js?v=45';
+import { isAdmin } from './db-service.js?v=45';
 
 const $ = id => document.getElementById(id);
 const panel = $('calendar'), manager = $('calendarAdmin');

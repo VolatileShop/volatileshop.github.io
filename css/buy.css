@@ -1,0 +1,18 @@
+#buyBox{width:min(94vw,455px);max-height:92dvh;overflow:auto;margin:auto;padding:clamp(18px,5vw,30px);border-radius:23px;border:1px solid #9178ff78;background:radial-gradient(ellipse at top left,#37205e,transparent 53%),#0d1328;color:white;box-shadow:0 30px 100px #030514bd}
+#buyBox::backdrop{background:#030518bd;backdrop-filter:blur(8px)}
+#buyBox [type=button]{float:right;background:#ffffff10;border-radius:50%;width:36px;height:36px;font:24px system-ui}
+#buyBox small,.listingHint{font-size:12px;color:#93dafe;display:block;margin:6px 0}
+#buyBox small:first-of-type{font-size:10px;letter-spacing:.13em;font-weight:800}
+#buyTitle{font-size:28px;font-weight:850;letter-spacing:-.03em}
+.buyGame{display:flex;align-items:center;gap:13px;background:#070c20aa;padding:12px;border-radius:15px;border:1px solid #6989cc40;margin:18px 0;overflow-wrap:anywhere}
+.buyGame img{width:30%;aspect-ratio:1.55;object-fit:cover;border-radius:9px}
+.buyGame span{display:block;color:#a4bdff;font-size:13px;margin-top:4px}
+#buyBox label{font-size:14px;font-weight:700}
+#buyBox input{display:block;width:100%;padding:13px 14px;margin:7px 0 12px;background:#080e22;border:1px solid #44517a;border-radius:13px;color:white;font:16px system-ui}
+#buyBox input:focus{outline:2px solid #906cff}
+#buyBox p,#buyBox output{display:block;font-size:13px;line-height:1.6;color:#bdc9dc}
+#buyBox output{color:#ffc29a}
+#buyBox [type=submit]{width:100%;font-weight:750;border-radius:13px;padding:14px;margin:18px 0 5px;background:linear-gradient(115deg,#7835ea,#215ecc,#007ba9);box-shadow:0 5px 18px #5937f644}
+#buyBox [type=submit]:disabled{opacity:.65}
+#buyBox small:last-child{text-align:center}
+@media(prefers-reduced-motion:no-preference){#buyBox[open]{animation:inboxIn .2s ease-out}}

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https: wss://*.firebaseio.com; frame-src 'self' https://volatileshop-app.firebaseapp.com https://apis.google.com https://*.firebaseio.com; media-src 'self' blob: data: https://vulcan.dl.playstation.net https://video.akamai.steamstatic.com; worker-src 'self' blob:">
-  <title>VolatileShop — Dijital Oyun Mağazası &amp; Sipariş Talep</title>
-  <meta name="description" content="VolatileShop dijital oyun mağazası, PSN, Steam ve diğer platformlar için hızlı erişim anahtarı ve sipariş talep sistemi." />
+  <title>VolatileShop — Dijital Oyun Mağazası</title>
+  <meta name="description" content="VolatileShop dijital oyun mağazası, PSN, Steam ve diğer platformlar için oyunları keşfet ve İtemSatış ilanlarına ulaş." />
   <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/app/icon-180.png">
@@ -15,8 +15,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="VolatileShop">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="./css/buy.css?v=45">
   <link rel="stylesheet" href="/css/pwa.css?v=44">
-  <script defer src="/js/pwa.js?v=44"></script>
+  <script defer src="/js/pwa.js?v=45"></script>
 
   <link rel="preload" as="fetch" href="https://volatileshop-app-default-rtdb.firebaseio.com/settings/background.json" crossorigin>
   <link rel="preload" as="image" href="./assets/logo.jpg">
@@ -257,6 +258,7 @@
       <form method="dialog"><button aria-label="Kapat" autofocus>×</button></form>
     </header>
     <div class="newsList">
+      <article><div class="releaseMeta"><b>v2.9.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>İtemSatış üzerinden satın al</h3><p>Oyunu seç, İtemSatış kullanıcı adını yaz ve doğrudan ilana git. Ödeme yalnızca İtemSatış’ta yapılır. Satış kontrol edildikten sonra siparişin onaylanır.</p></article>
       <article><div class="releaseMeta"><b>v2.8.1</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Mobil uygulama tek dokunuş uzakta</h3><p>Logonun yanındaki telefon simgesinden kurulumu başlat. Bilgisayardaysan QR kodunu telefonunla okut.</p></article>
       <article><div class="releaseMeta"><b>v2.8.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>VolatileShop artık ana ekranında</h3><p>Uygulamayı yükle düğmesiyle mağazayı telefonuna veya bilgisayarına ekle. Yeni sürümler çevrimiçi açılışta gelir. İşlemin sürüyorsa güncellemeyi erteleyebilirsin.</p></article>
       <article><div class="releaseMeta"><b>v2.7.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Bildirim merkezi</h3><p>Üst menüdeki zilden oyun, teslimat, rozet ve rütbe haberlerini takip et. Kampanyaları ve mağaza duyurularını gör, hangi bildirimleri almak istediğini seç.</p></article>
@@ -273,7 +275,7 @@
       </article>
       <article>
         <div class="releaseMeta"><b>v1.9.0</b><time datetime="2026-12-17">17 Ara 2026</time></div>
-        <h3>Mağazada daha akıcı geçişler</h3><p>Kategoriler arasında gezinirken oyunlar yumuşakça beliriyor. Favorilere eklediğinde küçük kalpler, sipariş talebin kaydedildiğinde ise renkli konfetiler seni karşılıyor.</p>
+        <h3>Mağazada daha akıcı geçişler</h3><p>Kategoriler arasında gezinirken oyunlar yumuşakça beliriyor. Favorilere eklediğinde küçük kalpler, satış kaydın kaydedildiğinde ise renkli konfetiler seni karşılıyor.</p>
       </article>
       <article>
         <div class="releaseMeta"><b>v1.8.0</b><time datetime="2026-12-17">17 Ara 2026</time></div>
@@ -329,155 +331,6 @@
   <script src="./js/news.js?v=28"></script>
 
   <!-- =========================================================
-       CUSTOMER REQUEST MODAL
-       ========================================================= -->
-  <div id="requestModal" class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
-    <div class="min-h-screen px-4 py-6 flex items-center justify-center bg-black/75 backdrop-blur-md">
-      <div class="modal-panel relative w-full max-w-lg rounded-2xl bg-abyss border border-purple-500/35 shadow-2xl shadow-purple-950/60 overflow-hidden">
-        <!-- Top Neon Accent Bar -->
-        <div class="h-1 w-full bg-gradient-to-r from-purple-500 via-indigo-500 to-sky-400"></div>
-
-        <!-- Header -->
-        <div class="px-5 sm:px-6 py-4 border-b border-slate-800/90 flex items-center justify-between">
-          <div>
-            <h2 id="requestModalTitle" class="font-display text-lg sm:text-xl font-bold text-white">Sipariş Talep Formu</h2>
-            <p class="text-xs text-slate-400 mt-0.5">Devam etmek için önce geçerli erişim anahtarınızı doğrulayın.</p>
-          </div>
-          <button id="closeRequestModalBtn" type="button" aria-label="Kapat" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        <!-- Form Body -->
-        <form id="customerRequestForm" class="p-5 sm:p-6 space-y-5" novalidate>
-          <!-- STEP 1: Access Key Verification -->
-          <div class="p-4 rounded-xl bg-panel/90 border border-purple-500/30 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <label for="accessKeyInput" class="block text-xs font-bold uppercase tracking-wider text-purple-300">
-                1. Erişim Anahtarı (Key)
-              </label>
-              <span id="keyVerifyBadge" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full"></span>
-            </div>
-
-            <div class="flex flex-col sm:flex-row gap-2.5">
-              <input
-                id="accessKeyInput"
-                type="text"
-                autocomplete="off"
-                placeholder="Örn: VS-XXXX-XXXX"
-                class="flex-1 px-3.5 py-2.5 rounded-xl bg-void border border-slate-700 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20 font-mono-code text-sm uppercase tracking-wider text-white placeholder-slate-500"
-              />
-              <button
-                id="verifyKeyBtn"
-                type="button"
-                class="px-5 py-2.5 rounded-xl font-semibold text-sm text-white neon-btn-primary shrink-0 flex items-center justify-center gap-2"
-              >
-                <span>Doğrula</span>
-              </button>
-              <button
-                id="resetKeyBtn"
-                type="button"
-                class="hidden px-4 py-2.5 rounded-xl font-semibold text-xs text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 shrink-0"
-              >
-                Değiştir
-              </button>
-            </div>
-            <p id="keyFeedbackText" class="text-xs text-slate-400">
-              Geçerli ve kullanılmamış bir Key doğrulanmadan aşağıdaki alanlar kilitli kalır.
-            </p>
-          </div>
-
-          <!-- STEP 2: Locked Details Section -->
-          <div id="lockedFormSection" class="relative space-y-4">
-            <!-- Lock Banner when locked -->
-            <div id="formLockBanner" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-slate-300">
-              <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-              </svg>
-              <span>Form kilitli. Açmak için yukarıdan geçerli bir Erişim Anahtarı doğrulayın.</span>
-            </div>
-
-            <div id="lockedFieldsContainer" class="form-locked space-y-4">
-              <!-- İtemSatış Username -->
-              <div>
-                <label for="itemsatisUsernameInput" class="block text-sm font-semibold text-slate-200 mb-1.5">
-                  İtemSatış Kullanıcı Adı <span class="text-rose-400">*</span>
-                </label>
-                <input
-                  id="itemsatisUsernameInput"
-                  type="text"
-                  required
-                  disabled
-                  placeholder="İtemSatış profil kullanıcı adınız"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-slate-700 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 text-sm text-white placeholder-slate-500"
-                />
-              </div>
-
-              <!-- Selected Game -->
-              <div>
-                <label for="selectedGameSelect" class="block text-sm font-semibold text-slate-200 mb-1.5">
-                  Seçilen Oyun <span class="text-rose-400">*</span>
-                </label>
-                <select
-                  id="selectedGameSelect"
-                  required
-                  disabled
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-slate-700 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 text-sm text-white"
-                ></select>
-              </div>
-
-              <div>
-                <label for="customerNote" class="block text-sm font-semibold text-slate-200 mb-1.5">
-                  Müşteri Notu <span class="font-normal text-xs text-slate-400">(isteğe bağlı)</span>
-                </label>
-                <textarea id="customerNote" disabled rows="2" maxlength="200" autocomplete="off"
-                  aria-describedby="noteHint" placeholder="Örn. Akşam teslim alabilirim."
-                  class="block w-full resize-y rounded-xl bg-void border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500"></textarea>
-                <div class="flex justify-between gap-3 mt-1.5 text-xs text-slate-400">
-                  <span id="noteHint">Teslimat tercihinizi yazabilirsiniz. Rakam, şifre veya giriş kodu paylaşmayın.</span>
-                  <span id="noteCount" class="shrink-0">0/200</span>
-                </div>
-              </div>
-
-              <!-- Submit Error -->
-              <p id="requestFormError" class="hidden text-xs font-medium text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3.5 py-2.5"></p>
-
-              <!-- Submit Button -->
-              <button
-                id="submitRequestBtn"
-                type="submit"
-                disabled
-                class="w-full py-3 rounded-xl font-bold text-sm text-white neon-btn-primary flex items-center justify-center gap-2"
-              >
-                <span>Talebi Gönder</span>
-              </button>
-            </div>
-          </div>
-        </form>
-
-        <!-- Success Screen (Shown after successful submission) -->
-        <div id="requestSuccessView" class="hidden p-6 sm:p-8 text-center space-y-4">
-          <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
-            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <h3 class="font-display text-xl font-bold text-white">Talebiniz Alındı!</h3>
-          <p class="text-sm text-slate-300">
-            Sipariş talebiniz başarıyla kaydedildi ve erişim anahtarınız kullanıldı olarak işaretlendi. Yetkili ekibimiz en kısa sürede işleminizi tamamlayacaktır.
-          </p>
-          <div id="requestSuccessSummary" class="text-left p-4 rounded-xl bg-panel border border-slate-800 text-xs space-y-1.5 text-slate-300"></div>
-          <button id="closeSuccessBtn" type="button" class="w-full py-2.5 rounded-xl font-semibold text-sm text-white neon-btn-primary">
-            Vitrine Dön
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
        ADMIN PANEL MODAL
        ========================================================= -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 overflow-y-auto modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
@@ -506,7 +359,7 @@
                 id="toggleSoundBtn"
                 type="button"
                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors"
-                title="Yeni talep sesli bildirimini aç/kapat"
+                title="Yeni yönlendirme sesli bildirimini aç/kapat"
               >
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
@@ -585,12 +438,8 @@
           <!-- Admin Navigation Tabs -->
           <div class="px-4 sm:px-6 pt-3 border-b border-slate-800/90 flex items-center gap-2 overflow-x-auto shrink-0 bg-void/30">
             <button type="button" data-admin-tab="requests" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2">
-              <span>Gelen Talepler</span>
+              <span>Satış Takibi</span>
               <span id="pendingRequestsBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/25 text-purple-200">0</span>
-            </button>
-            <button type="button" data-admin-tab="keys" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2">
-              <span>Key Yönetimi</span>
-              <span id="activeKeysBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-300">0</span>
             </button>
             <button type="button" data-admin-tab="games" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2">
               <span>Oyun Yönetimi</span>
@@ -608,7 +457,7 @@
           <!-- Scrollable Tab Panels -->
           <div class="flex-1 overflow-y-auto p-4 sm:p-6">
 
-            <!-- TAB 1: Gelen Talepler -->
+            <!-- TAB 1: Satış Takibi -->
             <section id="adminNews" hidden></section>
             <section id="adminReviews" hidden></section>
             <div id="adminTabRequests" class="space-y-4">
@@ -619,70 +468,13 @@
                   <button type="button" data-req-filter="completed" class="req-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold">Tamamlanan</button>
                 </div>
                 <p class="text-xs text-slate-400">
-                  Panel açıkken yeni talep düştüğünde otomatik sesli bildirim çalar.
+                  Yönlendirme ödeme kanıtı değildir. İtemSatış’ta kullanıcı adını, oyunu ve ödemeyi kontrol edip satışı onayla.
                 </p>
               </div>
 
               <div id="requestsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
               <div id="requestsEmpty" class="hidden py-12 text-center rounded-2xl bg-void/50 border border-dashed border-slate-800 text-sm text-slate-400">
-                Henüz bu filtreye uygun sipariş talebi yok.
-              </div>
-            </div>
-
-            <!-- TAB 2: Key Yönetimi -->
-            <div id="adminTabKeys" class="hidden space-y-5">
-              <!-- Key Generator Card -->
-              <div class="p-4 sm:p-5 rounded-2xl bg-panel/80 border border-purple-500/25 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div>
-                  <h3 class="font-display text-base font-bold text-white">Hızlı Erişim Anahtarı Üret</h3>
-                  <p class="text-xs text-slate-400 mt-0.5">
-                    Tek tıkla <code class="font-mono-code text-sky-300">VS-XXXX-XXXX</code> formatında benzersiz müşteri anahtarı oluşturun ve kopyalayın.
-                  </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2.5">
-                  <select id="keyBatchCountSelect" class="px-3 py-2.5 rounded-xl bg-void border border-slate-700 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-purple-500">
-                    <option value="1">1 Adet Üret</option>
-                    <option value="5">5 Adet Üret</option>
-                    <option value="10">10 Adet Üret</option>
-                  </select>
-                  <button id="generateKeyBtn" type="button" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white neon-btn-primary inline-flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-                    </svg>
-                    <span>Key Üret &amp; Kopyala</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Latest Generated Key Quick Banner -->
-              <div id="latestGeneratedBanner" class="hidden p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/35 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2 text-xs sm:text-sm text-emerald-200">
-                  <span class="font-semibold">Yeni Üretilen Key:</span>
-                  <code id="latestGeneratedCode" class="font-mono-code font-bold text-sm sm:text-base text-emerald-300 bg-void px-2.5 py-1 rounded-lg border border-emerald-500/30"></code>
-                </div>
-                <button id="copyLatestKeyBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/30">
-                  Kopyala
-                </button>
-              </div>
-
-              <!-- Key Filter + Search -->
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-1.5 bg-void/80 p-1 rounded-xl border border-slate-800 w-fit">
-                  <button type="button" data-key-filter="all" class="key-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold">Tümü</button>
-                  <button type="button" data-key-filter="active" class="key-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold">Aktif</button>
-                  <button type="button" data-key-filter="used" class="key-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold">Kullanılmış</button>
-                </div>
-                <input
-                  id="searchKeysInput"
-                  type="search"
-                  placeholder="Key veya kullanıcı ara..."
-                  class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-void border border-slate-800 focus:border-purple-500 focus:outline-none text-xs sm:text-sm text-white placeholder-slate-500"
-                />
-              </div>
-
-              <div id="keysList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-              <div id="keysEmpty" class="hidden py-12 text-center rounded-2xl bg-void/50 border border-dashed border-slate-800 text-sm text-slate-400">
-                Listelenecek erişim anahtarı bulunamadı.
+                Henüz bu filtreye uygun satış kaydı yok.
               </div>
             </div>
 
@@ -738,6 +530,10 @@
                       class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-slate-700 focus:border-purple-500 focus:outline-none text-sm text-white placeholder-slate-500"
                     />
                   </div>
+                  <label class="md:col-span-12 text-xs font-semibold text-slate-300">Yönlendirilecek link · İtemSatış ilanı
+                    <input type="url" id="listingUrl" maxlength="1200" autocomplete="off" placeholder="https://www.itemsatis.com/…" class="mt-2 w-full px-3.5 py-2.5 rounded-xl bg-void border border-slate-700 text-sm text-white">
+                    <span class="listingHint">Oyunun tüm kategorilerinde aynı ilan açılır. Boş bırakırsan satın alma kapalı kalır.</span>
+                  </label>
                   <label class="md:col-span-12 text-xs font-semibold text-slate-300">Vitrin açıklaması (isteğe bağlı)
                     <input id="gameIntro" maxlength="120" placeholder="Oyunu tek cümlede tanıtın" class="mt-2 w-full px-3.5 py-2.5 rounded-xl bg-void border border-slate-700 text-sm text-white">
                   </label>
@@ -939,6 +735,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=42"></script>
+  <script type="module" src="./js/app.js?v=45"></script>
 </body>
 </html>

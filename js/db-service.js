@@ -78,20 +78,6 @@ const DEFAULT_DEMO_STATE = {
       createdAt: 1765000006000
     }
   },
-  keys: {
-    'VS-DEMO-2026': {
-      code: 'VS-DEMO-2026',
-      used: false,
-      createdAt: 1765000010000,
-      usedAt: null
-    },
-    'VS-TEST-9999': {
-      code: 'VS-TEST-9999',
-      used: false,
-      createdAt: 1765000020000,
-      usedAt: null
-    }
-  },
   requests: {}
 };
 
@@ -113,41 +99,6 @@ export function normalizeCategories(rawCategories) {
   return cleaned;
 }
 
-/**
- * Firebase key path'i için geçersiz karakterleri engeller (., #, $, [, ], /).
- */
-export function sanitizeKeyInput(rawKey) {
-  return String(rawKey || '').trim().toUpperCase();
-}
-
-export function isValidFirebasePathSegment(value) {
-  return Boolean(value) && !/[.#$\[\]\/]/.test(value);
-}
-
-/**
- * VS-XXXX-XXXX formatında kriptografik olarak rastgele müşteri erişim anahtarı üretir.
- * 32 karakterlik alfabe 256'yı tam böldüğü için modulo sapması oluşmaz.
- */
-export function generateRandomKeyCode() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  const bytes = new Uint8Array(8);
-  if (globalThis.crypto && typeof globalThis.crypto.getRandomValues === 'function') {
-    globalThis.crypto.getRandomValues(bytes);
-  } else {
-    for (let i = 0; i < 8; i++) {
-      bytes[i] = Math.floor(Math.random() * 256);
-    }
-  }
-  const block = (offset) => {
-    let out = '';
-    for (let i = 0; i < 4; i++) {
-      out += chars.charAt(bytes[offset + i] % 32);
-    }
-    return out;
-  };
-  return `VS-${block(0)}-${block(4)}`;
-}
-
 export const isAdmin = user => user?.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2';
 
 class DbService {
@@ -159,7 +110,6 @@ class DbService {
     this.sdk = null;
     this.demoListeners = {
       games: new Set(),
-      keys: new Set(),
       requests: new Set(),
       settings: new Set(),
       auth: new Set()
@@ -172,7 +122,6 @@ class DbService {
       window.addEventListener('storage', (e) => {
         if (e.key === DEMO_STORAGE_KEY) {
           this._notifyDemoListeners('games');
-          this._notifyDemoListeners('keys');
           this._notifyDemoListeners('requests');
           this._notifyDemoListeners('settings');
         }
@@ -227,9 +176,6 @@ class DbService {
     if (channel === 'games') {
       const list = this._mapGamesObject(state.games);
       this.demoListeners.games.forEach((cb) => cb(list));
-    } else if (channel === 'keys') {
-      const list = this._mapKeysObject(state.keys);
-      this.demoListeners.keys.forEach((cb) => cb(list));
     } else if (channel === 'requests') {
       const list = this._mapRequestsObject(state.requests);
       this.demoListeners.requests.forEach((cb) => cb(list));
@@ -252,13 +198,6 @@ class DbService {
     if (!obj) return [];
     return Object.entries(obj)
       .map(([id, g]) => ({ id, ...g }))
-      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  }
-
-  _mapKeysObject(obj) {
-    if (!obj) return [];
-    return Object.entries(obj)
-      .map(([code, k]) => ({ code, ...k }))
       .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   }
 
@@ -332,158 +271,22 @@ class DbService {
     );
   }
 
-  /**
-   * Müşterinin girdiği Erişim Anahtarının veritabanında aktif/kullanılmamış olduğunu doğrular.
-   */
-  async verifyAccessKey(rawKey) {
-    const code = sanitizeKeyInput(rawKey);
-    if (!isValidFirebasePathSegment(code)) {
-      return { valid: false, reason: 'Geçersiz anahtar formatı.' };
-    }
-
-    if (!this.isLive) {
-      const state = this._readDemo();
-      const entry = state.keys[code];
-      if (!entry) {
-        return { valid: false, reason: 'Bu erişim anahtarı bulunamadı.' };
-      }
-      if (entry.used) {
-        return { valid: false, reason: 'Bu erişim anahtarı daha önce kullanılmış.' };
-      }
-      return { valid: true, keyData: { code, ...entry } };
-    }
-
-    const keyRef = this.sdk.ref(this.db, `keys/${code}`);
-    const snapshot = await this.sdk.get(keyRef);
-    if (!snapshot.exists()) {
-      return { valid: false, reason: 'Bu erişim anahtarı sistemde kayıtlı değil.' };
-    }
-    const entry = snapshot.val();
-    if (entry.used === true) {
-      return { valid: false, reason: 'Bu erişim anahtarı zaten kullanılmış.' };
-    }
-    return { valid: true, keyData: { code, ...entry } };
-  }
-
-  /**
-   * Talebi kaydeder ve kullanılan Key'i atomik olarak 'Kullanıldı' (used: true) durumuna geçirir.
-   */
-  async submitCustomerRequest({ keyCode, itemsatisUsername, game, customerNote = '' }) {
-    const code = sanitizeKeyInput(keyCode);
-    if (!isValidFirebasePathSegment(code)) {
-      throw new Error('Geçersiz erişim anahtarı.');
-    }
-
-    const random = new Uint32Array(1);
-    do { crypto.getRandomValues(random); } while (random[0] >= 4294000000);
-    const receipt = String(random[0] % 1000000).padStart(6, '0');
-    const note = customerNote.normalize('NFC').replace(/'/g, '’').trim().replace(/\s+/g, ' ');
-    if (note && (note.length > 200 || !/^[A-Za-zÇĞİÖŞÜçğıöşüÂâÎîÛû .,!?;:’()–-]+$/.test(note) ||
-        /([şŞsS][iİıI][fF][rR][eE]|[pP][aA][rR][oO][lL][aA]|[pP][aA][sS][sS][wW][oO][rR][dD]|[kK][oO][dD]|[cC][oO][dD][eE]|[oO][tT][pP]|[pP][iİI][nN]|[qQ][rR])/.test(note))) {
-      throw new Error('Notunuzda yalnızca harf ve temel noktalama işaretleri kullanın. Şifre veya kod bilgisi yazmayın.');
-    }
-    const noteFields = note ? {customerNote: note} : {};
-    const cleanUser = String(itemsatisUsername || '').trim().slice(0, 80);
-    if (!cleanUser) {
-      throw new Error('İtemSatış kullanıcı adı boş olamaz.');
-    }
-
-    const now = Date.now();
-
-    if (!this.isLive) {
-      const state = this._readDemo();
-      const keyEntry = state.keys[code];
-      if (!keyEntry || keyEntry.used) {
-        throw new Error('Erişim anahtarı geçersiz veya başka bir işlemde kullanıldı.');
-      }
-
-      const reqId = `req_${now}_${Math.random().toString(36).slice(2, 7)}`;
-      state.keys[code] = {
-        ...keyEntry,
-        used: true,
-        usedAt: now,
-        requestId: reqId
-      };
-      const reqPayload = {
-        receipt,
-        ...noteFields,
-        itemsatisUsername: cleanUser,
-        gameId: game.id,
-        gameName: String(game.name || '').slice(0, 150),
-        category: game.category,
-        key: code,
-        createdAt: now,
-        status: 'pending'
-      };
-      state.requests[reqId] = reqPayload;
-      this._writeDemo(state);
-      this._notifyDemoListeners('keys');
+  async recordVisit(game,itemsatisUsername,listingUrl){
+    const entry={gameId:game.id,gameName:game.name,category:game.category,listingUrl,
+      itemsatisUsername,source:'itemsatis',status:'pending',createdAt:Date.now()};
+    if(!this.isLive){
+      const demo=this._readDemo();
+      demo.requests[crypto.randomUUID()]=entry;
+      this._writeDemo(demo);
       this._notifyDemoListeners('requests');
-      return { id: reqId, ...reqPayload };
-    }
-
-    // Önce güncel anahtar durumunu tekrar kontrol et
-    const verification = await this.verifyAccessKey(code);
-    if (!verification.valid) {
-      throw new Error(verification.reason);
-    }
-
-    const newReqRef = this.sdk.push(this.sdk.ref(this.db, 'requests'));
-    const reqId = newReqRef.key;
-    const payload = {
-      ...noteFields,
-      itemsatisUsername: cleanUser,
-      gameId: game.id,
-      gameName: String(game.name || '').slice(0, 150),
-      category: game.category,
-      key: code,
-      createdAt: now,
-      status: 'pending'
-    };
-    const member = this.auth.currentUser;
-    if (member?.emailVerified && !isAdmin(member)) payload.ownerUid = member.uid;
-    payload.receipt = receipt;
-    payload.createdAt = this.sdk.serverTimestamp();
-    // One atomic write keeps the key usable if the order is rejected.
-    await this.sdk.update(this.sdk.ref(this.db), {
-      [`keys/${code}/used`]: true,
-      [`keys/${code}/usedAt`]: this.sdk.serverTimestamp(),
-      [`keys/${code}/requestId`]: reqId,
-      [`requests/${reqId}`]: payload
-    });
-    return { id: reqId, ...payload, createdAt: now + (this.offset || 0) };
-  }
-
-  async markShopMatch(id) {
-    if (this.isLive) {
-      return this.sdk.set(this.sdk.ref(this.db, `requests/${id}/shopMatched`), true);
-    }
-    const state = this._readDemo();
-    const order = state.requests[id];
-    if (!order || order.category !== 'PSN' || order.status !== 'pending' ||
-        order.shopMatched || Date.now() >= order.createdAt + 180000) throw new Error('Süre doldu');
-    order.shopMatched = true;
-    this._writeDemo(state);
-    this._notifyDemoListeners('requests');
-  }
-
-  async verifyReceipt(id, value) {
-    if (!/^[0-9]{6}$/.test(value)) throw new Error('Altı rakam girin.');
-    if (this.isLive) {
-      await this.sdk.set(this.sdk.ref(this.db, `requests/${id}/confirmedCode`), value);
       return;
     }
-    const state = this._readDemo();
-    const order = state.requests[id];
-    if (!order || order.confirmedCode || order.receipt !== value || Date.now() >= order.createdAt + 180000) {
-      throw new Error('Geçersiz kod');
-    }
-    order.confirmedCode = value;
-    this._writeDemo(state);
-    this._notifyDemoListeners('requests');
+    const member=this.auth.currentUser;
+    if(member?.emailVerified&&!isAdmin(member))entry.ownerUid=member.uid;
+    entry.createdAt=this.sdk.serverTimestamp();
+    await this.sdk.push(this.sdk.ref(this.db,'requests'),entry);
   }
 
-  // ---------------- ADMIN OPERATIONS ----------------
   subscribeAdminRequests(callback, onError) {
     if (!this.isLive) {
       this.demoListeners.requests.add(callback);
@@ -495,23 +298,6 @@ class DbService {
     return this.sdk.onValue(
       reqRef,
       (snapshot) => callback(this._mapRequestsObject(snapshot.val())),
-      (error) => {
-        if (onError) onError(error);
-      }
-    );
-  }
-
-  subscribeAdminKeys(callback, onError) {
-    if (!this.isLive) {
-      this.demoListeners.keys.add(callback);
-      callback(this._mapKeysObject(this._readDemo().keys));
-      return () => this.demoListeners.keys.delete(callback);
-    }
-
-    const keysRef = this.sdk.ref(this.db, 'keys');
-    return this.sdk.onValue(
-      keysRef,
-      (snapshot) => callback(this._mapKeysObject(snapshot.val())),
       (error) => {
         if (onError) onError(error);
       }
@@ -546,60 +332,8 @@ class DbService {
     await this.sdk.remove(this.sdk.ref(this.db, `requests/${reqId}`));
   }
 
-  async createKeys(count = 1) {
-    const generated = [];
-    const now = Date.now();
-
-    if (!this.isLive) {
-      const state = this._readDemo();
-      for (let i = 0; i < count; i++) {
-        let code = generateRandomKeyCode();
-        while (state.keys[code]) {
-          code = generateRandomKeyCode();
-        }
-        state.keys[code] = {
-          code,
-          used: false,
-          createdAt: now + i,
-          usedAt: null
-        };
-        generated.push(code);
-      }
-      this._writeDemo(state);
-      this._notifyDemoListeners('keys');
-      return generated;
-    }
-
-    const updates = {};
-    for (let i = 0; i < count; i++) {
-      const code = generateRandomKeyCode();
-      updates[`keys/${code}`] = {
-        code,
-        used: false,
-        createdAt: now + i,
-        usedAt: null
-      };
-      generated.push(code);
-    }
-
-    await this.sdk.update(this.sdk.ref(this.db), updates);
-    return generated;
-  }
-
-  async deleteKey(code) {
-    if (!this.isLive) {
-      const state = this._readDemo();
-      delete state.keys[code];
-      this._writeDemo(state);
-      this._notifyDemoListeners('keys');
-      return;
-    }
-
-    await this.sdk.remove(this.sdk.ref(this.db, `keys/${code}`));
-  }
-
   // Each platform keeps a valid order ID. A shared groupId links the cards.
-  async saveGame({ name, imageUrl, intro = '', categories }, previous = []) {
+  async saveGame({ name, imageUrl, listingUrl = '', intro = '', categories }, previous = []) {
     const chosen = [...new Set(categories)];
     if (!chosen.length || !chosen.every(c => c && c.length <= 40)) throw new Error('Kategori seçin.');
     const newId = () => this.isLive
@@ -611,7 +345,7 @@ class DbService {
     const replacements = chosen.map((category, i) => {
       const existing = previous.find(g => g.category === category) || unused.shift();
       const id = existing?.id || (!previous.length && !i ? groupId : newId());
-      return { id, name, imageUrl, intro, category, createdAt, groupId };
+      return { id, name, imageUrl, listingUrl, intro, category, createdAt, groupId };
     });
     await this.writeGameGroup(previous, replacements);
   }

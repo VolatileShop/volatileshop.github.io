@@ -4,7 +4,10 @@
       ".read": true,
       ".write": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2')",
       "$gameId": {
-        ".validate": "newData.hasChildren(['name', 'imageUrl', 'category', 'createdAt']) && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 150 && newData.child('imageUrl').isString() && newData.child('imageUrl').val().length <= 2000 && newData.child('category').isString() && newData.child('category').val().length >= 1 && newData.child('category').val().length <= 40 && newData.child('createdAt').isNumber()"
+        ".validate": "newData.hasChildren(['name', 'imageUrl', 'category', 'createdAt']) && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 150 && newData.child('imageUrl').isString() && newData.child('imageUrl').val().length <= 2000 && newData.child('category').isString() && newData.child('category').val().length >= 1 && newData.child('category').val().length <= 40 && newData.child('createdAt').isNumber()",
+        "listingUrl": {
+          ".validate": "newData.val() === '' || (newData.isString() && newData.val().length <= 1200 && (newData.val().beginsWith('https://www.itemsatis.com/') || newData.val().beginsWith('https://itemsatis.com/')))"
+        }
       }
     },
     "settings": {
@@ -12,37 +15,15 @@
       ".write": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2')"
     },
     "keys": {
-      ".read": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2')",
-      ".write": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2')",
-      "$keyId": {
-        ".read": true,
-        ".write": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') || (data.exists() && data.child('used').val() === false && newData.child('used').val() === true && newData.child('code').val() === data.child('code').val() && newData.child('createdAt').val() === data.child('createdAt').val() && newData.child('requestId').isString() && newData.child('requestId').val().matches(/^[a-zA-Z0-9_-]{8,64}$/) && newData.child('usedAt').isNumber() && !root.child('requests').child(newData.child('requestId').val()).exists() && newData.parent().parent().child('requests').child(newData.child('requestId').val()).child('key').val() === $keyId)",
-        "code": {
-          ".validate": "newData.isString() && newData.val() === $keyId"
-        },
-        "used": {
-          ".validate": "newData.isBoolean()"
-        },
-        "createdAt": {
-          ".validate": "newData.isNumber()"
-        },
-        "usedAt": {
-          ".validate": "newData.isNumber() || !newData.exists()"
-        },
-        "requestId": {
-          ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{8,64}$/)"
-        },
-        "$other": {
-          ".validate": false
-        }
-      }
+      ".read": false,
+      ".write": false
     },
     "requests": {
       ".read": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') || (auth != null && auth.token.email_verified === true && query.orderByChild === 'ownerUid' && query.equalTo === auth.uid)",
       "$reqId": {
-        ".write": "((auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') && data.exists()) || (!data.exists() && !newData.child('shopMatched').exists() && newData.hasChildren(['itemsatisUsername','gameId','gameName','category','key','createdAt','status','receipt']) && !newData.child('confirmedCode').exists() && newData.child('status').val() === 'pending' && newData.child('createdAt').val() === now && root.child('keys').child(newData.child('key').val()).child('used').val() === false && newData.parent().parent().child('keys').child(newData.child('key').val()).child('requestId').val() === $reqId && newData.parent().parent().child('keys').child(newData.child('key').val()).child('used').val() === true && newData.child('category').val() === root.child('games').child(newData.child('gameId').val()).child('category').val() && newData.child('gameName').val() === root.child('games').child(newData.child('gameId').val()).child('name').val())",
+        ".write": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') && data.exists() || (!data.exists() && $reqId.matches(/^[A-Za-z0-9_-]{20}$/) && newData.child('status').val() === 'pending' && newData.child('createdAt').val() <= now && newData.child('createdAt').val() >= now - 60000)",
         "itemsatisUsername": {
-          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 80"
+          ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9ÇĞİÖŞÜçğıöşü_.-]{2,40}$/)"
         },
         "gameId": {
           ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 128"
@@ -53,9 +34,6 @@
         "category": {
           ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
         },
-        "key": {
-          ".validate": "newData.isString() && newData.val().length >= 4 && newData.val().length <= 64"
-        },
         "createdAt": {
           ".validate": "newData.isNumber()"
         },
@@ -65,22 +43,15 @@
         "$other": {
           ".validate": false
         },
-        ".validate": "(!data.child('shopMatched').exists() || newData.child('shopMatched').val() === true) && (!data.child('receipt').exists() || (newData.child('receipt').val() === data.child('receipt').val() && newData.child('createdAt').val() === data.child('createdAt').val() && (!data.child('confirmedCode').exists() || newData.child('confirmedCode').val() === data.child('confirmedCode').val()))) && (!data.exists() || newData.child('ownerUid').val() === data.child('ownerUid').val())",
-        "receipt": {
-          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{6}$/)"
-        },
-        "confirmedCode": {
-          ".validate": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') && !data.exists() && newData.val() === data.parent().child('receipt').val() && now < data.parent().child('createdAt').val() + 180000"
-        },
-        "shopMatched": {
-          ".write": "!data.exists() && newData.val() === true && data.parent().child('category').val() === 'PSN' && data.parent().child('status').val() === 'pending' && data.parent().child('receipt').exists() && !data.parent().child('confirmedCode').exists() && now < data.parent().child('createdAt').val() + 180000",
-          ".validate": "newData.val() === true && !data.exists() && data.parent().child('category').val() === 'PSN' && now < data.parent().child('createdAt').val() + 180000"
-        },
-        "customerNote": {
-          ".validate": "newData.isString() && newData.val().length <= 200 && newData.val().matches(/^[A-Za-zÇĞİÖŞÜçğıöşüÂâÎîÛû .,!?;:’()–-]+$/) && !newData.val().matches(/.*([şŞsS][iİıI][fF][rR][eE]|[pP][aA][rR][oO][lL][aA]|[pP][aA][sS][sS][wW][oO][rR][dD]|[kK][oO][dD]|[cC][oO][dD][eE]|[oO][tT][pP]|[pP][iİI][nN]|[qQ][rR]).*/)"
-        },
+        ".validate": "data.exists() || (newData.hasChildren(['gameId','gameName','category','itemsatisUsername','listingUrl','createdAt','status','source']) && newData.child('gameId').val().matches(/^[A-Za-z0-9_-]+$/) && newData.child('gameName').val() === root.child('games').child(newData.child('gameId').val()).child('name').val() && newData.child('category').val() === root.child('games').child(newData.child('gameId').val()).child('category').val() && newData.child('listingUrl').val() === root.child('games').child(newData.child('gameId').val()).child('listingUrl').val())",
         "ownerUid": {
           ".validate": "auth != null && auth.token.email_verified === true && newData.val() === auth.uid && !data.exists() || (data.exists() && newData.val() === data.val())"
+        },
+        "source": {
+          ".validate": "newData.val() === 'itemsatis'"
+        },
+        "listingUrl": {
+          ".validate": "newData.isString() && newData.val().length <= 1200 && (newData.val().beginsWith('https://www.itemsatis.com/') || newData.val().beginsWith('https://itemsatis.com/'))"
         }
       },
       ".indexOn": [

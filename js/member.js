@@ -1,10 +1,10 @@
-import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=42';
+import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=45';
 import {prestige,track} from './prestige.js?v=41';
 import {writeReview,reviewLabel,watchMine} from './reviews.js?v=39';
 import {isPortrait,collection,achievements,progress,library,styleFor,styledPhoto,customize,preview,share,unlocked} from './player.js?v=42';
 import {burst} from './motion.js?v=34';
-import * as calendar from './calendar.js?v=42';
-import { isAdmin } from './db-service.js?v=25';
+import * as calendar from './calendar.js?v=45';
+import { isAdmin } from './db-service.js?v=45';
 
 const el = id => document.getElementById(id);
 const box = el('memberBox'), body = el('memberBody'), bar = el('memberButtons');
@@ -167,7 +167,7 @@ function accountView(mode) {
       ${cover(g)}
       <div><small>${escape(g.variants?.map(v=>v.category).join(' · ') || g.category)}</small>
       <h3>${escape(g.name)}</h3></div>
-      <button class="primary" data-order="${escape(g.id)}">Talep oluştur ${icon('arrow')}</button>
+      <button class="primary" data-order="${escape(g.id)}">Satın Al ${icon('arrow')}</button>
       <button title="Favorilerden çıkar" aria-label="${escape(g.name)} favorilerden çıkar" data-remove="${escape(g.id)}">${icon('favorites')}</button>
     </article>`).join('') || emptyList(mode,'Oyun kartındaki kalbe dokunarak favorilerini buraya ekleyebilirsin.'));
   if (mode === 'orders') return tabs + (history.map(r => {
@@ -177,7 +177,7 @@ function accountView(mode) {
       ${cover(game)}
       <div><small>${escape(r.category)} · ${new Date(r.createdAt).toLocaleDateString('tr-TR',{dateStyle:'medium'})}</small>
       <h3>${escape(r.gameName)}</h3>${done ? reviewLabel(r.id,escape) : ""}</div>
-      <span class="orderState ${done ? 'done' : ''}">${done ? 'Tamamlandı' : 'Bekliyor'}</span>
+      <span class="orderState ${done ? 'done' : ''}">${done ? 'Tamamlandı' : 'Satış onayı bekliyor'}</span>
     </article>`;
   }).join('') || emptyList(mode,'Doğrulanmış hesabınla verdiğin yeni siparişler burada görünecek.'));
   const style=styleFor(user.photoURL);

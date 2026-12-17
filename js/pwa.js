@@ -59,7 +59,7 @@
   banner.innerHTML='<strong>Yeni sürüm hazır</strong><p></p><div><button>Şimdi güncelle</button><button>Daha sonra</button></div>';
   document.body.append(banner);
   const [apply,later]=banner.querySelectorAll('button');
-  const busy=()=>!!document.querySelector('dialog[open],#requestModal:not(.hidden),#adminModal:not(.hidden)');
+  const busy=()=>!!document.querySelector('dialog[open],#adminModal:not(.hidden)');
   const current=document.querySelector('.releaseMeta b')?.textContent.trim();
   let ignored='',latest='',checking=false,lastCheck=0;
   function show(){
@@ -69,7 +69,7 @@
   later.onclick=()=>{ignored=latest;show();};
   const observer=new MutationObserver(show);
   observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
-  for(const el of document.querySelectorAll('#requestModal,#adminModal'))observer.observe(el,{attributes:true,attributeFilter:['class']});
+  for(const el of document.querySelectorAll('#adminModal'))observer.observe(el,{attributes:true,attributeFilter:['class']});
   function newer(version){
     if(!/^v\d+\.\d+\.\d+$/.test(version)||!current)return false;
     const old=current.slice(1).split('.').map(Number);

@@ -116,9 +116,9 @@ export async function showDetails(id,origin,api){
         <div class="gdTags">${cats.map(c=>`<span>${esc(c)}</span>`).join('')}${esc(m.genre||'')}</div>
         <h2 id="detailTitle">${esc(game.name)}</h2>
         ${m.dev?`<div class="gdStudio">${esc(m.dev)}</div>`:''}
-        <p>${esc(text||game.name+' için mağazadaki platformları incele ve erişim anahtarınla talep oluştur.')}</p>
+        <p>${esc(text||game.name+' için mağazadaki platformları incele ve İtemSatış ilanına git.')}</p>
         ${dates}
-        <div class="gdActions"><button class="gdOrder">Talep Oluştur &nbsp; →</button><button class="gdHeart"></button>
+        <div class="gdActions"><button class="gdOrder">Satın Al &nbsp; →</button><button class="gdHeart"></button>
         ${m.video?'<button class="gdPlay">▶ Fragman</button>':''}</div>
       </div>
     </section>
