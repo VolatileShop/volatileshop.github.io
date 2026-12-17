@@ -84,7 +84,7 @@ export function community({db,mode,day,node,button,box,say,image,art,track,wishe
       send.disabled=true;
       try{
         await sdk.set(ref('suggestions/'+day()+'/'+user.uid),name);
-        if(alive){input.value='';if(!track({name},true))say('İstek incelemeye gönderildi.');else say('İstek incelemeye gönderildi. İlan takibi açık.');}
+        if(alive&&user===db.auth.currentUser){input.value='';if(!track({name},true))say('İstek incelemeye gönderildi.');else say('İstek incelemeye gönderildi. İlan takibi açık.');}
       }catch{if(alive)say('İstek kaydedilemedi. Günlük sınır dolmuş olabilir.');}
       finally{send.disabled=false;}
     };
@@ -92,7 +92,7 @@ export function community({db,mode,day,node,button,box,say,image,art,track,wishe
     for(const [id,w] of Object.entries(wishes)){
       if(w.status==='hidden')continue;
       const row=node('section',null,'clItem'),count=node('small','0 oy');
-      const btn=button('Destekle',async()=>{if(await vote(id,'yes'))track(w,true);});
+      const btn=button('Destekle',async()=>{if(await vote(id,'yes')&&alive&&user===db.auth.currentUser)track(w,true);});
       row.append(node('b',w.name),count,btn);list.append(row);
       live('ballots/'+id+'/totals',t=>{const n=t?.yes||0;row.style.order=-n;count.textContent=n+' oy';});
       if(w.status!=='open'){btn.textContent='Kapandı';btn.disabled=true;}

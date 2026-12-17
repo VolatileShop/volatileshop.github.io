@@ -1,9 +1,9 @@
-import {metadata,startVideo,bulletins} from './details.js?v=51';
-import {preferences,toggleFavorite,earned} from './member.js?v=51';
-import {offers} from './buy.js?v=51';
-import * as cal from './calendar.js?v=51';
-import {clubEvents} from './inbox.js?v=51';
-import {community,moderate} from './community.js?v=51';
+import {metadata,startVideo,bulletins} from './details.js?v=52';
+import {preferences,memberScope,toggleFavorite,earned} from './member.js?v=52';
+import {offers} from './buy.js?v=52';
+import * as cal from './calendar.js?v=52';
+import {clubEvents} from './inbox.js?v=52';
+import {community,moderate} from './community.js?v=52';
 
 const dialog=document.createElement('dialog');
 dialog.id='club';
@@ -15,10 +15,10 @@ let db,games,details,buy,clean,stop,active=-1,wishes={};
 const say=text=>notice.textContent=text;
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 const button=(label,fn,cls)=>{const b=node('button',label,cls);b.type='button';b.onclick=fn;return b;};
-const image=src=>{const i=node('img');i.alt='';i.referrerPolicy='no-referrer';i.onerror=()=>{i.onerror=null;i.src='./assets/logo.jpg';};i.src=clean(src)||'./assets/logo.jpg';return i;};
+const image=src=>{const i=node('img');i.alt='';i.loading='lazy';i.decoding='async';i.referrerPolicy='no-referrer';i.onerror=()=>{i.onerror=null;i.src='./assets/logo.jpg';};i.src=clean(src)||'./assets/logo.jpg';return i;};
 const day=()=>Math.floor((Date.now()+(db.offset||0)+10800000)/86400000);
 const norm=s=>s.toLowerCase().replace(/\s+(deluxe|ultimate|standard) edition$/i,'').replace(/[^\p{L}\p{N}]/gu,'');
-const scope=()=> 'vs.club.1.'+preferences().scope;
+const scope=()=> 'vs.club.1.'+memberScope();
 const memory=new Map();
 function load(){
   try{return memory.get(scope())||JSON.parse(localStorage.getItem(scope()))||{};}catch{return {};}
@@ -45,19 +45,32 @@ function openDetail(g){
   dialog.close();
   if(g.soon)cal.calendarDetails(g.id,null,'Tümü');else details(g.id,null);
 }
-function liked(g,d=load()){return !!d.likes?.[g.name]||preferences().saved.has(g.id);}
-function like(g,force=false){
-  const d=load(),on=liked(g,d);
+function liked(g,d=load(),prefs=preferences()){
+  return prefs.synced&&!g.soon ? prefs.saved.has(g.id) : !!d.likes?.[g.name];
+}
+async function like(g,control,force=false){
+  if(control.disabled)return;
+  const d=load(),prefs=preferences(),on=liked(g,d,prefs);
   if(force&&on)return;
-  d.likes??={};
-  if(on)delete d.likes[g.name];else d.likes[g.name]=true;
-  save(d);
-  if(!g.soon&&db.auth?.currentUser?.emailVerified&&preferences().saved.has(g.id)===on)toggleFavorite(g.id);
-  if(!on)log(g,'favorite');
+  control.disabled=true;
+  try{
+    if(!g.soon&&prefs.synced){
+      const ok=await toggleFavorite(g.id,true);
+      if(!control.isConnected||prefs.scope!==memberScope())return;
+      if(!ok){say('Favoriler güncellenemedi. Tekrar dene.');return;}
+    }else{
+      d.likes??={};
+      if(on)delete d.likes[g.name];else d.likes[g.name]=true;
+      save(d);
+      if(!on)log(g,'favorite');
+    }
+    if(active===3)open(3);
+    else control.textContent=on?'♡ Favori':'♥ Kaydedildi';
+  }finally{control.disabled=false;}
 }
 function feed(){
-  const d=load(),weights=new Map(),list=catalog(),fav=preferences().saved;
-  for(const g of list)if(d.likes?.[g.name]||fav.has(g.id))for(const t of genres(g))weights.set(t,1+(weights.get(t)||0));
+  const d=load(),weights=new Map(),list=catalog(),prefs=preferences();
+  for(const g of list)if(liked(g,d,prefs))for(const t of genres(g))weights.set(t,1+(weights.get(t)||0));
   const rank=g=>genres(g).reduce((s,k)=>s+(weights.get(k)||0),0)+(metadata(g).video?2:0)+Math.random();
   const pool=list.filter(g=>!d.skip?.[g.name]&&(g.imageUrl||metadata(g).shots?.length||metadata(g).video));
   const score=new Map(pool.map(g=>[g,rank(g)]));
@@ -74,11 +87,12 @@ function feed(){
     clear();index=(index+delta+queue.length)%queue.length;
     const g=queue[index],m=metadata(g),shots=m.shots?.length?m.shots:[g.imageUrl];
     const frame=node('section',null,'clCinema'),art=image(shots[0]),copy=node('div',null,'clCaption'),bar=node('div',null,'clRow');
+    art.loading='eager';
     let shot=0,clip=null;
     paused=false;
     main.replaceChildren(frame);frame.append(art,copy);say('');
     copy.append(node('small',(g.soon?'YAKINDA':'MAĞAZA')+'　/　'+(index+1)+' · '+queue.length),node('h3',g.name),node('p',genres(g).slice(0,2).join(' · ')),bar);
-    const heart=button('',()=>{like(g);heart.textContent=load().likes?.[g.name]?'♥ Kaydedildi':'♡ Favori';});
+    const heart=button('',()=>like(g,heart));
     heart.textContent=liked(g)?'♥ Kaydedildi':'♡ Favori';
     const play=button('Ⅱ',()=>{paused=!paused;play.textContent=paused?'▶':'Ⅱ';if(clip)paused?clip.pause():clip.play().catch(gallery);});
     play.setAttribute('aria-label','Durdur veya oynat');
@@ -104,18 +118,25 @@ function feed(){
     if(m.video&&!navigator.connection?.saveData&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       clip=node('video');clip.muted=true;clip.loop=true;clip.playsInline=true;
       frame.prepend(clip);handle={};
-      clip.onplaying=()=>{if(!art.hidden){art.hidden=true;log(g,'trailer');}};
+      clip.onplaying=()=>{if(paused||document.hidden){clip.pause();return;}if(!art.hidden){art.hidden=true;log(g,'trailer');}};
       clip.onerror=gallery;
       startVideo(m.video,clip,gallery,handle).catch(gallery);
     }else gallery();
     let tap=0;
-    frame.onclick=e=>{if(e.target.closest('button'))return;const now=Date.now();if(now-tap<390){like(g,true);heart.textContent='♥ Kaydedildi';heart.animate([{transform:'scale(1.2)'},{transform:'scale(1)'}],300);}tap=now;};
+    frame.onclick=e=>{if(e.target.closest('button'))return;const now=Date.now();if(now-tap<390){like(g,heart,true);heart.animate([{transform:'scale(1.2)'},{transform:'scale(1)'}],300);}tap=now;};
   }
   main.onwheel=e=>{e.preventDefault();if(Math.abs(e.deltaY)>18&&Date.now()-last>550){last=Date.now();show(Math.sign(e.deltaY));}};
   main.ontouchstart=e=>swipe=e.touches[0].clientY;
   main.ontouchend=e=>{const dy=swipe-e.changedTouches[0].clientY;if(Math.abs(dy)>55)show(Math.sign(dy));};
   dialog.onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();show(e.key==='ArrowDown'?1:-1);}};
-  stop=()=>{clear();main.onwheel=main.ontouchstart=main.ontouchend=dialog.onkeydown=null;};
+  function visibility(){
+    const v=main.querySelector('video');
+    if(!v)return;
+    if(document.hidden)v.pause();
+    else if(!paused)v.play().catch(()=>{if(v.isConnected)v.onerror?.();});
+  }
+  document.addEventListener('visibilitychange',visibility);
+  stop=()=>{document.removeEventListener('visibilitychange',visibility);clear();main.onwheel=main.ontouchstart=main.ontouchend=dialog.onkeydown=null;};
   show();
 }
 function track(g,force=false){
@@ -131,7 +152,8 @@ function alertReady(){
 }
 function news(){
   const list=catalog(),d=load(),byName=new Map(list.map(g=>[g.name,g]));
-  const priority=name=>!!(d.tracked?.[name]||d.likes?.[name]||preferences().saved.has(byName.get(name)?.id));
+  const prefs=preferences();
+  const priority=name=>!!(d.tracked?.[name]||liked(byName.get(name)||{name,soon:true},d,prefs));
   const data=bulletins().filter(x=>/^https:\/\/store\.steampowered\.com\/news\/app\//.test(x.url));
   const filters=node('div',null,'clRow'),rows=node('div');main.append(filters,rows);
   function draw(filter){
@@ -176,8 +198,8 @@ function shareButton(data){
   },'clPrimary');
 }
 function profile(){
-  const d=load(),list=catalog(),favs=list.filter(g=>liked(g,d));
-  const items=[...new Set([...favs.map(g=>g.name),...Object.keys(d.likes||{})])];
+  const d=load(),list=catalog(),prefs=preferences(),favs=list.filter(g=>liked(g,d,prefs));
+  const items=[...new Set([...favs.map(g=>g.name),...Object.keys(d.likes||{}).filter(n=>!list.some(g=>g.name===n))])];
   const stats=histogram(list.filter(g=>items.includes(g.name)||d.lists?.[g.name]).flatMap(genres));
   const type=stats.length?stats[0][0]+' tutkunu':'Yeni kaşif';
   const snapshot={title:d.nick||'Oyuncu',subtitle:type,items:d.private?[]:items.slice(0,4),sky:d.sky,face:d.face};
@@ -214,7 +236,7 @@ function profile(){
       sel.value=String(d.lists?.[name]||0);
       sel.onchange=()=>{d.lists??={};if(+sel.value)d.lists[name]=+sel.value;else delete d.lists[name];save(d);if(group.value)draw();};
       row.append(node('b',name),sel);
-      if(g)row.append(button(liked(g)?'♥':'♡',()=>{like(g);open(3);}));
+      if(g)row.append(button(liked(g,d,prefs)?'♥':'♡',e=>like(g,e.currentTarget)));
       if(d.tracked?.[name])row.append(button('Takibi bırak',()=>{track({name});open(3);}));
       rows.append(row);
     }
@@ -266,7 +288,12 @@ export function adminClub(on){
 export function setWishes(value){
   if(JSON.stringify(wishes)===JSON.stringify(value||{}))return;
   wishes=value||{};
-  if(active===5&&dialog.open)open(5);
+  if(active===5&&dialog.open){
+    const input=main.querySelector('input'),draft=input?.value||'',focused=document.activeElement===input;
+    open(5);
+    const next=main.querySelector('input');
+    if(next){next.value=draft;if(focused)next.focus();}
+  }
 }
 export function initClub(service,catalogFn,detailFn,orderFn,imgFn){
   db=service;games=catalogFn;details=detailFn;buy=orderFn;clean=imgFn;

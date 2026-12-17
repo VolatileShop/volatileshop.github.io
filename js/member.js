@@ -1,11 +1,11 @@
-import {offers} from './buy.js?v=51';
-import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=51';
+import {offers} from './buy.js?v=52';
+import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=52';
 import {prestige,track} from './prestige.js?v=41';
-import {writeReview,reviewLabel,watchMine} from './reviews.js?v=51';
+import {writeReview,reviewLabel,watchMine} from './reviews.js?v=52';
 import {isPortrait,collection,achievements,progress,library,styleFor,styledPhoto,customize,preview,share,unlocked} from './player.js?v=42';
 import {burst} from './motion.js?v=34';
-import * as calendar from './calendar.js?v=51';
-import { isAdmin } from './db-service.js?v=51';
+import * as calendar from './calendar.js?v=52';
+import { isAdmin } from './db-service.js?v=52';
 
 const el = id => document.getElementById(id);
 const box = el('memberBox'), body = el('memberBody'), bar = el('memberButtons');
@@ -46,13 +46,16 @@ export function favoriteButton(game) {
   const id = game.id;
   return `<button type="button" class="memberHeart" data-fav="${escape(id)}" aria-label="${escape(game.name)} favori" aria-pressed="${!!favorites[id]}">♥</button>`;
 }
-export async function toggleFavorite(id) {
-  if (!verified() || !games().some(g => g.id === id)) return;
+export async function toggleFavorite(id, inline=false) {
+  const account=user, game=games().find(g=>g.id===id);
+  if (!verified() || !game) return false;
   const adding=!favorites[id];
   try { await sdk.set(ref('favorites/' + user.uid + '/' + id), adding ? true : null); }
-  catch { show('favorites'); message('Favoriler güncellenemedi. Tekrar dene.'); return; }
-  if(adding)document.dispatchEvent(new CustomEvent('club-log',{detail:{game:games().find(g=>g.id===id),type:'favorite'}}));
+  catch { if (!inline && account===user) { show('favorites'); message('Favoriler güncellenemedi. Tekrar dene.'); } return false; }
+  if(account!==user)return false;
+  if(adding)document.dispatchEvent(new CustomEvent('club-log',{detail:{game,type:'favorite'}}));
   if(adding)burst(document.querySelector('#gameDetails[open] .gdHeart') || document.querySelector('[data-fav="'+CSS.escape(id)+'"]'),true);
+  return true;
 }
 
 function updateCount(id, count) {
@@ -389,9 +392,10 @@ export function initMembers(service, getGames, render, open, openAdmin) {
   });
 }
 
+export const memberScope=()=>user?.uid||"guest";
 export function preferences(){
   return {
-    scope:user?.uid || 'guest',
+    scope:memberScope(), synced:!!verified(),
     saved:new Set(Object.keys(favorites).filter(id=>favorites[id])),
     owned:new Set(collection(history).map(g=>g.gameName.trim().toLowerCase()))
   };
