@@ -1,0 +1,67 @@
+#clubNav,#club,#clubAdmin{color:#f4f6ff;overflow-wrap:anywhere;font-family:inherit}
+#clubNav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:0 0 22px;padding:6px;border:1px solid #50427b;border-radius:20px;background:linear-gradient(110deg,#191538f7,#0b1126f7 65%,#101f3bf7);box-shadow:0 8px 32px #03031066}
+#clubNav button{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 5px;border-radius:14px;font-weight:750;font-size:14px;transition:background .22s}
+#clubNav i{font:20px/1 system-ui;color:#8edaff}
+#clubNav button:first-child,#club .clPrimary{background:linear-gradient(115deg,#753ee9,#3659ce,#087aaf);box-shadow:0 4px 16px #5434d940;color:white}
+#clubNav button:first-child i{font-size:14px;color:white}
+#clubNav button:hover{background-color:#46357f77}
+html:has(#club[open]){overflow:hidden}
+#club{margin:auto;width:min(94vw,860px);max-width:none;max-height:90dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0;background:radial-gradient(ellipse at 5% 0%,#251947,transparent 440px),#0c1124;border:1px solid #534485;border-radius:24px;box-shadow:0 32px 90px #01020b99;color-scheme:dark}
+#club::backdrop{background:#020514cc;backdrop-filter:blur(12px)}
+.clTop{display:flex;align-items:center;justify-content:space-between;padding:18px 26px;background:#10152bef;border-bottom:1px solid #ffffff1c;position:sticky;top:0;z-index:3}
+#club small{font-size:12px;color:#86ddfc;font-weight:700;display:block}
+#club .clTop small{font-size:10px;letter-spacing:.19em}
+#club h2,#club h3,#clubAdmin h3{font:800 clamp(22px,3vw,32px)/1.2 'Space Grotesk',system-ui;letter-spacing:-.035em;margin-top:4px}
+#club h4{font-size:18px;font-weight:750;margin:16px 0 6px}
+#club p,#clubAdmin p,#club label{font-size:14px;line-height:1.55;color:#c4cde5;margin:12px 0;display:block}
+#club main{padding:24px}
+#club output:not(:empty){display:block;position:sticky;bottom:0;padding:14px;background:#1a2752;color:#9be9ff;text-align:center;z-index:4}
+#club button,#club a,#clubAdmin button,#club input:not([type=checkbox]),#club select{font-size:14px;font-weight:700;border:1px solid #ffffff26;background-color:#1e2541;border-radius:12px;padding:11px 15px;min-height:43px;max-width:100%;color:white}
+#club input:not([type=checkbox]){width:min(100%,360px);font-size:16px;background:#070f24}
+#club a{display:inline-flex;align-items:center;color:#85ddff;margin:0 6px 5px 0}
+#club button:hover,#clubAdmin button:hover,#club a:hover{border-color:#9f8cff;background-color:#31375c}
+#club :focus-visible,#clubNav :focus-visible{outline:2px solid #85e3ff;outline-offset:2px}
+#club button:disabled{cursor:default;opacity:.75}
+#club .clTop button{border-radius:50%;font:24px/1 system-ui;padding:0;width:44px;height:44px}
+.clRow,.clItem{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}
+.clItem{padding:14px;background:#151c35;border:1px solid #343f61;border-radius:16px}
+.clItem>div,.clItem>b{flex:1;min-width:120px}
+.clItem img{width:26%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+#club .clItem h4{margin:4px 0}
+.clWishes{display:flex;flex-direction:column}
+#club progress{display:block;width:100%;height:14px;margin:5px 0 14px;accent-color:#7e83fa}
+.clArena{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;position:relative}
+.clArena:after{content:"VS";position:absolute;top:36%;left:50%;transform:translate(-50%,-50%) skew(-8deg);font:900 italic 21px system-ui;background:#141734;border:1px solid #8373fe;padding:9px;border-radius:15px;pointer-events:none}
+#club .clArena button{min-width:0;display:flex;flex-direction:column;gap:14px;align-items:center;background:linear-gradient(155deg,#3c2868,#111632)}
+#club .clArena button+button{background:linear-gradient(155deg,#0b4c6d,#111632)}
+#club .clArena .clChosen{outline:2px solid #6dffd8;opacity:1}
+.clArena img{width:100%;object-fit:cover;aspect-ratio:16/10;border-radius:9px}
+.clArena strong{margin-top:auto;color:#93efff}
+.clBanner{padding:clamp(22px,5vw,54px);background:radial-gradient(ellipse at 100% 0%,#71d7ff55,transparent 64%),linear-gradient(127deg,var(--sky,#5631af),#111735);border:1px solid #ffffff33;border-radius:23px;margin-bottom:18px}
+.clBanner strong{font-size:38px;display:grid;place-items:center;border-radius:50%;background:#090c2877;border:2px solid #ffffff70;width:77px;height:77px;margin-bottom:24px}
+.clBanner b{display:inline-block;background:#060d2c85;margin:4px 5px 0 0;font-size:14px;padding:9px 14px;border-radius:13px}
+#club.cinema{position:fixed;inset:0;width:100vw;height:100dvh;max-height:none;border:none;border-radius:0;background:#040717}
+#club.cinema .clTop{position:absolute;inset:0 0 auto;background:linear-gradient(#030515ce,transparent);border:0;padding: max(20px,env(safe-area-inset-top)) 5vw}
+#club.cinema main{padding:0;height:100%;touch-action:pan-x}
+.clCinema{position:relative;isolation:isolate;display:flex;align-items:end;min-height:100%;overflow:hidden;padding:110px 7vw max(5vh,env(safe-area-inset-bottom))}
+.clCinema img,.clCinema video,.clCinema:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.clCinema video{z-index:-2;object-fit:contain}
+.clCinema:before{content:"";z-index:-1;background:linear-gradient(0deg,#050719 1%,#03081a88 32%,transparent 70%),linear-gradient(65deg,#130c32ae,transparent 60%)}
+#club .clCaption h3{font-size:clamp(32px,5.4vw,84px);line-height:1.03;margin:14px 0;max-width:16em;text-shadow:0 2px 15px #0006}
+#club .clCaption button:not(.clPrimary){background:#0c1233b8;backdrop-filter:blur(16px)}
+#club.cinema output:not(:empty){position:fixed;top:90px;bottom:auto;left:50%;transform:translateX(-50%);border-radius:15px}
+@media(prefers-reduced-motion:no-preference){.clBanner,.clCinema{animation:clubIn .32s ease-out}@keyframes clubIn{from{opacity:.5;transform:translateY(14px)}}}
+@media(max-width:720px){
+ #clubNav{grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;gap:3px}
+ #clubNav button{font-size:12px;gap:5px;padding:12px 1px}
+ #clubNav i{font-size:15px}
+ #club main,.clTop{padding:15px}
+ #club .clArena button{padding:8px;font-size:12px}
+ .clArena:after{font-size:13px;padding:6px;top:21%}
+ .clItem img{width:100%;max-height:160px}
+ #club .clCaption button{padding:10px;font-size:13px}
+ .clCinema{padding:92px 5vw max(18px,env(safe-area-inset-bottom))}
+ .clCinema video{object-position:50% 29%}
+ .clRow{gap:6px}
+ #club .clCaption h3{font-size:clamp(23px,7vw,38px)}
+}

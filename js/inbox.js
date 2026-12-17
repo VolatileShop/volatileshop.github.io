@@ -1,7 +1,8 @@
 import {tiers} from './prestige.js?v=41';
-import {isAdmin} from './db-service.js?v=50';
+import {isAdmin} from './db-service.js?v=51';
 
 const types={
+  club:['◈','Takip ettiğim ilanlar'],
   games:['✦','Tarih, erteleme, fragman ve mağaza bildirimleri'],
   favorite:['♥','Favorilerde yeni platformlar'],
   orders:['✓','Tamamlanan siparişler'],
@@ -173,3 +174,5 @@ export function initInbox(db,showToast){
     finally{button.disabled=false;}
   };
 }
+
+export function clubEvents(names){replace('club',names.map(n=>['listing:'+n,'İlan hazır',n+' için Satın Al seçeneği açıldı.']));}

@@ -3,6 +3,7 @@ import json, re, time, urllib.request, urllib.parse
 from pathlib import Path
 from bs4 import BeautifulSoup
 from covers import consoles
+from bulletin import bulletin
 
 root='https://volatileshop-app-default-rtdb.firebaseio.com/'
 target=Path('data/game-media.json')
@@ -38,6 +39,7 @@ def steam(name,app,curated):
     d=json.loads(fetch(f'https://store.steampowered.com/api/appdetails?appids={app}&l=turkish&cc=us'))[str(app)]['data']
     if (not curated and key(d['name'])!=key(name)) or d.get('type')!='game':return {}
     item=dict(steam=app,source=f'https://store.steampowered.com/app/{app}/',platform='PC')
+    if "is_free" in d:item["free"]=bool(d["is_free"])
     release=d.get('release_date') or {}
     if release.get('date'):item['steamDate']=release['date'][:80]
     if d.get('developers'):item['dev']=', '.join(d['developers'][:2])
@@ -120,6 +122,6 @@ def main():
             print(type(err).__name__,str(err)[:65])
     print('Games, enriched, errors:',len(rows),len(results),failures)
     if not results:raise ValueError('No data')
-    target.write_text(json.dumps(dict(updated=int(time.time()),games=results),ensure_ascii=False))
+    target.write_text(json.dumps(dict(updated=int(time.time()),games=results,bulletin=bulletin(results,fetch)),ensure_ascii=False))
 
 if __name__=='__main__':main()

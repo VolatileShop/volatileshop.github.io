@@ -1,4 +1,7 @@
-import {gameLight} from './atmosphere.js?v=50';
+import {offers} from './buy.js?v=51';
+let headlines=[];
+export const bulletins=()=>headlines;
+import {gameLight} from './atmosphere.js?v=51';
 import { installPreviews } from './previews.js?v=32';
 const panel=document.createElement('dialog');
 panel.id='gameDetails';
@@ -9,7 +12,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const key=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const info=new Map();
 const curated=new Map();
-const loaded=fetch('./data/details.json?v=50').then(r=>r.json()).then(data=>{
+const loaded=fetch('./data/details.json?v=51').then(r=>r.json()).then(data=>{
   for (const [name,entry] of Object.entries(data)) curated.set(key(name),entry);
 }).catch(()=>{});
 let stamp=0;
@@ -18,6 +21,7 @@ async function loadMedia(path){
   if(!response.ok)throw Error();
   const data=await response.json();
   if(data.updated>stamp){
+    headlines=data.bulletin||[];
     stamp=data.updated;
     info.clear();
     for(const [name,entry] of Object.entries(data.games))info.set(key(name),entry);
@@ -25,7 +29,7 @@ async function loadMedia(path){
   }
 }
 function syncMedia(){
-  const raw='https://raw.githubusercontent.com/VolatileShop/volatileshop.github.io/main/data/game-media.json';
+  const raw='https://raw.githubusercontent.com/VolatileShop/volatileshop.github.io/main/data/game-media.json?v=51';
   return loadMedia(raw).catch(()=>loadMedia('./data/game-media.json')).catch(()=>{});
 }
 const ready=syncMedia();
@@ -130,7 +134,7 @@ export async function showDetails(id,origin,api){
 
         <p>${esc(text||game.name+' için mağazadaki platformları incele ve İtemSatış ilanına git.')}</p>
         ${dates}
-        <div class="gdActions"><button class="gdOrder">Satın Al &nbsp; →</button><button class="gdHeart"></button>
+        <div class="gdActions"><button class="gdOrder">${offers(game).length?'Satın Al':'Takibe al'} &nbsp; →</button><button class="gdHeart"></button>
         ${m.video?'<button class="gdPlay">▷ Fragman</button>':''}</div>
       </div>
       ${shots.length>1?`<div class="gdScenes"><button aria-label="Önceki sahne">‹</button><output></output><button aria-label="Sonraki sahne">›</button></div>`:''}
@@ -153,6 +157,7 @@ export async function showDetails(id,origin,api){
     brand.src=logo;
   }
   if(!panel.open)panel.showModal();
+  document.dispatchEvent(new CustomEvent('club-log',{detail:{game,type:'view'}}));
   api.viewed?.(game);
   panel.scrollTop=0;
   $('.gdClose').focus({preventScroll:true});
@@ -211,6 +216,7 @@ export async function showDetails(id,origin,api){
       player?.destroy();player=null;
     };
     video.onerror=fail;
+    video.addEventListener('playing',()=>document.dispatchEvent(new CustomEvent('club-log',{detail:{game,type:'trailer'}})),{once:true});
     video.onplaying=()=>{hero.classList.add('playing');play.textContent='Ⅱ Durdur';};
     video.onpause=()=>{hero.classList.remove('playing');play.textContent='▷ Fragman';};
     play.onclick=()=>{

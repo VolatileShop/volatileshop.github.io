@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="./css/news.css?v=28">
   <link rel="stylesheet" href="./css/details.css?v=48">
   <link rel="stylesheet" href="./css/experience.css?v=50">
+  <link rel="stylesheet" href="./css/club.css?v=51">
   <link rel="stylesheet" href="./css/search.css?v=49">
   <link rel="stylesheet" href="./css/previews.css?v=31">
   <link rel="stylesheet" href="./css/atmosphere.css?v=33">
@@ -130,6 +131,10 @@
         <button type="button" id="featureSound" hidden><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="soundWave"/></svg></button>
       </div>
     </section>
+    <nav id="clubNav" aria-label="Volatile Club">
+      <button><i>▶</i>Keşfet</button><button><i>◫</i>Haberler</button><button><i>⚔</i>Düello</button>
+      <button><i>♙</i>Profilim</button><button><i>✦</i>Haftam</button><button><i>＋</i>Oyun İste</button>
+    </nav>
     <section id="discover" aria-label="Sana özel" hidden>
       <div class="pickHead"><h2><span aria-hidden="true">✦</span> Sana Özel</h2>
         <div class="pickTabs"><button aria-pressed="true">Senin için seçtiklerimiz</button><button aria-pressed="false">Son incelediklerin</button></div>
@@ -260,6 +265,7 @@
       <form method="dialog"><button aria-label="Kapat" autofocus>×</button></form>
     </header>
     <div class="newsList">
+      <article><div class="releaseMeta"><b>v3.0.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Volatile Club açıldı</h3><p>Keşfet’te kaydır, yayıncı haberlerini oku, günlük düelloya katıl ve mağazaya oyun öner. Profil kartını ve haftalık özetini istersen paylaş. Kulüp listeleri ve özet bu tarayıcıda saklanır.</p></article>
       <article><div class="releaseMeta"><b>v2.12.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Oyununa özel atmosfer ve takip</h3><p>Detay ekranında oyuna göre değişen ışıkları keşfet. Beklediklerim’de zili açarak tarih değişikliklerini ve yeni fragmanları bildirim merkezinde takip et. Mağaza detay açılışları kimlik bilgisi eklenmeden toplu sayılır.</p></article>
       <article><div class="releaseMeta"><b>v2.11.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Akıllı arama</h3><p>Oyun adı, tür veya platform yazarak mağaza ve Yakında sonuçlarını birlikte keşfet. Son aramalarını bu cihazda görebilir ve temizleyebilirsin.</p></article>
       <article><div class="releaseMeta"><b>v2.10.0</b><time datetime="2026-12-17">17 Ara 2026</time></div><h3>Oyunları tam ekranda keşfet</h3><p>Sahneler arasında geçiş yap, desteklenen oyunlarda Türkçe dil seçeneklerini ve oyun modlarını incele. Mobilde galeriye dokunup kaydırabilirsin.</p></article>
@@ -449,6 +455,7 @@
               <span id="pendingRequestsBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/25 text-purple-200">0</span>
             </button>
             <button type="button" data-admin-tab="insights" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2">Analizler</button>
+            <button type="button" data-admin-tab="club" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2">Oyun İstekleri</button>
             <button type="button" data-admin-tab="games" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2">
               <span>Oyun Yönetimi</span>
               <span id="totalGamesBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-700 text-slate-300">0</span>
@@ -468,6 +475,7 @@
             <!-- TAB 1: Satış Takibi -->
             <section id="adminNews" hidden></section>
             <section id="adminReviews" hidden></section>
+            <section id="clubAdmin" hidden></section>
             <section id="insights" hidden>
               <header><h3>Mağaza performansı</h3><select aria-label="Analiz dönemi"><option value="1">Bugün</option><option value="7" selected>Son 7 gün</option><option value="30">Son 30 gün</option></select></header>
               <article></article>
@@ -750,6 +758,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=50"></script>
+  <script type="module" src="./js/app.js?v=51"></script>
 </body>
 </html>

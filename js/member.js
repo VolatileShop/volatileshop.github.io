@@ -1,10 +1,11 @@
-import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=50';
+import {offers} from './buy.js?v=51';
+import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=51';
 import {prestige,track} from './prestige.js?v=41';
-import {writeReview,reviewLabel,watchMine} from './reviews.js?v=50';
+import {writeReview,reviewLabel,watchMine} from './reviews.js?v=51';
 import {isPortrait,collection,achievements,progress,library,styleFor,styledPhoto,customize,preview,share,unlocked} from './player.js?v=42';
 import {burst} from './motion.js?v=34';
-import * as calendar from './calendar.js?v=50';
-import { isAdmin } from './db-service.js?v=50';
+import * as calendar from './calendar.js?v=51';
+import { isAdmin } from './db-service.js?v=51';
 
 const el = id => document.getElementById(id);
 const box = el('memberBox'), body = el('memberBody'), bar = el('memberButtons');
@@ -50,6 +51,7 @@ export async function toggleFavorite(id) {
   const adding=!favorites[id];
   try { await sdk.set(ref('favorites/' + user.uid + '/' + id), adding ? true : null); }
   catch { show('favorites'); message('Favoriler güncellenemedi. Tekrar dene.'); return; }
+  if(adding)document.dispatchEvent(new CustomEvent('club-log',{detail:{game:games().find(g=>g.id===id),type:'favorite'}}));
   if(adding)burst(document.querySelector('#gameDetails[open] .gdHeart') || document.querySelector('[data-fav="'+CSS.escape(id)+'"]'),true);
 }
 
@@ -67,6 +69,7 @@ function listen(account) {
   favorites = {};
   history = [];
   switchInbox(user?.uid);
+  document.dispatchEvent(new Event('club-account'));
   track(null);
   watchMine(null);
   header();
@@ -167,7 +170,7 @@ function accountView(mode) {
       ${cover(g)}
       <div><small>${escape(g.variants?.map(v=>v.category).join(' · ') || g.category)}</small>
       <h3>${escape(g.name)}</h3></div>
-      <button class="primary" data-order="${escape(g.id)}">Satın Al ${icon('arrow')}</button>
+      <button class="primary" data-order="${escape(g.id)}">${offers(g).length?'Satın Al':'Takibe al'} ${icon('arrow')}</button>
       <button title="Favorilerden çıkar" aria-label="${escape(g.name)} favorilerden çıkar" data-remove="${escape(g.id)}">${icon('favorites')}</button>
     </article>`).join('') || emptyList(mode,'Oyun kartındaki kalbe dokunarak favorilerini buraya ekleyebilirsin.'));
   if (mode === 'orders') return tabs + (history.map(r => {
@@ -183,7 +186,7 @@ function accountView(mode) {
   const style=styleFor(user.photoURL);
   return tabs + `<section class="playerBanner" data-tier="${prestige(owned).index}" data-sky="${style.sky}" data-frame="${style.frame}">
     <div class="playerRing">${avatar()}</div><div><strong>${escape(user.displayName||'VolatileShop üyesi')}</strong><small>${escape(user.email)}</small></div>
-  </section><section id="playerProgress">${progress(owned)}</section>
+  </section><button type="button" data-club-profile>Volatile Club · Oyuncu kartım ve listelerim ↗</button><section id="playerProgress">${progress(owned)}</section>
   <form class="profileFields">${customize(style,owned)}
     <label>Görünen ad<input name="nickname" required maxlength="40" autocomplete="nickname" value="${escape(user.displayName)}"></label>
     <label>Profil görseli bağlantısı<input type="url" name="photo" maxlength="1000" placeholder="https://…" value="${escape(photo(style.url))}"></label>
@@ -393,3 +396,5 @@ export function preferences(){
     owned:new Set(collection(history).map(g=>g.gameName.trim().toLowerCase()))
   };
 }
+
+export function earned(){return verified()?achievements(collection(history)).filter(x=>x[2]).map(x=>x[0]):[];}

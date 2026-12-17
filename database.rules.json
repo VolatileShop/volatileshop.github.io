@@ -148,6 +148,31 @@
           ".write": "root.child('games').child($game).exists() && $day === '' + ((now - now % 86400000) / 86400000) && newData.isNumber() && ((!data.exists() && newData.val() === 1) || newData.val() === data.val() + 1)"
         }
       }
+    },
+    "ballots": {
+      "$poll": {
+        "totals": {
+          ".read": true,
+          "$side": {
+            ".write": "auth != null && auth.token.email_verified === true && (($poll === 'd' + ('' + ((now + 10800000 - (now + 10800000) % 86400000) / 86400000)) && ($side === 'a' || $side === 'b')) || ($side === 'yes' && root.child('settings/wishes').child($poll).child('status').val() === 'open')) && !data.parent().parent().child('private').child(auth.uid).exists() && newData.parent().parent().child('private').child(auth.uid).val() === $side && newData.isNumber() && ((!data.exists() && newData.val() === 1) || newData.val() === data.val()+1)"
+          }
+        },
+        "private": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.token.email_verified === true && auth.uid === $uid && !data.exists() && newData.isString() && newData.val().matches(/^(a|b|yes)$/) && ((data.parent().parent().child('totals').child(newData.val()).val() === null && newData.parent().parent().child('totals').child(newData.val()).val() === 1) || newData.parent().parent().child('totals').child(newData.val()).val() === data.parent().parent().child('totals').child(newData.val()).val() + 1)"
+          }
+        }
+      }
+    },
+    "suggestions": {
+      ".read": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2')",
+      "$day": {
+        "$uid": {
+          ".write": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') || (auth != null && auth.token.email_verified === true && $uid === auth.uid && $day === '' + ((now + 10800000 - (now + 10800000) % 86400000) / 86400000) && !data.exists())",
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 90"
+        }
+      }
     }
   }
 }

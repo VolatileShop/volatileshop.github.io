@@ -1,19 +1,20 @@
-import {recordView,showInsights,stopInsights} from './insights.js?v=50';
-import {initSearch,matchesSearch} from './search.js?v=50';
-import {offers,editOffers,readOffers,checkout} from './buy.js?v=50';
-import {initInbox,announcements} from './inbox.js?v=50';
-import {initCompare} from './compare.js?v=50';
-import * as reviews from './reviews.js?v=50';
-import {startTrends,displayTrends,receiveTrends} from './trends.js?v=50';
-import {initQuiz} from './quiz.js?v=50';
-import {discover,remember} from './discover.js?v=50';
+import {initClub,adminClub,setWishes,followStore} from './club.js?v=51';
+import {recordView,showInsights,stopInsights} from './insights.js?v=51';
+import {initSearch,matchesSearch} from './search.js?v=51';
+import {offers,editOffers,readOffers,checkout} from './buy.js?v=51';
+import {initInbox,announcements} from './inbox.js?v=51';
+import {initCompare} from './compare.js?v=51';
+import * as reviews from './reviews.js?v=51';
+import {startTrends,displayTrends,receiveTrends} from './trends.js?v=51';
+import {initQuiz} from './quiz.js?v=51';
+import {discover,remember} from './discover.js?v=51';
 import {burst,transitionGrid,observeCards} from './motion.js?v=34';
-import {setAtmosphere} from './atmosphere.js?v=50';
-import { showDetails, refreshHeart } from './details.js?v=50';
-import * as calendar from './calendar.js?v=50';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=50';
-import { showLatest, introFor } from './spotlight.js?v=50';
-import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=50';
+import {setAtmosphere} from './atmosphere.js?v=51';
+import { showDetails, refreshHeart } from './details.js?v=51';
+import * as calendar from './calendar.js?v=51';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=51';
+import { showLatest, introFor } from './spotlight.js?v=51';
+import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=51';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -492,7 +493,7 @@ function renderGamesGrid() {
               data-open-game="${escapeHtml(game.id)}"
               class="w-full py-2.5 px-4 rounded-xl font-semibold text-sm text-white neon-btn-primary flex items-center justify-center gap-2"
             >
-              <span>Satın Al</span>
+              <span>${offers(game).length?'Satın Al':'Takibe al'}</span>
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
@@ -521,6 +522,7 @@ function updateSoundToggleUI() {
 function openAdminModal() {
   unlockAudio();
   state.isAdminModalOpen = true;
+  if(state.adminUser&&state.activeAdminTab==='club')adminClub(true);
   if(state.activeAdminTab==='insights'&&state.adminUser)showInsights(dbService,state,gameGroups);
   els.adminModal.classList.remove('hidden');
   document.body.classList.add('overflow-hidden');
@@ -528,6 +530,7 @@ function openAdminModal() {
 }
 
 function closeAdminModal() {
+  adminClub(false);
   stopInsights();
   state.isAdminModalOpen = false;
   els.adminModal.classList.add('hidden');
@@ -535,6 +538,7 @@ function closeAdminModal() {
 }
 
 function switchAdminTab(tabName) {
+  adminClub(tabName==='club'&&!!state.adminUser);
   if(tabName==='insights')showInsights(dbService,state,gameGroups);
   else stopInsights();
   document.getElementById("adminReviews").hidden=tabName!=="reviews";
@@ -992,6 +996,7 @@ function attachAdminSubscriptions() {
 function handleAdminAuthChange(user) {
   reviews.manage(dbService,user,gameGroups,showToast);
   state.adminUser = user || null;
+  if(!user)adminClub(false);
 
   if (user) {
     const displayUser = (user.email || 'Yönetici').replace('@volatileshop.app', '');
@@ -1113,6 +1118,7 @@ document.addEventListener("catalogmedia",renderDiscovery);
 function buyGame(id){
   const game=gameGroups().find(g=>g.variants.some(v=>v.id===id));
   const variant=game?.variants.find(v=>v.category===state.activeCategory)||game?.variants.find(v=>v.id===id);
+  if(variant&&!offers(variant).length)return followStore(game);
   checkout(variant,()=>state.games.find(g=>g.id===variant?.id),dbService,showToast);
 }
 function openGameDetails(gameId,origin) {
@@ -1335,6 +1341,7 @@ async function bootstrap() {
 
   try {
     await dbService.init();
+    initClub(dbService,gameGroups,openGameDetails,buyGame,sanitizeImageUrl);
 
     if (!dbService.isLive) {
       els.demoBanner.classList.remove('hidden');
@@ -1375,6 +1382,7 @@ async function bootstrap() {
 
     dbService.subscribeSiteSettings(
       (settings) => {
+        setWishes(settings?.wishes);
         announcements(settings?.announcements);
         receiveTrends(settings?.trends);
         reviews.receive(settings?.reviews,gameGroups);
