@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T16:13:57.007658+03:00",
+ "updated": "2026-12-20T22:06:28.850112+03:00",
  "games": [
   {
    "name": "Vivid World",
@@ -93,7 +93,7 @@
     "Mac": "2027-01-08",
     "Linux": "2027-01-08"
    },
-   "lookup": 1797772437
+   "lookup": 1797793588
   },
   {
    "name": "Bad House",
@@ -166,7 +166,7 @@
    "trailer": true,
    "attempt": 1797447958,
    "checked": 1797729604,
-   "rank": 220
+   "rank": 219
   },
   {
    "name": "To Kill a God",
@@ -295,7 +295,7 @@
    "attempt": 1797470723,
    "checked": 1797751212,
    "consoleTry": 1797447958,
-   "rank": 403
+   "rank": 404
   },
   {
    "name": "Bounty Sisters",
@@ -340,7 +340,7 @@
     "PS5": "2027-01-14",
     "Xbox Series": "2027-01-14"
    },
-   "lookup": 1797772437,
+   "lookup": 1797793588,
    "consoleTry": 1797772437
   },
   {
@@ -476,7 +476,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1637460/2c6d522ef6026113b561b60000c813d7e2df6a93/header.jpg?t=1796950354",
    "trailer": true,
    "checked": 1797706798,
-   "rank": 79
+   "rank": 77
   },
   {
    "name": "Arisen Force: Vonimir",
@@ -576,7 +576,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 332
+   "rank": 331
   },
   {
    "name": "Nitro Kid",
@@ -781,7 +781,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797751212,
-   "rank": 404
+   "rank": 403
   },
   {
    "name": "Starfinder: Afterlight",
@@ -893,7 +893,7 @@
    },
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000110852/54a2a399467b92fd4bbca192ecdf2624489d3f3941e19ef45ccfe0c8edec15d5",
    "artPage": "https://www.nintendo.com/us/store/products/broken-sword-the-smoking-mirror-reforged-switch/",
-   "lookup": 1797772437,
+   "lookup": 1797793588,
    "checked": 1797729604,
    "consoleTry": 1797447958
   },
@@ -969,7 +969,7 @@
     "iOS": "2027-01-21",
     "Android": "2027-01-21"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Janet DeMornay Is A Slumlord (and a witch)",
@@ -1049,8 +1049,8 @@
     "Xbox One": "2027-01-21",
     "Xbox Series": "2027-01-21"
    },
-   "lookup": 1797772437,
-   "consoleTry": 1797729604
+   "lookup": 1797793588,
+   "consoleTry": 1797793588
   },
   {
    "name": "RollerCoaster Tycoon Wonderworks",
@@ -1167,7 +1167,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 535
+   "rank": 534
   },
   {
    "name": "Cleaner Company",
@@ -1233,7 +1233,7 @@
     "PS5": "2027-01-26",
     "Xbox Series": "2027-01-26"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Forza Horizon 6",
@@ -1524,7 +1524,7 @@
    "artPage": "https://www.playstation.com/en-us/games/fate-extra-record/",
    "checked": 1797751212,
    "consoleTry": 1797470723,
-   "rank": 430
+   "rank": 423
   },
   {
    "name": "Come to my Party!",
@@ -1562,7 +1562,7 @@
    "dates": {
     "Switch 2": "2027-01-28"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Ever After Again: A Stories Adventure",
@@ -1631,7 +1631,7 @@
    "dates": {
     "Switch 2": "2027-01-28"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Mago: Hyperdelicious Edition",
@@ -1650,7 +1650,7 @@
     "Switch": "2027-01-28",
     "PS5": "2027-01-28"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Metroid Ravenous",
@@ -1799,7 +1799,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 520
+   "rank": 519
   },
   {
    "name": "Elta: Defy All Gods",
@@ -1990,7 +1990,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797534492,
-   "checked": 1797557144
+   "checked": 1797793588
   },
   {
    "name": "Sagas of Lumin",
@@ -2177,7 +2177,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797470723,
-   "checked": 1797557144
+   "checked": 1797793588
   },
   {
    "name": "Demi and the Fractured Dream",
@@ -2206,7 +2206,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1725710/e2d7133adcb26a70c9648cf7a83c67a0bfc2f4d1/header.jpg?t=1796842920",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1797534492,
+   "checked": 1797793588,
    "consoleTry": 1797470723
   },
   {
@@ -2232,7 +2232,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2886300/0e10dbf6a8367c7fc7b528c516436ef202f8dd8b/header.jpg?t=1796791894",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1797534492,
+   "checked": 1797793588,
    "consoleTry": 1797470723
   },
   {
@@ -2310,7 +2310,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/864170/e894509c1117117aba51b89c9b187a315b773de1/header.jpg?t=1796910437",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1797534492
+   "checked": 1797793588
   },
   {
    "name": "Yu-Gi-Oh! Tag Force GX",
@@ -2357,7 +2357,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3156770/3e222a764e93b6f5c10d114a8a82d71f221a7cd9/header.jpg?t=1796999425",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1797534492
+   "checked": 1797793588
   },
   {
    "name": "Among Us Story: On Guard",
@@ -2386,7 +2386,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2842310/f5bf9ac0824fbae657ad87a590f6a1e85c4b02e8/header.jpg?t=1795106732",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1797534492,
+   "checked": 1797793588,
    "consoleTry": 1797470723
   },
   {
@@ -2406,7 +2406,7 @@
     "PS5": "2027-02-17",
     "Xbox Series": "2027-02-17"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Persona 4 Revival",
@@ -2463,7 +2463,7 @@
    "trailer": true,
    "attempt": 1797513722,
    "lookup": 1797470723,
-   "checked": 1797534492,
+   "checked": 1797793588,
    "consoleTry": 1797470723
   },
   {
@@ -2491,7 +2491,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3616280/5db59ee16497e66d754d3b7a5c8ef3c640344e14/header.jpg?t=1796855700",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1797534492,
+   "checked": 1797793588,
    "consoleTry": 1797470723
   },
   {
@@ -2511,7 +2511,7 @@
     "Switch 2": "2027-02-18",
     "PS5": "2027-02-18"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Whisk",
@@ -2544,7 +2544,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3602270/edd832ae5f2af222310445064f80e8dfae3694c6/header.jpg?t=1797416603",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1797534492,
+   "checked": 1797793588,
    "consoleTry": 1797470723
   },
   {
@@ -2606,7 +2606,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3334170/9aab8273597950aea27e3a18647023194fa915d4/header.jpg?t=1796581741",
    "trailer": true,
    "attempt": 1797534492,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797470723
   },
   {
@@ -2663,7 +2663,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4634220/f22fbd05b908649cdf3f106c022cd0f788dd4978/header.jpg?t=1793814462",
    "trailer": true,
    "attempt": 1797534492,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797470723
   },
   {
@@ -2692,7 +2692,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 484
+   "rank": 483
   },
   {
    "name": "Hyrule Warriors: Age of Calamity – Definitive Edition",
@@ -2740,7 +2740,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797534492,
-   "checked": 1797557144
+   "checked": 1797793588
   },
   {
    "name": "Ys VIII: Lacrimosa of Dana",
@@ -2759,7 +2759,7 @@
    },
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000125132/adc1678e3aa487357cc8d545a1345cf0382086ef72575cd661bd779ba5f9215b",
    "artPage": "https://www.nintendo.com/us/store/products/ys-viii-lacrimosa-of-dana-switch-2/",
-   "checked": 1797534492,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -2777,7 +2777,7 @@
    "dates": {
     "PS5": "2027-03-01"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "State of Decay 3",
@@ -2887,7 +2887,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3415640/bd8d7b25ba8133f36900936985c21336d9bfa0f5/header.jpg?t=1797526606",
    "trailer": true,
    "attempt": 1797534492,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -2915,7 +2915,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3781790/5f466f0338c26c719d863ee4a6952a237e3b218f/header.jpg?t=1797380063",
    "trailer": true,
    "attempt": 1797534492,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -2935,7 +2935,7 @@
    },
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000135065/eb70e658b976eace2e7028f4c2fe1dd8a431919403bb3ed03c1c2fb4f69d8dd6",
    "artPage": "https://www.nintendo.com/us/store/products/kirby-and-the-world-beyond-switch-2/",
-   "checked": 1797534492,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -2953,7 +2953,7 @@
    "dates": {
     "Switch 2": "2027-03-04"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Shin-chan: Shiro and the Coal Town",
@@ -2970,7 +2970,7 @@
    "dates": {
     "Switch 2": "2027-03-04"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Trine 6: Together in Time",
@@ -2998,7 +2998,7 @@
    "steam": 2932260,
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000115287/159d83201951666a37c22f8d612992b6140baee7ecb7517c3f2913efc062253b",
    "artPage": "https://www.nintendo.com/us/store/products/trine-6-together-in-time-switch-2/",
-   "checked": 1797534492,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -3020,7 +3020,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1911610/ae70171c0e4537eef2a01ed8d79fe0aa8f3435d9/header.jpg?t=1796996262",
    "trailer": true,
    "attempt": 1797534492,
-   "checked": 1797557144
+   "checked": 1797793588
   },
   {
    "name": "Gundam Rogue Orbit",
@@ -3072,7 +3072,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 246
+   "rank": 247
   },
   {
    "name": "Petal Runner",
@@ -3094,7 +3094,7 @@
    "steam": 2795110,
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000135474/6e41fb7c8754c9dd183e0ffa1ad950fe43e673162a0a1a938f07b0c56483f0d3",
    "artPage": "https://www.nintendo.com/us/store/products/petal-runner-switch-2/",
-   "checked": 1797534492,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -3139,7 +3139,7 @@
    "dates": {
     "Switch 2": "2027-03-09"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Shadow of the Road",
@@ -3190,7 +3190,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3594530/723ac560b8c4925cb92c4f74a682b7b0e46a2a99/header.jpg?t=1796942224",
    "trailer": true,
    "attempt": 1797534492,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -3220,7 +3220,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239710/fb7c16387e98b120d5bec82b8f70aa15771c8b8e/header.jpg?t=1797471955",
    "trailer": true,
    "attempt": 1797534492,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -3242,7 +3242,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3864940/718b490ccaab32f5767f42dea5793d1162b30e5c/header.jpg?t=1794582444",
    "trailer": true,
    "attempt": 1797534492,
-   "checked": 1797557144
+   "checked": 1797793588
   },
   {
    "name": "Road Kings",
@@ -3348,7 +3348,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2646170/f37a23363ac81db444ef885c5bf7380d9e3dbaae/header.jpg?t=1797317400",
    "trailer": true,
    "attempt": 1797534492,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -3370,8 +3370,8 @@
     "Switch 2": "2027-03-12",
     "PS5": "2027-03-12"
    },
-   "lookup": 1797772437,
-   "consoleTry": 1797729604
+   "lookup": 1797793588,
+   "consoleTry": 1797793588
   },
   {
    "name": "Humankind 2",
@@ -3410,7 +3410,7 @@
    "dates": {
     "Switch 2": "2027-03-18"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "The Apothecary Diaries: The False Imperial Brother",
@@ -3437,7 +3437,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4905780/1aa8ffeedba87fc91d1f8873e476ed9e95c0a6db/header.jpg?t=1797295764",
    "trailer": true,
    "attempt": 1797534492,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -3457,7 +3457,7 @@
    },
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000098071/b4a509ca6251b0991669964b342635ec231e7f8a9cd0119f29c4ecbaeca5a916",
    "artPage": "https://www.nintendo.com/us/store/products/the-duskbloods-switch-2/",
-   "checked": 1797534492,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -3483,7 +3483,7 @@
    },
    "art": "https://image.api.playstation.com/vulcan/ap/rnd/202510/1009/8f707b69e8ca4d9d4e466d08e7be3d294007acbb98620f84.png",
    "artPage": "https://www.playstation.com/en-us/games/wandering-sword/",
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -3511,7 +3511,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2720230/43144ed95b8893766487ce3ef172617c3f3cfc3f/header.jpg?t=1796780144",
    "trailer": true,
    "attempt": 1797534492,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -3535,8 +3535,8 @@
     "PS5": "2027-03-19",
     "Xbox Series": "2027-03-19"
    },
-   "lookup": 1797772437,
-   "consoleTry": 1797729604
+   "lookup": 1797793588,
+   "consoleTry": 1797793588
   },
   {
    "name": "ReVamp",
@@ -3591,7 +3591,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2922250/dbced3c7630d648df0b2d41501bdff4a7509196b/header.jpg?t=1796338123",
    "trailer": true,
    "attempt": 1797534492,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -3617,7 +3617,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4039300/717c933e636daac44c3994d5b99ff327637ba7d0/header.jpg?t=1795077417",
    "attempt": 1797534492,
    "lookup": 1797492379,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -3649,7 +3649,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3053470/ea19571dd209290bf2429b93d28564d0de2cb616/header.jpg?t=1796838837",
    "trailer": true,
    "attempt": 1797534492,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -3667,7 +3667,7 @@
    "dates": {
     "Switch": "2027-03-25"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Sunsoft is Back! Retro Game Selection 3",
@@ -3692,7 +3692,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5572820/331f942bfab77dc3c6a61e5aae7ab573d6ef1863/header.jpg?t=1797466239",
    "attempt": 1797534492,
    "lookup": 1797534492,
-   "checked": 1797557144
+   "checked": 1797793588
   },
   {
    "name": "Super Battle Golf",
@@ -3713,7 +3713,7 @@
     "PS5": "2027-03-25",
     "Xbox Series": "2027-03-25"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Toxic Crusaders",
@@ -3745,7 +3745,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797534492,
-   "checked": 1797557144
+   "checked": 1797793588
   },
   {
    "name": "Spyro: A Realm Beyond",
@@ -3773,7 +3773,7 @@
    "trailer": true,
    "attempt": 1797447958,
    "checked": 1797706798,
-   "rank": 187
+   "rank": 186
   },
   {
    "name": "Erosion",
@@ -3799,7 +3799,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 233
+   "rank": 235
   },
   {
    "name": "Exodus",
@@ -3875,7 +3875,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -3914,7 +3914,7 @@
    "dates": {
     "Switch 2": "2027-04-22"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Kitaria Fables 2",
@@ -3942,7 +3942,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797492379
   },
   {
@@ -3970,7 +3970,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4027620/297c9d8bbe749f00dafc92b9e741fa5d5f0d42fd/header.jpg?t=1796133323",
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797513722
   },
   {
@@ -4003,7 +4003,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797513722
   },
   {
@@ -4063,8 +4063,8 @@
     "PS5": "2027-04-23",
     "Xbox Series": "2027-04-23"
    },
-   "lookup": 1797772437,
-   "consoleTry": 1797729604
+   "lookup": 1797793588,
+   "consoleTry": 1797793588
   },
   {
    "name": "Mariachi Legends",
@@ -4142,7 +4142,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 470
+   "rank": 469
   },
   {
    "name": "Magical Girl Taboo Village",
@@ -4220,7 +4220,7 @@
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000133967/9af4e528d1cbdc0fc17cd081ddc69ebe79c01400ea4c2650154eaa4f5d9893c5",
    "artPage": "https://www.nintendo.com/us/store/products/the-eminence-in-shadow-phantom-echoes-switch-2/",
    "lookup": 1797447958,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797513722
   },
   {
@@ -4248,7 +4248,7 @@
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000132514/a70ae5afd39a822e8f37b3c2bc6523275422636d4990ef12d9948cc7c95bbc43",
    "artPage": "https://www.nintendo.com/us/store/products/the-grimm-reapress-and-the-drearytale-monster-switch/",
    "lookup": 1797447958,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797513722
   },
   {
@@ -4268,7 +4268,7 @@
    },
    "art": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1800/e1e187126032636435888915f17e26c3645661746a38362d.png",
    "artPage": "https://www.playstation.com/en-us/games/god-of-war-laufey/",
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797513722
   },
   {
@@ -4295,7 +4295,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 248
+   "rank": 246
   },
   {
    "name": "Sword & Fairy: The Twin Blades",
@@ -4319,7 +4319,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797513722
   },
   {
@@ -4404,7 +4404,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144
+   "checked": 1797793588
   },
   {
    "name": "Corpse Party II: Darkness Distortion",
@@ -4434,7 +4434,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797513722
   },
   {
@@ -4473,7 +4473,7 @@
    ],
    "genre": "Hayatta kalma Korku",
    "dev": "Capcom",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-564",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-568",
    "id": "52c73e9a1d4db6cb",
    "dates": {
     "PC": "2027",
@@ -4499,7 +4499,7 @@
    ],
    "genre": "Hayatta kalma Korku",
    "dev": "Team Clout",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-405",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-409",
    "id": "c426a5fe614fcd11",
    "dates": {
     "PC": "2027",
@@ -4525,7 +4525,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "CD Projekt Red , Fool's Theory",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-659",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-663",
    "id": "9a206727738e575f",
    "dates": {
     "PC": "2027",
@@ -4551,7 +4551,7 @@
    ],
    "genre": "Aksiyon RPG, TPS",
    "dev": "Owlcat Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-340",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-344",
    "id": "b52c04c69869584d",
    "dates": {
     "PC": "2027",
@@ -4575,7 +4575,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Nexon",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-642",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-646",
    "id": "2a920a544cd94d9b",
    "dates": {
     "PC": "2027",
@@ -4597,7 +4597,7 @@
    ],
    "genre": "Extraction Nişancı",
    "dev": "Nexon",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-488",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-492",
    "id": "af91a88275b21e5e",
    "dates": {
     "PC": "2027"
@@ -4620,7 +4620,7 @@
    ],
    "genre": "MMORPG",
    "dev": "Chrono Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-286",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-288",
    "id": "2483219ab3dfff19",
    "dates": {
     "PC": "2027",
@@ -4643,7 +4643,7 @@
    ],
    "genre": "Macera, Life sim",
    "dev": "sgthale",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-344",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-348",
    "id": "fb92d4d41cfc2095",
    "dates": {
     "PC": "2027"
@@ -4664,7 +4664,7 @@
    ],
    "genre": "Aksiyon, Açık dünya",
    "dev": "Raw Power Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-285",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-287",
    "id": "41432280fa9ddb7d",
    "dates": {
     "PC": "2027"
@@ -4685,7 +4685,7 @@
    ],
    "genre": "Hayatta kalma",
    "dev": "C#4R4CT3R",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-553",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-557",
    "id": "b1ccd61e0ec2d63b",
    "dates": {
     "PC": "2027"
@@ -4709,7 +4709,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Capcom",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-476",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-480",
    "id": "faee89460c124f90",
    "dates": {
     "PC": "2027",
@@ -4787,7 +4787,7 @@
    ],
    "genre": "FPS, Aksiyon RPG",
    "dev": "Neon Giant",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-501",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-505",
    "id": "ee4b748b083a7509",
    "dates": {
     "PC": "2027",
@@ -4812,7 +4812,7 @@
    ],
    "genre": "FPS",
    "dev": "Ghost Story Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-419",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-423",
    "id": "f424eb2cb5e8399f",
    "dates": {
     "PC": "2027",
@@ -4836,7 +4836,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "inXile Entertainment",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-292",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-294",
    "id": "89e9f883346543f4",
    "dates": {
     "PC": "2027",
@@ -4882,7 +4882,7 @@
    ],
    "genre": "Korku, Life sim, RPG",
    "dev": "Coldblood Inc.",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-495",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-499",
    "id": "cb2eb042a6e55699",
    "dates": {
     "PC": "2027",
@@ -4909,7 +4909,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Beenox",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-590",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-594",
    "id": "c52ff763a3b233db",
    "dates": {
     "PC": "2027",
@@ -4934,7 +4934,7 @@
    ],
    "genre": "Hayatta kalma Korku",
    "dev": "Great Ape Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-454",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-458",
    "id": "6b15d855c1dd91c8",
    "dates": {
     "PC": "2027",
@@ -4959,7 +4959,7 @@
    ],
    "genre": "RPG",
    "dev": "Riyo Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-624",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-628",
    "id": "89710974954dab44",
    "dates": {
     "PC": "2027",
@@ -4987,7 +4987,7 @@
    ],
    "genre": "Hayatta kalma Korku",
    "dev": "Sonka",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-390",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-394",
    "id": "53c907fcb4971a4a",
    "dates": {
     "PC": "2027",
@@ -5014,7 +5014,7 @@
    ],
    "genre": "Macera",
    "dev": "Frictional Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-512",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-516",
    "id": "0aa88e5b6469a4de",
    "dates": {
     "PC": "2027",
@@ -5040,7 +5040,7 @@
    ],
    "genre": "CMS",
    "dev": "Double Eleven , Kokku",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-543",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-547",
    "id": "514073d596023193",
    "dates": {
     "PC": "2027",
@@ -5066,7 +5066,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Invoke Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-650",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-654",
    "id": "3cfe33b33e051316",
    "dates": {
     "PC": "2027",
@@ -5092,7 +5092,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "FromSoftware",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-244",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-246",
    "id": "0ab90b81f5e05ae0",
    "dates": {
     "PC": "2027",
@@ -5116,7 +5116,7 @@
    ],
    "genre": "RTS",
    "dev": "PlaySide Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-355",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-359",
    "id": "f8c029efb5a98d11",
    "dates": {
     "PC": "2027"
@@ -5164,7 +5164,7 @@
    ],
    "genre": "Macera",
    "dev": "Ghost Town Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-605",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-609",
    "id": "3491945586c6e3ec",
    "dates": {
     "PC": "2027",
@@ -5192,7 +5192,7 @@
    ],
    "genre": "Macera, RPG, Roguelike",
    "dev": "Joker Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-577",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-581",
    "id": "70daa3d7982a9102",
    "dates": {
     "PC": "2027",
@@ -5221,7 +5221,7 @@
    ],
    "genre": "Life sim, RPG",
    "dev": "Pathea Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-485",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-489",
    "id": "bbe1863adb8692c0",
    "dates": {
     "PC": "2027",
@@ -5303,7 +5303,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Square Enix",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-430",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-434",
    "id": "c4d8f039c8a8815f",
    "dates": {
     "PC": "2027",
@@ -5328,7 +5328,7 @@
    ],
    "genre": "Simülasyon",
    "dev": "Unfold Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-273",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-275",
    "id": "d473edd3594aa573",
    "dates": {
     "PC": "2027"
@@ -5353,7 +5353,7 @@
    ],
    "genre": "Aksiyon-Macera, TPS",
    "dev": "Saber Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-633",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-637",
    "id": "91ea512f16c209a9",
    "dates": {
     "PC": "2027",
@@ -5406,7 +5406,7 @@
    ],
    "genre": "Narrative Macera",
    "dev": "Mooneye Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-403",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-407",
    "id": "ae90037547551908",
    "dates": {
     "PC": "2027",
@@ -5432,7 +5432,7 @@
    ],
    "genre": "TPS, Aksiyon-Macera",
    "dev": "That's No Moon",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-302",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-306",
    "id": "53fb52744909155a",
    "dates": {
     "PC": "2027",
@@ -5458,7 +5458,7 @@
    ],
    "genre": "Aksiyon RPG, Dövüş",
    "dev": "Dimps",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-320",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-324",
    "id": "4cb47a72dbf7e931",
    "dates": {
     "PC": "2027",
@@ -5483,7 +5483,7 @@
    ],
    "genre": "Immersive sim",
    "dev": "TallBoys",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-473",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-477",
    "id": "10deb5fc465eb1aa",
    "dates": {
     "PC": "2027",
@@ -5507,7 +5507,7 @@
    ],
    "genre": "Narrative Macera, Hayatta kalma",
    "dev": "Hillfort Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-449",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-453",
    "id": "b82391d5e07b5fdb",
    "dates": {
     "PC": "2027",
@@ -5533,7 +5533,7 @@
    ],
    "genre": "Spor, Casual",
    "dev": "Radical Forge",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-368",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-372",
    "id": "4f12c67de7c57695",
    "dates": {
     "PC": "2027",
@@ -5560,7 +5560,7 @@
    ],
    "genre": "TBS",
    "dev": "Ubisoft",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-383",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-387",
    "id": "f06bceb018716699",
    "dates": {
     "PC": "2027",
@@ -5584,7 +5584,7 @@
    ],
    "genre": "FPS, Hayatta kalma",
    "dev": "Kintsugiyama",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-440",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-444",
    "id": "8a582fcf18808f96",
    "dates": {
     "PC": "2027"
@@ -5608,7 +5608,7 @@
    ],
    "genre": "TPS",
    "dev": "Behaviour Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-342",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-346",
    "id": "5092dd29f532ca20",
    "dates": {
     "PC": "2027",
@@ -5620,7 +5620,7 @@
    "trailer": true,
    "attempt": 1797447958,
    "checked": 1797706798,
-   "rank": 177
+   "rank": 175
   },
   {
    "name": "HAEX",
@@ -5632,7 +5632,7 @@
    ],
    "genre": "FPS, Hayatta kalma",
    "dev": "Dead Astronauts",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-378",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-382",
    "id": "6d42dd23aece91bd",
    "dates": {
     "PC": "2027"
@@ -5642,7 +5642,7 @@
    "trailer": true,
    "attempt": 1797447958,
    "checked": 1797706798,
-   "rank": 183
+   "rank": 184
   },
   {
    "name": "The God Slayer",
@@ -5656,7 +5656,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Pathea Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-365",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-369",
    "id": "8234b330655f3a96",
    "dates": {
     "PC": "2027",
@@ -5706,7 +5706,7 @@
    ],
    "genre": "City builder, Hayatta kalma",
    "dev": "11 Bit Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-352",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-356",
    "id": "1d5b643dc3ecfa72",
    "dates": {
     "PC": "2027"
@@ -5730,7 +5730,7 @@
    ],
    "genre": "Metroidvania, Aksiyon RPG",
    "dev": "ArtPlay",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-272",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-274",
    "id": "eaf229204d8a9bff",
    "dates": {
     "PC": "2027",
@@ -5757,7 +5757,7 @@
    ],
    "genre": "Yarış",
    "dev": "Sega",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-299",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-303",
    "id": "6cdaf7d46c0d9d18",
    "dates": {
     "PC": "2027",
@@ -5783,7 +5783,7 @@
    ],
    "genre": "Aksiyon, Platform, Roguelike",
    "dev": "Streetlamp Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-596",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-600",
    "id": "a965f2fab8610ac1",
    "dates": {
     "PC": "2027",
@@ -5808,7 +5808,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "ProbablyMonsters",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-491",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-495",
    "id": "02882d92d449db9f",
    "dates": {
     "PC": "2027",
@@ -5820,7 +5820,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 244
+   "rank": 243
   },
   {
    "name": "Westlanders",
@@ -5832,7 +5832,7 @@
    ],
    "genre": "CMS, Açık dünya",
    "dev": "The Breach Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-westlanders-654",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-westlanders-658",
    "id": "1fd2148ce02308ef",
    "dates": {
     "PC": "2027"
@@ -5845,28 +5845,6 @@
    "rank": 245
   },
   {
-   "name": "Hello Sunshine",
-   "year": 2027,
-   "date": "",
-   "month": "",
-   "platforms": [
-    "PC"
-   ],
-   "genre": "Hayatta kalma, RPG",
-   "dev": "Red Thread Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-382",
-   "id": "30f1408e899e0293",
-   "dates": {
-    "PC": "2027"
-   },
-   "steam": 3245140,
-   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3245140/8128a21ee80137f5998fd3182bf6136b150a37b9/header.jpg?t=1793092204",
-   "trailer": true,
-   "attempt": 1797470723,
-   "checked": 1797729604,
-   "rank": 250
-  },
-  {
    "name": "Machinarium 2",
    "year": 2027,
    "date": "",
@@ -5877,7 +5855,7 @@
    ],
    "genre": "PCA, Bulmaca",
    "dev": "Amanita Design",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-457",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-461",
    "id": "9717e9000c1ab5bb",
    "dates": {
     "PC": "2027",
@@ -5888,7 +5866,29 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 252
+   "rank": 250
+  },
+  {
+   "name": "Hello Sunshine",
+   "year": 2027,
+   "date": "",
+   "month": "",
+   "platforms": [
+    "PC"
+   ],
+   "genre": "Hayatta kalma, RPG",
+   "dev": "Red Thread Games",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-386",
+   "id": "30f1408e899e0293",
+   "dates": {
+    "PC": "2027"
+   },
+   "steam": 3245140,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3245140/8128a21ee80137f5998fd3182bf6136b150a37b9/header.jpg?t=1793092204",
+   "trailer": true,
+   "attempt": 1797470723,
+   "checked": 1797729604,
+   "rank": 251
   },
   {
    "name": "Projekt Z: Beyond Order",
@@ -5933,7 +5933,7 @@
    ],
    "genre": "Graphic Macera, Interactive film",
    "dev": "Telltale Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-662",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-666",
    "id": "b0428d066e65c3f3",
    "dates": {
     "PC": "2027",
@@ -5961,7 +5961,7 @@
    ],
    "genre": "Macera",
    "dev": "Frame Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-351",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-355",
    "id": "e9ce3a057845469b",
    "dates": {
     "PC": "2027",
@@ -5986,7 +5986,7 @@
    ],
    "genre": "FPS",
    "dev": "Free Range Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-652",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-656",
    "id": "c6bd64100fa72fd2",
    "dates": {
     "PC": "2027",
@@ -6010,7 +6010,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "1C Game Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-646",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-650",
    "id": "c49e513ee38205aa",
    "dates": {
     "PC": "2027"
@@ -6033,7 +6033,7 @@
    ],
    "genre": "Aksiyon, Rougelike",
    "dev": "Deepnight Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-620",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-624",
    "id": "e65a57a470a5ee8a",
    "dates": {
     "PC": "2027",
@@ -6057,7 +6057,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Ember Lab",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-425",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-429",
    "id": "be6bf294eecae341",
    "dates": {
     "PC": "2027",
@@ -6083,7 +6083,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Bandai Namco Entertainment",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-618",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-622",
    "id": "a6c5b3ed39239131",
    "dates": {
     "PC": "2027",
@@ -6109,7 +6109,7 @@
    ],
    "genre": "Simülasyon, Macera",
    "dev": "Friday Sundae",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-622",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-626",
    "id": "4b11a3fea7dc2692",
    "dates": {
     "PC": "2027",
@@ -6132,7 +6132,7 @@
    ],
    "genre": "Macera, Bulmaca",
    "dev": "JINO Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-369",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-373",
    "id": "a5dfaa293aec13b1",
    "dates": {
     "PC": "2027"
@@ -6178,7 +6178,7 @@
    ],
    "genre": "TBT",
    "dev": "Ubisoft",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-627",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-631",
    "id": "9334eda310473b94",
    "dates": {
     "PC": "2027",
@@ -6191,6 +6191,28 @@
    "attempt": 1797470723,
    "checked": 1797729604,
    "rank": 312
+  },
+  {
+   "name": "Wild Wild Eden",
+   "year": 2027,
+   "date": "",
+   "month": "",
+   "platforms": [
+    "PC"
+   ],
+   "genre": "Hayatta kalma, RPG",
+   "dev": "Magnus Games Studio",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-659",
+   "id": "91637e9c3c11ab50",
+   "dates": {
+    "PC": "2027"
+   },
+   "steam": 2478130,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2478130/a8c532d442301208ff92c9522902d86d36045586/header.jpg?t=1796359716",
+   "trailer": true,
+   "attempt": 1797470723,
+   "checked": 1797729604,
+   "rank": 313
   },
   {
    "name": "The Big Catch",
@@ -6216,28 +6238,6 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 313
-  },
-  {
-   "name": "Wild Wild Eden",
-   "year": 2027,
-   "date": "",
-   "month": "",
-   "platforms": [
-    "PC"
-   ],
-   "genre": "Hayatta kalma, RPG",
-   "dev": "Magnus Games Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-655",
-   "id": "91637e9c3c11ab50",
-   "dates": {
-    "PC": "2027"
-   },
-   "steam": 2478130,
-   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2478130/a8c532d442301208ff92c9522902d86d36045586/header.jpg?t=1796359716",
-   "trailer": true,
-   "attempt": 1797470723,
-   "checked": 1797729604,
    "rank": 314
   },
   {
@@ -6254,7 +6254,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Thunder Lotus Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-251",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-253",
    "id": "7836fdd1d08f2b03",
    "dates": {
     "PC": "2027",
@@ -6282,7 +6282,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Motive Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-467",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-471",
    "id": "68b385ec523e8e2c",
    "dates": {
     "PC": "2027",
@@ -6294,7 +6294,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 323
+   "rank": 321
   },
   {
    "name": "Dungeon Lurker",
@@ -6306,7 +6306,7 @@
    ],
    "genre": "Dungeon crawl, Roguelike",
    "dev": "13AM Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-325",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-329",
    "id": "5336e4cedc48d59f",
    "dates": {
     "PC": "2027"
@@ -6331,7 +6331,7 @@
    ],
    "genre": "Aksiyon-Macera, Bulmaca",
    "dev": "Unbound Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-455",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-459",
    "id": "1188d54638eb4bda",
    "dates": {
     "PC": "2027",
@@ -6344,7 +6344,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 337
+   "rank": 336
   },
   {
    "name": "Into the Fire",
@@ -6378,7 +6378,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "Surume Game Koubou",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-506",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-510",
    "id": "864db0e2fbf1cb1b",
    "dates": {
     "PC": "2027"
@@ -6402,7 +6402,7 @@
    ],
    "genre": "RTT",
    "dev": "CyDesignation",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-453",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-457",
    "id": "0814bc442f86de9a",
    "dates": {
     "PC": "2027",
@@ -6414,7 +6414,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 382
+   "rank": 377
   },
   {
    "name": "Rain98",
@@ -6426,7 +6426,7 @@
    ],
    "genre": "Macera",
    "dev": "C#4R4CT3R",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-554",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-558",
    "id": "d7cd8a0f261c2a92",
    "dates": {
     "PC": "2027"
@@ -6451,7 +6451,7 @@
    ],
    "genre": "Life sim",
    "dev": "Torbie",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-337",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-341",
    "id": "b626e9eca5f82193",
    "dates": {
     "PC": "2027",
@@ -6479,7 +6479,7 @@
    ],
    "genre": "Aksiyon, Platform",
    "dev": "Old Skull Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-649",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-653",
    "id": "599e6c27c8bd5a2b",
    "dates": {
     "PC": "2027",
@@ -6495,31 +6495,6 @@
    "rank": 398
   },
   {
-   "name": "Sunkissed City",
-   "year": 2027,
-   "date": "",
-   "month": "",
-   "platforms": [
-    "PC",
-    "Mac",
-    "Linux"
-   ],
-   "genre": "Life sim",
-   "dev": "Mr. Podunkian",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-612",
-   "id": "9eff354864c4983e",
-   "dates": {
-    "PC": "2027",
-    "Mac": "2027",
-    "Linux": "2027"
-   },
-   "steam": 2175840,
-   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2175840/header.jpg?t=1789463842",
-   "attempt": 1797492379,
-   "checked": 1797751212,
-   "rank": 411
-  },
-  {
    "name": "Kingdom III: Rising Realms",
    "year": 2027,
    "date": "",
@@ -6532,7 +6507,7 @@
    ],
    "genre": "Strateji",
    "dev": "Fury Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-428",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-432",
    "id": "9e4cd859b06c14ee",
    "dates": {
     "PC": "2027",
@@ -6543,6 +6518,31 @@
    "steam": 4822580,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4822580/e894fcc1cc5f2e2c6e1964bcd3253abd999d0f84/header.jpg?t=1791895651",
    "trailer": true,
+   "attempt": 1797492379,
+   "checked": 1797751212,
+   "rank": 411
+  },
+  {
+   "name": "Sunkissed City",
+   "year": 2027,
+   "date": "",
+   "month": "",
+   "platforms": [
+    "PC",
+    "Mac",
+    "Linux"
+   ],
+   "genre": "Life sim",
+   "dev": "Mr. Podunkian",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-616",
+   "id": "9eff354864c4983e",
+   "dates": {
+    "PC": "2027",
+    "Mac": "2027",
+    "Linux": "2027"
+   },
+   "steam": 2175840,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2175840/header.jpg?t=1789463842",
    "attempt": 1797492379,
    "checked": 1797751212,
    "rank": 412
@@ -6559,7 +6559,7 @@
    ],
    "genre": "FPS",
    "dev": "Uppercut Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-460",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-464",
    "id": "7383e3919de93cc1",
    "dates": {
     "PC": "2027",
@@ -6583,7 +6583,7 @@
    ],
    "genre": "Dungeon crawl",
    "dev": "Talesworth Game Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-580",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-584",
    "id": "cf8af9c6da154044",
    "dates": {
     "PC": "2027"
@@ -6593,7 +6593,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 421
+   "rank": 422
   },
   {
    "name": "Keelblade",
@@ -6605,7 +6605,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Digital Confectioners",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-422",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-426",
    "id": "fdb943e05fe17dd7",
    "dates": {
     "PC": "2027"
@@ -6615,7 +6615,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 426
+   "rank": 428
   },
   {
    "name": "Silent Planet - Elegy of a Dying World",
@@ -6627,7 +6627,7 @@
    ],
    "genre": "Metroidvania",
    "dev": "Vertex Zero",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-588",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-592",
    "id": "be87a59fc6ce5f49",
    "dates": {
     "PC": "2027"
@@ -6650,7 +6650,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Indie-us Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-636",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-640",
    "id": "c931cc4b1de37ecb",
    "dates": {
     "PC": "2027",
@@ -6675,7 +6675,7 @@
    ],
    "genre": "Korku (psych)",
    "dev": "Duck Reaction",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-523",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-527",
    "id": "9eb46c667ab62cca",
    "dates": {
     "PC": "2027",
@@ -6690,32 +6690,6 @@
    "rank": 445
   },
   {
-   "name": "Hunter: The Reckoning – Deathwish",
-   "year": 2027,
-   "date": "",
-   "month": "",
-   "platforms": [
-    "PC",
-    "PS5",
-    "Xbox Series"
-   ],
-   "genre": "Aksiyon RPG",
-   "dev": "Teyon",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-397",
-   "id": "b77fe2496e6eb960",
-   "dates": {
-    "PC": "2027",
-    "PS5": "2027",
-    "Xbox Series": "2027"
-   },
-   "steam": 4434610,
-   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4434610/7f5ad767bea2fc6c384564e5a5a42394870f1b0b/header.jpg?t=1796118806",
-   "trailer": true,
-   "attempt": 1797492379,
-   "checked": 1797751212,
-   "rank": 465
-  },
-  {
    "name": "Maneater 2",
    "year": 2027,
    "date": "",
@@ -6728,7 +6702,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Demiurge Studios , Tripwire Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-463",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-467",
    "id": "94b13190a183d9f4",
    "dates": {
     "PC": "2027",
@@ -6738,6 +6712,32 @@
    },
    "steam": 3603000,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3603000/a12fa0b5a47aed63dfb306173b59a5f4e4ab8d38/header.jpg?t=1789673682",
+   "trailer": true,
+   "attempt": 1797492379,
+   "checked": 1797751212,
+   "rank": 465
+  },
+  {
+   "name": "Hunter: The Reckoning – Deathwish",
+   "year": 2027,
+   "date": "",
+   "month": "",
+   "platforms": [
+    "PC",
+    "PS5",
+    "Xbox Series"
+   ],
+   "genre": "Aksiyon RPG",
+   "dev": "Teyon",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-401",
+   "id": "b77fe2496e6eb960",
+   "dates": {
+    "PC": "2027",
+    "PS5": "2027",
+    "Xbox Series": "2027"
+   },
+   "steam": 4434610,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4434610/7f5ad767bea2fc6c384564e5a5a42394870f1b0b/header.jpg?t=1796118806",
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
@@ -6755,7 +6755,7 @@
    ],
    "genre": "Narrative Macera",
    "dev": "Milktooth",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-258",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-260",
    "id": "475434bba378ce9c",
    "dates": {
     "PC": "2027",
@@ -6780,7 +6780,7 @@
    ],
    "genre": "Macera",
    "dev": "Phantomery Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-609",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-613",
    "id": "46bd3e0f0973cd08",
    "dates": {
     "PC": "2027",
@@ -6806,7 +6806,7 @@
    ],
    "genre": "Aksiyon-Macera, RPG",
    "dev": "ProbablyMonsters",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-308",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-312",
    "id": "a9d11de0caedd545",
    "dates": {
     "PC": "2027",
@@ -6819,7 +6819,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 490
+   "rank": 487
   },
   {
    "name": "Age Twisters",
@@ -6847,7 +6847,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 491
+   "rank": 492
   },
   {
    "name": "Another Door",
@@ -6881,7 +6881,7 @@
    ],
    "genre": "Hayatta kalma Korku",
    "dev": "Santa Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-436",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-440",
    "id": "25dbb70a155182f9",
    "dates": {
     "PC": "2027"
@@ -6903,7 +6903,7 @@
    ],
    "genre": "Macera",
    "dev": "Hey! Bird",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-409",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-413",
    "id": "d0e82913ac5c7212",
    "dates": {
     "PC": "2027"
@@ -6925,7 +6925,7 @@
    ],
    "genre": "Dungeon crawl, RPG",
    "dev": "Nanairo Enterprise",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-445",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-449",
    "id": "2dc107554741c30c",
    "dates": {
     "PC": "2027"
@@ -6935,7 +6935,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797772437,
-   "rank": 550
+   "rank": 549
   },
   {
    "name": "Echoranch",
@@ -6947,7 +6947,7 @@
    ],
    "genre": "Simülasyon, Hayatta kalma",
    "dev": "WILDERTEK",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-330",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-334",
    "id": "7adfffdd075835ea",
    "dates": {
     "PC": "2027"
@@ -6957,7 +6957,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797772437,
-   "rank": 559
+   "rank": 554
   },
   {
    "name": "Forge of the Fae",
@@ -7005,7 +7005,7 @@
    ],
    "genre": "Roguelite",
    "dev": "Ludogram",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-246",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-248",
    "id": "d07d41f32b1c25c8",
    "dates": {
     "PC": "2027"
@@ -7028,7 +7028,7 @@
    ],
    "genre": "Metroidvania, Aksiyon RPG",
    "dev": "Drinkbox Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-271",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-273",
    "id": "ab8337e72eb30dae",
    "dates": {
     "PC": "2027",
@@ -7051,7 +7051,7 @@
    ],
    "genre": "Deck building",
    "dev": "Wonderbelly Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-240",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-242",
    "id": "0a195da1abbd2d42",
    "dates": {
     "PC": "2027"
@@ -7078,7 +7078,7 @@
    "dates": {
     "PC": "2026"
    },
-   "lookup": 1797772437
+   "lookup": 1797793588
   },
   {
    "name": "171",
@@ -7110,7 +7110,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144,
+   "checked": 1797793588,
    "consoleTry": 1797513722
   },
   {
@@ -7133,7 +7133,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144
+   "checked": 1797793588
   },
   {
    "name": "AGNI: Village of Calamity",
@@ -7172,7 +7172,7 @@
    ],
    "genre": "Aksiyon, Soulslike",
    "dev": "FuRyu",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-249",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-251",
    "id": "69e54c461794f8af",
    "dates": {
     "PC": "2027"
@@ -7248,7 +7248,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Alien Architects",
@@ -7456,6 +7456,27 @@
    "checked": 1797557144
   },
   {
+   "name": "Apomo District",
+   "year": 2027,
+   "date": "",
+   "month": "",
+   "platforms": [
+    "PC"
+   ],
+   "genre": "Cozy, Soulslike",
+   "dev": "Apomo",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-240",
+   "id": "fc24a0b8e2fba544",
+   "dates": {
+    "PC": "2027"
+   },
+   "lookup": 1797793588,
+   "steam": 2939100,
+   "attempt": 1797793588,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2939100/f829d58a15ead2e4ef1e79ccc2109f3046b5ec3a/header.jpg?t=1796336485",
+   "trailer": true
+  },
+  {
    "name": "ArcheAge S: Strait of Freedom",
    "year": 2027,
    "date": "",
@@ -7465,7 +7486,7 @@
    ],
    "genre": "MMORPG",
    "dev": "XL Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-242",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-244",
    "id": "c96b56ec704b4036",
    "dates": {
     "PC": "2027"
@@ -7487,7 +7508,7 @@
    ],
    "genre": "FPS",
    "dev": "Bohemia Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-243",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-245",
    "id": "974481d40f9b697b",
    "dates": {
     "Unknown": "2027"
@@ -7504,7 +7525,7 @@
    ],
    "genre": "Aksiyon, Platform",
    "dev": "PVic Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-245",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-247",
    "id": "1773310cbc0ff189",
    "dates": {
     "PC": "2027",
@@ -7527,7 +7548,7 @@
    ],
    "genre": "Yarış (sim)",
    "dev": "Kunos Simulazioni",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-assetto-corsa-248",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-assetto-corsa-250",
    "id": "23b7784f9a78470e",
    "dates": {
     "PC": "2027"
@@ -7549,7 +7570,7 @@
    ],
    "genre": "Yarış (sim)",
    "dev": "Kunos Simulazioni , Supernova Games Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-assetto-corsa-248",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-assetto-corsa-250",
    "id": "152e5fdf00c8c44a",
    "dates": {
     "PC": "2027"
@@ -7572,7 +7593,7 @@
    ],
    "genre": "RPG",
    "dev": "Dynamis One",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-250",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-252",
    "id": "3e72b733aea683f2",
    "dates": {
     "iOS": "2027",
@@ -7589,7 +7610,7 @@
    ],
    "genre": "RPG",
    "dev": "Heaviside Creations",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-252",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-254",
    "id": "41866f47ccf07fe3",
    "dates": {
     "PC": "2027"
@@ -7611,7 +7632,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Stesan Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-253",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-255",
    "id": "87b36bbdc930330c",
    "dates": {
     "PC": "2027"
@@ -7661,13 +7682,13 @@
    ],
    "genre": "Aksiyon",
    "dev": "Toybox",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-255",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-257",
    "id": "33572a37df615670",
    "dates": {
     "Switch": "2027",
     "Switch 2": "2027"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Azur Promilia",
@@ -7682,7 +7703,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Manjuu",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-256",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-258",
    "id": "79f17237b601b4d7",
    "dates": {
     "PC": "2027",
@@ -7690,8 +7711,8 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1797772437,
-   "consoleTry": 1797729604
+   "lookup": 1797793588,
+   "consoleTry": 1797793588
   },
   {
    "name": "B.L.U.E. NOVA",
@@ -7703,7 +7724,7 @@
    ],
    "genre": "TPS",
    "dev": "GungHo Online Entertainment",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-274",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-276",
    "id": "aa922f586f027dad",
    "dates": {
     "PC": "2027"
@@ -7755,7 +7776,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "Sayil Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-259",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-261",
    "id": "92904b6fdbe6a240",
    "dates": {
     "PC": "2027",
@@ -7781,7 +7802,7 @@
    ],
    "genre": "Aksiyon, Gizlilik",
    "dev": "VARSAV Game Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-260",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-262",
    "id": "64db9dbdf20c1823",
    "dates": {
     "PC": "2027",
@@ -7806,7 +7827,7 @@
    ],
    "genre": "Bulmaca",
    "dev": "Rubarb",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-262",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-264",
    "id": "026d7a949d75ea32",
    "dates": {
     "PC": "2027"
@@ -7829,7 +7850,7 @@
    ],
    "genre": "Metroidvania, Soulslike",
    "dev": "Moonana",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-263",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-265",
    "id": "6f6ce5f0886885e8",
    "dates": {
     "PC": "2027",
@@ -7853,7 +7874,7 @@
    ],
    "genre": "Bulmaca, Roguelike, TBT",
    "dev": "Capybara Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-264",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-266",
    "id": "32330de1cd719870",
    "dates": {
     "PC": "2027"
@@ -7876,7 +7897,7 @@
    ],
    "genre": "Monster tamer, Spor",
    "dev": "Wishes Unlimited",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-266",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-268",
    "id": "019e34aae7ed3eff",
    "dates": {
     "PC": "2027",
@@ -7902,7 +7923,7 @@
    ],
    "genre": "Taktik RPG",
    "dev": "Peacebreak Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-268",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-270",
    "id": "32677fc98bc98a82",
    "dates": {
     "PC": "2027",
@@ -7931,7 +7952,7 @@
    ],
    "genre": "Hayatta kalma, Korku (Psych)",
    "dev": "13th Street Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-269",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-271",
    "id": "425d9d5953bef064",
    "dates": {
     "PC": "2027",
@@ -7957,12 +7978,12 @@
    ],
    "genre": "Aksiyon",
    "dev": "Spiderling Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-270",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-272",
    "id": "f75166cd33e4a2da",
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1797772437
+   "lookup": 1797793588
   },
   {
    "name": "Bloodbreaker: Labyrinth of the Witch",
@@ -8030,7 +8051,7 @@
    ],
    "genre": "Korku (psych)",
    "dev": "Serafini Productions",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-276",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-278",
    "id": "42a58e8d035d0eb0",
    "dates": {
     "PC": "2027",
@@ -8059,7 +8080,7 @@
    ],
    "genre": "Macera, Dating sim",
    "dev": "Tan Ant Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-277",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-279",
    "id": "e69fe5478a958fb2",
    "dates": {
     "PC": "2027",
@@ -8087,7 +8108,7 @@
    ],
    "genre": "Macera",
    "dev": "14 Hours Productions",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-278",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-280",
    "id": "cd91b043e75aa1a6",
    "dates": {
     "PC": "2027",
@@ -8112,7 +8133,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Athena Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-295",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-299",
    "id": "6744477fcdf5864f",
    "dates": {
     "PC": "2027",
@@ -8137,7 +8158,7 @@
    ],
    "genre": "Macera",
    "dev": "The Game Bakers",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-279",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-281",
    "id": "4a9909a9516d02fd",
    "dates": {
     "Switch 2": "2027",
@@ -8185,7 +8206,7 @@
    ],
    "genre": "Deck building",
    "dev": "Lizardry",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-281",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-283",
    "id": "93fa582d72060408",
    "dates": {
     "PC": "2027"
@@ -8207,7 +8228,7 @@
    ],
    "genre": "Hayatta kalma",
    "dev": "REMIMORY",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-283",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-285",
    "id": "2d4c118bdd572c94",
    "dates": {
     "PC": "2027"
@@ -8229,7 +8250,7 @@
    ],
    "genre": "Görsel roman",
    "dev": "Nespoti",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-284",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-286",
    "id": "83fddfcacdca625d",
    "dates": {
     "PC": "2027"
@@ -8253,7 +8274,7 @@
    ],
    "genre": "Aksiyon-Macera, Metroidvania",
    "dev": "DeskWorks",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-287",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-289",
    "id": "c215590f88445347",
    "dates": {
     "PC": "2027",
@@ -8279,7 +8300,7 @@
    ],
    "genre": "Macera",
    "dev": "Outerloop Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-288",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-290",
    "id": "9073acf6102fa67e",
    "dates": {
     "PC": "2027",
@@ -8303,7 +8324,7 @@
    ],
    "genre": "Platform, Macera",
    "dev": "Extremely OK Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-289",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-291",
    "id": "72337ea08cf74d84",
    "dates": {
     "PC": "2027",
@@ -8334,7 +8355,7 @@
    ],
    "genre": "4X, TBS",
    "dev": "Firaxis Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-290",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-292",
    "id": "2e7e1d16664722c3",
    "dates": {
     "PC": "2027",
@@ -8347,8 +8368,8 @@
     "Xbox One": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1797772437,
-   "consoleTry": 1797729604
+   "lookup": 1797793588,
+   "consoleTry": 1797793588
   },
   {
    "name": "Clockfall",
@@ -8362,7 +8383,7 @@
    ],
    "genre": "Roguelike, Aksiyon RPG",
    "dev": "Rever Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-291",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-293",
    "id": "dd7c8999630e8b0c",
    "dates": {
     "PC": "2027",
@@ -8378,6 +8399,27 @@
    "consoleTry": 1797534492
   },
   {
+   "name": "Combo Devils",
+   "year": 2027,
+   "date": "",
+   "month": "",
+   "platforms": [
+    "PC"
+   ],
+   "genre": "Platform fighter",
+   "dev": "Punkzilla",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-295",
+   "id": "c1d31b7c2124af5f",
+   "dates": {
+    "PC": "2027"
+   },
+   "lookup": 1797793588,
+   "steam": 2697620,
+   "attempt": 1797793588,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2697620/a03e72c19ca66c0b89e902af9b6f78eda93eefde/header.jpg?t=1793864502",
+   "trailer": true
+  },
+  {
    "name": "Cometrox!",
    "year": 2027,
    "date": "",
@@ -8387,7 +8429,7 @@
    ],
    "genre": "Ritim",
    "dev": "piebuster",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-293",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-297",
    "id": "e531791732b3ca3e",
    "dates": {
     "PC": "2027"
@@ -8409,7 +8451,7 @@
    ],
    "genre": "Aksiyon RPG, Rougelite",
    "dev": "Games Farm",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-294",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-298",
    "id": "c03a62203333593b",
    "dates": {
     "PC": "2027"
@@ -8431,7 +8473,7 @@
    ],
    "genre": "4X, CMS",
    "dev": "MicroSimulation",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-296",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-300",
    "id": "10380ab48d9562b4",
    "dates": {
     "PC": "2027"
@@ -8456,7 +8498,7 @@
    ],
    "genre": "Simülasyon",
    "dev": "Cold Zephyr Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-297",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-301",
    "id": "615aae14cc0d1026",
    "dates": {
     "PC": "2027",
@@ -8514,7 +8556,7 @@
    ],
    "genre": "Hayatta kalma, Açık dünya",
    "dev": "Pocketpair",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-298",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-302",
    "id": "c7caaedacc6ce465",
    "dates": {
     "PC": "2027",
@@ -8539,7 +8581,7 @@
    ],
    "genre": "Aksiyon, Platform",
    "dev": "Rocket Panda Games , Shatter Flask Syndicate",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-300",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-304",
    "id": "5139d82dd51d2450",
    "dates": {
     "PC": "2027",
@@ -8568,7 +8610,7 @@
    ],
    "genre": "Macera",
    "dev": "Electric Saint",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-301",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-305",
    "id": "aa56eba76d2efc9c",
    "dates": {
     "PC": "2027",
@@ -8640,7 +8682,7 @@
    ],
    "genre": "Aksiyon, Korku",
    "dev": "906 Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-303",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-307",
    "id": "78eed4e7b717557f",
    "dates": {
     "PC": "2027"
@@ -8663,7 +8705,7 @@
    ],
    "genre": "Ritim",
    "dev": "Rayark , Esquadra",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-305",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-309",
    "id": "2725ec6cf65ef154",
    "dates": {
     "Switch": "2027",
@@ -8681,12 +8723,12 @@
    ],
    "genre": "Macera, Bulmaca",
    "dev": "CherryPicker",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-306",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-310",
    "id": "f38012eb7b7f4f57",
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1797772437
+   "lookup": 1797793588
   },
   {
    "name": "DCKO",
@@ -8699,7 +8741,7 @@
    ],
    "genre": "Dövüş",
    "dev": "Drop Fake",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-309",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-313",
    "id": "5820b271000359ac",
    "dates": {
     "iOS": "2027",
@@ -8716,7 +8758,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "DarkStar Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-307",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-311",
    "id": "0538ad4fa6957f81",
    "dates": {
     "PS5": "2027"
@@ -8793,14 +8835,14 @@
    ],
    "genre": "RPG",
    "dev": "Level-5",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-310",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-314",
    "id": "514f9f42dbf0828e",
    "dates": {
     "PC": "2027",
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1797772437,
+   "lookup": 1797793588,
    "consoleTry": 1797751212
   },
   {
@@ -8818,7 +8860,7 @@
    ],
    "genre": "RPG, Macera",
    "dev": "Toby Fox , 8-4 (Consoles)",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-311",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-315",
    "id": "f75d2416cb742563",
    "dates": {
     "PC": "2027",
@@ -8828,7 +8870,7 @@
     "PS4": "2027",
     "PS5": "2027"
    },
-   "lookup": 1797772437,
+   "lookup": 1797793588,
    "consoleTry": 1797751212
   },
   {
@@ -8842,7 +8884,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "GungHo Online Entertainment",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-313",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-317",
    "id": "b150f9126279dee9",
    "dates": {
     "iOS": "2027",
@@ -8880,7 +8922,7 @@
    ],
    "genre": "RPG",
    "dev": "Media.Vision",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-315",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-319",
    "id": "bad716eb91e478b5",
    "dates": {
     "PC": "2027",
@@ -8889,7 +8931,7 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1797772437,
+   "lookup": 1797793588,
    "consoleTry": 1797751212
   },
   {
@@ -8948,7 +8990,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "Tender Claws",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-316",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-320",
    "id": "fb3ea236e21a6e56",
    "dates": {
     "PC": "2027",
@@ -8973,7 +9015,7 @@
    ],
    "genre": "Party",
    "dev": "Compile Heart",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-317",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-321",
    "id": "8c84d5f56f209d16",
    "dates": {
     "PC": "2027",
@@ -8998,12 +9040,12 @@
    ],
    "genre": "TBS",
    "dev": "Fika Productions",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-318",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-322",
    "id": "dee52dddd0163781",
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1797772437
+   "lookup": 1797793588
   },
   {
    "name": "DoubleShake",
@@ -9045,7 +9087,7 @@
    ],
    "genre": "RPG, TBS",
    "dev": "WFS",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-321",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-325",
    "id": "44db957a819ccca3",
    "dates": {
     "Android": "2027",
@@ -9065,7 +9107,7 @@
    ],
    "genre": "RPG",
    "dev": "Edia",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-322",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-326",
    "id": "cde3525af8606fde",
    "dates": {
     "PC": "2027",
@@ -9073,7 +9115,7 @@
     "PS4": "2027",
     "PS5": "2027"
    },
-   "lookup": 1797772437,
+   "lookup": 1797793588,
    "consoleTry": 1797751212
   },
   {
@@ -9086,7 +9128,7 @@
    ],
    "genre": "Raising sim , Roguelite",
    "dev": "Kanawo, Vaka Game Magazine",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-323",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-327",
    "id": "42740d0c71e8cb60",
    "dates": {
     "Switch": "2027"
@@ -9152,7 +9194,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Just2D",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-324",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-328",
    "id": "42d44464bfb47d18",
    "dates": {
     "PC": "2027",
@@ -9279,7 +9321,7 @@
    ],
    "genre": "Strateji",
    "dev": "Misfits Attic",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-326",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-330",
    "id": "e5a69f551dcfb4bf",
    "dates": {
     "PC": "2027"
@@ -9301,7 +9343,7 @@
    ],
    "genre": "Macera, Cozy",
    "dev": "Mac n Cheese Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-328",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-332",
    "id": "7f35ad8456a3065f",
    "dates": {
     "PC": "2027"
@@ -9323,7 +9365,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "Airship Syndicate",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-327",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-331",
    "id": "2945b5f7cb51c13b",
    "dates": {
     "PC": "2027"
@@ -9368,7 +9410,7 @@
    ],
    "genre": "TPS",
    "dev": "Strange Scaffold",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-331",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-335",
    "id": "a6126f43beb7e0f4",
    "dates": {
     "PC": "2027",
@@ -9391,7 +9433,7 @@
    ],
    "genre": "Korku (psych)",
    "dev": "Digital Lighthouse Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-332",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-336",
    "id": "bf86075ceab2af34",
    "dates": {
     "PC": "2027"
@@ -9415,7 +9457,7 @@
    ],
    "genre": "Yarış (sim)",
    "dev": "KT Racing",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-334",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-338",
    "id": "2e2def3e2c2c507a",
    "dates": {
     "PC": "2027",
@@ -9440,7 +9482,7 @@
    ],
    "genre": "Hayatta kalma, Aksiyon RPG",
    "dev": "Keen Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-335",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-339",
    "id": "ca3faf4622c34143",
    "dates": {
     "Xbox Series": "2027"
@@ -9456,7 +9498,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Netmarble Monster",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-338",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-342",
    "id": "ab560e02569272ab",
    "dates": {
     "PC": "2027"
@@ -9480,7 +9522,7 @@
    ],
    "genre": "Metroidvania",
    "dev": "Winter Crew",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-343",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-347",
    "id": "2c4b07508769a51a",
    "dates": {
     "Switch": "2027",
@@ -9499,7 +9541,7 @@
    ],
    "genre": "FPS",
    "dev": "Ubisoft Montreal",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-fc3-ns2-345",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-fc3-ns2-349",
    "id": "7458c4d8c8c3ad98",
    "dates": {
     "Switch 2": "2027"
@@ -9516,7 +9558,7 @@
    ],
    "genre": "FPS",
    "dev": "Ubisoft Montreal",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-fc3-ns2-345",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-fc3-ns2-349",
    "id": "58d921fb08092317",
    "dates": {
     "Switch 2": "2027"
@@ -9535,7 +9577,7 @@
    ],
    "genre": "DCCG, Strateji, Görsel roman",
    "dev": "Serenity Forge",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-346",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-350",
    "id": "0543ad6cdb7ba16d",
    "dates": {
     "PC": "2027",
@@ -9560,7 +9602,7 @@
    ],
    "genre": "Korku (psych)",
    "dev": "Studio Noori",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-347",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-351",
    "id": "e9e26e7d5a24d6d0",
    "dates": {
     "PC": "2027"
@@ -9604,7 +9646,7 @@
    ],
    "genre": "Macera",
    "dev": "lidlocks",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-348",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-352",
    "id": "235073ed9bb0ab02",
    "dates": {
     "Switch": "2027"
@@ -9622,7 +9664,7 @@
    ],
    "genre": "FPS, Korku (psych)",
    "dev": "Running With Scissors",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-349",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-353",
    "id": "8794398f3bccca9e",
    "dates": {
     "PC": "2027",
@@ -9649,7 +9691,7 @@
    ],
    "genre": "Macera, Bulmaca",
    "dev": "Turbo Button",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-350",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-354",
    "id": "0d648075fb76d4f5",
    "dates": {
     "PC": "2027",
@@ -9675,7 +9717,7 @@
    ],
    "genre": "Macera",
    "dev": "Zxima",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-353",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-357",
    "id": "dbfd348384c6d1e6",
    "dates": {
     "PC": "2027"
@@ -9699,7 +9741,7 @@
    ],
    "genre": "Hayatta kalma, Aksiyon RPG",
    "dev": "Com2uS",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-354",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-358",
    "id": "a5b5bbe11f0a99ef",
    "dates": {
     "PC": "2027",
@@ -9726,7 +9768,7 @@
    ],
    "genre": "Hack and slash, Aksiyon",
    "dev": "Nukefist",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-357",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-361",
    "id": "1e1e6bb64f925120",
    "dates": {
     "PC": "2027",
@@ -9750,7 +9792,7 @@
    ],
    "genre": "Aksiyon, FPS",
    "dev": "shawnhua",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-358",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-362",
    "id": "1f428f31a6386e20",
    "dates": {
     "PC": "2027"
@@ -9773,7 +9815,7 @@
    ],
    "genre": "TPS",
    "dev": "Sunborn Network Technology, Hecate Team",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-359",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-363",
    "id": "58f4f0dabaccc070",
    "dates": {
     "Android": "2027",
@@ -9791,7 +9833,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Studio Snowblind",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-361",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-365",
    "id": "2d7c2f5c31b19a3a",
    "dates": {
     "PC": "2027",
@@ -9818,7 +9860,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "Nippon Ichi Software",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-363",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-367",
    "id": "da1a789de72c538c",
    "dates": {
     "PC": "2027",
@@ -9847,7 +9889,7 @@
    ],
    "genre": "Simülasyon",
    "dev": "Crisalu Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-364",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-368",
    "id": "49ec551bf9efb277",
    "dates": {
     "PC": "2027",
@@ -9873,7 +9915,7 @@
    ],
    "genre": "Strateji",
    "dev": "Strange Scaffold",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-367",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-371",
    "id": "5e76400d0c64e059",
    "dates": {
     "PC": "2027"
@@ -9898,7 +9940,7 @@
    ],
    "genre": "Aksiyon, Platform",
    "dev": "Domesticated Ant Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-370",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-374",
    "id": "0e72bad1ae835ec4",
    "dates": {
     "PC": "2027",
@@ -9925,7 +9967,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Concode",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-372",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-376",
    "id": "449607bcaf7f6b8f",
    "dates": {
     "PC": "2027",
@@ -9951,7 +9993,7 @@
    ],
    "genre": "Metroidvania",
    "dev": "Navegante",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-373",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-377",
    "id": "230391ae8bee1cdf",
    "dates": {
     "PC": "2027",
@@ -9984,7 +10026,7 @@
    ],
    "genre": "Interactive film",
    "dev": "Little Wooden Toys",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-374",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-378",
    "id": "db40ab7c5336129a",
    "dates": {
     "PC": "2027",
@@ -9996,7 +10038,7 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1797772437,
+   "lookup": 1797793588,
    "consoleTry": 1797751212
   },
   {
@@ -10035,7 +10077,7 @@
    ],
    "genre": "Aksiyon, Platform",
    "dev": "Inti Creates",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-376",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-380",
    "id": "6776fb9768fe5390",
    "dates": {
     "PC": "2027",
@@ -10062,7 +10104,7 @@
    ],
    "genre": "Spor (snowboarding)",
    "dev": "Wabisabi Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-401",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-405",
    "id": "f239de3ca5adbe9a",
    "dates": {
     "PC": "2027",
@@ -10088,7 +10130,7 @@
    ],
    "genre": "Simülasyon",
    "dev": "Village Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-377",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-381",
    "id": "3aa4883daf1f2504",
    "dates": {
     "PC": "2027"
@@ -10110,7 +10152,7 @@
    ],
    "genre": "Otome, Görsel roman",
    "dev": "Idea Factory",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-379",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-383",
    "id": "dc81d5adf6c6dd6e",
    "dates": {
     "Switch": "2027"
@@ -10150,13 +10192,13 @@
    ],
    "genre": "Party",
    "dev": "Good Smile Company",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-380",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-384",
    "id": "a58a5055ad01f428",
    "dates": {
     "PC": "2027",
     "Switch 2": "2027"
    },
-   "lookup": 1797772437,
+   "lookup": 1797793588,
    "consoleTry": 1797751212
   },
   {
@@ -10169,7 +10211,7 @@
    ],
    "genre": "Aksiyon, Roguelike, Dating sim",
    "dev": "BattleBrew Productions",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-381",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-385",
    "id": "9579d9c90e47f7c6",
    "dates": {
     "PC": "2027"
@@ -10196,7 +10238,7 @@
    "dates": {
     "PC": "2026"
    },
-   "lookup": 1797772437
+   "lookup": 1797793588
   },
   {
    "name": "Hexplorando",
@@ -10209,7 +10251,7 @@
    ],
    "genre": "Bulmaca, Açık dünya",
    "dev": "Hexplora Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-384",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-388",
    "id": "e8073ba70bc70fc3",
    "dates": {
     "PC": "2027",
@@ -10235,7 +10277,7 @@
    ],
    "genre": "Aksiyon, Gizlilik",
    "dev": "Saber Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-387",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-391",
    "id": "d5f55663b1edae07",
    "dates": {
     "PC": "2027",
@@ -10262,7 +10304,7 @@
    ],
    "genre": "Korku (psych)",
    "dev": "Byzel",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-388",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-392",
    "id": "3c553f9c7b40368a",
    "dates": {
     "PC": "2027",
@@ -10287,7 +10329,7 @@
    ],
    "genre": "Simülasyon",
    "dev": "Woodpile",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-389",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-393",
    "id": "23b05cba852c1dd5",
    "dates": {
     "PC": "2027"
@@ -10311,14 +10353,14 @@
    ],
    "genre": "RPG",
    "dev": "Level-5",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-391",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-395",
    "id": "df656fc1b6933cf4",
    "dates": {
     "PC": "2027",
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1797772437,
+   "lookup": 1797793588,
    "consoleTry": 1797751212
   },
   {
@@ -10332,7 +10374,7 @@
    ],
    "genre": "Bullet hell, Aksiyon",
    "dev": "Crimson Dusk",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-392",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-396",
    "id": "369d4e04e0d1a923",
    "dates": {
     "Switch 2": "2027",
@@ -10352,14 +10394,14 @@
    ],
    "genre": "MMO, RPG",
    "dev": "NC",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-393",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-397",
    "id": "ef1b33cd6aa0c572",
    "dates": {
     "PC": "2027",
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1797772437
+   "lookup": 1797793588
   },
   {
    "name": "Hoshin Engi Re:surrection",
@@ -10373,7 +10415,7 @@
    ],
    "genre": "Aksiyon, Roguelite",
    "dev": "Lastwonder",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-394",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-398",
    "id": "257f18c0a31269bf",
    "dates": {
     "PC": "2027",
@@ -10399,7 +10441,7 @@
    ],
    "genre": "Macera",
    "dev": "IMPRNT STUDIOS",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-395",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-399",
    "id": "b1901499724b54cc",
    "dates": {
     "PC": "2027",
@@ -10440,7 +10482,7 @@
    ],
    "genre": "Rougelite",
    "dev": "JuiceGoose Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-396",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-400",
    "id": "3052fb3f9d55ea68",
    "dates": {
     "PC": "2027"
@@ -10463,7 +10505,7 @@
    ],
    "genre": "Roguelite",
    "dev": "Dark Dark Goose",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-398",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-402",
    "id": "c14ff66545f29a9f",
    "dates": {
     "PC": "2027",
@@ -10490,7 +10532,7 @@
    ],
    "genre": "RPG",
    "dev": "Compile Heart",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-400",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-404",
    "id": "a2345102cf0b7371",
    "dates": {
     "PC": "2027",
@@ -10518,7 +10560,7 @@
    ],
    "genre": "Business sim, Görsel roman",
    "dev": "Glitch Pitch",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-402",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-406",
    "id": "9c9de26c5479d296",
    "dates": {
     "PC": "2027",
@@ -10541,7 +10583,7 @@
    ],
    "genre": "Otome, Görsel roman",
    "dev": "LicoBiTs",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-406",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-410",
    "id": "09951a6c993140b7",
    "dates": {
     "Switch": "2027"
@@ -10613,7 +10655,7 @@
    ],
    "genre": "RPG",
    "dev": "Critical Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-407",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-411",
    "id": "eef910c54b7798cf",
    "dates": {
     "PC": "2027",
@@ -10667,7 +10709,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Naughty Dog",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-411",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-415",
    "id": "bf706bffde82c35a",
    "dates": {
     "PS5": "2027"
@@ -10689,14 +10731,14 @@
    ],
    "genre": "Unknown",
    "dev": "enish, Inc.",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-413",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-417",
    "id": "6ff7224d069b9e10",
    "dates": {
     "PC": "2027",
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1797751212
+   "lookup": 1797793588
   },
   {
    "name": "Itachi: Haunted Abodes – Wandering Through 2000s Tokyo Culture",
@@ -10708,12 +10750,12 @@
    ],
    "genre": "Macera",
    "dev": "room6",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-414",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-418",
    "id": "f1c9e2d6d0e54006",
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1797751212
+   "lookup": 1797793588
   },
   {
    "name": "Jaleco Arcade Collection Vol. 1",
@@ -10779,7 +10821,7 @@
    ],
    "genre": "Farming",
    "dev": "Starworks Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-415",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-419",
    "id": "5fd173524681c7a9",
    "dates": {
     "PC": "2027"
@@ -10802,7 +10844,7 @@
    ],
    "genre": "Korku (psych)",
    "dev": "12AM Blackout",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-417",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-421",
    "id": "01ef804839a3c24f",
    "dates": {
     "PC": "2027",
@@ -10826,7 +10868,7 @@
    ],
    "genre": "Simülasyon",
    "dev": "C#4R4CT3R",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-418",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-422",
    "id": "ef96b4aaebb18231",
    "dates": {
     "PC": "2027"
@@ -10851,7 +10893,7 @@
    ],
    "genre": "Bullet heaven",
    "dev": "poncle",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-420",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-424",
    "id": "565edeb42533af8b",
    "dates": {
     "PC": "2027",
@@ -10879,7 +10921,7 @@
    ],
    "genre": "Macera",
    "dev": "NOVECT",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-427",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-431",
    "id": "c1823ae3ec3a429c",
    "dates": {
     "PC": "2027",
@@ -10905,7 +10947,7 @@
    ],
    "genre": "Bullet hell, Shoot 'em up",
    "dev": "Flypot.LLC",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-421",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-425",
    "id": "342555289c792d3c",
    "dates": {
     "PC": "2027"
@@ -10928,7 +10970,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "Unseen",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-424",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-428",
    "id": "9751bb3802834637",
    "dates": {
     "PC": "2027",
@@ -10956,7 +10998,7 @@
    ],
    "genre": "Platform, Roguelike",
    "dev": "Authentic Remixes, Fat Raccoon",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-426",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-430",
    "id": "360e2108a33a9229",
    "dates": {
     "PC": "2027",
@@ -10983,7 +11025,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Warhorse Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-429",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-433",
    "id": "0f4045013a405fcb",
    "dates": {
     "Switch 2": "2027"
@@ -11003,7 +11045,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Rias",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-431",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-435",
    "id": "ed7b7cc0564f71ef",
    "dates": {
     "PC": "2027",
@@ -11031,7 +11073,7 @@
    ],
    "genre": "Dövüş",
    "dev": "Mechaghidora",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-432",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-436",
    "id": "deb3db3d5c75d99a",
    "dates": {
     "PC": "2027",
@@ -11056,7 +11098,7 @@
    ],
    "genre": "Macera, Korku",
    "dev": "WereBuff Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-434",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-438",
    "id": "b76cd5127e236927",
    "dates": {
     "PC": "2027"
@@ -11080,7 +11122,7 @@
    ],
    "genre": "Platform",
    "dev": "Antfood, BUCK Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-435",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-439",
    "id": "8697346bf5242a91",
    "dates": {
     "PC": "2027",
@@ -11110,7 +11152,7 @@
    ],
    "genre": "RPG",
    "dev": "Nostalgic Realms, Whiskeybarrel Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-437",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-441",
    "id": "ae4424adbe95d8b3",
    "dates": {
     "PC": "2027",
@@ -11138,7 +11180,7 @@
    ],
    "genre": "Deck building",
    "dev": "Dream Reality Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-439",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-443",
    "id": "054c27b3097a9598",
    "dates": {
     "PC": "2027"
@@ -11162,7 +11204,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Vic Game Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-443",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-447",
    "id": "1ef503788bbd3f0f",
    "dates": {
     "PC": "2027",
@@ -11186,7 +11228,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "BUBBLE GUM",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-446",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-450",
    "id": "e7f464c2607cd13b",
    "dates": {
     "PC": "2027"
@@ -11208,7 +11250,7 @@
    ],
    "genre": "Aksiyon, Roguelike",
    "dev": "Saltitude",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-447",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-451",
    "id": "2080f93d31986682",
    "dates": {
     "PC": "2027"
@@ -11257,7 +11299,7 @@
    ],
    "genre": "Aksiyon-Macera, Hack and slash",
    "dev": "JP Universe",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-448",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-452",
    "id": "5709a36a04adb81b",
    "dates": {
     "PS5": "2027"
@@ -11306,7 +11348,7 @@
    ],
    "genre": "Macera",
    "dev": "Happinet , Wit One",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-451",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-455",
    "id": "3487354ca023e9f3",
    "dates": {
     "PC": "2027",
@@ -11350,7 +11392,7 @@
    ],
    "genre": "Hidden object, Macera",
    "dev": "Bit Egg",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-450",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-454",
    "id": "a66cbdc52c822c35",
    "dates": {
     "Switch": "2027",
@@ -11373,7 +11415,7 @@
    "dates": {
     "PC": "2026"
    },
-   "lookup": 1797751212
+   "lookup": 1797793588
   },
   {
    "name": "LumenTale: Memories of Trey",
@@ -11405,7 +11447,7 @@
    ],
    "genre": "Macera, Rougelite",
    "dev": "Acme Gamestudio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-456",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-460",
    "id": "6d1b5ccbe0089ba4",
    "dates": {
     "PC": "2027",
@@ -11438,7 +11480,7 @@
     "PS5": "2026",
     "Xbox Series": "2026"
    },
-   "lookup": 1797751212,
+   "lookup": 1797793588,
    "consoleTry": 1797772437
   },
   {
@@ -11452,7 +11494,7 @@
    ],
    "genre": "Macera",
    "dev": "2 Ton Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-458",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-462",
    "id": "467a116b28953040",
    "dates": {
     "PC": "2027",
@@ -11475,7 +11517,7 @@
    ],
    "genre": "Bullet heaven, RPG",
    "dev": "Metasla",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-461",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-465",
    "id": "357993875d9a7d10",
    "dates": {
     "PC": "2027"
@@ -11497,7 +11539,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "Bladework Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-464",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-468",
    "id": "200dc1adf5ce5533",
    "dates": {
     "PC": "2027"
@@ -11519,7 +11561,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Paramount Games Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-466",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-470",
    "id": "088493dbc8b12046",
    "dates": {
     "Unknown": "2027"
@@ -11535,7 +11577,7 @@
    ],
    "genre": "Platform",
    "dev": "N-Zone",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-468",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-472",
    "id": "99f173d1b3073b2e",
    "dates": {
     "PC": "2027"
@@ -11557,7 +11599,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "Secret Character",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-469",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-473",
    "id": "7def57d05b00c8de",
    "dates": {
     "PC": "2027"
@@ -11624,7 +11666,7 @@
    ],
    "genre": "Run and gun",
    "dev": "SNK Corporation",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-471",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-475",
    "id": "98cd127d1436538c",
    "dates": {
     "PC": "2027",
@@ -11652,7 +11694,7 @@
    ],
    "genre": "Aksiyon, Yarış",
    "dev": "Big Boot Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-472",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-476",
    "id": "2d02a5e51a7a4180",
    "dates": {
     "PC": "2027",
@@ -11677,7 +11719,7 @@
    ],
    "genre": "Aksiyon RPG, Macera",
    "dev": "Lights-Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-474",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-478",
    "id": "80c20f7801ccf827",
    "dates": {
     "PC": "2027"
@@ -11720,7 +11762,7 @@
    ],
    "genre": "Hack and slash, Roguelite",
    "dev": "Studio Pizza",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-475",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-479",
    "id": "f56d4171ad25783e",
    "dates": {
     "PC": "2027",
@@ -11744,7 +11786,7 @@
    ],
    "genre": "Görsel roman",
    "dev": "ASTRA",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-479",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-483",
    "id": "67db2b344ab2c5f5",
    "dates": {
     "PC": "2027"
@@ -11768,7 +11810,7 @@
    ],
    "genre": "Aksiyon-Macera, Metroidvania",
    "dev": "alchymic",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-478",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-482",
    "id": "cab1e0e79b3d13f8",
    "dates": {
     "PC": "2027",
@@ -11825,7 +11867,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "Studio IGGYMOB",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-480",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-484",
    "id": "e30a97028072ece3",
    "dates": {
     "PC": "2027",
@@ -11849,7 +11891,7 @@
    ],
    "genre": "Virtual pet",
    "dev": "Mind Candy",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-481",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-485",
    "id": "4442b6469c3b3c43",
    "dates": {
     "MOBI": "2027"
@@ -11865,7 +11907,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Dlala Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-482",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-486",
    "id": "ea983925df3eb77b",
    "dates": {
     "PC": "2027"
@@ -11887,7 +11929,7 @@
    ],
    "genre": "Taktik RPG",
    "dev": "Fuzz",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-483",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-487",
    "id": "9ca67ee73025769e",
    "dates": {
     "PC": "2027"
@@ -11906,7 +11948,7 @@
    ],
    "genre": "Korku, Simülasyon",
    "dev": "Wolf & Wood",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-484",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-488",
    "id": "8b9b9bee44956527",
    "dates": {
     "PC": "2027",
@@ -11935,7 +11977,7 @@
    ],
    "genre": "Platform",
    "dev": "Metanet Software",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-487",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-491",
    "id": "425d52125e5857af",
    "dates": {
     "PC": "2027",
@@ -11963,7 +12005,7 @@
    ],
    "genre": "Dövüş",
    "dev": "More Fun Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-489",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-493",
    "id": "a5becf1e4a2114c0",
    "dates": {
     "iOS": "2027",
@@ -11981,7 +12023,7 @@
    ],
    "genre": "RPG",
    "dev": "Kohachi Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-490",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-494",
    "id": "6b22a33802e5fab5",
    "dates": {
     "PC": "2027",
@@ -12028,7 +12070,7 @@
    ],
    "genre": "Dövüş",
    "dev": "Son Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-494",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-498",
    "id": "a0b51722a9a74991",
    "dates": {
     "PC": "2027",
@@ -12056,7 +12098,7 @@
    ],
    "genre": "Cozy, Simülasyon",
    "dev": "Fair Play Labs",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-496",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-500",
    "id": "de7e9a4fc088af13",
    "dates": {
     "PC": "2027",
@@ -12084,7 +12126,7 @@
    ],
    "genre": "Extraction Nişancı, Hayatta kalma",
    "dev": "314 Arts",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-497",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-501",
    "id": "1f7d39127d3aa513",
    "dates": {
     "PC": "2027",
@@ -12140,7 +12182,7 @@
    ],
    "genre": "Aksiyon RPG, Hack and slash",
    "dev": "City Connection",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-498",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-502",
    "id": "bd03ca4caacb7183",
    "dates": {
     "PC": "2027",
@@ -12165,7 +12207,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "GungHo Online Entertainment",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-499",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-503",
    "id": "fd9c5eaa1049df43",
    "dates": {
     "Switch 2": "2027"
@@ -12184,7 +12226,7 @@
    ],
    "genre": "Macera",
    "dev": "Feral Cat Den",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-500",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-504",
    "id": "bdd4a0c05fafe341",
    "dates": {
     "PC": "2027",
@@ -12258,7 +12300,7 @@
    ],
    "genre": "Korku, Görsel roman",
    "dev": "Trioskaz",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-502",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-506",
    "id": "ed7a7782e3f81abc",
    "dates": {
     "Switch": "2027",
@@ -12279,7 +12321,7 @@
    ],
    "genre": "Aksiyon-Macera, Gizlilik, Korku",
    "dev": "Clover Lab, SuperNiche",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-503",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-507",
    "id": "f1732e4fbf2cbc93",
    "dates": {
     "PC": "2027",
@@ -12303,7 +12345,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Frozen Flame Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-504",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-508",
    "id": "681fcee1c9683118",
    "dates": {
     "Switch": "2027",
@@ -12324,7 +12366,7 @@
    ],
    "genre": "Otome, Görsel roman",
    "dev": "Otomate",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-505",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-509",
    "id": "dfc1465011207278",
    "dates": {
     "Switch": "2027"
@@ -12341,7 +12383,7 @@
    ],
    "genre": "Macera",
    "dev": "Atsuki Miyamura, Kako no Nikomi",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-508",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-512",
    "id": "d137683e7eab5d5e",
    "dates": {
     "PC": "2027"
@@ -12366,7 +12408,7 @@
    ],
    "genre": "Aksiyon-Macera, Bulmaca",
    "dev": "Metronomik",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-510",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-514",
    "id": "67789d42b49627c7",
    "dates": {
     "PC": "2027",
@@ -12391,7 +12433,7 @@
    ],
    "genre": "Korku",
    "dev": "Bloober Team",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-513",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-517",
    "id": "479bbe83d4aa44c1",
    "dates": {
     "Switch 2": "2027"
@@ -12425,7 +12467,7 @@
    ],
    "genre": "Cooking",
    "dev": "SuperVillain Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-514",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-518",
    "id": "e0e90cc7086c3f39",
    "dates": {
     "Switch 2": "2027"
@@ -12445,7 +12487,7 @@
    ],
    "genre": "Platform, Macera",
    "dev": "Kong Orange, Wired Fly, Morten Søndergaard",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-516",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-520",
    "id": "c33c0d2739e455c9",
    "dates": {
     "PC": "2027",
@@ -12471,7 +12513,7 @@
    ],
    "genre": "Macera",
    "dev": "Funselektor Labs , Strelka Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-517",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-521",
    "id": "f0686ea00c8223d0",
    "dates": {
     "Switch 2": "2027",
@@ -12490,7 +12532,7 @@
    ],
    "genre": "Görsel roman",
    "dev": "Radi Art",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-542",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-546",
    "id": "ffe87dc7fa3eb50f",
    "dates": {
     "PC": "2027"
@@ -12513,7 +12555,7 @@
    ],
    "genre": "Bulmaca",
    "dev": "Bippinbits",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-550",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-554",
    "id": "a7613d3bae44a1b5",
    "dates": {
     "PC": "2027",
@@ -12553,7 +12595,7 @@
    ],
    "genre": "Macera, Görsel roman",
    "dev": "Paper Cat Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-518",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-522",
    "id": "ef88cbab27a728e6",
    "dates": {
     "Switch": "2027",
@@ -12574,7 +12616,7 @@
    ],
    "genre": "Cooking",
    "dev": "Megatent",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-519",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-523",
    "id": "765cbe758b99f29d",
    "dates": {
     "Switch 2": "2027"
@@ -12591,7 +12633,7 @@
    ],
    "genre": "FPS",
    "dev": "Fast Travel Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-521",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-525",
    "id": "2f4a8d9e1982b6d4",
    "dates": {
     "PSVR": "2027"
@@ -12608,7 +12650,7 @@
    ],
    "genre": "Narrative Macera",
    "dev": "Origame Digital",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-522",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-526",
    "id": "21282b28407cfb7c",
    "dates": {
     "Switch 2": "2027",
@@ -12627,7 +12669,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Bambaa",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-524",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-528",
    "id": "98d5f89a5a440c2d",
    "dates": {
     "PC": "2027",
@@ -12650,7 +12692,7 @@
    ],
    "genre": "Life sim",
    "dev": "miHoYo",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-525",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-529",
    "id": "a6bc88b4e4735c2d",
    "dates": {
     "Switch 2": "2027"
@@ -12670,7 +12712,7 @@
    ],
    "genre": "Korku (psych)",
    "dev": "Kinetic Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-526",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-530",
    "id": "0c3fe1e45c9e5b2b",
    "dates": {
     "PC": "2027",
@@ -12696,7 +12738,7 @@
    ],
    "genre": "Görsel roman",
    "dev": "AMATA Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-527",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-531",
    "id": "e5f3db4b0a613b9d",
    "dates": {
     "Quest": "2027",
@@ -12713,7 +12755,7 @@
    ],
    "genre": "Macera, Cozy",
    "dev": "Monomyth Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-528",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-532",
    "id": "756170d9f860655b",
    "dates": {
     "PC": "2027"
@@ -12736,7 +12778,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "Hanabushi, hako life",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-529",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-533",
    "id": "33250afa1f6ff76f",
    "dates": {
     "PC": "2027",
@@ -12760,7 +12802,7 @@
    ],
    "genre": "Macera, Bulmaca",
    "dev": "Sectordub",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-531",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-535",
    "id": "46ce361f7784cbdc",
    "dates": {
     "PC": "2027",
@@ -12786,7 +12828,7 @@
    ],
    "genre": "Simülasyon",
    "dev": "Valadria",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-532",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-536",
    "id": "b1a83c604dd71db6",
    "dates": {
     "PC": "2027",
@@ -12817,7 +12859,7 @@
    ],
    "genre": "Platform, Yarış",
    "dev": "Florian Wolf",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-534",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-538",
    "id": "bcbb149d7d01c8c2",
    "dates": {
     "PC": "2027",
@@ -12846,7 +12888,7 @@
    ],
    "genre": "RPG, Macera",
    "dev": "Game Freak",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-536",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-540",
    "id": "207689c8c262f087",
    "dates": {
     "Switch 2": "2027"
@@ -12865,7 +12907,7 @@
    ],
    "genre": "Simülasyon",
    "dev": "Grip Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-538",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-542",
    "id": "62f3132cf4c238d3",
    "dates": {
     "PC": "2027",
@@ -12896,7 +12938,7 @@
    ],
    "genre": "FPS",
    "dev": "Flat2VR Studios, Team Beef, Running With Scissors",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-539",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-543",
    "id": "3a9e03504ecbb757",
    "dates": {
     "PC": "2027",
@@ -12925,7 +12967,7 @@
    ],
    "genre": "FPS",
    "dev": "Flat2VR Studios, Team Beef, Running With Scissors",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-540",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-544",
    "id": "28dc25af361f9262",
    "dates": {
     "PC": "2027",
@@ -12952,7 +12994,7 @@
    ],
    "genre": "Macera, Bulmaca",
    "dev": "Level-5",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-544",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-548",
    "id": "f5308329f2870b2f",
    "dates": {
     "PC": "2027",
@@ -12974,7 +13016,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Shift Up",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-545",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-549",
    "id": "ed88b6045b7db982",
    "dates": {
     "PC": "2027",
@@ -12993,7 +13035,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "MADNGINE",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-546",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-550",
    "id": "c155581d70df96b4",
    "dates": {
     "PC": "2027",
@@ -13014,7 +13056,7 @@
    ],
    "genre": "Korku (psych), Simülasyon",
    "dev": "Code Wakers",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-547",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-551",
    "id": "1d3a31345c29609e",
    "dates": {
     "PC": "2027",
@@ -13058,7 +13100,7 @@
    ],
    "genre": "Dövüş",
    "dev": "Taito",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-548",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-552",
    "id": "3027820e3f984507",
    "dates": {
     "PC": "2027",
@@ -13078,7 +13120,7 @@
    ],
    "genre": "Platform",
    "dev": "System 3",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-549",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-553",
    "id": "45746c714d00b740",
    "dates": {
     "Switch 2": "2027"
@@ -13095,7 +13137,7 @@
    ],
    "genre": "Macera",
    "dev": "Kazuhide Oka, Studio 909",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-551",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-555",
    "id": "d3e45fa9d62d61be",
    "dates": {
     "PC": "2027"
@@ -13118,7 +13160,7 @@
    ],
    "genre": "Hayatta kalma Korku",
    "dev": "Semiwork",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-562",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-566",
    "id": "071ca22277547058",
    "dates": {
     "PC": "2027",
@@ -13144,7 +13186,7 @@
    ],
    "genre": "RPG",
    "dev": "Waycoder",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-552",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-556",
    "id": "f3e7629cfb92271b",
    "dates": {
     "PC": "2027",
@@ -13187,7 +13229,7 @@
    ],
    "genre": "Hayatta kalma, Macera",
    "dev": "Toei Animation , Nestopi",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-555",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-559",
    "id": "d8f326f24024eea8",
    "dates": {
     "PC": "2027"
@@ -13225,7 +13267,7 @@
    ],
    "genre": "Spor (golf), Gizlilik",
    "dev": "Pushlab Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-557",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-561",
    "id": "fd42c02cc6d750d5",
    "dates": {
     "PC": "2027"
@@ -13248,7 +13290,7 @@
    ],
    "genre": "RPG",
    "dev": "Wispfire",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-559",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-563",
    "id": "1a212b115ea2b79f",
    "dates": {
     "PC": "2027",
@@ -13274,7 +13316,7 @@
    ],
    "genre": "Hayatta kalma Korku",
    "dev": "Stormind Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-remothered-remastered-560",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-remothered-remastered-564",
    "id": "735b5bce4f08bfff",
    "dates": {
     "PC": "2027",
@@ -13303,7 +13345,7 @@
    ],
    "genre": "Hayatta kalma Korku",
    "dev": "Stormind Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-remothered-remastered-560",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-remothered-remastered-564",
    "id": "8b3118f0c87b902a",
    "dates": {
     "PC": "2027",
@@ -13329,7 +13371,7 @@
    ],
    "genre": "Cozy, Simülasyon",
    "dev": "Tokoronyori",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-561",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-565",
    "id": "7f9518a891e5eea5",
    "dates": {
     "PC": "2027"
@@ -13351,7 +13393,7 @@
    ],
    "genre": "RPG",
    "dev": "ILCA , Konami Digital Entertainment",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-565",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-569",
    "id": "8c913f624aa7a8a6",
    "dates": {
     "PS5": "2027"
@@ -13389,7 +13431,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Realmforge Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-567",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-571",
    "id": "cc6ea72ef3d50c2e",
    "dates": {
     "PC": "2027",
@@ -13414,7 +13456,7 @@
    ],
    "genre": "Korku (psych)",
    "dev": "Endflame",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-568",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-572",
    "id": "cbfb0b7735ece742",
    "dates": {
     "PC": "2027"
@@ -13463,7 +13505,7 @@
    ],
    "genre": "Aksiyon, Party",
    "dev": "Peculiar Pixels",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-569",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-573",
    "id": "cab17a4444a8d20b",
    "dates": {
     "PC": "2027"
@@ -13488,7 +13530,7 @@
    ],
    "genre": "Aksiyon, Roguelite",
    "dev": "Glowmade",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-570",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-574",
    "id": "02191c57eea29765",
    "dates": {
     "PC": "2027",
@@ -13517,7 +13559,7 @@
    ],
    "genre": "Metroidvania, Macera",
    "dev": "Observer Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-571",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-575",
    "id": "3557a6ccf7859e8f",
    "dates": {
     "PC": "2027",
@@ -13543,7 +13585,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Gou Hong Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-573",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-577",
    "id": "9bee4a29cdb72a1f",
    "dates": {
     "PC": "2027"
@@ -13569,7 +13611,7 @@
    ],
    "genre": "Aksiyon RPG, Metroidvania",
    "dev": "Ska Studios , Devoured Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-572",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-576",
    "id": "8bb30a93f43d3894",
    "dates": {
     "PC": "2027",
@@ -13597,7 +13639,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Blast Zero",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-574",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-578",
    "id": "bc7dbd0f5f13ce67",
    "dates": {
     "PC": "2027",
@@ -13637,7 +13679,7 @@
    ],
    "genre": "Görsel roman",
    "dev": "Visual Arts Scripts",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-575",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-579",
    "id": "c6b729923d8d5e76",
    "dates": {
     "PC": "2027"
@@ -13658,7 +13700,7 @@
    ],
    "genre": "Cozy",
    "dev": "Blastmode , MP2 Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-579",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-583",
    "id": "023d82006a755982",
    "dates": {
     "PC": "2027"
@@ -13682,7 +13724,7 @@
    ],
    "genre": "Macera",
    "dev": "Jo-Mei Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-578",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-582",
    "id": "1e5ea1d7e17f4322",
    "dates": {
     "PC": "2027",
@@ -13731,7 +13773,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Ninja Theory",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-582",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-586",
    "id": "a94626eb7bb2be13",
    "dates": {
     "PC": "2027",
@@ -13785,7 +13827,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Kiwi Walks",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-583",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-587",
    "id": "f3c0272861299942",
    "dates": {
     "PC": "2027",
@@ -13814,7 +13856,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "YS Net",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-586",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-590",
    "id": "8e6acd76475bff22",
    "dates": {
     "PC": "2027",
@@ -13859,7 +13901,7 @@
    ],
    "genre": "Hayatta kalma Korku",
    "dev": "Stormind Games , Wales Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-592",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-596",
    "id": "71d64d7874d1783f",
    "dates": {
     "PC": "2027",
@@ -13886,7 +13928,7 @@
    ],
    "genre": "Aksiyon, Platform",
    "dev": "Steel Mantis",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-593",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-597",
    "id": "a6565bf3289c4115",
    "dates": {
     "PC": "2027",
@@ -13922,7 +13964,7 @@
     "PS5": "2026",
     "Xbox Series": "2026"
    },
-   "consoleTry": 1797706798
+   "consoleTry": 1797793588
   },
   {
    "name": "Slap Out Of It!",
@@ -13935,13 +13977,13 @@
    ],
    "genre": "Macera, Bulmaca",
    "dev": "Turbo Button",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-595",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-599",
    "id": "e6367e0cb6b4c136",
    "dates": {
     "PC": "2027",
     "consoles": "2027"
    },
-   "lookup": 1797751212
+   "lookup": 1797793588
   },
   {
    "name": "Slime Rancher 2",
@@ -13958,7 +14000,7 @@
    "dates": {
     "Switch 2": "2027-01"
    },
-   "consoleTry": 1797706798
+   "consoleTry": 1797793588
   },
   {
    "name": "Smalland II: Lost Realms",
@@ -13972,15 +14014,15 @@
    ],
    "genre": "Hayatta kalma",
    "dev": "Maximum Entertainment",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-597",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-601",
    "id": "8f488639a7d8b63f",
    "dates": {
     "PC": "2027",
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1797751212,
-   "consoleTry": 1797706798
+   "lookup": 1797793588,
+   "consoleTry": 1797793588
   },
   {
    "name": "Smersh: Wolfhound",
@@ -13992,7 +14034,7 @@
    ],
    "genre": "Gizlilik, TPS",
    "dev": "Haggard Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-598",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-602",
    "id": "3292ab0848a78591",
    "dates": {
     "PC": "2027"
@@ -14016,15 +14058,15 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Level-5",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-599",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-603",
    "id": "f15fb824d1c0ceea",
    "dates": {
     "PC": "2027",
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1797751212,
-   "consoleTry": 1797706798
+   "lookup": 1797793588,
+   "consoleTry": 1797793588
   },
   {
    "name": "Snailshock: Grand Supreme Tournament",
@@ -14036,7 +14078,7 @@
    ],
    "genre": "Spor (pool)",
    "dev": "oroshibu",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-600",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-604",
    "id": "d2fca1cefcdeb04f",
    "dates": {
     "PC": "2027"
@@ -14058,7 +14100,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Chaos Manufacturing",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-601",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-605",
    "id": "19b33c8b05f0e55a",
    "dates": {
     "PC": "2027"
@@ -14082,7 +14124,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Ayelet Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-602",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-606",
    "id": "7d3ab0f89d9350ee",
    "dates": {
     "PC": "2027",
@@ -14109,15 +14151,15 @@
    ],
    "genre": "Aksiyon, Brawler",
    "dev": "Nekki",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-603",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-607",
    "id": "f0dd190c13c467ed",
    "dates": {
     "PC": "2027",
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1797751212,
-   "consoleTry": 1797706798
+   "lookup": 1797793588,
+   "consoleTry": 1797793588
   },
   {
    "name": "Squad",
@@ -14130,13 +14172,13 @@
    ],
    "genre": "FPS, Taktik Nişancı",
    "dev": "Offworld Industries",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-604",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-608",
    "id": "1bd3279565437b8f",
    "dates": {
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "consoleTry": 1797706798
+   "consoleTry": 1797793588
   },
   {
    "name": "Star Trek: Shadow Frontier",
@@ -14151,7 +14193,7 @@
    ],
    "genre": "Aksiyon-Macera, Hayatta kalma Korku",
    "dev": "Bloober Team",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-606",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-610",
    "id": "324034b6ea6d3ea1",
    "dates": {
     "PC": "2027",
@@ -14179,7 +14221,7 @@
    ],
    "genre": "Macera",
    "dev": "System Era Softworks",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-607",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-611",
    "id": "e14538e0745cae2b",
    "dates": {
     "PC": "2027",
@@ -14205,7 +14247,7 @@
    ],
    "genre": "Farming",
    "dev": "Grounding Inc. , Marvelous",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-608",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-612",
    "id": "fa5f02703765df14",
    "dates": {
     "Quest": "2027",
@@ -14222,12 +14264,12 @@
    ],
    "genre": "Görsel roman",
    "dev": "Kogado Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-611",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-615",
    "id": "652a005fd21a86fa",
    "dates": {
     "Switch": "2027"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797793588
   },
   {
    "name": "Sundown",
@@ -14239,7 +14281,7 @@
    ],
    "genre": "Deck building",
    "dev": "Gylee Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-614",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-618",
    "id": "5a66028a0b1d6167",
    "dates": {
     "PC": "2027"
@@ -14265,7 +14307,7 @@
    ],
    "genre": "Narrative Macera",
    "dev": "Genie Boy Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-615",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-619",
    "id": "01a0c66b545feefc",
    "dates": {
     "PC": "2027",
@@ -14315,7 +14357,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Questline",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-616",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-620",
    "id": "2c1b29df243c7a54",
    "dates": {
     "PC": "2027",
@@ -14340,7 +14382,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Deneos Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-617",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-621",
    "id": "a55276f7d869a10a",
    "dates": {
     "PC": "2027",
@@ -14365,7 +14407,7 @@
    ],
    "genre": "FPS, Metroidvania",
    "dev": "Whiteboard Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-619",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-623",
    "id": "7d2149b89975bbb2",
    "dates": {
     "PC": "2027",
@@ -14390,7 +14432,7 @@
    ],
    "genre": "Bulmaca",
    "dev": "Monstars, Resonair",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-621",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-625",
    "id": "a0396dcc77be0191",
    "dates": {
     "Quest": "2027",
@@ -14424,7 +14466,7 @@
    ],
    "genre": "TBS, RPG",
    "dev": "Numor Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-257",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-259",
    "id": "f51ac297739b0a37",
    "dates": {
     "PC": "2027"
@@ -14448,7 +14490,7 @@
    ],
    "genre": "Korku (psych)",
    "dev": "Serafini Productions , Mike Ten",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-275",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-277",
    "id": "a4629d1a81a2f61e",
    "dates": {
     "PC": "2027",
@@ -14496,7 +14538,7 @@
    ],
    "genre": "Açık dünya, Taktik RPG",
    "dev": "Tatamibeya",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-333",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-337",
    "id": "775ca17bd6522ce5",
    "dates": {
     "PC": "2027",
@@ -14523,7 +14565,7 @@
    ],
    "genre": "Taktik RPG",
    "dev": "Team17",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-336",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-340",
    "id": "265b4bbdaf82446d",
    "dates": {
     "PC": "2027",
@@ -14549,7 +14591,7 @@
    ],
    "genre": "Macera",
    "dev": "Freebird Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-438",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-442",
    "id": "c6ae6b35e6a6268f",
    "dates": {
     "PC": "2027"
@@ -14573,7 +14615,7 @@
    ],
    "genre": "Simülasyon",
    "dev": "Fantastic Signals",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-442",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-446",
    "id": "f61871f1c58d1b68",
    "dates": {
     "PC": "2027",
@@ -14649,7 +14691,7 @@
    ],
    "genre": "Hayatta kalma Korku",
    "dev": "Frogwares",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-591",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-595",
    "id": "0a68dd2f57c0076c",
    "dates": {
     "Switch 2": "2027"
@@ -14666,7 +14708,7 @@
    ],
    "genre": "Deck building, Roguelike",
    "dev": "Waves All Day",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-623",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-627",
    "id": "29325653325eeed2",
    "dates": {
     "PC": "2027"
@@ -14691,7 +14733,7 @@
    ],
    "genre": "RPG",
    "dev": "Justdan International",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-625",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-629",
    "id": "39b10f7c910af437",
    "dates": {
     "PC": "2027",
@@ -14717,7 +14759,7 @@
    ],
    "genre": "TBT",
    "dev": "Area 35",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-626",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-630",
    "id": "598b695022a1e839",
    "dates": {
     "PC": "2027"
@@ -14741,7 +14783,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Onibi",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-628",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-632",
    "id": "9610785f04b65cd4",
    "dates": {
     "PC": "2027",
@@ -14767,14 +14809,14 @@
    ],
    "genre": "Dövüş",
    "dev": "Edia",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-631",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-635",
    "id": "d6a7a3169e55ae76",
    "dates": {
     "PC": "2027",
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1797751212,
+   "lookup": 1797793588,
    "consoleTry": 1797729604
   },
   {
@@ -14810,7 +14852,7 @@
    ],
    "genre": "Party",
    "dev": "Jackbox Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-632",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-636",
    "id": "db8c96ae5889ce9f",
    "dates": {
     "PC": "2027",
@@ -14863,7 +14905,7 @@
    ],
    "genre": "Macera",
    "dev": "historia",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-634",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-638",
    "id": "f3b575ffe4010928",
    "dates": {
     "PC": "2027",
@@ -14891,7 +14933,7 @@
    ],
    "genre": "Bulmaca, Macera",
    "dev": "Graceful Decay",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-635",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-639",
    "id": "d5331167cd229399",
    "dates": {
     "PC": "2027",
@@ -14917,7 +14959,7 @@
    ],
    "genre": "Platform",
    "dev": "WayForward",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-585",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-589",
    "id": "3f29a3caaf47c6c5",
    "dates": {
     "Unknown": "2027"
@@ -14933,7 +14975,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Afrime Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-638",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-642",
    "id": "e625fba783284600",
    "dates": {
     "PC": "2027"
@@ -14956,7 +14998,7 @@
    ],
    "genre": "Simülasyon, Macera",
    "dev": "Ancient Machine Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-640",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-644",
    "id": "c29ebc2069f8569e",
    "dates": {
     "PC": "2027",
@@ -15001,7 +15043,7 @@
    ],
    "genre": "Hayatta kalma",
    "dev": "Breaking Walls",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-639",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-643",
    "id": "9fa2e3e8b01ea5f0",
    "dates": {
     "PC": "2027"
@@ -15023,7 +15065,7 @@
    ],
    "genre": "Dövüş",
    "dev": "RGG Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-643",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-647",
    "id": "4fd5a54c0f863c7e",
    "dates": {
     "Unknown": "2027"
@@ -15039,7 +15081,7 @@
    ],
    "genre": "Looter Nişancı",
    "dev": "WizMUD Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-644",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-648",
    "id": "6bae0a0a622deb1f",
    "dates": {
     "PC": "2027"
@@ -15062,7 +15104,7 @@
    ],
    "genre": "Macera",
    "dev": "Studio Meadowflower",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-645",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-649",
    "id": "4dea8909dd6dfdbb",
    "dates": {
     "PC": "2027",
@@ -15085,7 +15127,7 @@
    ],
    "genre": "TPS, Hack and slash",
    "dev": "Saber Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-648",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-652",
    "id": "8fe95223a8d580d8",
    "dates": {
     "Switch 2": "2027"
@@ -15104,7 +15146,7 @@
    ],
    "genre": "City builder (village)",
    "dev": "Team Earth Wars",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-651",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-655",
    "id": "29c0a0a07304bf1a",
    "dates": {
     "PC": "2027",
@@ -15131,7 +15173,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "Contrast Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-653",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-657",
    "id": "0bb3913b724c13cf",
    "dates": {
     "PC": "2027",
@@ -15212,7 +15254,7 @@
    ],
    "genre": "Aksiyon, Roguelite",
    "dev": "Herobeat Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-656",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-660",
    "id": "7552289b4e30b66b",
    "dates": {
     "PC": "2027",
@@ -15239,7 +15281,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Shark Jump, Matt Trobbani",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-657",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-661",
    "id": "8c6209a2c2ffef84",
    "dates": {
     "PC": "2027",
@@ -15264,7 +15306,7 @@
    ],
    "genre": "Deck building",
    "dev": "CitalesGames",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-658",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-662",
    "id": "5963aafafcb5e847",
    "dates": {
     "PC": "2027",
@@ -15289,12 +15331,12 @@
    ],
    "genre": "Aksiyon RPG, Dungeon crawl",
    "dev": "Wolcen Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-661",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-665",
    "id": "34a168a989e884db",
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1797751212
+   "lookup": 1797793588
   },
   {
    "name": "Wolfhound",
@@ -15339,7 +15381,7 @@
    ],
    "genre": "Life sim",
    "dev": "Cat Paw Latte",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-663",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-667",
    "id": "0bc1dd951318752e",
    "dates": {
     "PC": "2027",
@@ -15366,7 +15408,7 @@
    ],
    "genre": "TBT, Roguelike",
    "dev": "Absolutely Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-664",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-668",
    "id": "9ca0ae8241ebd89d",
    "dates": {
     "PC": "2027",
@@ -15392,7 +15434,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Monolith Soft",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-665",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-669",
    "id": "f042f5f8a898244e",
    "dates": {
     "Switch 2": "2027"
@@ -15413,7 +15455,7 @@
    ],
    "genre": "Gizlilik, Aksiyon",
    "dev": "Acquire",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-666",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-670",
    "id": "44b99914f6a3640a",
    "dates": {
     "PC": "2027",
@@ -15439,14 +15481,14 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "TiGames",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-668",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-672",
    "id": "39a772f75e1b74b3",
    "dates": {
     "PC": "2027",
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1797751212,
+   "lookup": 1797793588,
    "consoleTry": 1797729604
   },
   {
