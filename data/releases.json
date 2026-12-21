@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T22:06:28.850112+03:00",
+ "updated": "2026-12-21T04:49:25.216327+03:00",
  "games": [
   {
    "name": "Vivid World",
@@ -12,13 +12,13 @@
    ],
    "genre": "Deck building, Roguelike",
    "dev": "Asobism",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-vivid-world-switch-1281",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-vivid-world-switch-1282",
    "id": "98b6f97a77643410",
    "dates": {
     "Switch": "2026-12-28",
     "Switch 2": "2026-12-28"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "Armatus",
@@ -93,7 +93,7 @@
     "Mac": "2027-01-08",
     "Linux": "2027-01-08"
    },
-   "lookup": 1797793588
+   "lookup": 1797817765
   },
   {
    "name": "Bad House",
@@ -340,7 +340,7 @@
     "PS5": "2027-01-14",
     "Xbox Series": "2027-01-14"
    },
-   "lookup": 1797793588,
+   "lookup": 1797817765,
    "consoleTry": 1797772437
   },
   {
@@ -453,7 +453,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4260840/3e40b76faf9a3eafb4397dd51308eb2e48ac3660/header.jpg?t=1797356011",
    "trailer": true,
    "checked": 1797685782,
-   "rank": 48
+   "rank": 47
   },
   {
    "name": "TankRat",
@@ -781,7 +781,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797751212,
-   "rank": 403
+   "rank": 401
   },
   {
    "name": "Starfinder: Afterlight",
@@ -803,7 +803,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 443
+   "rank": 442
   },
   {
    "name": "Hark the Ghoul",
@@ -834,7 +834,7 @@
    "attempt": 1797492379,
    "checked": 1797751212,
    "consoleTry": 1797447958,
-   "rank": 479
+   "rank": 478
   },
   {
    "name": "Arizona Sunshine",
@@ -893,7 +893,7 @@
    },
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000110852/54a2a399467b92fd4bbca192ecdf2624489d3f3941e19ef45ccfe0c8edec15d5",
    "artPage": "https://www.nintendo.com/us/store/products/broken-sword-the-smoking-mirror-reforged-switch/",
-   "lookup": 1797793588,
+   "lookup": 1797817765,
    "checked": 1797729604,
    "consoleTry": 1797447958
   },
@@ -1049,7 +1049,7 @@
     "Xbox One": "2027-01-21",
     "Xbox Series": "2027-01-21"
    },
-   "lookup": 1797793588,
+   "lookup": 1797817765,
    "consoleTry": 1797793588
   },
   {
@@ -1167,7 +1167,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 534
+   "rank": 532
   },
   {
    "name": "Cleaner Company",
@@ -1333,7 +1333,7 @@
    "trailer": true,
    "attempt": 1797447958,
    "checked": 1797729604,
-   "rank": 190
+   "rank": 189
   },
   {
    "name": "Caladrius 2/Dark Element",
@@ -1440,7 +1440,7 @@
    "steam": 1846700,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1846700/957b7e61bf8cb5e91f5dce21403a4288d78fb7b7/header.jpg?t=1795105957",
    "trailer": true,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "rank": 9
   },
   {
@@ -1524,7 +1524,7 @@
    "artPage": "https://www.playstation.com/en-us/games/fate-extra-record/",
    "checked": 1797751212,
    "consoleTry": 1797470723,
-   "rank": 423
+   "rank": 418
   },
   {
    "name": "Come to my Party!",
@@ -1850,7 +1850,7 @@
    "steam": 2590240,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2590240/6998fb70f896b0f155061de0b472a8262bd06ef9/header.jpg?t=1796980775",
    "trailer": true,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "rank": 13
   },
   {
@@ -1911,7 +1911,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797751212,
-   "rank": 405
+   "rank": 406
   },
   {
    "name": "They Are Here: Alien Abduction Horror",
@@ -2336,7 +2336,7 @@
    "artPage": "https://www.nintendo.com/us/store/products/yu-gi-oh-tag-force-gx-switch-2/",
    "checked": 1797751212,
    "consoleTry": 1797470723,
-   "rank": 467
+   "rank": 466
   },
   {
    "name": "Witchfire",
@@ -2631,7 +2631,7 @@
    "steam": 2769570,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2769570/d2ffd7e15a91f3e5485601d3d876988ba3a859d7/header.jpg?t=1796847027",
    "trailer": true,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "rank": 4
   },
   {
@@ -2692,7 +2692,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 483
+   "rank": 484
   },
   {
    "name": "Hyrule Warriors: Age of Calamity – Definitive Edition",
@@ -2860,7 +2860,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 468
+   "rank": 469
   },
   {
    "name": "Acornia: Mirror Worlds",
@@ -3268,7 +3268,7 @@
    "trailer": true,
    "attempt": 1797447958,
    "checked": 1797706798,
-   "rank": 101
+   "rank": 100
   },
   {
    "name": "Nautus",
@@ -3317,7 +3317,7 @@
    "attempt": 1797513722,
    "checked": 1797772437,
    "consoleTry": 1797492379,
-   "rank": 582
+   "rank": 581
   },
   {
    "name": "My Arms Are Longer Now",
@@ -3370,7 +3370,7 @@
     "Switch 2": "2027-03-12",
     "PS5": "2027-03-12"
    },
-   "lookup": 1797793588,
+   "lookup": 1797817765,
    "consoleTry": 1797793588
   },
   {
@@ -3393,7 +3393,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797751212,
-   "rank": 381
+   "rank": 380
   },
   {
    "name": "007 First Light",
@@ -3535,7 +3535,7 @@
     "PS5": "2027-03-19",
     "Xbox Series": "2027-03-19"
    },
-   "lookup": 1797793588,
+   "lookup": 1797817765,
    "consoleTry": 1797793588
   },
   {
@@ -4063,7 +4063,7 @@
     "PS5": "2027-04-23",
     "Xbox Series": "2027-04-23"
    },
-   "lookup": 1797793588,
+   "lookup": 1797817765,
    "consoleTry": 1797793588
   },
   {
@@ -4142,7 +4142,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 469
+   "rank": 468
   },
   {
    "name": "Magical Girl Taboo Village",
@@ -4168,7 +4168,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797772437,
-   "rank": 556
+   "rank": 557
   },
   {
    "name": "Lords of the Fallen II",
@@ -4295,7 +4295,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 246
+   "rank": 245
   },
   {
    "name": "Sword & Fairy: The Twin Blades",
@@ -4342,7 +4342,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 546
+   "rank": 547
   },
   {
    "name": "Earthion",
@@ -4484,7 +4484,7 @@
    "steam": 4824610,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824610/28045d733a3ada082858b5b1a5149e33ee40f378/header.jpg?t=1796970339",
    "trailer": true,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "rank": 5
   },
   {
@@ -4509,7 +4509,7 @@
    "steam": 1757350,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1757350/d612df21fe4a2fac7ff8e639ab74fbd059df692c/header.jpg?t=1780439134",
    "trailer": true,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "rank": 12
   },
   {
@@ -4721,7 +4721,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4829700/6a3eec73bed78fafa128e24dddb872df87832dff/header.jpg?t=1788503895",
    "trailer": true,
    "checked": 1797685782,
-   "rank": 33
+   "rank": 32
   },
   {
    "name": "Rules of Engagement: The Grey State",
@@ -4733,7 +4733,7 @@
    ],
    "genre": "FPS, Taktik RPG",
    "dev": "Grey State Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1341",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1342",
    "id": "db3c77e50c1b3793",
    "dates": {
     "PC": "2026"
@@ -5104,7 +5104,7 @@
    "trailer": true,
    "attempt": 1797447958,
    "checked": 1797706798,
-   "rank": 90
+   "rank": 89
   },
   {
    "name": "Game of Thrones: War for Westeros",
@@ -5139,7 +5139,7 @@
    ],
    "genre": "Auto battler, Roguelike",
    "dev": "Leyline",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1310",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1311",
    "id": "1b3b28c1d8703abe",
    "dates": {
     "PC": "2026",
@@ -5249,7 +5249,7 @@
    ],
    "genre": "Platform",
    "dev": "Weappy",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1308",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1309",
    "id": "a161f62dae24f07f",
    "dates": {
     "PC": "2026",
@@ -5338,7 +5338,7 @@
    "trailer": true,
    "attempt": 1797447958,
    "checked": 1797706798,
-   "rank": 123
+   "rank": 124
   },
   {
    "name": "Turok: Origins",
@@ -5575,28 +5575,6 @@
    "rank": 154
   },
   {
-   "name": "The Legend of California",
-   "year": 2027,
-   "date": "",
-   "month": "",
-   "platforms": [
-    "PC"
-   ],
-   "genre": "FPS, Hayatta kalma",
-   "dev": "Kintsugiyama",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-444",
-   "id": "8a582fcf18808f96",
-   "dates": {
-    "PC": "2027"
-   },
-   "steam": 2550530,
-   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2550530/f696bb757fa0d384eeb2e828b03e4ca199d65ab4/header.jpg?t=1788227261",
-   "trailer": true,
-   "attempt": 1797447958,
-   "checked": 1797706798,
-   "rank": 174
-  },
-  {
    "name": "Exterminauts",
    "year": 2027,
    "date": "",
@@ -5620,7 +5598,29 @@
    "trailer": true,
    "attempt": 1797447958,
    "checked": 1797706798,
-   "rank": 175
+   "rank": 173
+  },
+  {
+   "name": "The Legend of California",
+   "year": 2027,
+   "date": "",
+   "month": "",
+   "platforms": [
+    "PC"
+   ],
+   "genre": "FPS, Hayatta kalma",
+   "dev": "Kintsugiyama",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-444",
+   "id": "8a582fcf18808f96",
+   "dates": {
+    "PC": "2027"
+   },
+   "steam": 2550530,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2550530/f696bb757fa0d384eeb2e828b03e4ca199d65ab4/header.jpg?t=1788227261",
+   "trailer": true,
+   "attempt": 1797447958,
+   "checked": 1797706798,
+   "rank": 176
   },
   {
    "name": "HAEX",
@@ -5742,7 +5742,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 221
+   "rank": 220
   },
   {
    "name": "Crazy Taxi: World Tour",
@@ -5842,7 +5842,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 245
+   "rank": 246
   },
   {
    "name": "Machinarium 2",
@@ -5903,7 +5903,7 @@
    ],
    "genre": "FPS",
    "dev": "314 Arts",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1335",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1336",
    "id": "3ecbc3707c3e3f44",
    "dates": {
     "PC": "2026",
@@ -5998,7 +5998,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 275
+   "rank": 274
   },
   {
    "name": "The War of the Worlds: Siberia",
@@ -6096,7 +6096,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 286
+   "rank": 285
   },
   {
    "name": "There Are No Ghosts at the Grand",
@@ -6154,7 +6154,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Wazen",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1326",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1327",
    "id": "fc697872c03e9d7e",
    "dates": {
     "PC": "2026"
@@ -6164,7 +6164,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 311
+   "rank": 312
   },
   {
    "name": "Tom Clancy's Rainbow Six Tactics",
@@ -6190,7 +6190,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 312
+   "rank": 313
   },
   {
    "name": "Wild Wild Eden",
@@ -6212,7 +6212,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 313
+   "rank": 314
   },
   {
    "name": "The Big Catch",
@@ -6226,7 +6226,7 @@
    ],
    "genre": "Platform",
    "dev": "Filet Group",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1289",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1290",
    "id": "aee50b8df2e4b1a0",
    "dates": {
     "PC": "2026",
@@ -6238,7 +6238,33 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
-   "rank": 314
+   "rank": 315
+  },
+  {
+   "name": "Marvel's Iron Man",
+   "year": 2027,
+   "date": "",
+   "month": "",
+   "platforms": [
+    "PC",
+    "PS5",
+    "Xbox Series"
+   ],
+   "genre": "Aksiyon-Macera",
+   "dev": "Motive Studio",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-471",
+   "id": "68b385ec523e8e2c",
+   "dates": {
+    "PC": "2027",
+    "PS5": "2027",
+    "Xbox Series": "2027"
+   },
+   "steam": 2494670,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2494670/2bd96560c8a763dface06028212bb476cb4aed53/header.jpg?t=1796670109",
+   "trailer": true,
+   "attempt": 1797470723,
+   "checked": 1797729604,
+   "rank": 318
   },
   {
    "name": "At Fate's End",
@@ -6265,32 +6291,6 @@
    },
    "steam": 2210150,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2210150/0786efa422220668bce4f11d551468888d8fca35/header.jpg?t=1796057985",
-   "trailer": true,
-   "attempt": 1797470723,
-   "checked": 1797729604,
-   "rank": 320
-  },
-  {
-   "name": "Marvel's Iron Man",
-   "year": 2027,
-   "date": "",
-   "month": "",
-   "platforms": [
-    "PC",
-    "PS5",
-    "Xbox Series"
-   ],
-   "genre": "Aksiyon-Macera",
-   "dev": "Motive Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-471",
-   "id": "68b385ec523e8e2c",
-   "dates": {
-    "PC": "2027",
-    "PS5": "2027",
-    "Xbox Series": "2027"
-   },
-   "steam": 2494670,
-   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2494670/2bd96560c8a763dface06028212bb476cb4aed53/header.jpg?t=1796670109",
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797729604,
@@ -6356,7 +6356,7 @@
    ],
    "genre": "Aksiyon-Macera, Hayatta kalma",
    "dev": "Starward Industries",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1316",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1317",
    "id": "072b0a669ea8cb39",
    "dates": {
     "PC": "2026"
@@ -6367,28 +6367,6 @@
    "attempt": 1797470723,
    "checked": 1797729604,
    "rank": 364
-  },
-  {
-   "name": "Omega Phenex Commenced Project Six",
-   "year": 2027,
-   "date": "",
-   "month": "",
-   "platforms": [
-    "PC"
-   ],
-   "genre": "Aksiyon",
-   "dev": "Surume Game Koubou",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-510",
-   "id": "864db0e2fbf1cb1b",
-   "dates": {
-    "PC": "2027"
-   },
-   "steam": 3392040,
-   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3392040/header.jpg?t=1784993726",
-   "trailer": true,
-   "attempt": 1797470723,
-   "checked": 1797751212,
-   "rank": 376
   },
   {
    "name": "Lost Order",
@@ -6413,6 +6391,28 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2467240/f16ed8d77d420da2b25f0b9d89bd0fabe45d85ab/header.jpg?t=1796992877",
    "trailer": true,
    "attempt": 1797492379,
+   "checked": 1797751212,
+   "rank": 374
+  },
+  {
+   "name": "Omega Phenex Commenced Project Six",
+   "year": 2027,
+   "date": "",
+   "month": "",
+   "platforms": [
+    "PC"
+   ],
+   "genre": "Aksiyon",
+   "dev": "Surume Game Koubou",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-510",
+   "id": "864db0e2fbf1cb1b",
+   "dates": {
+    "PC": "2027"
+   },
+   "steam": 3392040,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3392040/header.jpg?t=1784993726",
+   "trailer": true,
+   "attempt": 1797470723,
    "checked": 1797751212,
    "rank": 377
   },
@@ -6492,7 +6492,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1797751212,
-   "rank": 398
+   "rank": 399
   },
   {
    "name": "Kingdom III: Rising Realms",
@@ -6571,7 +6571,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 416
+   "rank": 415
   },
   {
    "name": "The Secret of Weepstone",
@@ -6593,7 +6593,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 422
+   "rank": 423
   },
   {
    "name": "Keelblade",
@@ -6687,7 +6687,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 445
+   "rank": 444
   },
   {
    "name": "Maneater 2",
@@ -6741,7 +6741,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 466
+   "rank": 467
   },
   {
    "name": "Bad Magpie",
@@ -6770,30 +6770,6 @@
    "rank": 481
   },
   {
-   "name": "Sublustrum",
-   "year": 2027,
-   "date": "",
-   "month": "",
-   "platforms": [
-    "PC",
-    "consoles"
-   ],
-   "genre": "Macera",
-   "dev": "Phantomery Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-613",
-   "id": "46bd3e0f0973cd08",
-   "dates": {
-    "PC": "2027",
-    "consoles": "2027"
-   },
-   "steam": 4151300,
-   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4151300/dc3cbace799aa0d780c6c5bf7520d69d7d1b9fed/header.jpg?t=1796897455",
-   "trailer": true,
-   "attempt": 1797492379,
-   "checked": 1797751212,
-   "rank": 485
-  },
-  {
    "name": "Dawnfire",
    "year": 2027,
    "date": "",
@@ -6819,7 +6795,31 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797751212,
-   "rank": 487
+   "rank": 483
+  },
+  {
+   "name": "Sublustrum",
+   "year": 2027,
+   "date": "",
+   "month": "",
+   "platforms": [
+    "PC",
+    "consoles"
+   ],
+   "genre": "Macera",
+   "dev": "Phantomery Interactive",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-613",
+   "id": "46bd3e0f0973cd08",
+   "dates": {
+    "PC": "2027",
+    "consoles": "2027"
+   },
+   "steam": 4151300,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4151300/dc3cbace799aa0d780c6c5bf7520d69d7d1b9fed/header.jpg?t=1796897455",
+   "trailer": true,
+   "attempt": 1797492379,
+   "checked": 1797751212,
+   "rank": 486
   },
   {
    "name": "Age Twisters",
@@ -6957,7 +6957,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1797772437,
-   "rank": 554
+   "rank": 553
   },
   {
    "name": "Forge of the Fae",
@@ -7061,7 +7061,7 @@
    "trailer": true,
    "attempt": 1797513722,
    "checked": 1797772437,
-   "rank": 589
+   "rank": 590
   },
   {
    "name": ".45 Parabellum Bloodhound",
@@ -7073,12 +7073,12 @@
    ],
    "genre": "Aksiyon",
    "dev": "Sukeban Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1284",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1285",
    "id": "999ea99a6f469b08",
    "dates": {
     "PC": "2026"
    },
-   "lookup": 1797793588
+   "lookup": 1797817765
   },
   {
    "name": "171",
@@ -7123,7 +7123,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "Kanata Lab, Hyper Real",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1285",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1286",
    "id": "7296c076d338af0a",
    "dates": {
     "PC": "2026"
@@ -7147,7 +7147,7 @@
    ],
    "genre": "Hayatta kalma Korku",
    "dev": "Separuh Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1286",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1287",
    "id": "eb654a8fdc21d4f6",
    "dates": {
     "PC": "2026",
@@ -7159,7 +7159,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -7182,7 +7182,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144
+   "checked": 1797817765
   },
   {
    "name": "Acorn: Seed of Resistance",
@@ -7204,7 +7204,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144
+   "checked": 1797817765
   },
   {
    "name": "AfterZero: The Last Drive",
@@ -7230,7 +7230,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -7272,7 +7272,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144
+   "checked": 1797817765
   },
   {
    "name": "Alien Deathstorm",
@@ -7298,7 +7298,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -7333,7 +7333,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -7356,7 +7356,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144
+   "checked": 1797817765
   },
   {
    "name": "All Night Mahjong Bunny Garden",
@@ -7379,7 +7379,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5694710/6428cccc6162e9741593560c16623b8f2f3068eb/header.jpg?t=1797508475",
    "attempt": 1797557144,
    "lookup": 1797557144,
-   "checked": 1797578987
+   "checked": 1797817765
   },
   {
    "name": "Aloft",
@@ -7403,7 +7403,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -7430,7 +7430,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -7443,7 +7443,7 @@
    ],
    "genre": "Hayatta kalma Korku",
    "dev": "The Brotherhood",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1287",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1288",
    "id": "6a0952f04ee0c6b2",
    "dates": {
     "PC": "2026"
@@ -7453,7 +7453,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144
+   "checked": 1797817765
   },
   {
    "name": "Apomo District",
@@ -7470,11 +7470,12 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1797793588,
    "steam": 2939100,
-   "attempt": 1797793588,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2939100/f829d58a15ead2e4ef1e79ccc2109f3046b5ec3a/header.jpg?t=1796336485",
-   "trailer": true
+   "trailer": true,
+   "attempt": 1797793588,
+   "lookup": 1797793588,
+   "checked": 1797817765
   },
   {
    "name": "ArcheAge S: Strait of Freedom",
@@ -7496,7 +7497,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1797557144
+   "checked": 1797817765
   },
   {
    "name": "Arma 4",
@@ -7536,7 +7537,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797447958,
-   "checked": 1797578987
+   "checked": 1797817765
   },
   {
    "name": "Assetto Corsa EVO",
@@ -7558,7 +7559,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797447958,
-   "checked": 1797578987
+   "checked": 1797817765
   },
   {
    "name": "Assetto Corsa Rally",
@@ -7580,7 +7581,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797447958,
-   "checked": 1797578987
+   "checked": 1797817765
   },
   {
    "name": "Astrae Oratio",
@@ -7620,7 +7621,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797447958,
-   "checked": 1797578987
+   "checked": 1797817765
   },
   {
    "name": "Avemary Rocket: Captain Patchwork",
@@ -7642,7 +7643,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797447958,
-   "checked": 1797578987
+   "checked": 1797817765
   },
   {
    "name": "Awaysis",
@@ -7656,7 +7657,7 @@
    ],
    "genre": "Dungeon crawl, Aksiyon-Macera",
    "dev": "17-Bit",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1288",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1289",
    "id": "8508628cfc4e14a2",
    "dates": {
     "PC": "2026",
@@ -7668,7 +7669,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -7711,7 +7712,7 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1797793588,
+   "lookup": 1797817765,
    "consoleTry": 1797793588
   },
   {
@@ -7734,7 +7735,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987
+   "checked": 1797817765
   },
   {
    "name": "BPM Bitcrushed",
@@ -7749,7 +7750,7 @@
    ],
    "genre": "Roguelike, Ritim, Dungeon crawl",
    "dev": "Awe Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1292",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1293",
    "id": "4a1cb738a7a83cf9",
    "dates": {
     "PC": "2026",
@@ -7762,7 +7763,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -7787,7 +7788,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -7814,7 +7815,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -7837,7 +7838,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987
+   "checked": 1797817765
   },
   {
    "name": "Bathory: Heritage of Blood",
@@ -7861,7 +7862,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -7884,7 +7885,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987
+   "checked": 1797817765
   },
   {
    "name": "Beastieball",
@@ -7908,7 +7909,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987
+   "checked": 1797817765
   },
   {
    "name": "Beaten Path",
@@ -7936,7 +7937,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -7965,7 +7966,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -7983,7 +7984,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1797793588
+   "lookup": 1797817765
   },
   {
    "name": "Bloodbreaker: Labyrinth of the Witch",
@@ -8013,7 +8014,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -8026,7 +8027,7 @@
    ],
    "genre": "Taktik RPG",
    "dev": "Pygmy Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1291",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1292",
    "id": "3aa801a73f59dfef",
    "dates": {
     "PC": "2026"
@@ -8036,7 +8037,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987
+   "checked": 1797817765
   },
   {
    "name": "BrokenLore: Miki-Chan",
@@ -8064,7 +8065,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -8093,7 +8094,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -8120,7 +8121,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987
+   "checked": 1797817765
   },
   {
    "name": "CONQ: Crown Of No Quarter",
@@ -8144,7 +8145,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -8166,7 +8167,7 @@
    },
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000126640/93d6637c59ea93d3a8fc98c713cdf35f288c3c0c72d39f99779490143fa9f401",
    "artPage": "https://www.nintendo.com/us/store/products/cairn-switch-2/",
-   "checked": 1797557144,
+   "checked": 1797817765,
    "consoleTry": 1797513722
   },
   {
@@ -8193,7 +8194,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987,
+   "checked": 1797817765,
    "consoleTry": 1797534492
   },
   {
@@ -8216,7 +8217,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1797578987
+   "checked": 1797817765
   },
   {
    "name": "Castaway Diary: Portal to the Unknown Isles",
@@ -8368,7 +8369,7 @@
     "Xbox One": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1797793588,
+   "lookup": 1797817765,
    "consoleTry": 1797793588
   },
   {
@@ -8413,11 +8414,12 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1797793588,
    "steam": 2697620,
-   "attempt": 1797793588,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2697620/a03e72c19ca66c0b89e902af9b6f78eda93eefde/header.jpg?t=1793864502",
-   "trailer": true
+   "trailer": true,
+   "attempt": 1797793588,
+   "lookup": 1797793588,
+   "checked": 1797817765
   },
   {
    "name": "Cometrox!",
@@ -8528,7 +8530,7 @@
    ],
    "genre": "RPG",
    "dev": "TRAGsoft",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1293",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1294",
    "id": "a5cfd5f17855a63c",
    "dates": {
     "PC": "2026",
@@ -8663,14 +8665,14 @@
    ],
    "genre": "Görsel roman, RPG",
    "dev": "Gotcha Gotcha Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1295",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1296",
    "id": "5b1ad97d9f32cec9",
    "dates": {
     "Switch": "2026",
     "PS4": "2026",
     "PS5": "2026"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "Cutout",
@@ -8711,7 +8713,7 @@
     "Switch": "2027",
     "Switch 2": "2027"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "D1AL+ouge: Hardwire",
@@ -8728,7 +8730,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1797793588
+   "lookup": 1797817765
   },
   {
    "name": "DCKO",
@@ -8763,7 +8765,7 @@
    "dates": {
     "PS5": "2027"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "Danger Mouse",
@@ -8779,7 +8781,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "Art of Play",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1296",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1297",
    "id": "dd36ce18f84a7703",
    "dates": {
     "PC": "2026",
@@ -8808,7 +8810,7 @@
    ],
    "genre": "Korku (psych)",
    "dev": "Path Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1297",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1298",
    "id": "6b1910a11739992b",
    "dates": {
     "PC": "2026",
@@ -8842,8 +8844,8 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1797793588,
-   "consoleTry": 1797751212
+   "lookup": 1797817765,
+   "consoleTry": 1797817765
   },
   {
    "name": "Deltarune: Chapter 6",
@@ -8870,8 +8872,8 @@
     "PS4": "2027",
     "PS5": "2027"
    },
-   "lookup": 1797793588,
-   "consoleTry": 1797751212
+   "lookup": 1797817765,
+   "consoleTry": 1797817765
   },
   {
    "name": "Demon Slayer: Kimetsu no Yaiba Mobile – Kengeki",
@@ -8901,12 +8903,12 @@
    ],
    "genre": "Taktik RPG",
    "dev": "Necrosoft Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1298",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1299",
    "id": "10e0b6de9f1a24eb",
    "dates": {
     "Switch 2": "2026"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "Digimon Story: Time Stranger – A Hero's Eternal Legacy",
@@ -8931,8 +8933,8 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1797793588,
-   "consoleTry": 1797751212
+   "lookup": 1797817765,
+   "consoleTry": 1797817765
   },
   {
    "name": "Digital Pinball: Last Gladiators",
@@ -8946,7 +8948,7 @@
    ],
    "genre": "Pinball",
    "dev": "BeXide , KAZe",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1300",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1301",
    "id": "188ce2dc0f764eea",
    "dates": {
     "PC": "2026",
@@ -8971,13 +8973,13 @@
    ],
    "genre": "Bulmaca-Platform",
    "dev": "BornMonkie",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1301",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1302",
    "id": "ebf424def250d240",
    "dates": {
     "Switch": "2026",
     "PS5": "2026"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "Dogs vs. Robots",
@@ -9045,7 +9047,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1797793588
+   "lookup": 1797817765
   },
   {
    "name": "DoubleShake",
@@ -9060,7 +9062,7 @@
    ],
    "genre": "Platform",
    "dev": "Rightstick Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1302",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1303",
    "id": "7e1ed13f14e1d361",
    "dates": {
     "PC": "2026",
@@ -9115,8 +9117,8 @@
     "PS4": "2027",
     "PS5": "2027"
    },
-   "lookup": 1797793588,
-   "consoleTry": 1797751212
+   "lookup": 1797817765,
+   "consoleTry": 1797817765
   },
   {
    "name": "Drapline",
@@ -9133,7 +9135,7 @@
    "dates": {
     "Switch": "2027"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "DreadOut 3",
@@ -9145,7 +9147,7 @@
    ],
    "genre": "Korku",
    "dev": "Digital Happiness",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1304",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1305",
    "id": "029225b6c2285808",
    "dates": {
     "PC": "2026"
@@ -9228,7 +9230,7 @@
    ],
    "genre": "Party",
    "dev": "PlaySide Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1305",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1306",
    "id": "399a89c412030e87",
    "dates": {
     "PC": "2026",
@@ -9266,7 +9268,7 @@
     "PS5": "2027-03",
     "Xbox Series": "2027-03"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "DuneCrawl",
@@ -9285,7 +9287,7 @@
     "Switch": "2026",
     "Switch 2": "2026"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "Dungeons of Dusk",
@@ -9387,7 +9389,7 @@
    ],
    "genre": "Macera, Görsel roman",
    "dev": "illuCalab, WSS Playground",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1307",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1308",
    "id": "4c0558bc893fda16",
    "dates": {
     "PC": "2026"
@@ -9529,7 +9531,7 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "Far Cry 3 Classic Edition",
@@ -9546,7 +9548,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "Far Cry 3: Blood Dragon Classic Edition",
@@ -9563,7 +9565,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "Faraday Blues",
@@ -9624,7 +9626,7 @@
    ],
    "genre": "Dungeon crawl, Aksiyon RPG",
    "dev": "Chief Rebel",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1309",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1310",
    "id": "1c4f8dc45ce111fe",
    "dates": {
     "PC": "2026"
@@ -9651,7 +9653,7 @@
    "dates": {
     "Switch": "2027"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "Flesh & Wire",
@@ -10038,8 +10040,8 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1797793588,
-   "consoleTry": 1797751212
+   "lookup": 1797817765,
+   "consoleTry": 1797817765
   },
   {
    "name": "Guild Saga: Vanished Worlds",
@@ -10157,7 +10159,7 @@
    "dates": {
     "Switch": "2027"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "Haruka: Beyond the Stars",
@@ -10169,7 +10171,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Atelier Mimina",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1311",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1312",
    "id": "f77926a349a2eb20",
    "dates": {
     "PC": "2026"
@@ -10198,8 +10200,8 @@
     "PC": "2027",
     "Switch 2": "2027"
    },
-   "lookup": 1797793588,
-   "consoleTry": 1797751212
+   "lookup": 1797817765,
+   "consoleTry": 1797817765
   },
   {
    "name": "HellHeart Breaker",
@@ -10233,12 +10235,12 @@
    ],
    "genre": "MOBA",
    "dev": "Kongor Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1312",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1313",
    "id": "ee5eb9300fa49b8a",
    "dates": {
     "PC": "2026"
    },
-   "lookup": 1797793588
+   "lookup": 1797817765
   },
   {
    "name": "Hexplorando",
@@ -10360,8 +10362,8 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1797793588,
-   "consoleTry": 1797751212
+   "lookup": 1797817765,
+   "consoleTry": 1797817765
   },
   {
    "name": "Homura Hime",
@@ -10380,7 +10382,7 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "Horizon Steel Frontiers",
@@ -10401,7 +10403,7 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1797793588
+   "lookup": 1797817765
   },
   {
    "name": "Hoshin Engi Re:surrection",
@@ -10465,12 +10467,12 @@
    ],
    "genre": "Cozy",
    "dev": "Come On Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1313",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1314",
    "id": "7c0f70db213128ab",
    "dates": {
     "Switch": "2026"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "Huedini",
@@ -10588,7 +10590,7 @@
    "dates": {
     "Switch": "2027"
    },
-   "consoleTry": 1797751212
+   "consoleTry": 1797817765
   },
   {
    "name": "Inazuma Eleven RE",
@@ -10603,7 +10605,7 @@
    ],
    "genre": "Spor, RPG",
    "dev": "Level-5",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-IERE-Decapolice-1314",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-IERE-Decapolice-1315",
    "id": "8d5bc57773fd00ce",
    "dates": {
     "PC": "2026",
@@ -10611,7 +10613,7 @@
     "Switch 2": "2026",
     "PS5": "2026"
    },
-   "lookup": 1797772437,
+   "lookup": 1797817765,
    "consoleTry": 1797751212
   },
   {
@@ -10686,7 +10688,7 @@
    ],
    "genre": "TPS, Aksiyon-Macera",
    "dev": "Cubit Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1315",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1316",
    "id": "b149debcf81c1540",
    "dates": {
     "PC": "2026",
@@ -10695,7 +10697,7 @@
    },
    "art": "https://image.api.playstation.com/vulcan/ap/rnd/202506/0619/a35d6137338cfff8a1a51664a52518c9826942b8f2840d96.png",
    "artPage": "https://www.playstation.com/en-us/games/infinitesimals/",
-   "lookup": 1797772437,
+   "lookup": 1797817765,
    "checked": 1797599842,
    "consoleTry": 1797578987
   },
@@ -10769,7 +10771,7 @@
    ],
    "genre": "— N/a",
    "dev": "Gravity Game Arise",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-jaleco-1318",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-jaleco-1319",
    "id": "9d803b6e66309ded",
    "dates": {
     "PC": "2026",
@@ -10796,7 +10798,7 @@
    ],
    "genre": "— N/a",
    "dev": "Gravity Game Arise",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-jaleco-1318",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-jaleco-1319",
    "id": "6a661ff377a86ec9",
    "dates": {
     "PC": "2026",
@@ -11274,7 +11276,7 @@
    ],
    "genre": "Platform",
    "dev": "Takeru , Limited Run Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1319",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1320",
    "id": "5ea2eb491375a343",
    "dates": {
     "PC": "2026",
@@ -11320,7 +11322,7 @@
    ],
    "genre": "RPG",
    "dev": "Artisan Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1320",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1321",
    "id": "c15c0f9fe9721c51",
    "dates": {
     "PC": "2026",
@@ -11373,7 +11375,7 @@
    ],
    "genre": "Hayatta kalma, Macera",
    "dev": "Bossa Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1321",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1322",
    "id": "d747e9e58188492f",
    "dates": {
     "PS5": "2026",
@@ -11410,7 +11412,7 @@
    ],
    "genre": "Metroidvania, Aksiyon, Platform",
    "dev": "The Matte Black Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1322",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1323",
    "id": "948278737ada1997",
    "dates": {
     "PC": "2026"
@@ -11428,7 +11430,7 @@
    ],
    "genre": "Monster tamer, RPG",
    "dev": "Beehive Studios",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1323",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1324",
    "id": "262fcec2710a606f",
    "dates": {
     "PS5": "2026",
@@ -11473,7 +11475,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Cypronia",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1324",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1325",
    "id": "c46cf71604b2c0a7",
    "dates": {
     "PC": "2026",
@@ -11604,7 +11606,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1797772437
+   "lookup": 1797817765
   },
   {
    "name": "Memoria Wake",
@@ -11838,7 +11840,7 @@
    ],
    "genre": "Hayatta kalma Korku",
    "dev": "Blue Lily",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1328",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1329",
    "id": "6f7c12ebd9e8c45b",
    "dates": {
     "PC": "2026",
@@ -11934,7 +11936,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1797772437
+   "lookup": 1797817765
   },
   {
    "name": "My Cannibal Family",
@@ -12047,7 +12049,7 @@
    ],
    "genre": "Roguelike, Taktik RPG",
    "dev": "Cellar Door Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1329",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1330",
    "id": "539329ec9a4d12b1",
    "dates": {
     "PC": "2026"
@@ -12153,7 +12155,7 @@
    ],
    "genre": "Aksiyon, Run and gun",
    "dev": "Aurora Game Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1330",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1331",
    "id": "5c9700e49b310095",
    "dates": {
     "PC": "2026",
@@ -12275,7 +12277,7 @@
    ],
    "genre": "Aksiyon-Macera",
    "dev": "Metronomik",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1331",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1332",
    "id": "4c699a8fe376bd74",
    "dates": {
     "PC": "2026",
@@ -12328,7 +12330,7 @@
     "Switch": "2027",
     "Switch 2": "2027"
    },
-   "lookup": 1797772437,
+   "lookup": 1797817765,
    "consoleTry": 1797772437
   },
   {
@@ -12450,7 +12452,7 @@
    ],
    "genre": "Macera",
    "dev": "Sigono",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1332",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1333",
    "id": "2ad7b9232d53c7fb",
    "dates": {
     "PS5": "2026"
@@ -12497,7 +12499,7 @@
    },
    "art": "https://image.api.playstation.com/vulcan/ap/rnd/202506/0619/d847f70658c85a59d0c9878af68a21399d4d72fe73ad50d1.png",
    "artPage": "https://www.playstation.com/en-us/games/out-of-words/",
-   "lookup": 1797772437,
+   "lookup": 1797817765,
    "checked": 1797621092,
    "consoleTry": 1797599842
   },
@@ -12561,7 +12563,7 @@
     "PC": "2027",
     "Mac": "2027"
    },
-   "lookup": 1797772437
+   "lookup": 1797817765
   },
   {
    "name": "Palworld Online",
@@ -12574,7 +12576,7 @@
    ],
    "genre": "Hayatta kalma, MMO",
    "dev": "Garena",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1333",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1334",
    "id": "a8c21cc659c2d1e3",
    "dates": {
     "iOS": "2026",
@@ -13002,7 +13004,7 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1797772437,
+   "lookup": 1797817765,
    "consoleTry": 1797772437
   },
   {
@@ -13022,7 +13024,7 @@
     "PC": "2027",
     "MOBI": "2027"
    },
-   "lookup": 1797772437
+   "lookup": 1797817765
   },
   {
    "name": "Project TAL",
@@ -13041,7 +13043,7 @@
     "PC": "2027",
     "PS5": "2027"
    },
-   "lookup": 1797772437,
+   "lookup": 1797817765,
    "consoleTry": 1797772437
   },
   {
@@ -13063,7 +13065,7 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1797772437,
+   "lookup": 1797817765,
    "consoleTry": 1797772437
   },
   {
@@ -13076,7 +13078,7 @@
    ],
    "genre": "FPS",
    "dev": "One HP Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1337",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1338",
    "id": "04d4cf683bd65175",
    "dates": {
     "PC": "2026"
@@ -13107,7 +13109,7 @@
     "Switch": "2027",
     "PS5": "2027"
    },
-   "lookup": 1797772437,
+   "lookup": 1797817765,
    "consoleTry": 1797772437
   },
   {
@@ -13194,7 +13196,7 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1797772437,
+   "lookup": 1797817765,
    "consoleTry": 1797772437
   },
   {
@@ -13207,7 +13209,7 @@
    ],
    "genre": "Macera",
    "dev": "ManaVoid Entertainment",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1338",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1339",
    "id": "2e3e06db988dc151",
    "dates": {
     "PC": "2026"
@@ -13251,7 +13253,7 @@
    ],
    "genre": "Simülasyon",
    "dev": "Mandragora",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1339",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1340",
    "id": "cfc19e883479ffe7",
    "dates": {
     "Android": "2026"
@@ -13411,7 +13413,7 @@
    ],
    "genre": "Ritim",
    "dev": "7th Beat Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1282",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1283",
    "id": "df58f1f975e935d1",
    "dates": {
     "Switch": "2026-12",
@@ -13480,7 +13482,7 @@
    ],
    "genre": "Brawler",
    "dev": "YummyYummyTummy, Tamatin Entertainment",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1340",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1341",
    "id": "ecc7d38c99222abd",
    "dates": {
     "PC": "2026",
@@ -13662,7 +13664,7 @@
    ],
    "genre": "PCA",
    "dev": "DreamForge Intertainment , QUByte Interactive",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-sanitarium-1265",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-sanitarium-1266",
    "id": "d4fbc5320c633580",
    "dates": {
     "Switch": "2026"
@@ -13749,7 +13751,7 @@
    ],
    "genre": "Deck building",
    "dev": "Q-Cumber Factory",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1342",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1343",
    "id": "93c1c727412f343a",
    "dates": {
     "PC": "2026"
@@ -13800,7 +13802,7 @@
    ],
    "genre": "Deck building, RPG",
    "dev": "Serial Project",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1343",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1344",
    "id": "6fabeffada27a1b9",
    "dates": {
     "PC": "2026",
@@ -13882,7 +13884,7 @@
    ],
    "genre": "Aksiyon, Nişancı, Hayatta kalma Korku",
    "dev": "Anji Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1344",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1345",
    "id": "69d147fa7c490127",
    "dates": {
     "Switch 2": "2026"
@@ -13956,7 +13958,7 @@
    ],
    "genre": "Interactive film",
    "dev": "Digital Pictures , Screaming Villains, Limited Run Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1345",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1346",
    "id": "8c6d980946824e2d",
    "dates": {
     "Switch": "2026",
@@ -14333,7 +14335,7 @@
    ],
    "genre": "Taktik RPG",
    "dev": "Critical Damage Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1346",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1347",
    "id": "358eee7265055cd9",
    "dates": {
     "PC": "2026"
@@ -14454,7 +14456,7 @@
    "dates": {
     "Switch 2": "2026"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797817765
   },
   {
    "name": "The Backworld",
@@ -14514,7 +14516,7 @@
    ],
    "genre": "Macera",
    "dev": "Bone Assembly",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1306",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1307",
    "id": "03e925f6cc641284",
    "dates": {
     "PC": "2026"
@@ -14665,7 +14667,7 @@
    ],
    "genre": "Roguelike, Aksiyon",
    "dev": "Tripearl Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1334",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1335",
    "id": "ea7ee40015bdd780",
    "dates": {
     "PC": "2026",
@@ -14696,7 +14698,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797817765
   },
   {
    "name": "Thief: Reign of Ash",
@@ -14817,7 +14819,7 @@
     "PS5": "2027"
    },
    "lookup": 1797793588,
-   "consoleTry": 1797729604
+   "consoleTry": 1797817765
   },
   {
    "name": "Touhou Hero of Ice Fairy",
@@ -14829,12 +14831,12 @@
    ],
    "genre": "Bullet hell",
    "dev": "Gamepulse",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1347",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1348",
    "id": "016678c7e126010d",
    "dates": {
     "Switch": "2026"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797817765
   },
   {
    "name": "Trivia Murder Party 3",
@@ -14881,7 +14883,7 @@
    ],
    "genre": "Aksiyon RPG",
    "dev": "Fahrenheit 213",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1348",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1349",
    "id": "57e57d259fead2b0",
    "dates": {
     "PC": "2026"
@@ -15021,7 +15023,7 @@
    ],
    "genre": "Aksiyon",
    "dev": "Shueisha Games , Digital Works Entertainment",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1349",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1350",
    "id": "48e29a197f3dd0e2",
    "dates": {
     "PC": "2026"
@@ -15132,7 +15134,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1797729604
+   "consoleTry": 1797817765
   },
   {
    "name": "Warota: I Live Next to The Demon King's Castle LOL",
@@ -15200,7 +15202,7 @@
    ],
    "genre": "Bulmaca",
    "dev": "Bossa Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1350",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1351",
    "id": "1780d87da26c9175",
    "dates": {
     "PC": "2026",
@@ -15227,7 +15229,7 @@
    ],
    "genre": "Macera",
    "dev": "Cute Newt",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1351",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1352",
    "id": "f2fd0155ab91884b",
    "dates": {
     "PC": "2026",
@@ -15352,7 +15354,7 @@
    ],
    "genre": "Metroidvania",
    "dev": "Bit Kid",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1352",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1353",
    "id": "8cd64c264a156e8e",
    "dates": {
     "PC": "2026",
@@ -15489,7 +15491,7 @@
     "Xbox Series": "2027"
    },
    "lookup": 1797793588,
-   "consoleTry": 1797729604
+   "consoleTry": 1797817765
   },
   {
    "name": "inZOI",
