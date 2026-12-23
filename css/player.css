@@ -8,7 +8,7 @@
 .playerBanner:before{background:linear-gradient(90deg,#0a1024c9 20%,transparent),radial-gradient(circle at 82% 68%,var(--sun) 0 7%,transparent 7.3%),radial-gradient(ellipse at 80% 120%,var(--sun),var(--sky) 43%,#151b44 78%)}
 .playerBanner:after{background:#090f29da;clip-path:polygon(0 100%,52% 48%,60% 80%,71% 52%,81% 84%,91% 41%,100% 65%,100% 100%)}
 .playerBanner strong{font:700 clamp(20px,3vw,32px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.03em}
-.playerBanner>div:last-child{min-width:0;text-shadow:0 2px 5px #080a21}
+.playerBanner>div:nth-child(2){min-width:0;text-shadow:0 2px 5px #080a21}
 .playerRing{border-radius:50%;position:relative;isolation:isolate;padding:5px;background:#ffffff33;overflow:hidden;flex:none;box-shadow:0 0 24px #0004}
 .playerRing:before{content:"";position:absolute;inset:-25%;z-index:-1;background:var(--rim,transparent)}
 [data-frame="1"]{--rim:conic-gradient(#9641ff,#fc8cfa,#5321dc,#fff,#9641ff)}
@@ -51,3 +51,4 @@
  .playerStats>div{padding:9px 2px;font-size:11px}
 }
 @media(max-width:490px){.ownedGrid{grid-template-columns:1fr}.playerChoices{grid-template-columns:repeat(3,minmax(0,1fr))}.playerChoices img{max-width:54px}}
+#memberBody .playerBanner .accountGear{margin-left:auto;flex:0 0 40px;padding:0;border-radius:50%;font-size:20px;color:white;background:#090f2980}

@@ -1,11 +1,11 @@
-import {offers} from './buy.js?v=59';
-import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=59';
+import {offers} from './buy.js?v=61';
+import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=61';
 import {prestige,track} from './prestige.js?v=41';
-import {writeReview,reviewLabel,watchMine} from './reviews.js?v=59';
-import {isPortrait,collection,achievements,progress,library,styleFor,styledPhoto,customize,preview,share,unlocked} from './player.js?v=42';
+import {writeReview,reviewLabel,watchMine} from './reviews.js?v=61';
+import {isPortrait,collection,achievements,library,styleFor,unlocked} from './player.js?v=42';
 import {burst} from './motion.js?v=34';
-import * as calendar from './calendar.js?v=59';
-import { isAdmin } from './db-service.js?v=59';
+import * as calendar from './calendar.js?v=61';
+import { isAdmin } from './db-service.js?v=61';
 
 const el = id => document.getElementById(id);
 const box = el('memberBox'), body = el('memberBody'), bar = el('memberButtons');
@@ -108,15 +108,9 @@ function listen(account) {
     orderEvents(history,achievements(owned),prestige(owned));
     track(user.uid,prestige(owned));
     header();
-    if(box.open && page==='profile' && el('playerProgress')){
-      el('playerProgress').innerHTML=progress(owned);
+    if(box.open && page==='profile' && body.querySelector('.playerBanner')){
       body.querySelector('.playerBanner').dataset.tier=prestige(owned).index;
-      const currentPhoto=body.querySelector("[name=photo]").value;
-      if(currentPhoto===styleFor(user.photoURL).url||!unlocked(currentPhoto,owned))body.querySelector(".playerRing").innerHTML=avatar();
-      body.querySelectorAll('[data-portrait]').forEach(btn=>{
-        btn.disabled=!unlocked(btn.dataset.portrait,owned);
-        btn.toggleAttribute('data-locked',btn.disabled);
-      });
+      body.querySelector('.playerRing').innerHTML=avatar();
     }
     if (box.open && ['orders','library'].includes(page)) show(page);
     else updateCount('orders', history.length);
@@ -187,14 +181,12 @@ function accountView(mode) {
       <span class="orderState ${done ? 'done' : ''}">${done ? 'Tamamlandı' : 'Satış onayı bekliyor'}</span>
     </article>`;
   }).join('') || emptyList(mode,'Doğrulanmış hesabınla verdiğin yeni siparişler burada görünecek.'));
+  if(mode==='account')return identity + '<button data-view="profile">Profile dön</button>' + logout + remove;
   const style=styleFor(user.photoURL);
   return tabs + `<section class="playerBanner" data-tier="${prestige(owned).index}" data-sky="${style.sky}" data-frame="${style.frame}">
     <div class="playerRing">${avatar()}</div><div><strong>${escape(user.displayName||'VolatileShop üyesi')}</strong><small>${escape(user.email)}</small></div>
-  </section><button type="button" data-club-profile>Volatile Club · Oyuncu kartım ve listelerim ↗</button><section id="playerProgress">${progress(owned)}</section>
-  <form class="profileFields">${customize(style,owned)}
-    <label>Görünen ad<input name="nickname" required maxlength="40" autocomplete="nickname" value="${escape(user.displayName)}"></label>
-    <label>Profil görseli bağlantısı<input type="url" name="photo" maxlength="1000" placeholder="https://…" value="${escape(photo(style.url))}"></label>
-    <button class="primary">Değişiklikleri kaydet</button></form><div class="profileActions">` + logout + remove + "</div>";
+    <button type="button" class="accountGear" title="Hesap işlemleri" aria-label="Hesap işlemleri" data-view="account">⚙</button>
+  </section>`;
 }
 
 function show(mode) {
@@ -204,7 +196,7 @@ function show(mode) {
   page = mode;
   message('');
   el('memberTitle').textContent = ({login:'Tekrar hoş geldin', signup:'Aramıza katıl', reset:'Şifreni yenile',
-    library:'Kütüphanem', waiting:'Beklediklerim', profile:'Oyuncu profilim', favorites:'Favorilerim', orders:'Siparişlerim', delete:'Hesabı sil'})[mode];
+    account:'Hesap işlemleri', library:'Kütüphanem', waiting:'Beklediklerim', profile:'Oyuncu profilim', favorites:'Favorilerim', orders:'Siparişlerim', delete:'Hesabı sil'})[mode];
   body.innerHTML = user ? accountView(mode) : accessForm(mode);
   if (!box.open) box.showModal();
 }
@@ -258,15 +250,6 @@ async function run(task) {
 async function submit(form) {
   const values = new FormData(form);
   const email = values.get('email')?.trim();
-  if (page === 'profile' && verified()) {
-    const name = values.get('nickname').trim(), url = values.get('photo').trim();
-    if (!name || (url && !photo(url))) return 'Bir ad ve geçerli bir HTTPS görsel adresi kullan.';
-    if(!unlocked(photo(url),collection(history)))return "Bu avatar için gerekli seviyeye henüz ulaşmadın.";
-    await sdk.updateProfile(user, {displayName:name, photoURL:styledPhoto(photo(url),values)});
-    header();
-    show('profile');
-    return 'Profilin güncellendi.';
-  }
   if (page === 'reset') {
     try { await sdk.sendPasswordResetEmail(auth,email); }
     catch (err) { if (err.code !== 'auth/user-not-found') throw err; }
@@ -355,15 +338,12 @@ export function initMembers(service, getGames, render, open, openAdmin) {
     if (busy) loadingState();
     else checkOnReturn();
   };
-  body.onchange=e=>{if(e.target.closest('.profileFields'))preview(e.target.form);};
   body.onsubmit = e => { e.preventDefault(); run(() => submit(e.target)); };
   body.onclick = e => {
     const button = e.target.closest('button');
     if (!button || busy) return;
     const data = button.dataset;
     if(data.review)return writeReview(history.find(r=>r.id===data.review),user,sdk,db);
-    if(button.hasAttribute("data-card"))return share(collection(history),user.photoURL);
-    if(data.portrait && !button.disabled)return preview(button.form,data.portrait);
     if (button.hasAttribute('data-store')) {
       document.querySelector('[data-category="Tümü"]')?.click();
       box.close();

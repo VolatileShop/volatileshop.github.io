@@ -1,9 +1,9 @@
-import {metadata,startVideo,bulletins} from './details.js?v=59';
-import {preferences,memberScope,toggleFavorite,earned} from './member.js?v=59';
-import {offers} from './buy.js?v=59';
-import * as cal from './calendar.js?v=59';
-import {clubEvents} from './inbox.js?v=59';
-import {community,moderate} from './community.js?v=59';
+import {metadata,startVideo,bulletins} from './details.js?v=61';
+import {preferences,memberScope,toggleFavorite,earned} from './member.js?v=61';
+import {offers} from './buy.js?v=61';
+import * as cal from './calendar.js?v=61';
+import {clubEvents} from './inbox.js?v=61';
+import {community,moderate} from './community.js?v=61';
 
 const dialog=document.createElement('dialog');
 dialog.id='club';

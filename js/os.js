@@ -1,8 +1,8 @@
-import {preferences,memberScope,earned} from './member.js?v=59';
-import {metadata,startVideo} from './details.js?v=59';
-import {task,progress,today,save,studioOpen} from './studio.js?v=59';
-import {waitNames,upcoming} from './calendar.js?v=59';
-import {hardware,markHardware} from './spec.js?v=59';
+import {preferences,memberScope,earned} from './member.js?v=61';
+import {metadata,startVideo} from './details.js?v=61';
+import {task,progress,today,save,studioOpen} from './studio.js?v=61';
+import {waitNames,upcoming} from './calendar.js?v=61';
+import {hardware,markHardware} from './spec.js?v=61';
 const $=s=>document.querySelector(s);
 function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
 function btn(t,f,c){const b=el('button',t,c);b.type='button';b.onclick=f;return b}
