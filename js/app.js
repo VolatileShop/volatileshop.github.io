@@ -13,9 +13,9 @@ import {burst,transitionGrid,observeCards} from './motion.js?v=34';
 import {setAtmosphere} from './atmosphere.js?v=66';
 import { showDetails, refreshHeart } from './details.js?v=67';
 import * as calendar from './calendar.js?v=66';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=67';
+import { initMembers, favoriteButton, toggleFavorite, promptMemberLogin } from './member.js?v=69';
 import { showLatest, introFor } from './spotlight.js?v=67';
-import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=67';
+import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=69';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -709,6 +709,13 @@ function resetRequestModalState(preferredGameId = null) {
 }
 
 function openRequestModal(gameId = null) {
+  if (!dbService.hasAuthenticatedUser()) {
+    showToast('Talep formuna erişmek için önce giriş yapın veya üye olun.', 'info');
+    if (dbService.isLive) {
+      promptMemberLogin(gameId, 'login');
+    }
+    return;
+  }
   if (state.games.length === 0) {
     showToast('Vitrinde seçilecek oyun bulunmuyor.', 'warning');
     return;
@@ -2086,6 +2093,9 @@ async function bootstrap() {
 
     if (dbService.isLive) initMembers(dbService, gameGroups, renderGamesGrid, buyGame, openAdminModal);
     dbService.onAuthChange((account) => {
+      if (!account && state.isRequestModalOpen) {
+        closeRequestModal();
+      }
       const user = !dbService.isLive || isAdmin(account) ? account : null;
       handleAdminAuthChange(user);
       if (user) {

@@ -16,6 +16,17 @@ const message = text => {
 };
 let sdk, auth, db, games, redraw, order;
 let user, page, favorites = {}, history = [], subscriptions = [], busy = false;
+let pendingOrderId = null;
+
+export function promptMemberLogin(gameId = null, mode = 'login') {
+  if (user) return false;
+  pendingOrderId = gameId || null;
+  show(mode);
+  if (gameId) {
+    message('Talep formuna erişmek için önce giriş yapın veya üye olun.');
+  }
+  return true;
+}
 const ref = path => sdk.ref(db, path);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
@@ -77,7 +88,12 @@ function listen(account) {
   watchMine(null);
   header();
   if (games().length) redraw();
-  if (box.open) {
+  if (account && pendingOrderId) {
+    const targetId = pendingOrderId;
+    pendingOrderId = null;
+    if (box.open) box.close();
+    order?.(targetId);
+  } else if (box.open) {
     if (user && !isAdmin(user)) show('profile');
     else box.close();
   }
@@ -316,7 +332,11 @@ export function initMembers(service, getGames, render, open, openAdmin) {
   };
   el('closeMember').onclick = () => box.close();
   box.onclose = () => {
-    if (!box.open) { body.replaceChildren(); message(''); }
+    if (!box.open) {
+      pendingOrderId = null;
+      body.replaceChildren();
+      message('');
+    }
   };
   let checking = false;
   async function checkOnReturn() {

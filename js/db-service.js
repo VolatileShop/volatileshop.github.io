@@ -345,7 +345,14 @@ class DbService {
     await this.sdk.push(this.sdk.ref(this.db,'requests'),entry);
   }
 
+  hasAuthenticatedUser() {
+    return this.isLive ? Boolean(this.auth?.currentUser) : Boolean(this._getDemoUser());
+  }
+
   async verifyAccessKey(rawKey) {
+    if (!this.hasAuthenticatedUser()) {
+      return { valid: false, reason: 'Devam etmek için önce siteye giriş yapın veya üye olun.' };
+    }
     const code = sanitizeKeyInput(rawKey);
     if (!isValidFirebasePathSegment(code)) {
       return { valid: false, reason: 'Geçersiz anahtar formatı.' };
@@ -376,6 +383,9 @@ class DbService {
   }
 
   async submitKeyRequest({ keyCode, itemsatisUsername, game }) {
+    if (!this.hasAuthenticatedUser()) {
+      throw new Error('Talep oluşturmak için önce siteye giriş yapın veya üye olun.');
+    }
     const code = sanitizeKeyInput(keyCode);
     if (!isValidFirebasePathSegment(code)) {
       throw new Error('Geçersiz erişim anahtarı.');
@@ -456,6 +466,9 @@ class DbService {
   }
 
   async submitPsnCode(reqId, psnCode) {
+    if (!this.hasAuthenticatedUser()) {
+      throw new Error('Kod göndermek için önce siteye giriş yapın.');
+    }
     const cleanCode = String(psnCode || '').trim();
     if (!/^\d{6}$/.test(cleanCode)) {
       throw new Error('6 haneli sayısal PSN kodu girin.');
