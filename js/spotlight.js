@@ -1,5 +1,4 @@
-import {offers} from './buy.js?v=66';
-import {metadata,startVideo,loaded} from './details.js?v=66';
+import {metadata,startVideo} from './details.js?v=72';
 const intros = new Map([
   ['FC 27', 'İlk düdükten son dakikaya kadar sahanın ritmini sen belirle.'],
   ['Rayman Legends Retold', 'Rayman’la renkli dünyalarda ritmi yakala, engelleri tek hamlede aş.'],
@@ -199,7 +198,7 @@ export function showLatest(list,safeUrl,openDetails,buy) {
       document.querySelector('#gameDetails[open] .gdPlay')?.click();
     };
     actions.prepend(trailer);
-    const variant=game.variants.find(v=>offers(v).length)||game.variants[0];
+    const variant=game.variants[0];
     if(variant){
       const cta=document.createElement('button');cta.textContent='Talep Et ↗';
       cta.className='tvBuy';cta.onclick=()=>buy(variant.id);actions.append(cta);

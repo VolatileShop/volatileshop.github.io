@@ -432,3 +432,56 @@ body {
   background: rgba(244, 63, 94, 0.15);
   color: #fda4af;
 }
+
+/* Kept spotlight trailer / language toggle / lightweight mode / mobile bottom bar styles */
+.tvActions { display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-top:19px }
+#features .tvActions button:not([hidden]), .spec4 {
+  border:1px solid #c7dfff24; border-radius:13px; padding:11px 15px;
+  background:#ffffff08; font-size:14px; font-weight:700; color:#eef5ff;
+  transition:background .2s,border-color .2s;
+}
+#features .tvActions button { margin:0; gap:6px; backdrop-filter:blur(14px) }
+#features .tvActions .tvBuy:not([hidden]) { background:#89dfff; color:#080e22 }
+#features .tvActions button:hover { border-color:#89dfff; background-color:#526aad40 }
+.feature-art img.tvLogo { object-fit:contain; width:25%; height:22%; inset:7% 5% auto auto; filter:drop-shadow(0 3px 8px #000); z-index:1 }
+.spec4 { display:block; margin:10px 0; width:100%; cursor:pointer }
+.spec4 p { color:#c2cce5; line-height:1.6; font-size:14px }
+#gamesGrid:empty:not(.hidden) { min-height:220px; border-radius:20px; background:linear-gradient(105deg,#141c37 35%,#252f53 50%,#141c37 65%); background-size:250%; animation:load4 2s infinite }
+#gamesLoading > * { background:linear-gradient(105deg,#141c37 35%,#252f53 50%,#141c37 65%); background-size:250%; animation:load4 2s infinite }
+@keyframes load4 { to { background-position:200% } }
+.lite4 :is(.game-card,#spotlight,#osNav,#atmosphere) * { transition:none!important; animation:none!important; backdrop-filter:none!important }
+.lite4 #gamesLoading > *, .lite4 #atmosphere::before, .lite4 #atmosphere::after, .lite4 #atmosphere i { animation:none!important }
+@media(max-width:720px){
+  #features .tvActions button:not([hidden]) { font-size:12px; padding:9px 4px; flex:auto; justify-content:center }
+  .tvActions { gap:5px }
+}
+
+/* Mobile bottom navigation (#osNav) */
+#osNav {
+  --stroke:1px solid #b4c6ff2e;
+  --glass:linear-gradient(128deg,#141a32f7,#0b0e21fa 65%,#191233f7);
+  color:#f8faff;
+  position:fixed; z-index:38; bottom:0; left:0; right:0;
+  display:flex; justify-content:space-around;
+  padding:4px 48px calc(4px + env(safe-area-inset-bottom)) 3px;
+  border-top:var(--stroke); background:var(--glass);
+  border-radius:17px 17px 0 0; box-shadow:0 14px 44px #03051f66;
+  backdrop-filter:blur(20px);
+}
+#osNav button {
+  flex:1; min-width:0; min-height:50px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-size:11px; font-weight:700; color:#bec9e5; gap:3px; border-radius:15px; transition:.2s;
+}
+#osNav i { font:21px/1 system-ui; color:#89dfff }
+#osNav button[aria-pressed=true], #osNav button:hover {
+  background:linear-gradient(128deg,#7744de,#304ec7 65%,#177ab6);
+  color:white; box-shadow:0 6px 18px #452bc842;
+}
+@media(min-width:1061px){ #osNav { display:none } }
+@media(max-width:1060px){
+  body #newsButton { bottom:calc(10px + env(safe-area-inset-bottom)); right:6px; width:37px; height:37px; z-index:39 }
+  body #newsButton span { display:none }
+  html body { padding-bottom:calc(80px + env(safe-area-inset-bottom)) }
+}
+body:has(dialog[open],.vsIntro,.modal-backdrop:not(.hidden)) #osNav { visibility:hidden }

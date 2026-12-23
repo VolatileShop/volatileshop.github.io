@@ -1,7 +1,8 @@
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const effects=new Set();
+const isLite=()=>reduced.matches||document.documentElement.classList.contains('lite4');
 function animate(node,frames,options,temporary=false){
-  if(reduced.matches||!node.animate){if(temporary)node.remove();return;}
+  if(isLite()||!node.animate){if(temporary)node.remove();return;}
   const animation=node.animate(frames,options);
   effects.add(animation);
   animation.onfinish=animation.oncancel=()=>{
@@ -20,7 +21,7 @@ function overlay(target,style){
 }
 document.addEventListener('click',e=>{
   const btn=e.target.closest('button:not(:disabled)');
-  if(!btn||reduced.matches||!e.isTrusted||btn.closest('#adminModal')||btn.matches('.gdOpen'))return;
+  if(!btn||isLite()||!e.isTrusted||btn.closest('#adminModal')||btn.matches('.gdOpen'))return;
   const r=btn.getBoundingClientRect();
   const x=e.detail?e.clientX-r.left:r.width/2,y=e.detail?e.clientY-r.top:r.height/2;
   const wave=overlay(btn,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',
@@ -31,7 +32,7 @@ document.addEventListener('click',e=>{
 },true);
 
 export function burst(target,heart=false){
-  if(reduced.matches||!target?.getClientRects().length)return;
+  if(isLite()||!target?.getClientRects().length)return;
   const r=target.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   const count=heart?8:Math.min(32,Math.round(innerWidth/16));
   const colors=heart?['#ff69a4','#ffb6d4','#ef448a']:['#a688ff','#32eaba','#85eaff','#ffcf71','#ff83b8'];
@@ -51,7 +52,7 @@ export function burst(target,heart=false){
   }
 }
 export function transitionGrid(node){
-  if(!node||reduced.matches)return;
+  if(!node||isLite())return;
   animate(node,[{opacity:.35,translate:'0 7px'},{opacity:1,translate:'0 0'}],{duration:245,easing:'ease-out'});
 }
 

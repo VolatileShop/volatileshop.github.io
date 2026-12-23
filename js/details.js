@@ -1,8 +1,5 @@
-import {offers} from './buy.js?v=66';
-let headlines=[];
-export const bulletins=()=>headlines;
-import {gameLight} from './atmosphere.js?v=66';
-import { installPreviews } from './previews.js?v=66';
+import {gameLight} from './atmosphere.js?v=72';
+import { installPreviews } from './previews.js?v=72';
 const panel=document.createElement('dialog');
 panel.id='gameDetails';
 panel.setAttribute('aria-labelledby','detailTitle');
@@ -21,7 +18,6 @@ async function loadMedia(path){
   if(!response.ok)throw Error();
   const data=await response.json();
   if(data.updated>stamp){
-    headlines=data.bulletin||[];
     stamp=data.updated;
     info.clear();
     for(const [name,entry] of Object.entries(data.games))info.set(key(name),entry);
@@ -29,8 +25,9 @@ async function loadMedia(path){
   }
 }
 function syncMedia(){
-  const raw='https://raw.githubusercontent.com/VolatileShop/volatileshop.github.io/main/data/game-media.json?v=54';
-  return loadMedia(raw).catch(()=>loadMedia('./data/game-media.json')).catch(()=>{});
+  return loadMedia('./data/game-media.json?v=72')
+    .catch(()=>loadMedia('https://raw.githubusercontent.com/VolatileShop/volatileshop.github.io/main/data/game-media.json?v=72'))
+    .catch(()=>{});
 }
 const ready=syncMedia();
 setInterval(syncMedia,3600000);
@@ -110,7 +107,6 @@ export async function showDetails(id,origin,api){
     .sort((a,b)=>b.rank-a.rank).slice(0,4).map(item=>item.game);
   const cover=api.image(game.imageUrl);
   const shots=m.shots||[];
-  const source=m.platform==='PC'?'Steam':m.platform==='Nintendo'?'Nintendo':'PlayStation';
   const languages=m.languages || (m.turkishSupport?.length?'Türkçe · '+m.turkishSupport.join(' · '):m.tr===true?'Türkçe destekleniyor':'');
   const logo=/^\d+$/.test(m.steam)?'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/'+m.steam+'/logo.png':'';
   const bounds=origin?.getBoundingClientRect();
@@ -138,8 +134,6 @@ export async function showDetails(id,origin,api){
       ${languages?`<details class="spec4"><summary>Desteklenen diller</summary><p>${esc(languages)}</p></details>`:''}
       ${m.gameplay&&m.gameplay!==m.video?'<button class="spec4" id="play4">▶ Oynanış videosu</button>':''}
       ${shots.length?`<h3>Oyun içinden</h3><div class="gdGallery">${shots.map((src,i)=>`<button aria-label="Görsel ${i+1}"><img loading="lazy" alt="" src="${esc(src.replace('.1920x1080.', '.600x338.'))}"></button>`).join('')}</div>`:''}
-      ${m.source?`<div class="gdFacts"><a href="${esc(m.source)}" target="_blank" rel="noopener noreferrer">${source} sayfası ↗</a>
-</div>`:''}
       ${others.length?`<h3>Bunlar da ilgini çekebilir</h3><div class="gdOthers">${others.map(g=>`<button>${api.image(g.imageUrl)?`<img loading="lazy" alt="" src="${esc(api.image(g.imageUrl))}">`:'<span class="gdBlank" aria-hidden="true">✦</span>'}${esc(g.name)}</button>`).join('')}</div>`:''}
     </div>
     <dialog class="gdZoom" aria-label="Ekran görüntüleri"><img alt=""><button aria-label="Galeriyi kapat">×</button><button aria-label="Önceki">‹</button><button aria-label="Sonraki">›</button><output></output></dialog>`;
@@ -151,7 +145,6 @@ export async function showDetails(id,origin,api){
     brand.src=logo;
   }
   if(!panel.open)panel.showModal();
-  document.dispatchEvent(new CustomEvent('club-log',{detail:{game,type:'view'}}));
   api.viewed?.(game);
   panel.scrollTop=0;
   $('.gdClose').focus({preventScroll:true});
@@ -211,12 +204,10 @@ export async function showDetails(id,origin,api){
     const fail=()=>{
       if(!video.isConnected || !panel.open)return;
       hero.classList.remove('playing');
-      play.textContent='Fragmana git ↗';
-      play.onclick=()=>window.open(m.source,'_blank','noopener,noreferrer');
+      play.hidden=true;
       player?.destroy();player=null;
     };
     video.onerror=fail;
-    video.addEventListener('playing',()=>document.dispatchEvent(new CustomEvent('club-log',{detail:{game,type:'trailer'}})),{once:true});
     video.onplaying=()=>{hero.classList.add('playing');play.textContent='Ⅱ Durdur';};
     video.onpause=()=>{hero.classList.remove('playing');play.textContent='▷ Fragman';};
     play.onclick=()=>{

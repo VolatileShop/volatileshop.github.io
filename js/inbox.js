@@ -1,12 +1,9 @@
-import {tiers} from './prestige.js?v=41';
-import {isAdmin} from './db-service.js?v=66';
+import {isAdmin} from './db-service.js?v=72';
 
 const types={
-  club:['◈','Takip ettiğim ilanlar'],
   games:['✦','Tarih, erteleme, fragman ve mağaza bildirimleri'],
   favorite:['♥','Favorilerde yeni platformlar'],
   orders:['✓','Tamamlanan siparişler'],
-  rewards:['◆','Rozetler ve rütbeler'],
   news:['◈','Kampanyalar ve duyurular']
 };
 const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
@@ -107,12 +104,9 @@ export function trackChanges(id,name,initial,date,video,format,trailers){
   }
   return changes.slice(0,5);
 }
-export function orderEvents(orders,badges,stats){
+export function orderEvents(orders){
   const done=orders.filter(r=>r.status==='completed');
   replace('orders',done.map(r=>['order:'+r.id,'Siparişin tamamlandı',r.gameName+' · '+r.category]));
-  const earned=badges.filter(b=>b[2]).map(([name,desc])=>['badge:'+name,'Rozet kazandın',name+' · '+desc]);
-  for(const [level,name] of tiers.slice(1,stats.index+1))earned.unshift(['rank:'+level,'Yeni rütben · '+name,'Seviye '+level+' ödüllerin açıldı.']);
-  replace('rewards',earned);
 }
 export function favoriteEvents(saved,getGames){
   favorites=saved;catalog=getGames;checkFavorites();
@@ -135,9 +129,7 @@ function checkFavorites(){
   }
   state.platforms=next;save();replace('favorite',rows);
 }
-document.addEventListener('trend-orders',checkFavorites);
-
-export function announcements(data){
+export function initInbox(db,showToast){
   publicRows=Object.entries(data||{}).filter(([,a])=>a?.title&&a.text&&Number.isFinite(a.at))
     .map(([key,a])=>['news:'+key,a.title,a.text,a.at]).sort((a,b)=>b[3]-a[3]);
   replace('news',publicRows);

@@ -1,21 +1,13 @@
-import {escapeHtml,sanitizeImageUrl,FALLBACK_GAME_IMG,getPlatformBadgeClasses,formatDateTime} from './display.js?v=66';
-import {mountOS} from './os.js?v=66';
-import {studio,personalOrder} from './studio.js?v=66';
-import {initClub,setWishes,followStore} from './club.js?v=67';
-import {matchesSearch} from './search.js?v=58';
-import {offers,editOffers,readOffers,checkout} from './buy.js?v=66';
-import {initInbox,announcements} from './inbox.js?v=66';
-import * as reviews from './reviews.js?v=66';
-import {risingIds,startTrends,displayTrends,receiveTrends} from './trends.js?v=66';
-import {initQuiz} from './quiz.js?v=66';
-import {discover,remember} from './discover.js?v=66';
-import {burst,transitionGrid,observeCards} from './motion.js?v=34';
-import {setAtmosphere} from './atmosphere.js?v=66';
-import { showDetails, refreshHeart } from './details.js?v=67';
-import * as calendar from './calendar.js?v=66';
-import { initMembers, favoriteButton, toggleFavorite, promptMemberLogin } from './member.js?v=71';
-import { showLatest, introFor } from './spotlight.js?v=67';
-import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=70';
+import {escapeHtml,sanitizeImageUrl,FALLBACK_GAME_IMG,getPlatformBadgeClasses,formatDateTime} from './display.js?v=72';
+import {matchesSearch} from './search.js?v=72';
+import {initInbox,announcements} from './inbox.js?v=72';
+import {burst,transitionGrid,observeCards} from './motion.js?v=72';
+import {setAtmosphere} from './atmosphere.js?v=72';
+import { showDetails, refreshHeart } from './details.js?v=72';
+import * as calendar from './calendar.js?v=72';
+import { initMembers, favoriteButton, toggleFavorite, promptMemberLogin } from './member.js?v=72';
+import { showLatest, introFor } from './spotlight.js?v=72';
+import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=72';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -313,7 +305,7 @@ function gameGroups() {
 }
 
 function badges(game) {
-  return (risingIds().includes(game.groupId||game.id)?"<span class=rise4>↗ Yükselişte</span>":"")+game.variants.map(v => `<span class="rounded-md px-2 py-0.5 text-[10px] font-bold border backdrop-blur-md break-all ${getPlatformBadgeClasses(v.category)}">${escapeHtml(v.category)}</span>`).join('');
+  return game.variants.map(v => `<span class="rounded-md px-2 py-0.5 text-[10px] font-bold border backdrop-blur-md break-all ${getPlatformBadgeClasses(v.category)}">${escapeHtml(v.category)}</span>`).join('');
 }
 
 function selectedCategories() {
@@ -442,7 +434,6 @@ function getFilteredGames() {
 }
 
 function renderGamesGrid() {
-  renderDiscovery();
   refreshHeart();
   els.gamesLoading.classList.add('hidden');
   updateCategoryCounts();
@@ -453,7 +444,7 @@ function renderGamesGrid() {
     els.gamesEmptyState.classList.add('hidden');
     return;
   }
-  const filtered = personalOrder(getFilteredGames());
+  const filtered = getFilteredGames();
   els.visibleGamesCount.textContent = String(filtered.length);
 
   if (filtered.length === 0) {
@@ -494,7 +485,6 @@ function renderGamesGrid() {
             <h3 class="font-display text-base sm:text-lg font-bold text-white leading-snug line-clamp-2 group-hover:text-purple-200 transition-colors">
               ${safeName}
             </h3>
-            ${reviews.rating(game)}
 
             <button
               type="button"
@@ -1564,7 +1554,7 @@ function renderAdminGames() {
             />
             <div class="min-w-0">
               <p class="font-semibold text-sm text-white break-words line-clamp-2">${escapeHtml(g.name)}</p>
-              <div class="flex flex-wrap gap-1 mt-1">${badges(g)}</div><small class="listingHint">${offers(g).length?offers(g).length+" ilan bağlı ↗":"İlan linki eksik"}</small>
+              <div class="flex flex-wrap gap-1 mt-1">${badges(g)}</div>
             </div>
           </div>
           <div class="flex justify-end gap-1.5">
@@ -1584,9 +1574,7 @@ function renderAdminGames() {
     .join('');
 }
 
-let stopTrends;
 function detachAdminSubscriptions() {
-  stopTrends?.();stopTrends=null;
   if (state.unsubRequests) {
     state.unsubRequests();
     state.unsubRequests = null;
@@ -1608,7 +1596,6 @@ function detachAdminSubscriptions() {
 
 function attachAdminSubscriptions() {
   detachAdminSubscriptions();
-  if(dbService.isLive)stopTrends=startTrends(dbService,state,gameGroups);
 
   state.adminCountdownInterval = setInterval(() => {
     if (state.isAdminModalOpen && state.adminUser) {
@@ -1655,7 +1642,6 @@ function attachAdminSubscriptions() {
       }
 
       state.requests = requests;
-      document.dispatchEvent(new Event("trend-orders"));
       renderAdminRequests();
       renderAdminKeys();
     },
@@ -1747,7 +1733,6 @@ function fillGameForm(group = null) {
   }
   document.getElementById('gameIntro').value = group ? introFor(group) : '';
   els.newGameName.value = group?.name || '';
-  editOffers(group);
   els.newGameImage.value = group?.imageUrl || '';
   els.newGameImage.dispatchEvent(new Event('input'));
   if (group) {
@@ -1766,9 +1751,6 @@ async function handleAddGameSubmit(e) {
   if (!name || name.length > 150 || !sanitizeImageUrl(imageUrl, false)) {
     return showToast('Oyun adı ve geçerli bir görsel URL girin.', 'error');
   }
-  let listings;
-  try { listings=readOffers(); }
-  catch(error){ return showToast(error.message,'error'); }
   const updating = editing.length > 0;
   if (updating) {
     const current = gameGroups().find(g => groupKey(g) === groupKey(editing[0]));
@@ -1778,7 +1760,7 @@ async function handleAddGameSubmit(e) {
   }
   saveGame.disabled = true;
   try {
-    await dbService.saveGame({name, imageUrl, listings, intro:document.getElementById('gameIntro').value.trim(), categories:chosen}, editing);
+    await dbService.saveGame({name, imageUrl, intro:document.getElementById('gameIntro').value.trim(), categories:chosen}, editing);
     fillGameForm();
     showToast(name + (updating ? ' güncellendi.' : ' vitrine eklendi.'), 'success');
   } catch {
@@ -1791,12 +1773,6 @@ async function handleAddGameSubmit(e) {
 // ============================================================================
 // EVENT BINDINGS & INIT
 // ============================================================================
-function renderDiscovery(){
-  displayTrends(state.activeCategory==="Tümü" && !state.searchQuery.trim(),gameGroups,openGameDetails,sanitizeImageUrl);
-  discover(state.activeCategory==="Tümü" && !state.searchQuery.trim() ? gameGroups() : [],openGameDetails,sanitizeImageUrl);
-}
-document.addEventListener("librarychange",renderDiscovery);
-document.addEventListener("catalogmedia",renderDiscovery);
 function buyGame(id){
   const game=gameGroups().find(g=>g.variants.some(v=>v.id===id));
   const variant=game?.variants.find(v=>v.category===state.activeCategory)||game?.variants.find(v=>v.id===id);
@@ -1804,7 +1780,7 @@ function buyGame(id){
 }
 function openGameDetails(gameId,origin) {
     return showDetails(gameId, origin, {
-       viewed:g=>{remember(g);}, games:gameGroups, category:state.activeCategory, esc:escapeHtml,
+      games:gameGroups, category:state.activeCategory, esc:escapeHtml,
       image:url=>sanitizeImageUrl(url)||FALLBACK_GAME_IMG, intro:introFor,
       favoriteButton, toggle:toggleFavorite, order:buyGame
     });
@@ -1812,7 +1788,6 @@ function openGameDetails(gameId,origin) {
 
 function bindEvents() {
   initInbox(dbService,showToast);
-  initQuiz(gameGroups,openGameDetails,sanitizeImageUrl);
   observeCards(els.gamesGrid);
   // Search games
   els.searchGamesInput.addEventListener('input', (e) => {
@@ -2143,16 +2118,85 @@ function bindEvents() {
   });
 }
 
+function initLiteMode() {
+  const btn = document.getElementById('liteModeToggle');
+  const storageKey = 'vs.lite4';
+  let saved = null;
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (raw === '1' || raw === '0') saved = raw === '1';
+  } catch {}
+  const defaultLite = () => Boolean(
+    navigator.connection?.saveData ||
+    navigator.deviceMemory <= 2 ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  let active = saved !== null ? saved : defaultLite();
+  const apply = () => {
+    document.documentElement.classList.toggle('lite4', active);
+    if (btn) btn.setAttribute('aria-pressed', String(active));
+    document.dispatchEvent(new Event('lite4'));
+  };
+  apply();
+  if (btn) {
+    btn.addEventListener('click', () => {
+      active = !active;
+      try { localStorage.setItem(storageKey, active ? '1' : '0'); } catch {}
+      apply();
+    });
+  }
+}
+
+function initMobileNav() {
+  if (document.getElementById('osNav')) return;
+  const mobileNav = document.createElement('nav');
+  mobileNav.id = 'osNav';
+  mobileNav.setAttribute('aria-label', 'Mobil alt menü');
+  const items = [
+    ['store', '⌂', 'Mağaza', () => {
+      document.querySelector('[data-category="Tümü"]')?.click();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }],
+    ['soon', '◷', 'Yakında', () => {
+      document.querySelector('[data-category="Yakında"]')?.click();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }],
+    ['profile', '◎', 'Profil', () => {
+      document.querySelector('#memberButtons button')?.click();
+    }]
+  ];
+  const buttons = {};
+  for (const [id, symbol, label, action] of items) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.nav = id;
+    b.innerHTML = `<i aria-hidden="true">${symbol}</i><span>${label}</span>`;
+    b.addEventListener('click', action);
+    buttons[id] = b;
+    mobileNav.append(b);
+  }
+  const sync = () => {
+    const isSoon = state.activeCategory === 'Yakında';
+    buttons.store.setAttribute('aria-pressed', String(!isSoon));
+    buttons.soon.setAttribute('aria-pressed', String(isSoon));
+    buttons.profile.setAttribute('aria-pressed', 'false');
+  };
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-category]')) setTimeout(sync, 0);
+  });
+  document.body.append(mobileNav);
+  sync();
+}
+
 async function bootstrap() {
   els.footerYear.textContent = String(new Date().getFullYear());
+  initLiteMode();
+  initMobileNav();
   updateCategoryTabsUI();
   bindEvents();
 
   try {
     await dbService.init();
-    studio(dbService,gameGroups,openGameDetails,sanitizeImageUrl);
-    initClub(dbService,gameGroups,openGameDetails,buyGame,sanitizeImageUrl);
-    mountOS(gameGroups,openGameDetails,sanitizeImageUrl,dbService,state.activeCategory);
 
     if (!dbService.isLive) {
       els.demoBanner.classList.remove('hidden');
@@ -2174,8 +2218,6 @@ async function bootstrap() {
     dbService.subscribeGames(
       (games) => {
         state.games = games;
-        document.dispatchEvent(new Event("store-update"));
-        document.dispatchEvent(new Event("trend-orders"));
         showLatest(gameGroups().slice(0, 5), sanitizeImageUrl, openGameDetails,buyGame);
         gamesReady = true;
         renderCategories();
@@ -2196,10 +2238,7 @@ async function bootstrap() {
 
     dbService.subscribeSiteSettings(
       (settings) => {
-        setWishes(settings?.wishes);
         announcements(settings?.announcements);
-        receiveTrends(settings?.trends);
-        reviews.receive(settings?.reviews,gameGroups);
         calendar.settings(settings?.calendar);
         categories = normalizeCategories(settings?.categories);
         settingsReady = true;

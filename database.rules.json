@@ -46,7 +46,7 @@
       ".read": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') || (auth != null && auth.token.email_verified === true && query.orderByChild === 'ownerUid' && query.equalTo === auth.uid)",
       "$reqId": {
         ".read": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') || (auth != null && data.child('ownerUid').val() === auth.uid)",
-        ".write": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') || (!data.exists() && $reqId.matches(/^[A-Za-z0-9_-]{20}$/) && newData.child('createdAt').isNumber() && newData.child('createdAt').val() <= now && newData.child('createdAt').val() >= now - 60000 && ((auth != null && newData.child('source').val() === 'key' && root.child('keys').child(newData.child('key').val()).exists() && root.child('keys').child(newData.child('key').val()).child('used').val() === true && root.child('keys').child(newData.child('key').val()).child('requestId').val() === $reqId && newData.child('status').val() === (newData.child('category').val() === 'PSN' ? 'awaiting_code' : 'pending')) || (newData.child('source').val() === 'itemsatis' && newData.child('status').val() === 'pending'))) || (auth != null && data.exists() && (!data.child('ownerUid').exists() || data.child('ownerUid').val() === auth.uid) && $reqId.matches(/^[A-Za-z0-9_-]{20}$/) && data.child('source').val() === 'key' && data.child('category').val() === 'PSN' && (data.child('status').val() === 'awaiting_code' || (data.child('status').val() === 'pending' && (!data.child('psnCodeSentAt').isNumber() || data.child('psnCodeSentAt').val() + 180000 <= now))) && newData.child('status').val() === 'pending' && newData.child('source').val() === 'key' && newData.child('key').val() === data.child('key').val() && newData.child('gameId').val() === data.child('gameId').val() && newData.child('gameName').val() === data.child('gameName').val() && newData.child('category').val() === data.child('category').val() && newData.child('itemsatisUsername').val() === data.child('itemsatisUsername').val() && newData.child('createdAt').val() === data.child('createdAt').val() && newData.child('retryRequestedAt').val() === data.child('retryRequestedAt').val() && newData.child('ownerUid').val() === data.child('ownerUid').val() && newData.child('psnCode').isString() && newData.child('psnCode').val().matches(/^[0-9]{6}$/) && newData.child('psnCodeSentAt').isNumber() && newData.child('psnCodeSentAt').val() <= now && newData.child('psnCodeSentAt').val() >= now - 60000)",
+        ".write": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') || (!data.exists() && $reqId.matches(/^[A-Za-z0-9_-]{20}$/) && newData.child('createdAt').isNumber() && newData.child('createdAt').val() <= now && newData.child('createdAt').val() >= now - 60000 && (auth != null && newData.child('source').val() === 'key' && root.child('keys').child(newData.child('key').val()).exists() && root.child('keys').child(newData.child('key').val()).child('used').val() === true && root.child('keys').child(newData.child('key').val()).child('requestId').val() === $reqId && newData.child('status').val() === (newData.child('category').val() === 'PSN' ? 'awaiting_code' : 'pending'))) || (auth != null && data.exists() && (!data.child('ownerUid').exists() || data.child('ownerUid').val() === auth.uid) && $reqId.matches(/^[A-Za-z0-9_-]{20}$/) && data.child('source').val() === 'key' && data.child('category').val() === 'PSN' && (data.child('status').val() === 'awaiting_code' || (data.child('status').val() === 'pending' && (!data.child('psnCodeSentAt').isNumber() || data.child('psnCodeSentAt').val() + 180000 <= now))) && newData.child('status').val() === 'pending' && newData.child('source').val() === 'key' && newData.child('key').val() === data.child('key').val() && newData.child('gameId').val() === data.child('gameId').val() && newData.child('gameName').val() === data.child('gameName').val() && newData.child('category').val() === data.child('category').val() && newData.child('itemsatisUsername').val() === data.child('itemsatisUsername').val() && newData.child('createdAt').val() === data.child('createdAt').val() && newData.child('retryRequestedAt').val() === data.child('retryRequestedAt').val() && newData.child('ownerUid').val() === data.child('ownerUid').val() && newData.child('psnCode').isString() && newData.child('psnCode').val().matches(/^[0-9]{6}$/) && newData.child('psnCodeSentAt').isNumber() && newData.child('psnCodeSentAt').val() <= now && newData.child('psnCodeSentAt').val() >= now - 60000)",
         "itemsatisUsername": {
           ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9ÇĞİÖŞÜçğıöşü_.-]{2,40}$/)"
         },
@@ -101,37 +101,6 @@
         "ownerUid"
       ]
     },
-    "reviews": {
-      ".read": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') && auth.token.email_verified === true",
-      "$uid": {
-        ".read": "auth != null && auth.token.email_verified === true && auth.uid === $uid",
-        "$order": {
-          ".write": "((auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') && auth.token.email_verified === true) || (auth != null && auth.token.email_verified === true && auth.uid === $uid && !data.exists() && newData.exists() && root.child('requests').child($order).child('ownerUid').val() === $uid && root.child('requests').child($order).child('status').val() === 'completed' && root.child('requests').child($order).child('gameId').val() === newData.child('gameId').val() && newData.child('state').val() === 'pending' && !newData.child('publicId').exists() && newData.child('createdAt').val() <= now && newData.child('createdAt').val() >= now - 60000)",
-          ".validate": "newData.hasChildren(['stars','text','gameId','state','createdAt'])",
-          "stars": {
-            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5 && (newData.val() === 1 || newData.val() === 2 || newData.val() === 3 || newData.val() === 4 || newData.val() === 5)"
-          },
-          "text": {
-            ".validate": "newData.isString() && newData.val().length <= 400 && !newData.val().matches(/.*@.*/) && !newData.val().matches(/.*[0-9]{5,}.*/)"
-          },
-          "gameId": {
-            ".validate": "newData.isString()"
-          },
-          "createdAt": {
-            ".validate": "newData.isNumber()"
-          },
-          "state": {
-            ".validate": "newData.val() === 'pending' || newData.val() === 'approved' || newData.val() === 'rejected'"
-          },
-          "publicId": {
-            ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{20}$/)"
-          },
-          "$other": {
-            ".validate": false
-          }
-        }
-      }
-    },
     "favorites": {
       ".read": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') && auth.token.email_verified === true",
       "$uid": {
@@ -161,39 +130,6 @@
           "$other": {
             ".validate": false
           }
-        }
-      }
-    },
-    "views": {
-      ".read": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2')",
-      "$day": {
-        "$game": {
-          ".write": "root.child('games').child($game).exists() && $day === '' + ((now - now % 86400000) / 86400000) && newData.isNumber() && ((!data.exists() && newData.val() === 1) || newData.val() === data.val() + 1)"
-        }
-      }
-    },
-    "ballots": {
-      "$poll": {
-        "totals": {
-          ".read": true,
-          "$side": {
-            ".write": "auth != null && auth.token.email_verified === true && (($poll === 'd' + ('' + ((now + 10800000 - (now + 10800000) % 86400000) / 86400000)) && ($side === 'a' || $side === 'b')) || ($side === 'yes' && root.child('settings/wishes').child($poll).child('status').val() === 'open')) && !data.parent().parent().child('private').child(auth.uid).exists() && newData.parent().parent().child('private').child(auth.uid).val() === $side && newData.isNumber() && ((!data.exists() && newData.val() === 1) || newData.val() === data.val()+1)"
-          }
-        },
-        "private": {
-          "$uid": {
-            ".read": "auth != null && auth.uid === $uid",
-            ".write": "auth != null && auth.token.email_verified === true && auth.uid === $uid && !data.exists() && newData.isString() && newData.val().matches(/^(a|b|yes)$/) && ((data.parent().parent().child('totals').child(newData.val()).val() === null && newData.parent().parent().child('totals').child(newData.val()).val() === 1) || newData.parent().parent().child('totals').child(newData.val()).val() === data.parent().parent().child('totals').child(newData.val()).val() + 1)"
-          }
-        }
-      }
-    },
-    "suggestions": {
-      ".read": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2')",
-      "$day": {
-        "$uid": {
-          ".write": "(auth != null && auth.uid === 'xzjWzHyoWWRqs2CG8MEw0oQBMvW2') || (auth != null && auth.token.email_verified === true && $uid === auth.uid && $day === '' + ((now + 10800000 - (now + 10800000) % 86400000) / 86400000) && !data.exists())",
-          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 90"
         }
       }
     }

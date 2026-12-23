@@ -1,8 +1,8 @@
-import {matchesSearch} from './search.js?v=66';
-import {releaseEvents,trackChanges} from './inbox.js?v=66';
-import {burst,observeCards,transitionGrid} from './motion.js?v=34';
-import {showDetails,refreshHeart,metadata} from './details.js?v=66';
-import { isAdmin } from './db-service.js?v=66';
+import {matchesSearch} from './search.js?v=72';
+import {releaseEvents,trackChanges} from './inbox.js?v=72';
+import {burst,observeCards,transitionGrid} from './motion.js?v=72';
+import {showDetails,refreshHeart,metadata} from './details.js?v=72';
+import { isAdmin } from './db-service.js?v=72';
 
 const $ = id => document.getElementById(id);
 const panel = $('calendar'), manager = $('calendarAdmin');
@@ -97,16 +97,21 @@ export function setWatch(value) { watch=value; refreshHeart();  refresh(); }
 export function settings(value) { config=value || {}; refresh(); }
 async function load() {
   const files=['./data/releases.json','https://raw.githubusercontent.com/VolatileShop/volatileshop.github.io/main/data/releases.json'];
-  const results=await Promise.allSettled(files.map(async path=>{
-    const res=await fetch(path,{cache:'no-cache',signal:AbortSignal.timeout?.(15000)});
-    if(!res.ok) throw Error();
-    const data=await res.json();
-    if (!data.games?.length || !data.games.every(g=>g.id && g.name && Array.isArray(g.platforms))) throw Error();
-    if (!updated || Date.parse(data.updated)>Date.parse(updated)) {
-      updated=data.updated; source=data.games; error=false; refresh();
-    }
-  }));
-  error=results.every(r=>r.status==='rejected');
+  let loadedOk = false;
+  for (const path of files) {
+    try {
+      const res=await fetch(path,{cache:'no-cache',signal:AbortSignal.timeout?.(15000)});
+      if(!res.ok) continue;
+      const data=await res.json();
+      if (!data.games?.length || !data.games.every(g=>g.id && g.name && Array.isArray(g.platforms))) continue;
+      if (!updated || Date.parse(data.updated)>Date.parse(updated)) {
+        updated=data.updated; source=data.games;
+      }
+      loadedOk = true;
+      break;
+    } catch {}
+  }
+  error = !loadedOk;
   refresh();
 }
 const bell='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v4l2 4H3l2-4ZM10 21h4"/></svg>';
@@ -127,7 +132,7 @@ function calendarDetails(id,origin,filter=device){
       const date=g.dates?.[p]||g.date||g.month||g.when;
       return `<span>${esc(p)} · ${esc(dateLabel(date))}</span>`;
     }).join('')}</div>`,
-    links:(g,m)=>`<div class="gdSources">${link(g.source,'Çıkış takvimi ↗')}${!m.source?link(g.artPage||(g.steam?'https://store.steampowered.com/app/'+g.steam+'/':''),'Mağaza sayfası ↗'):''}${link(g.video,'Fragmana git ↗')}</div>`,
+    links:()=>'',
     follow:(id,alert)=>{
       if(!db.auth?.currentUser?.emailVerified || isAdmin(db.auth.currentUser))$('gameDetails').close();
       follow(id,alert);
@@ -140,7 +145,6 @@ function card(g) {
     <div class="calCopy"><div class="calDate">${dateLabel(g.when)}<b>${countdown}</b></div>
     <h3>${esc(g.name)}</h3><div class="calTags">${g.platforms.map(p=>`<span>${esc(p)}</span>`).join('')}</div>
     <p>${esc(g.intro)}</p>
-    <div class="calLinks">${link(g.artPage || g.source,'Kaynak ↗')}${g.steam?link('https://store.steampowered.com/app/'+g.steam+'/',g.trailer?'▶ Steam’de fragman':'Steam ↗'):link(g.video,'▶ Fragman')}</div>
     <div class="calButtons">${buttons(g)}</div></div></article>`;
 }
 function draw() {
@@ -210,11 +214,11 @@ export function personal() {
     const media=metadata(w);
     const left=date?.length===10?days(date):null;
     const countdown=left===0?'Bugün':left>0?left+' gün kaldı':'';
-    return {...w,id,date,countdown,video:g?.video||(media.video&&media.source),image:g?.image,fallbacks:g?.fallbacks};
+    return {...w,id,date,countdown,image:g?.image,fallbacks:g?.fallbacks};
   }).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
   return `<p>Zili açtığın oyunların çıkış, erteleme, fragman ve mağaza haberleri giriş yaptığında bildirim merkezinde görünür. Değişiklikler bu tarayıcıdaki son kontrole göre belirlenir.</p>`+
     (rows.length ? '<button data-ics>Kesinleşen tarihleri takvime indir (.ics)</button>' : '<button data-explore>Yakındaki oyunları keşfet</button>')+
-    rows.map(g=>`<article class="libraryItem calPersonal">${art(g)}<div><small>${dateLabel(g.date)} ${g.countdown}</small><h3>${esc(g.name)}</h3><small>${g.alert?"Bildirimler açık":"Bildirimler kapalı"}</small>${g.video?link(g.video,"Fragman ↗"):""}</div><div class="calButtons">${buttons(g)}</div></article>`).join('');
+    rows.map(g=>`<article class="libraryItem calPersonal">${art(g)}<div><small>${dateLabel(g.date)} ${g.countdown}</small><h3>${esc(g.name)}</h3><small>${g.alert?"Bildirimler açık":"Bildirimler kapalı"}</small></div><div class="calButtons">${buttons(g)}</div></article>`).join('');
 }
 async function follow(id,alertOnly) {
   const account=db.auth?.currentUser;
@@ -322,7 +326,7 @@ export function setup(service, getCatalog, showToast, importGame) {
       <option value="three">Önümüzdeki 3 ay</option><option value="unknown">Günü belirsiz</option>
     </select><select id="calSort" aria-label="Sıralama"><option value="latest">Yeni eklenenler önce</option><option value="popular">En çok beklenenler</option><option value="soon">En yakın tarih</option></select>
     <button data-reset>Filtreleri temizle</button></div>
-    <p>Planlanan tarihler değişebilir. Kaynaklar: ${link('https://en.wikipedia.org/wiki/List_of_video_games_released_in_'+today().slice(0,4),'Wikipedia')} · ${link('https://store.steampowered.com/search/?filter=popularwishlist','Steam istek listesi')} · ${link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}</p>
+    <p>Planlanan tarihler değişebilir.</p>
     </div><div id="calCards"></div><button id="calMore" hidden>Daha fazla göster ↓</button>`;
   $('calPeriod').onchange=e=>{period=e.target.value;limit=16;draw();};
   $('calSort').onchange=e=>{sort=e.target.value;limit=16;draw();};

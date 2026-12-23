@@ -1,11 +1,8 @@
-import {offers} from './buy.js?v=66';
-import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=66';
-import {prestige,track} from './prestige.js?v=41';
-import {writeReview,reviewLabel,watchMine} from './reviews.js?v=66';
-import {isPortrait,collection,achievements,library,styleFor,unlocked} from './player.js?v=42';
-import {burst} from './motion.js?v=34';
-import * as calendar from './calendar.js?v=66';
-import { isAdmin } from './db-service.js?v=66';
+import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=72';
+import {collection,library,styleFor} from './player.js?v=72';
+import {burst} from './motion.js?v=72';
+import * as calendar from './calendar.js?v=72';
+import { isAdmin } from './db-service.js?v=72';
 
 const el = id => document.getElementById(id);
 const box = el('memberBox'), body = el('memberBody'), bar = el('memberButtons');
@@ -32,14 +29,15 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
 const verified = () => user?.emailVerified && !isAdmin(user);
 const photo = url => {
-  if(isPortrait(url))return url;
+  const clean = styleFor(url).url;
+  if (/\/assets\/players\/\d+\.svg$/i.test(clean)) return clean;
   try {
-    const src = new URL(url);
+    const src = new URL(clean);
     return src.protocol === 'https:' && !src.username && !src.password ? src.href : '';
   } catch { return ''; }
 };
 function avatar() {
-  const url = unlocked(user.photoURL,collection(history)) && photo(styleFor(user.photoURL).url);
+  const url = photo(user.photoURL);
   return url ? `<img class="memberPic" alt="" referrerpolicy="no-referrer" src="${escape(url)}">` :
     `<span class="memberPic">${escape((user.displayName || user.email || 'V')[0].toLocaleUpperCase('tr'))}</span>`;
 }
@@ -64,7 +62,6 @@ export async function toggleFavorite(id, inline=false) {
   try { await sdk.set(ref('favorites/' + user.uid + '/' + id), adding ? true : null); }
   catch { if (!inline && account===user) { show('favorites'); message('Favoriler güncellenemedi. Tekrar dene.'); } return false; }
   if(account!==user)return false;
-  if(adding)document.dispatchEvent(new CustomEvent('club-log',{detail:{game,type:'favorite'}}));
   if(adding)burst(document.querySelector('#gameDetails[open] .gdHeart') || document.querySelector('[data-fav="'+CSS.escape(id)+'"]'),true);
   return true;
 }
@@ -83,9 +80,6 @@ function listen(account) {
   favorites = {};
   history = [];
   switchInbox(user?.uid);
-  document.dispatchEvent(new Event('club-account'));
-  track(null);
-  watchMine(null);
   header();
   if (games().length) redraw();
   if (account && pendingOrderId) {
@@ -102,7 +96,6 @@ function listen(account) {
   subscriptions.push(sdk.onValue(ref('favorites/' + user.uid), snapshot => {
     if (account !== user) return;
     favorites = snapshot.val() || {};
-    document.dispatchEvent(new Event("fav4"));
     favoriteEvents(favorites,games);
     if (games().length) redraw();
     if (box.open && page === 'favorites') show(page);
@@ -112,24 +105,16 @@ function listen(account) {
     if (account !== user) return;
     calendar.setWatch(snapshot.val() || {});
   }, failed));
-  let watchingReviews = false;
   const mine = sdk.query(ref('requests'), sdk.orderByChild('ownerUid'), sdk.equalTo(user.uid));
   subscriptions.push(sdk.onValue(mine, snapshot => {
     if (account !== user) return;
     history = Object.entries(snapshot.val() || {}).map(([id,r])=>({...r,id})).filter(r => r.ownerUid === user.uid)
       .sort((a,b) => b.createdAt - a.createdAt);
-    if (!watchingReviews && history.some(order => order.status === 'completed')) {
-      watchingReviews = true;
-      subscriptions.push(watchMine(user,sdk,db,()=>{if(account===user && box.open && page==="orders")show(page);}));
-    }
-    document.dispatchEvent(new Event("librarychange"));
     const owned=collection(history);
     updateCount('library',owned.length);
-    orderEvents(history,achievements(owned),prestige(owned));
-    track(user.uid,prestige(owned));
+    orderEvents(history);
     header();
     if(box.open && page==='profile' && body.querySelector('.playerBanner')){
-      body.querySelector('.playerBanner').dataset.tier=prestige(owned).index;
       body.querySelector('.playerRing').innerHTML=avatar();
     }
     if (box.open && ['orders','library'].includes(page)) show(page);
@@ -210,7 +195,7 @@ function accountView(mode) {
     return `<article class="libraryItem purchase">
       ${cover(game)}
       <div><small>${escape(r.category)} · ${new Date(r.createdAt).toLocaleDateString('tr-TR',{dateStyle:'medium'})}</small>
-      <h3>${escape(r.gameName)}</h3>${done ? reviewLabel(r.id,escape) : ""}</div>
+      <h3>${escape(r.gameName)}</h3></div>
       <div class="orderActions">
         <span class="orderState ${stateClass}">${stateLabel}</span>
         ${canSendCode ? `<button class="primary" data-retry-code="${escape(r.id)}">${btnLabel} ${icon('arrow')}</button>` : ''}
@@ -218,8 +203,7 @@ function accountView(mode) {
     </article>`;
   }).join('') || emptyList(mode,'Doğrulanmış hesabınla verdiğin yeni siparişler burada görünecek.'));
   if(mode==='account')return identity + '<button data-view="profile">Profile dön</button>' + logout + remove;
-  const style=styleFor(user.photoURL);
-  return tabs + `<section class="playerBanner" data-tier="${prestige(owned).index}" data-sky="${style.sky}" data-frame="${style.frame}">
+  return tabs + `<section class="playerBanner">
     <div class="playerRing">${avatar()}</div><div><strong>${escape(user.displayName||'VolatileShop üyesi')}</strong><small>${escape(user.email)}</small></div>
     <button type="button" class="accountGear" title="Hesap işlemleri" aria-label="Hesap işlemleri" data-view="account">⚙</button>
   </section>`;
@@ -383,7 +367,6 @@ export function initMembers(service, getGames, render, open, openAdmin) {
     const button = e.target.closest('button');
     if (!button || busy) return;
     const data = button.dataset;
-    if(data.review)return writeReview(history.find(r=>r.id===data.review),user,sdk,db);
     if (button.hasAttribute('data-store')) {
       document.querySelector('[data-category="Tümü"]')?.click();
       box.close();
@@ -419,14 +402,3 @@ export function initMembers(service, getGames, render, open, openAdmin) {
     if (!box.open) checkOnReturn();
   });
 }
-
-export const memberScope=()=>user?.uid||"guest";
-export function preferences(){
-  return {
-    scope:memberScope(), synced:!!verified(),
-    saved:new Set(Object.keys(favorites).filter(id=>favorites[id])),
-    owned:new Set(collection(history).map(g=>g.gameName.trim().toLowerCase()))
-  };
-}
-
-export function earned(){return verified()?achievements(collection(history)).filter(x=>x[2]).map(x=>x[0]):[];}

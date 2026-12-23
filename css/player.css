@@ -1,54 +1,23 @@
 .dashboard #memberBody nav{flex-wrap:wrap;gap:4px;justify-content:space-between}
 .dashboard #memberBody nav button:not(.link){gap:5px;font-size:14px;padding:9px 4px}
 .playerBanner{display:flex;align-items:center;gap:20px;padding:25px;border-radius:20px;border:1px solid #ffffff30;position:relative;overflow:hidden;isolation:isolate;--sky:#663ce0;--sun:#56deff}
-.playerBanner[data-sky="1"]{--sky:#c13679;--sun:#ffad60}
-.playerBanner[data-sky="2"]{--sky:#244ad9;--sun:#52ebe8}
-.playerBanner[data-sky="3"]{--sky:#047463;--sun:#aef863}
 .playerBanner:before,.playerBanner:after{content:"";position:absolute;inset:0;z-index:-1}
 .playerBanner:before{background:linear-gradient(90deg,#0a1024c9 20%,transparent),radial-gradient(circle at 82% 68%,var(--sun) 0 7%,transparent 7.3%),radial-gradient(ellipse at 80% 120%,var(--sun),var(--sky) 43%,#151b44 78%)}
 .playerBanner:after{background:#090f29da;clip-path:polygon(0 100%,52% 48%,60% 80%,71% 52%,81% 84%,91% 41%,100% 65%,100% 100%)}
 .playerBanner strong{font:700 clamp(20px,3vw,32px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.03em}
 .playerBanner>div:nth-child(2){min-width:0;text-shadow:0 2px 5px #080a21}
 .playerRing{border-radius:50%;position:relative;isolation:isolate;padding:5px;background:#ffffff33;overflow:hidden;flex:none;box-shadow:0 0 24px #0004}
-.playerRing:before{content:"";position:absolute;inset:-25%;z-index:-1;background:var(--rim,transparent)}
-[data-frame="1"]{--rim:conic-gradient(#9641ff,#fc8cfa,#5321dc,#fff,#9641ff)}
-[data-frame="2"]{--rim:conic-gradient(#00b6c6,#acffbd,#2159c2,#fff,#00b6c6)}
-[data-frame="3"]{--rim:conic-gradient(#ff7445,#ffdf66,#d92968,#fff,#ff7445)}
-@media(prefers-reduced-motion:no-preference){.playerRing:before{animation:ringOrbit 5s linear infinite}}
-@keyframes ringOrbit{to{transform:rotate(1turn)}}
 .dashboard .playerRing .memberPic{border-radius:50%;width:clamp(60px,8vw,92px);height:auto;aspect-ratio:1;border:3px solid #111733}
-.xpRow,.playerStats,.playerBadges,.ownedGrid{display:grid;gap:10px}
-.xpRow{display:flex;justify-content:space-between;color:#93e6ff;font-size:14px}
-#playerProgress progress{display:block;width:100%;height:9px;appearance:none;border-radius:8px;overflow:hidden;background:#252e50;margin:9px 0}
-#playerProgress progress::-webkit-progress-bar{background:#252e50}
-#playerProgress progress::-webkit-progress-value{background:linear-gradient(90deg,#9953ff,#52deff)}
-#playerProgress progress::-moz-progress-bar{background:#8758ed}
-.playerStats,.playerBadges{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0}
-.playerStats>div,.playerBadges>div,.ownedGrid article{border-radius:15px;border:1px solid #ffffff19;background:#151c35;overflow:hidden}
-.playerStats>div{padding:12px;text-align:center;color:#b7c6e1;font-size:13px}
-.playerStats strong{display:block;font:700 25px 'Space Grotesk',sans-serif;color:white}
-#playerProgress h3,.ownedGrid h3{font-size:17px;font-weight:800}
-.playerBadges>div{padding:12px;color:#a2abc5;font-size:14px}
-.playerBadges svg{width:32px;height:36px;margin-bottom:8px}
-.playerBadges .earned{color:#87edff;background:linear-gradient(130deg,#283465,#13253b);border-color:#5cd4fb59}
-#memberBody .playerBadges small{font-size:11px}
-#memberBody .earned small:last-child{color:#62f4c6}
-.playerChoices{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;min-width:0}
-.playerChoices legend{font-weight:700;margin-bottom:10px}
-#memberBody .playerChoices button{min-width:0;padding:4px}
-.playerChoices img{border-radius:10px;width:100%;max-width:80px}
-#memberBody .playerChoices [aria-pressed=true]{background:#44347b;border-color:#b28fff;box-shadow:0 0 12px #915ffe4d}
-#memberBody select{border:1px solid #344165;border-radius:12px;background:#080d20;color:white;padding:12px;min-width:0;font-size:16px}
-.ownedGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ownedGrid{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ownedGrid article{border-radius:15px;border:1px solid #ffffff19;background:#151c35;overflow:hidden}
+.ownedGrid h3{font-size:17px;font-weight:800}
 .ownedGrid img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .ownedGrid article>div{padding:14px}
 @media(max-width:800px){
- .playerBadges,.ownedGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ownedGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .dashboard #memberBody nav button:not(.link){font-size:12px;flex:1;white-space:nowrap}
  .dashboard #memberBody nav svg{display:none}
  .playerBanner{padding:16px;gap:12px}
- .playerStats,.playerChoices{gap:5px}
- .playerStats>div{padding:9px 2px;font-size:11px}
 }
-@media(max-width:490px){.ownedGrid{grid-template-columns:1fr}.playerChoices{grid-template-columns:repeat(3,minmax(0,1fr))}.playerChoices img{max-width:54px}}
+@media(max-width:490px){.ownedGrid{grid-template-columns:1fr}}
 #memberBody .playerBanner .accountGear{margin-left:auto;flex:0 0 40px;padding:0;border-radius:50%;font-size:20px;color:white;background:#090f2980}

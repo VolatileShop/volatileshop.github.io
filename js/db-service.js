@@ -328,23 +328,6 @@ class DbService {
     );
   }
 
-  async recordVisit(game,itemsatisUsername,listingUrl,choice){
-    const entry={gameId:game.id,gameName:game.name,category:game.category,listingUrl,
-      itemsatisUsername,source:'itemsatis',status:'pending',createdAt:Date.now()};
-    if(choice?.index!=null)Object.assign(entry,{listingName:choice.name,listingIndex:choice.index});
-    if(!this.isLive){
-      const demo=this._readDemo();
-      demo.requests[crypto.randomUUID()]=entry;
-      this._writeDemo(demo);
-      this._notifyDemoListeners('requests');
-      return;
-    }
-    const member=this.auth.currentUser;
-    if(member?.emailVerified&&!isAdmin(member))entry.ownerUid=member.uid;
-    entry.createdAt=this.sdk.serverTimestamp();
-    await this.sdk.push(this.sdk.ref(this.db,'requests'),entry);
-  }
-
   hasAuthenticatedUser() {
     return this.isLive ? Boolean(this.auth?.currentUser) : Boolean(this._getDemoUser());
   }
@@ -670,7 +653,7 @@ class DbService {
   }
 
   // Each platform keeps a valid order ID. A shared groupId links the cards.
-  async saveGame({ name, imageUrl, listings = [], intro = '', categories }, previous = []) {
+  async saveGame({ name, imageUrl, intro = '', categories }, previous = []) {
     const chosen = [...new Set(categories)];
     if (!chosen.length || !chosen.every(c => c && c.length <= 40)) throw new Error('Kategori seçin.');
     const newId = () => this.isLive
@@ -679,13 +662,10 @@ class DbService {
     const groupId = previous[0]?.groupId || previous[0]?.id || newId();
     const createdAt = previous[0]?.createdAt || Date.now();
     const unused = previous.filter(g => !chosen.includes(g.category));
-    // Keep public display metadata separate from the validated marketplace targets.
-    const targets=listings.map(({name,url})=>({name,url}));
-    const listingDetails=listings.map(({description='',badge=''})=>({description,badge}));
     const replacements = chosen.map((category, i) => {
       const existing = previous.find(g => g.category === category) || unused.shift();
       const id = existing?.id || (!previous.length && !i ? groupId : newId());
-      return { id, name, imageUrl, listings:targets, listingDetails, listingUrl:listings[0]?.url || "", intro, category, createdAt, groupId };
+      return { id, name, imageUrl, intro, category, createdAt, groupId };
     });
     await this.writeGameGroup(previous, replacements);
   }

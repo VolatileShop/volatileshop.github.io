@@ -1,12 +1,12 @@
 .ambientTools{display:flex;align-items:center;gap:10px;justify-content:space-between}
-#atmosphereToggle:not([hidden]){display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 12px;border-radius:12px;border:1px solid #64748b77;background:#0a1023ed;color:#b5c0d8;font-size:12px;font-weight:700}
-#atmosphereToggle i{width:20px;height:12px;border-radius:20px;background:#44506a;padding:2px}
-#atmosphereToggle i:before{content:"";display:block;background:white;border-radius:50%;width:8px;height:8px}
-#atmosphereToggle[aria-pressed=true]{color:#ede9ff;border-color:#a37af7a6;background:linear-gradient(110deg,#29204afa,#101730fa)}
-#atmosphereToggle[aria-pressed=true] svg{color:#a1eaff;filter:drop-shadow(0 0 5px #8c76ff)}
-#atmosphereToggle[aria-pressed=true] i{background:linear-gradient(90deg,#924cff,#33a2e5)}
-#atmosphereToggle[aria-pressed=true] i:before{transform:translateX(8px)}
-#atmosphereToggle:focus-visible{outline:2px solid #aceeff;outline-offset:2px}
+#atmosphereToggle:not([hidden]), #liteModeToggle:not([hidden]){display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 12px;border-radius:12px;border:1px solid #64748b77;background:#0a1023ed;color:#b5c0d8;font-size:12px;font-weight:700}
+#atmosphereToggle i, #liteModeToggle i{width:20px;height:12px;border-radius:20px;background:#44506a;padding:2px}
+#atmosphereToggle i:before, #liteModeToggle i:before{content:"";display:block;background:white;border-radius:50%;width:8px;height:8px}
+#atmosphereToggle[aria-pressed=true], #liteModeToggle[aria-pressed=true]{color:#ede9ff;border-color:#a37af7a6;background:linear-gradient(110deg,#29204afa,#101730fa)}
+#atmosphereToggle[aria-pressed=true] svg, #liteModeToggle[aria-pressed=true] svg{color:#a1eaff;filter:drop-shadow(0 0 5px #8c76ff)}
+#atmosphereToggle[aria-pressed=true] i, #liteModeToggle[aria-pressed=true] i{background:linear-gradient(90deg,#924cff,#33a2e5)}
+#atmosphereToggle[aria-pressed=true] i:before, #liteModeToggle[aria-pressed=true] i:before{transform:translateX(8px)}
+#atmosphereToggle:focus-visible, #liteModeToggle:focus-visible{outline:2px solid #aceeff;outline-offset:2px}
 #atmosphere{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-5;contain:strict}
 #atmosphere:before,#atmosphere:after{content:"";position:absolute;width:52vw;height:80vh;left:-26vw;top:-7vh;background:radial-gradient(ellipse,var(--a),transparent 69%);opacity:.25;animation:vsGlow 12s ease-in-out infinite alternate}
 #atmosphere:after{inset:auto -26vw -12vh auto;background:radial-gradient(ellipse,var(--b),transparent 69%);animation-delay:-8s}
@@ -30,4 +30,4 @@
 @media(prefers-reduced-motion:reduce){#atmosphere:before,#atmosphere:after{animation:none}}
 :is(body:has(.vsIntro,dialog[open],.modal-backdrop:not(.hidden)) #atmosphere,#atmosphere.sleeping):before,:is(body:has(.vsIntro,dialog[open],.modal-backdrop:not(.hidden)) #atmosphere,#atmosphere.sleeping):after{animation-play-state:paused}
 body:has(.vsIntro,dialog[open],.modal-backdrop:not(.hidden)) #atmosphere i,#atmosphere.sleeping i{animation-play-state:paused}
-@media(max-width:360px){.ambientTools{gap:4px}#atmosphereToggle:not([hidden]){padding:0 7px;gap:4px}}
+@media(max-width:360px){.ambientTools{gap:4px}#atmosphereToggle:not([hidden]),#liteModeToggle:not([hidden]){padding:0 7px;gap:4px}}

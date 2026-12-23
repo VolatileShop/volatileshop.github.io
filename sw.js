@@ -1,5 +1,5 @@
 // Only public offline artwork and the disconnected page belong in Cache Storage.
-const CACHE='vs-offline-2.9.0';
+const CACHE='vs-offline-2.10.0';
 const fallback='/offline.html';
 const files=[fallback,'/assets/app/icon-192.png','/assets/logo.jpg','/css/pwa.css?v=44','/js/reconnect.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{

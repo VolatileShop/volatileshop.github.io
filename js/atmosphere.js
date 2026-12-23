@@ -7,7 +7,7 @@ const storage='vs.atmosphere';
 let preference, signature, frame, x=0, y=0;
 let theme={scene:'orbit'};
 try { preference=localStorage.getItem(storage); } catch {}
-const enabled=()=>preference ? preference==='on' : !motion.matches && !navigator.connection?.saveData;
+const enabled=()=>!document.documentElement.classList.contains('lite4') && (preference ? preference==='on' : !motion.matches && !navigator.connection?.saveData);
 
 function resetDepth(){
   cancelAnimationFrame(frame);
@@ -86,6 +86,7 @@ document.documentElement.addEventListener('pointerleave',resetDepth);
 window.addEventListener('blur',resetDepth);
 document.addEventListener('visibilitychange',()=>{layer.classList.toggle('sleeping',document.hidden);});
 for(const query of [motion,small])query.addEventListener('change',draw);
+document.addEventListener('lite4',draw);
 
 const colors=new Map();
 export function gameLight(panel,game,meta,cover){
@@ -101,7 +102,7 @@ export function gameLight(panel,game,meta,cover){
   light.className='gameLight';light.setAttribute('aria-hidden','true');
   hero.dataset.light=scene;
   hero.append(light);
-  const lite=motion.matches||navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2;
+  const lite=document.documentElement.classList.contains('lite4')||motion.matches||navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2;
   panel.style.setProperty('--tone',meta.color||intro.types[scene][1]);
   hero.style.setProperty('--halo',intro.types[scene][0]);
   if(lite)return;

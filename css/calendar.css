@@ -2,13 +2,13 @@
 #calendar {scroll-margin-top:110px;container-type:inline-size}
 .calTools,.calCard,.calEmpty {background:#0c1022f7;border:1px solid #797eca42;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px #05041844}
 .calTools {padding:clamp(16px,2vw,29px);background:linear-gradient(110deg,#211842fa,#0b1125fa 55%,#102841fa);margin-bottom:20px}
-.calHead,.calDevices,.calFilters,.calLinks,.calTags,.calButtons,.calDate,#calManage>div {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.calHead,.calDevices,.calFilters,.calTags,.calButtons,.calDate,#calManage>div {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .calHead,.calDate {justify-content:space-between}
 .calHead small {color:#beaaff;letter-spacing:.16em;font-size:10px;font-weight:800}
 .calHead h2,#calendarAdmin h3 {font-size:clamp(24px,2vw,36px);font-weight:800;letter-spacing:-.045em;color:white}
 .calHead span,.calTools p,#calendarAdmin small {font-size:12px;color:#b6bfd8}
 .calTools p {margin-top:16px;font-size:11px}
-.calTools a:hover,.calLinks a:hover {text-decoration:underline}
+.calTools a:hover {text-decoration:underline}
 .calDevices {margin:19px 0 14px}
 #calendar button,#calendar select,#calendarAdmin :is(button,input),#memberBody .calButtons button {
   font:inherit;font-size:13px;font-weight:700;line-height:1.4;color:#d7def7;border:1px solid #899ae532;
@@ -30,8 +30,6 @@
 .calCopy h3 {font-size:19px;color:white;font-weight:800;line-height:1.24;letter-spacing:-.03em}
 .calTags span {padding:3px 7px;border-radius:6px;background:#9483ff21;color:#d2c9ff;font-size:11px;font-weight:700}
 .calCopy p {font-size:13px;color:#bec7e0;line-height:1.55}
-.calLinks {margin-top:auto;justify-content:space-between;font-size:12px;color:#aabbe6}
-.calLinks a:nth-child(2) {color:#74dcff}
 .calButtons {flex-wrap:nowrap}
 #calendar .calButtons button,#memberBody .calButtons button {display:flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:8px}
 #calendar [data-alert],#memberBody .calButtons [data-alert] {flex:1;background:linear-gradient(110deg,#7034de,#116bbb);color:#fff}
