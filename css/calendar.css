@@ -74,8 +74,9 @@
 }
 .category-tab[data-category="Yakında"]:focus-visible {outline:2px solid #9aeeff;outline-offset:2px}
 [data-category="Yakında"]>span:first-child {
-  display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;
+  display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;white-space:nowrap;
 }
+@media(min-width:1024px){aside[aria-label="Kategori Filtreleri"]{width:clamp(13.25rem,15.5vw,15.25rem)}}
 [data-category="Yakında"] .cat-count-badge {
   background:#080f32a8;border:1px solid #77eaff70;color:#a8f6ff;font-variant-numeric:tabular-nums;
 }
