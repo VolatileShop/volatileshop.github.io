@@ -8,7 +8,8 @@ from bs4 import BeautifulSoup
 now = dt.datetime.now(ZoneInfo('Europe/Istanbul'))
 today = now.date()
 file = Path('data/releases.json')
-old = json.loads(file.read_text())['games'] if file.exists() else []
+previous = json.loads(file.read_text()) if file.exists() else {}
+old = previous.get('games', [])
 platforms = dict(WIN='PC', OSX='Mac', MAC='Mac', LIN='Linux', NS='Switch', NS2='Switch 2',
                  PS5='PS5', PS4='PS4', XBO='Xbox One', DROID='Android', IOS='iOS')
 platforms['XBX/S'] = 'Xbox Series'
@@ -109,6 +110,15 @@ for start in range(0,600,100):
     except Exception as e: print('Wishlist unavailable',type(e).__name__)
 ordered=sorted(games.values(),key=lambda g:(g['date'] or '9999',g.get('rank',100000),g['name']))
 stamp=int(now.timestamp())
+# Preserve first appearance across refreshes, including brief source omissions.
+seen=previous.get('recent',{})
+seen.update({g['id']:g.get('firstSeen',0) for g in old})
+for g in ordered:
+    first=seen.setdefault(g['id'],stamp if old else 0)
+    if first: g['firstSeen']=first
+current={g['id'] for g in ordered}
+recent={k:v for k,v in seen.items() if k not in current}
+
 for g in queue([g for g in ordered if 'PC' in g['platforms'] and not g.get('steam')],'lookup',35,stamp):
     try:
         time.sleep(1)
@@ -141,4 +151,4 @@ for g in queue([g for g in priority if g.get('steam') and not g.get('art')],'att
 for g in queue([g for g in ordered if not g.get('art') and set(g['platforms']) & {'PS5','PS4','Switch','Switch 2'}],'consoleTry',30,stamp):
     consoles(g,fetch,key)
 print(len(ordered),sum('steam' in g for g in ordered),sum(bool(g['date']) for g in ordered))
-file.write_text(json.dumps(dict(updated=now.isoformat(),games=ordered),ensure_ascii=False,indent=1)+'\n')
+file.write_text(json.dumps(dict(updated=now.isoformat(),games=ordered,recent=recent),ensure_ascii=False,indent=1)+'\n')

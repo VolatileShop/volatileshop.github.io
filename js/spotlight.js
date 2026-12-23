@@ -1,5 +1,5 @@
-import {offers} from './buy.js?v=63';
-import {metadata,startVideo,loaded} from './details.js?v=63';
+import {offers} from './buy.js?v=64';
+import {metadata,startVideo,loaded} from './details.js?v=64';
 const intros = new Map([
   ['FC 27', 'İlk düdükten son dakikaya kadar sahanın ritmini sen belirle.'],
   ['Rayman Legends Retold', 'Rayman’la renkli dünyalarda ritmi yakala, engelleri tek hamlede aş.'],

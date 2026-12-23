@@ -1,11 +1,11 @@
-import {offers} from './buy.js?v=63';
-import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=63';
+import {offers} from './buy.js?v=64';
+import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=64';
 import {prestige,track} from './prestige.js?v=41';
-import {writeReview,reviewLabel,watchMine} from './reviews.js?v=63';
+import {writeReview,reviewLabel,watchMine} from './reviews.js?v=64';
 import {isPortrait,collection,achievements,library,styleFor,unlocked} from './player.js?v=42';
 import {burst} from './motion.js?v=34';
-import * as calendar from './calendar.js?v=63';
-import { isAdmin } from './db-service.js?v=63';
+import * as calendar from './calendar.js?v=64';
+import { isAdmin } from './db-service.js?v=64';
 
 const el = id => document.getElementById(id);
 const box = el('memberBox'), body = el('memberBody'), bar = el('memberButtons');

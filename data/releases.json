@@ -18,7 +18,8 @@
     "Switch": "2026-12-28",
     "Switch 2": "2026-12-28"
    },
-   "consoleTry": 1798011256
+   "consoleTry": 1798011256,
+   "firstSeen": 1797685782
   },
   {
    "name": "Armatus",
@@ -554,7 +555,8 @@
    "attempt": 1797513722,
    "lookup": 1797470723,
    "checked": 1798011256,
-   "consoleTry": 1797470723
+   "consoleTry": 1797470723,
+   "firstSeen": 1797470723
   },
   {
    "name": "Construction Simulator: Evolution",
@@ -1590,7 +1592,8 @@
    "trailer": true,
    "attempt": 1797599842,
    "lookup": 1797599842,
-   "checked": 1797859694
+   "checked": 1797859694,
+   "firstSeen": 1797599842
   },
   {
    "name": "Everholm",
@@ -1614,7 +1617,8 @@
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000073323/c089f9f50ebabe317d0c0df2a77a56d746154279266f5425b017b6c60cf39a3e",
    "artPage": "https://www.nintendo.com/us/store/products/everholm-switch/",
    "checked": 1797859694,
-   "consoleTry": 1797599842
+   "consoleTry": 1797599842,
+   "firstSeen": 1797599842
   },
   {
    "name": "Gal Guardians: Servants of the Dark",
@@ -1993,7 +1997,8 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797534492,
-   "checked": 1798032382
+   "checked": 1798032382,
+   "firstSeen": 1797534492
   },
   {
    "name": "Sagas of Lumin",
@@ -2034,7 +2039,8 @@
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000136012/5aae7a9d34212bc730937cbf833e2248cf7f3787893f46b459fce9581bbfeb8b",
    "artPage": "https://www.nintendo.com/us/store/products/sopa-tale-of-the-stolen-potato-switch/",
    "checked": 1797966962,
-   "consoleTry": 1797685782
+   "consoleTry": 1797685782,
+   "firstSeen": 1797685782
   },
   {
    "name": "Outward 2",
@@ -2361,7 +2367,8 @@
    "trailer": true,
    "attempt": 1797924865,
    "lookup": 1797924865,
-   "checked": 1797945960
+   "checked": 1797945960,
+   "firstSeen": 1797924865
   },
   {
    "name": "Witchfire",
@@ -2489,7 +2496,8 @@
    "attempt": 1797513722,
    "lookup": 1797470723,
    "checked": 1798032382,
-   "consoleTry": 1797470723
+   "consoleTry": 1797470723,
+   "firstSeen": 1797470723
   },
   {
    "name": "Mr. Magpie's Harmless Card Game",
@@ -3722,7 +3730,8 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5572820/331f942bfab77dc3c6a61e5aae7ab573d6ef1863/header.jpg?t=1797466239",
    "attempt": 1797534492,
    "lookup": 1797534492,
-   "checked": 1797793588
+   "checked": 1797793588,
+   "firstSeen": 1797534492
   },
   {
    "name": "Super Battle Golf",
@@ -4094,7 +4103,8 @@
     "Xbox Series": "2027-04-23"
    },
    "lookup": 1798032382,
-   "consoleTry": 1797989406
+   "consoleTry": 1797989406,
+   "firstSeen": 1797470723
   },
   {
    "name": "Mariachi Legends",
@@ -6176,7 +6186,8 @@
    "trailer": true,
    "attempt": 1797599842,
    "checked": 1797859694,
-   "rank": 304
+   "rank": 304,
+   "firstSeen": 1797599842
   },
   {
    "name": "Goodbye Seoul",
@@ -7409,7 +7420,8 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5694710/6428cccc6162e9741593560c16623b8f2f3068eb/header.jpg?t=1797508475",
    "attempt": 1797557144,
    "lookup": 1797557144,
-   "checked": 1797817765
+   "checked": 1797817765,
+   "firstSeen": 1797557144
   },
   {
    "name": "Aloft",
@@ -7505,7 +7517,8 @@
    "trailer": true,
    "attempt": 1797793588,
    "lookup": 1797793588,
-   "checked": 1797817765
+   "checked": 1797817765,
+   "firstSeen": 1797793588
   },
   {
    "name": "ArcheAge S: Strait of Freedom",
@@ -8449,7 +8462,8 @@
    "trailer": true,
    "attempt": 1797793588,
    "lookup": 1797793588,
-   "checked": 1797817765
+   "checked": 1797817765,
+   "firstSeen": 1797793588
   },
   {
    "name": "Cometrox!",
@@ -9165,7 +9179,8 @@
    "dates": {
     "Switch": "2027"
    },
-   "consoleTry": 1798011256
+   "consoleTry": 1798011256,
+   "firstSeen": 1797534492
   },
   {
    "name": "DreadOut 3",
@@ -10322,7 +10337,8 @@
    "attempt": 1797599842,
    "lookup": 1797513722,
    "checked": 1797859694,
-   "consoleTry": 1797557144
+   "consoleTry": 1797557144,
+   "firstSeen": 1797446749
   },
   {
    "name": "Hoarder",
@@ -11682,7 +11698,8 @@
     "PS4": "2027-03",
     "PS5": "2027-03"
    },
-   "consoleTry": 1798032382
+   "consoleTry": 1798032382,
+   "firstSeen": 1797685782
   },
   {
    "name": "Metal Slug Ultimate Collection",
@@ -11854,7 +11871,8 @@
    "trailer": true,
    "attempt": 1797621092,
    "lookup": 1797621092,
-   "checked": 1797880345
+   "checked": 1797880345,
+   "firstSeen": 1797621092
   },
   {
    "name": "Moonlight Pale",
@@ -12042,7 +12060,8 @@
    "dates": {
     "iOS": "2027",
     "Android": "2027"
-   }
+   },
+   "firstSeen": 1797685782
   },
   {
    "name": "Navinosuke: The Yo-kai Buster",
@@ -13707,7 +13726,8 @@
    "trailer": true,
    "attempt": 1797902962,
    "lookup": 1797902962,
-   "checked": 1797924865
+   "checked": 1797924865,
+   "firstSeen": 1797902962
   },
   {
    "name": "Sayagatari: Promise of the Cursed Blade",
@@ -14860,7 +14880,8 @@
     "PS5": "2027"
    },
    "lookup": 1798011256,
-   "consoleTry": 1797989406
+   "consoleTry": 1797989406,
+   "firstSeen": 1797446749
   },
   {
    "name": "Touhou Hero of Ice Fairy",

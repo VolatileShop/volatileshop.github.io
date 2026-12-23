@@ -1,8 +1,8 @@
-import {offers} from './buy.js?v=63';
+import {offers} from './buy.js?v=64';
 let headlines=[];
 export const bulletins=()=>headlines;
-import {gameLight} from './atmosphere.js?v=63';
-import { installPreviews } from './previews.js?v=63';
+import {gameLight} from './atmosphere.js?v=64';
+import { installPreviews } from './previews.js?v=64';
 const panel=document.createElement('dialog');
 panel.id='gameDetails';
 panel.setAttribute('aria-labelledby','detailTitle');

@@ -1,8 +1,8 @@
-import {matchesSearch} from './search.js?v=63';
-import {releaseEvents,trackChanges} from './inbox.js?v=63';
+import {matchesSearch} from './search.js?v=64';
+import {releaseEvents,trackChanges} from './inbox.js?v=64';
 import {burst,observeCards,transitionGrid} from './motion.js?v=34';
-import {showDetails,refreshHeart,metadata} from './details.js?v=63';
-import { isAdmin } from './db-service.js?v=63';
+import {showDetails,refreshHeart,metadata} from './details.js?v=64';
+import { isAdmin } from './db-service.js?v=64';
 
 const $ = id => document.getElementById(id);
 const panel = $('calendar'), manager = $('calendarAdmin');
@@ -18,7 +18,7 @@ const days = date => (Date.parse(date)-Date.parse(today()))/86400000;
 const url = s => /^https:\/\//i.test(s) ? esc(s) : '';
 const link = (href,title) => url(href) ? `<a target="_blank" rel="noopener noreferrer" href="${url(href)}">${title}</a>` : '';
 let db, catalog, toast, transfer, source=[], config={}, watch={}, updated='', error=false;
-let query='', device='Tümü', period='all', sort='popular', limit=16;
+let query='', device='Tümü', period='all', sort='latest', limit=16;
 const matches = (p,d) => d==='Tümü' || p===d || (d==='Xbox' && p.startsWith('Xbox')) ||
   (d==='Diğer' && !platforms.includes(p) && !p.startsWith('Xbox'));
 const summaries = new Map(Object.entries({
@@ -136,7 +136,7 @@ function calendarDetails(id,origin,filter=device){
 }
 function card(g) {
   const countdown=g.when.length===10 ? days(g.when)+' gün kaldı' : 'Tarih bekleniyor';
-  return `<article class="calCard"><div class="calDetailCover">${art(g)}<button type="button" class="gdOpen" data-details="${esc(g.id)}" aria-haspopup="dialog" aria-label="${esc(g.name)} detaylarını aç"><span>Detaylar ↗</span></button></div>
+  return `<article class="calCard"><div class="calDetailCover">${g.fresh ? '<span class="calFresh">Yeni eklendi</span>' : ''}${art(g)}<button type="button" class="gdOpen" data-details="${esc(g.id)}" aria-haspopup="dialog" aria-label="${esc(g.name)} detaylarını aç"><span>Detaylar ↗</span></button></div>
     <div class="calCopy"><div class="calDate">${dateLabel(g.when)}<b>${countdown}</b></div>
     <h3>${esc(g.name)}</h3><div class="calTags">${g.platforms.map(p=>`<span>${esc(p)}</span>`).join('')}</div>
     <p>${esc(g.intro)}</p>
@@ -156,9 +156,12 @@ function draw() {
     if(period==='month') return g.when.startsWith(today().slice(0,7));
     return Date.parse(g.when)<=end.getTime();
   });
-  const priority=g=>sort==='popular' ? g.rank || 99999 : 0;
+  const cutoff=Date.now()/1000-7*86400;
+  for(const g of list) g.fresh=g.firstSeen>cutoff ? g.firstSeen : 0;
+  const newest=(a,b)=>sort==='latest' ? b.fresh-a.fresh : 0;
+  const priority=g=>sort!=='soon' ? g.rank || 99999 : 0;
   const order=g=>g.when.length===10 ? g.when : '9999'+g.when;
-  list.sort((a,b)=>Number(!!b.featured)-Number(!!a.featured) || priority(a)-priority(b) || order(a).localeCompare(order(b)) || a.name.localeCompare(b.name));
+  list.sort((a,b)=>newest(a,b) || Number(!!b.featured)-Number(!!a.featured) || priority(a)-priority(b) || order(a).localeCompare(order(b)) || a.name.localeCompare(b.name));
   $('visibleGamesCount').textContent=list.length;
   $('calUpdated').textContent=(error?'Son kayıt · ':'Güncellendi · ')+stamp();
   if(!updated && !error && !list.length){
@@ -179,7 +182,7 @@ export function display(visible,search) {
   notify();
 }
 function reset() {
-  device='Tümü'; period='all'; sort='popular'; limit=16;
+  device='Tümü'; period='all'; sort='latest'; limit=16;
   $('calPeriod').value=period; $('calSort').value=sort;
   $('searchGamesInput').value='';
   $('searchGamesInput').dispatchEvent(new Event('input'));
@@ -276,7 +279,7 @@ function setupAdmin() {
     const list=data.platform.split(',').map(p=>p.trim()).filter(Boolean);
     if(!list.length || !norm(name) || all().some(g=>norm(g.name)===norm(name))) return toast('Ad veya platform eksik ya da oyun zaten takvimde.','error');
     const id=crypto.randomUUID();
-    if(await save('manual/'+id,{...data,id,name,manual:true,platforms:list})) e.target.reset();
+    if(await save('manual/'+id,{...data,id,name,manual:true,firstSeen:Math.floor(Date.now()/1000),platforms:list})) e.target.reset();
   };
   $('calManage').onclick=async e=>{
     const {op,id}=e.target.dataset;
@@ -317,7 +320,7 @@ export function setup(service, getCatalog, showToast, importGame) {
     <div class="calFilters"><select id="calPeriod" aria-label="Çıkış aralığı">
       <option value="all">Tüm tarihler</option><option value="week">Bu hafta</option><option value="month">Bu ay</option>
       <option value="three">Önümüzdeki 3 ay</option><option value="unknown">Günü belirsiz</option>
-    </select><select id="calSort" aria-label="Sıralama"><option value="popular">En çok beklenenler</option><option value="soon">En yakın tarih</option></select>
+    </select><select id="calSort" aria-label="Sıralama"><option value="latest">Yeni eklenenler önce</option><option value="popular">En çok beklenenler</option><option value="soon">En yakın tarih</option></select>
     <button data-reset>Filtreleri temizle</button></div>
     <p>Planlanan tarihler değişebilir. Kaynaklar: ${link('https://en.wikipedia.org/wiki/List_of_video_games_released_in_'+today().slice(0,4),'Wikipedia')} · ${link('https://store.steampowered.com/search/?filter=popularwishlist','Steam istek listesi')} · ${link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}</p>
     </div><div id="calCards"></div><button id="calMore" hidden>Daha fazla göster ↓</button>`;
