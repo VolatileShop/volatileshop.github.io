@@ -136,8 +136,6 @@ const els = {
   resetKeyBtn: document.getElementById('resetKeyBtn'),
   keyVerifyBadge: document.getElementById('keyVerifyBadge'),
   keyFeedbackText: document.getElementById('keyFeedbackText'),
-  requestBuyLinkWrap: document.getElementById('requestBuyLinkWrap'),
-  openCheckoutFromRequestBtn: document.getElementById('openCheckoutFromRequestBtn'),
   formLockBanner: document.getElementById('formLockBanner'),
   lockedFieldsContainer: document.getElementById('lockedFieldsContainer'),
   itemsatisUsernameInput: document.getElementById('itemsatisUsernameInput'),
@@ -636,10 +634,8 @@ function getSelectedGameObject() {
 function syncSelectedGameMeta() {
   const game = getSelectedGameObject();
   const isPsn = Boolean(game && game.category === 'PSN');
-  const hasListings = Boolean(game && offers(game).length > 0);
 
   els.psnFlowNotice.classList.toggle('hidden', !isPsn);
-  els.requestBuyLinkWrap.classList.toggle('hidden', !hasListings);
 
   if (els.submitRequestBtn && !els.submitRequestBtn.dataset.busy) {
     els.submitRequestBtn.innerHTML = isPsn
@@ -1737,13 +1733,6 @@ function bindEvents() {
     const pending = loadPendingPsnSession();
     if (!pending) return;
     startPsnCodeStage(pending);
-  });
-
-  els.openCheckoutFromRequestBtn.addEventListener('click', () => {
-    const game = getSelectedGameObject();
-    if (!game) return;
-    closeRequestModal();
-    checkout(game, () => state.games.find((g) => g.id === game.id), dbService, showToast);
   });
 
   els.accessKeyInput.addEventListener('input', (e) => {
