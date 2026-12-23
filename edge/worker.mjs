@@ -9,7 +9,16 @@ export default {
   if(req.method==='OPTIONS')return new Response(null,{headers});
   if(req.method!=='POST'||req.headers.get('Content-Type')!=='application/json'||!(Number(req.headers.get('Content-Length'))>0&&Number(req.headers.get('Content-Length'))<=13000))return new Response(null,{status:400,headers});
   try{
-   const data=await req.json(),path=new URL(req.url).pathname;
+   const path=new URL(req.url).pathname;
+   if(!['/beat','/wait','/key','/pass','/on','/off'].includes(path))return new Response(null,{status:404,headers});
+   const key=req.headers.get('CF-Connecting-IP');
+   if(!key)return new Response(null,{status:400,headers});
+   const subscription=path==='/on'||path==='/off';
+   if(!(await env.API_LIMIT.limit({key})).success ||
+      (subscription && !(await env.SUB_LIMIT.limit({key})).success)){
+     return new Response(null,{status:429,headers:{...headers,'Retry-After':'60'}});
+   }
+   const data=await req.json();
    const result=await room(env).request(path,data);
    return Response.json(result,{headers,status:result?200:400});
   }catch{return new Response(null,{status:503,headers})}
