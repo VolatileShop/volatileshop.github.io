@@ -11,13 +11,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - run: python -m pip install beautifulsoup4==4.13.5 Pillow==12.2.0
       - run: python scripts/releases.py
       - name: Publish snapshot
+        if: github.ref == 'refs/heads/main'
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/releases.json
           git diff --cached --quiet || git commit -m 'Update release calendar'
-          git push origin HEAD:main
+          auth=$(printf 'x-access-token:%s' "$PUBLISH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:main

@@ -5,7 +5,7 @@
         var bg = JSON.parse(raw);
         if (!bg || !bg.imageUrl) return;
         var parsed = new URL(String(bg.imageUrl).trim());
-        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return;
+        if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return;
 
         var layer = document.getElementById('siteBackgroundLayer');
         var img = document.getElementById('siteBackgroundImg');

@@ -1,6 +1,6 @@
-import {metadata} from './details.js?v=64';
-import {memberScope} from './member.js?v=64';
-import {upcoming,calendarDetails} from './calendar.js?v=64';
+import {metadata} from './details.js?v=66';
+import {memberScope} from './member.js?v=66';
+import {upcoming,calendarDetails} from './calendar.js?v=66';
 const key=()=> 'vs.pc5.'+memberScope();
 let memory=new Map();
 function pc(){try{return memory.get(key())||JSON.parse(localStorage.getItem(key()))}catch{return null}}

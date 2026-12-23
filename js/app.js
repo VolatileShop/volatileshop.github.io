@@ -1,21 +1,21 @@
-import {escapeHtml,sanitizeImageUrl,FALLBACK_GAME_IMG,getPlatformBadgeClasses,formatDateTime} from './display.js?v=64';
-import {mountOS} from './os.js?v=65';
-import {studio,personalOrder} from './studio.js?v=64';
-import {initClub,setWishes,followStore} from './club.js?v=64';
+import {escapeHtml,sanitizeImageUrl,FALLBACK_GAME_IMG,getPlatformBadgeClasses,formatDateTime} from './display.js?v=66';
+import {mountOS} from './os.js?v=66';
+import {studio,personalOrder} from './studio.js?v=66';
+import {initClub,setWishes,followStore} from './club.js?v=66';
 import {matchesSearch} from './search.js?v=58';
-import {offers,editOffers,readOffers,checkout} from './buy.js?v=64';
-import {initInbox,announcements} from './inbox.js?v=64';
-import * as reviews from './reviews.js?v=64';
-import {risingIds,startTrends,displayTrends,receiveTrends} from './trends.js?v=64';
-import {initQuiz} from './quiz.js?v=64';
-import {discover,remember} from './discover.js?v=64';
+import {offers,editOffers,readOffers,checkout} from './buy.js?v=66';
+import {initInbox,announcements} from './inbox.js?v=66';
+import * as reviews from './reviews.js?v=66';
+import {risingIds,startTrends,displayTrends,receiveTrends} from './trends.js?v=66';
+import {initQuiz} from './quiz.js?v=66';
+import {discover,remember} from './discover.js?v=66';
 import {burst,transitionGrid,observeCards} from './motion.js?v=34';
-import {setAtmosphere} from './atmosphere.js?v=64';
-import { showDetails, refreshHeart } from './details.js?v=64';
-import * as calendar from './calendar.js?v=64';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=64';
-import { showLatest, introFor } from './spotlight.js?v=64';
-import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=64';
+import {setAtmosphere} from './atmosphere.js?v=66';
+import { showDetails, refreshHeart } from './details.js?v=66';
+import * as calendar from './calendar.js?v=66';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=66';
+import { showLatest, introFor } from './spotlight.js?v=66';
+import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=66';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -469,6 +469,7 @@ function openAdminModal() {
 }
 
 function closeAdminModal() {
+  els.adminPasswordInput.value = '';
   state.isAdminModalOpen = false;
   els.adminModal.classList.add('hidden');
   document.body.classList.remove('overflow-hidden');
@@ -968,10 +969,9 @@ async function handleAdminLoginSubmit(e) {
 
   try {
     await dbService.signInAdmin(email, password);
-    els.adminPasswordInput.value = '';
     showToast('Admin paneline giriş yapıldı.', 'success');
   } catch (err) {
-    console.error('Admin giriş hatası:', err);
+
     let msg = 'Giriş yapılamadı. E-posta ve şifrenizi kontrol edin.';
     if (err.code === 'auth/too-many-requests') {
       msg = 'Çok fazla hatalı deneme yapıldı. Lütfen biraz sonra tekrar deneyin.';
@@ -979,6 +979,7 @@ async function handleAdminLoginSubmit(e) {
     els.adminLoginError.textContent = msg;
     els.adminLoginError.classList.remove('hidden');
   } finally {
+    els.adminPasswordInput.value = '';
     els.adminLoginSubmitBtn.disabled = false;
     els.adminLoginSubmitBtn.textContent = 'Giriş Yap';
   }

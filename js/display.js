@@ -15,7 +15,7 @@ export function sanitizeImageUrl(url, allowInternalSvg = true) {
   }
   try {
     const parsed = new URL(trimmed);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+    if (parsed.protocol === 'https:' && !parsed.username && !parsed.password) {
       return parsed.href;
     }
   } catch {

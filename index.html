@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https: wss://*.firebaseio.com; frame-src 'self' https://volatileshop-app.firebaseapp.com https://apis.google.com https://*.firebaseio.com; media-src 'self' blob: data: https://vulcan.dl.playstation.net https://video.akamai.steamstatic.com; worker-src 'self' blob:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' blob: https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://www.gstatic.com https://apis.google.com https://volatileshop-app.firebaseapp.com https://volatile-live.volatileshop.workers.dev https://raw.githubusercontent.com/VolatileShop/volatileshop.github.io/main/data/ https://*.steamstatic.com https://vulcan.dl.playstation.net; frame-src 'self' https://volatileshop-app.firebaseapp.com https://apis.google.com https://*.firebaseio.com; media-src 'self' blob: data: https://vulcan.dl.playstation.net https://video.akamai.steamstatic.com; worker-src 'self' blob:; script-src-attr 'none'; manifest-src 'self'; upgrade-insecure-requests">
   <title>VolatileShop — Dijital Oyun Mağazası</title>
   <meta name="description" content="VolatileShop dijital oyun mağazası, PSN, Steam ve diğer platformlar için oyunları keşfet ve İtemSatış ilanlarına ulaş." />
   <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
@@ -63,7 +63,7 @@
 
   <!-- Pre-paint instant background restore (F5 sırasında eski arka plan sıçramasını tamamen önler) -->
   <script src="./js/intro.js?v=50"></script>
-  <script src="./js/background.js"></script>
+  <script src="./js/background.js?v=66"></script>
 
   <!-- Demo / Setup Info Banner (Sadece Firebase Config girilmediğinde görünür) -->
   <div id="demoBanner" class="hidden bg-gradient-to-r from-amber-500/15 via-purple-600/20 to-sky-500/15 border-b border-amber-400/30 py-2 text-xs sm:text-sm text-amber-200">
@@ -272,6 +272,7 @@
       <form method="dialog"><button aria-label="Kapat" autofocus>×</button></form>
     </header>
     <div class="newsList">
+      <article><div class="releaseMeta"><b>v5.0.12</b><time datetime="2026-12-23">23 Ara 2026</time></div><h3>Güvenlik güncellemesi</h3><p>Bağlantı ve otomatik içerik güncelleme kontrollerini güçlendirdik.</p></article>
       <article><div class="releaseMeta"><b>v5.0.11</b><time datetime="2026-12-23">23 Ara 2026</time></div><h3>Yakında sayfası sadeleşti</h3><p>Oyunlara daha hızlı ulaşman için takvimin üstündeki kısayol çubuğunu kaldırdık.</p></article>
       <article><div class="releaseMeta"><b>v5.0.10</b><time datetime="2026-12-23">23 Ara 2026</time></div><h3>Yakında listesine yeni eklenenler</h3><p>Takvime yeni giren oyunlar ilk 7 gün boyunca listenin başında. İstersen çıkış tarihine veya popülerliğe göre sıralayabilirsin.</p></article>
       <article><div class="releaseMeta"><b>v5.0.9</b><time datetime="2026-12-23">23 Ara 2026</time></div><h3>Daha hafif mağaza</h3><p>Kullanılmayan panel kodlarını temizledik. Hesabında tamamlanmış sipariş yoksa değerlendirmeler artık yüklenmiyor.</p></article>
@@ -769,6 +770,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=65"></script>
+  <script type="module" src="./js/app.js?v=66"></script>
 </body>
 </html>

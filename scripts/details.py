@@ -2,6 +2,7 @@
 import json, re, time, urllib.request, urllib.parse
 from pathlib import Path
 from bs4 import BeautifulSoup
+from feed_http import open_source, read_text
 from covers import consoles
 from bulletin import bulletin
 
@@ -15,8 +16,8 @@ def fetch(url):
         time.sleep(max(0,last+1.65-time.monotonic()))
         last=time.monotonic()
     req=urllib.request.Request(url,headers={'User-Agent':'VolatileShopCalendar/1.1 (https://volatileshop.github.io/)'})
-    with urllib.request.urlopen(req,timeout=10) as r:
-        return r.read().decode()
+    with open_source(req,timeout=10) as r:
+        return read_text(r)
 
 def key(s):
     return re.sub(r'[\W_]+','',s.lower().replace('™','').replace('®',''))

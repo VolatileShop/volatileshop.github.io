@@ -2,6 +2,7 @@
 import io, re, time, urllib.parse, urllib.request
 from PIL import Image
 from bs4 import BeautifulSoup
+from feed_http import open_source
 
 def queue(rows, field, count, stamp):
     for game in sorted(rows, key=lambda g:g.get(field,0))[:count]:
@@ -14,7 +15,7 @@ def check(url):
         return False
     try:
         req=urllib.request.Request(url,headers={'User-Agent':'VolatileShopCalendar/1.1 (https://volatileshop.github.io/)'})
-        with urllib.request.urlopen(req,timeout=9) as response:
+        with open_source(req,timeout=9) as response:
             data=response.read(10000001)
     except urllib.error.HTTPError as err:
         return False if err.code in (404,410) else None

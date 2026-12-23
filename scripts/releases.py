@@ -4,6 +4,7 @@ import datetime as dt, hashlib, json, re, time, urllib.request, urllib.parse
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
+from feed_http import open_source, read_text
 
 now = dt.datetime.now(ZoneInfo('Europe/Istanbul'))
 today = now.date()
@@ -21,8 +22,8 @@ genres.update({'visual novel':'Görsel roman','role-playing':'Rol yapma','real-t
 
 def fetch(url):
     req = urllib.request.Request(url, headers={'User-Agent':'VolatileShopCalendar/1.0 (https://github.com/VolatileShop/volatileshop.github.io)'})
-    with urllib.request.urlopen(req,timeout=10) as resp:
-        return resp.read().decode()
+    with open_source(req,timeout=10) as resp:
+        return read_text(resp)
 
 def key(name):
     return re.sub(r'[\W_]+','',name.casefold().replace('™','').replace('®',''))

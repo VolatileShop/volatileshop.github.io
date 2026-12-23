@@ -117,6 +117,9 @@ class DbService {
   }
 
   async init() {
+    if (!this.isLive && !['localhost','127.0.0.1','[::1]'].includes(location.hostname)) {
+      throw new Error('Firebase yapılandırması gerekli.');
+    }
     if (!this.isLive) {
       this._ensureDemoData();
       window.addEventListener('storage', (e) => {

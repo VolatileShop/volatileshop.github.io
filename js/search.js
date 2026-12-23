@@ -1,4 +1,4 @@
-import {metadata} from './details.js?v=64';
+import {metadata} from './details.js?v=66';
 
 const fold=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const themes=[
