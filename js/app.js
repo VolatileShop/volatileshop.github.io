@@ -5,7 +5,6 @@ import {recordView,showInsights,stopInsights} from './insights.js?v=54';
 import {initSearch,matchesSearch} from './search.js?v=54';
 import {offers,editOffers,readOffers,checkout} from './buy.js?v=54';
 import {initInbox,announcements} from './inbox.js?v=54';
-import {initCompare} from './compare.js?v=54';
 import * as reviews from './reviews.js?v=54';
 import {risingIds,startTrends,displayTrends,receiveTrends} from './trends.js?v=54';
 import {initQuiz} from './quiz.js?v=54';
@@ -1133,7 +1132,6 @@ function openGameDetails(gameId,origin) {
 
 function bindEvents() {
   initInbox(dbService,showToast);
-  initCompare(gameGroups,openGameDetails,sanitizeImageUrl,()=>state.activeCategory==='Yakında');
   initQuiz(gameGroups,openGameDetails,sanitizeImageUrl);
   observeCards(els.gamesGrid);
   // Search games
