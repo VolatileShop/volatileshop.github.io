@@ -2,7 +2,7 @@ import {mountOS} from './os.js?v=54';
 import {studio,personalOrder} from './studio.js?v=54';
 import {initClub,adminClub,setWishes,followStore} from './club.js?v=54';
 import {recordView,showInsights,stopInsights} from './insights.js?v=54';
-import {initSearch,matchesSearch} from './search.js?v=54';
+import {matchesSearch} from './search.js?v=58';
 import {offers,editOffers,readOffers,checkout} from './buy.js?v=54';
 import {initInbox,announcements} from './inbox.js?v=54';
 import * as reviews from './reviews.js?v=54';
@@ -1135,7 +1135,6 @@ function bindEvents() {
   initQuiz(gameGroups,openGameDetails,sanitizeImageUrl);
   observeCards(els.gamesGrid);
   // Search games
-  initSearch(els.searchGamesInput,gameGroups,calendar,openGameDetails,sanitizeImageUrl);
   els.searchGamesInput.addEventListener('input', (e) => {
     state.searchQuery = e.target.value;
     renderGamesGrid();
