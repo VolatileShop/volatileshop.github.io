@@ -128,7 +128,7 @@ export async function showDetails(id,origin,api){
 
         <p>${esc(text||game.name+' için mağazadaki platformları incele ve İtemSatış ilanına git.')}</p>
         ${dates}
-        <div class="gdActions"><button class="gdOrder">${offers(game).length?'Satın Al':'Takibe al'} &nbsp; →</button><button class="gdHeart"></button>
+        <div class="gdActions"><button class="gdOrder">Talep Et &nbsp; →</button><button class="gdHeart"></button>
         ${m.video?'<button class="gdPlay">▷ Fragman</button>':''}</div>
       </div>
       ${shots.length>1?`<div class="gdScenes"><button aria-label="Önceki sahne">‹</button><output></output><button aria-label="Sonraki sahne">›</button></div>`:''}

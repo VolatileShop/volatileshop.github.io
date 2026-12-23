@@ -78,8 +78,50 @@ const DEFAULT_DEMO_STATE = {
       createdAt: 1765000006000
     }
   },
+  keys: {
+    'VS-DEMO-2026': {
+      code: 'VS-DEMO-2026',
+      used: false,
+      createdAt: 1765000010000,
+      usedAt: null
+    },
+    'VS-TEST-9999': {
+      code: 'VS-TEST-9999',
+      used: false,
+      createdAt: 1765000020000,
+      usedAt: null
+    }
+  },
   requests: {}
 };
+
+export function sanitizeKeyInput(rawKey) {
+  return String(rawKey || '').trim().toUpperCase();
+}
+
+export function isValidFirebasePathSegment(value) {
+  return Boolean(value) && !/[.#$\[\]\/]/.test(value);
+}
+
+export function generateRandomKeyCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = new Uint8Array(8);
+  if (globalThis.crypto && typeof globalThis.crypto.getRandomValues === 'function') {
+    globalThis.crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < 8; i++) {
+      bytes[i] = Math.floor(Math.random() * 256);
+    }
+  }
+  const block = (offset) => {
+    let out = '';
+    for (let i = 0; i < 4; i++) {
+      out += chars.charAt(bytes[offset + i] % 32);
+    }
+    return out;
+  };
+  return `VS-${block(0)}-${block(4)}`;
+}
 
 export const DEFAULT_CATEGORIES = [
   { id: 'cat_psn', name: 'PSN', createdAt: 1765000000001 },
@@ -110,6 +152,7 @@ class DbService {
     this.sdk = null;
     this.demoListeners = {
       games: new Set(),
+      keys: new Set(),
       requests: new Set(),
       settings: new Set(),
       auth: new Set()
@@ -125,6 +168,7 @@ class DbService {
       window.addEventListener('storage', (e) => {
         if (e.key === DEMO_STORAGE_KEY) {
           this._notifyDemoListeners('games');
+          this._notifyDemoListeners('keys');
           this._notifyDemoListeners('requests');
           this._notifyDemoListeners('settings');
         }
@@ -179,6 +223,9 @@ class DbService {
     if (channel === 'games') {
       const list = this._mapGamesObject(state.games);
       this.demoListeners.games.forEach((cb) => cb(list));
+    } else if (channel === 'keys') {
+      const list = this._mapKeysObject(state.keys);
+      this.demoListeners.keys.forEach((cb) => cb(list));
     } else if (channel === 'requests') {
       const list = this._mapRequestsObject(state.requests);
       this.demoListeners.requests.forEach((cb) => cb(list));
@@ -201,6 +248,13 @@ class DbService {
     if (!obj) return [];
     return Object.entries(obj)
       .map(([id, g]) => ({ id, ...g }))
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }
+
+  _mapKeysObject(obj) {
+    if (!obj) return [];
+    return Object.entries(obj)
+      .map(([code, k]) => ({ code, ...k }))
       .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   }
 
@@ -289,6 +343,221 @@ class DbService {
     if(member?.emailVerified&&!isAdmin(member))entry.ownerUid=member.uid;
     entry.createdAt=this.sdk.serverTimestamp();
     await this.sdk.push(this.sdk.ref(this.db,'requests'),entry);
+  }
+
+  async verifyAccessKey(rawKey) {
+    const code = sanitizeKeyInput(rawKey);
+    if (!isValidFirebasePathSegment(code)) {
+      return { valid: false, reason: 'Geçersiz anahtar formatı.' };
+    }
+
+    if (!this.isLive) {
+      const state = this._readDemo();
+      const entry = state.keys?.[code];
+      if (!entry) {
+        return { valid: false, reason: 'Bu erişim anahtarı sistemde kayıtlı değil.' };
+      }
+      if (entry.used) {
+        return { valid: false, reason: 'Bu erişim anahtarı daha önce kullanılmış.' };
+      }
+      return { valid: true, keyData: { code, ...entry } };
+    }
+
+    const keyRef = this.sdk.ref(this.db, `keys/${code}`);
+    const snapshot = await this.sdk.get(keyRef);
+    if (!snapshot.exists()) {
+      return { valid: false, reason: 'Bu erişim anahtarı sistemde kayıtlı değil.' };
+    }
+    const entry = snapshot.val();
+    if (entry.used === true) {
+      return { valid: false, reason: 'Bu erişim anahtarı zaten kullanılmış.' };
+    }
+    return { valid: true, keyData: { code, ...entry } };
+  }
+
+  async submitKeyRequest({ keyCode, itemsatisUsername, game }) {
+    const code = sanitizeKeyInput(keyCode);
+    if (!isValidFirebasePathSegment(code)) {
+      throw new Error('Geçersiz erişim anahtarı.');
+    }
+    const cleanUser = String(itemsatisUsername || '').trim();
+    if (!/^[a-zA-Z0-9ÇĞİÖŞÜçğıöşü_.-]{2,40}$/.test(cleanUser)) {
+      throw new Error('2–40 karakterlik geçerli bir İtemSatış kullanıcı adı girin.');
+    }
+    const isPsn = game.category === 'PSN';
+    const nextStatus = isPsn ? 'awaiting_code' : 'pending';
+
+    if (!this.isLive) {
+      const state = this._readDemo();
+      state.keys = state.keys || {};
+      const keyEntry = state.keys[code];
+      if (!keyEntry || keyEntry.used) {
+        throw new Error('Erişim anahtarı geçersiz veya başka bir işlemde kullanıldı.');
+      }
+      const now = Date.now();
+      const reqId = `req_${now}_${Math.random().toString(36).slice(2, 8)}`;
+      state.keys[code] = {
+        ...keyEntry,
+        used: true,
+        usedAt: now,
+        requestId: reqId
+      };
+      const reqPayload = {
+        itemsatisUsername: cleanUser,
+        gameId: game.id,
+        gameName: String(game.name || '').slice(0, 150),
+        category: game.category,
+        key: code,
+        source: 'key',
+        createdAt: now,
+        status: nextStatus
+      };
+      state.requests[reqId] = reqPayload;
+      this._writeDemo(state);
+      this._notifyDemoListeners('keys');
+      this._notifyDemoListeners('requests');
+      return { id: reqId, ...reqPayload };
+    }
+
+    const verification = await this.verifyAccessKey(code);
+    if (!verification.valid) {
+      throw new Error(verification.reason);
+    }
+
+    const newReqRef = this.sdk.push(this.sdk.ref(this.db, 'requests'));
+    const reqId = newReqRef.key;
+    const payload = {
+      itemsatisUsername: cleanUser,
+      gameId: game.id,
+      gameName: String(game.name || '').slice(0, 150),
+      category: game.category,
+      key: code,
+      source: 'key',
+      createdAt: this.sdk.serverTimestamp(),
+      status: nextStatus
+    };
+    const member = this.auth.currentUser;
+    if (member?.emailVerified && !isAdmin(member)) {
+      payload.ownerUid = member.uid;
+    }
+
+    await this.sdk.update(this.sdk.ref(this.db, `keys/${code}`), {
+      used: true,
+      usedAt: this.sdk.serverTimestamp(),
+      requestId: reqId
+    });
+
+    try {
+      await this.sdk.set(newReqRef, payload);
+    } catch {
+      await this.sdk.set(newReqRef, payload);
+    }
+    return { id: reqId, ...payload, createdAt: Date.now() + (this.offset || 0) };
+  }
+
+  async submitPsnCode(reqId, psnCode) {
+    const cleanCode = String(psnCode || '').trim();
+    if (!/^\d{6}$/.test(cleanCode)) {
+      throw new Error('6 haneli sayısal PSN kodu girin.');
+    }
+
+    if (!this.isLive) {
+      const state = this._readDemo();
+      const entry = state.requests?.[reqId];
+      if (!entry) {
+        throw new Error('Talep kaydı bulunamadı.');
+      }
+      const sentAt = Date.now();
+      state.requests[reqId] = {
+        ...entry,
+        psnCode: cleanCode,
+        psnCodeSentAt: sentAt,
+        status: 'pending'
+      };
+      this._writeDemo(state);
+      this._notifyDemoListeners('requests');
+      return state.requests[reqId];
+    }
+
+    const sentAtApprox = Date.now() + (this.offset || 0);
+    await this.sdk.update(this.sdk.ref(this.db, `requests/${reqId}`), {
+      psnCode: cleanCode,
+      psnCodeSentAt: this.sdk.serverTimestamp(),
+      status: 'pending'
+    });
+    return { psnCode: cleanCode, psnCodeSentAt: sentAtApprox, status: 'pending' };
+  }
+
+  subscribeAdminKeys(callback, onError) {
+    if (!this.isLive) {
+      this.demoListeners.keys.add(callback);
+      callback(this._mapKeysObject(this._readDemo().keys));
+      return () => this.demoListeners.keys.delete(callback);
+    }
+
+    const keysRef = this.sdk.ref(this.db, 'keys');
+    return this.sdk.onValue(
+      keysRef,
+      (snapshot) => callback(this._mapKeysObject(snapshot.val())),
+      (error) => {
+        if (onError) onError(error);
+      }
+    );
+  }
+
+  async createKeys(count = 1) {
+    const generated = [];
+    const now = Date.now();
+
+    if (!this.isLive) {
+      const state = this._readDemo();
+      state.keys = state.keys || {};
+      for (let i = 0; i < count; i++) {
+        let code = generateRandomKeyCode();
+        while (state.keys[code]) {
+          code = generateRandomKeyCode();
+        }
+        state.keys[code] = {
+          code,
+          used: false,
+          createdAt: now + i,
+          usedAt: null
+        };
+        generated.push(code);
+      }
+      this._writeDemo(state);
+      this._notifyDemoListeners('keys');
+      return generated;
+    }
+
+    const updates = {};
+    for (let i = 0; i < count; i++) {
+      const code = generateRandomKeyCode();
+      updates[`keys/${code}`] = {
+        code,
+        used: false,
+        createdAt: now + i,
+        usedAt: null
+      };
+      generated.push(code);
+    }
+
+    await this.sdk.update(this.sdk.ref(this.db), updates);
+    return generated;
+  }
+
+  async deleteKey(code) {
+    if (!this.isLive) {
+      const state = this._readDemo();
+      if (state.keys) {
+        delete state.keys[code];
+        this._writeDemo(state);
+        this._notifyDemoListeners('keys');
+      }
+      return;
+    }
+
+    await this.sdk.remove(this.sdk.ref(this.db, `keys/${code}`));
   }
 
   subscribeAdminRequests(callback, onError) {

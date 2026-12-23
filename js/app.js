@@ -1,7 +1,7 @@
 import {escapeHtml,sanitizeImageUrl,FALLBACK_GAME_IMG,getPlatformBadgeClasses,formatDateTime} from './display.js?v=66';
 import {mountOS} from './os.js?v=66';
 import {studio,personalOrder} from './studio.js?v=66';
-import {initClub,setWishes,followStore} from './club.js?v=66';
+import {initClub,setWishes,followStore} from './club.js?v=67';
 import {matchesSearch} from './search.js?v=58';
 import {offers,editOffers,readOffers,checkout} from './buy.js?v=66';
 import {initInbox,announcements} from './inbox.js?v=66';
@@ -11,16 +11,18 @@ import {initQuiz} from './quiz.js?v=66';
 import {discover,remember} from './discover.js?v=66';
 import {burst,transitionGrid,observeCards} from './motion.js?v=34';
 import {setAtmosphere} from './atmosphere.js?v=66';
-import { showDetails, refreshHeart } from './details.js?v=66';
+import { showDetails, refreshHeart } from './details.js?v=67';
 import * as calendar from './calendar.js?v=66';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=66';
-import { showLatest, introFor } from './spotlight.js?v=66';
-import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=66';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=67';
+import { showLatest, introFor } from './spotlight.js?v=67';
+import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=67';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
 const CATEGORY_STORAGE_KEY = 'volatileshop_active_category';
 const BG_CACHE_STORAGE_KEY = 'volatileshop_cached_bg_v1';
+const PSN_SESSION_STORAGE_KEY = 'volatileshop_pending_psn_v1';
+const PSN_CODE_DURATION_MS = 180000; // 3 dakika
 
 function loadInitialCategory() {
   try {
@@ -59,20 +61,34 @@ function persistActiveCategory(category) {
 // ============================================================================
 const state = {
   games: [],
+  keys: [],
   requests: [],
   activeCategory: loadInitialCategory(),
   searchQuery: '',
+
+  // Customer request modal state
+  isRequestModalOpen: false,
+  preselectedGameId: null,
+  isKeyVerified: false,
+  verifiedKeyCode: null,
+  psnSession: null,
+  psnTimerInterval: null,
 
   // Admin modal state
   isAdminModalOpen: false,
   adminUser: null,
   activeAdminTab: 'requests',
   requestFilter: 'all',       // 'all' | 'pending' | 'completed'
+  keyFilter: 'all',           // 'all' | 'active' | 'used'
+  keySearch: '',
 
   // Real-time audio notification tracking
   requestsInitialized: false,
   knownRequestIds: new Set(),
+  knownPsnCodeIds: new Set(),
   unsubRequests: null,
+  unsubKeys: null,
+  adminCountdownInterval: null,
 
   // Site background theme state
   siteBackground: null,
@@ -106,6 +122,44 @@ const els = {
   gamesGrid: document.getElementById('gamesGrid'),
   gamesEmptyState: document.getElementById('gamesEmptyState'),
 
+  // Customer Request Modal
+  requestModal: document.getElementById('requestModal'),
+  requestModalTitle: document.getElementById('requestModalTitle'),
+  requestModalSubtitle: document.getElementById('requestModalSubtitle'),
+  closeRequestModalBtn: document.getElementById('closeRequestModalBtn'),
+  customerRequestForm: document.getElementById('customerRequestForm'),
+  resumePsnBanner: document.getElementById('resumePsnBanner'),
+  resumePsnText: document.getElementById('resumePsnText'),
+  resumePsnBtn: document.getElementById('resumePsnBtn'),
+  accessKeyInput: document.getElementById('accessKeyInput'),
+  verifyKeyBtn: document.getElementById('verifyKeyBtn'),
+  resetKeyBtn: document.getElementById('resetKeyBtn'),
+  keyVerifyBadge: document.getElementById('keyVerifyBadge'),
+  keyFeedbackText: document.getElementById('keyFeedbackText'),
+  requestBuyLinkWrap: document.getElementById('requestBuyLinkWrap'),
+  openCheckoutFromRequestBtn: document.getElementById('openCheckoutFromRequestBtn'),
+  formLockBanner: document.getElementById('formLockBanner'),
+  lockedFieldsContainer: document.getElementById('lockedFieldsContainer'),
+  itemsatisUsernameInput: document.getElementById('itemsatisUsernameInput'),
+  selectedGameSelect: document.getElementById('selectedGameSelect'),
+  psnFlowNotice: document.getElementById('psnFlowNotice'),
+  requestFormError: document.getElementById('requestFormError'),
+  submitRequestBtn: document.getElementById('submitRequestBtn'),
+  psnCodeStageForm: document.getElementById('psnCodeStageForm'),
+  psnStageSummary: document.getElementById('psnStageSummary'),
+  psnTimerBox: document.getElementById('psnTimerBox'),
+  psnCountdownText: document.getElementById('psnCountdownText'),
+  psnTimerBar: document.getElementById('psnTimerBar'),
+  psnTimerHint: document.getElementById('psnTimerHint'),
+  psnCodeInput: document.getElementById('psnCodeInput'),
+  psnCodeError: document.getElementById('psnCodeError'),
+  submitPsnCodeBtn: document.getElementById('submitPsnCodeBtn'),
+  restartPsnTimerBtn: document.getElementById('restartPsnTimerBtn'),
+  requestSuccessView: document.getElementById('requestSuccessView'),
+  requestSuccessDesc: document.getElementById('requestSuccessDesc'),
+  requestSuccessSummary: document.getElementById('requestSuccessSummary'),
+  closeSuccessBtn: document.getElementById('closeSuccessBtn'),
+
   // Admin Modal (Hidden access - no visible button in header)
   secretAdminTrigger: document.getElementById('secretAdminTrigger'),
   adminModal: document.getElementById('adminModal'),
@@ -127,9 +181,11 @@ const els = {
   adminDashboardView: document.getElementById('adminDashboardView'),
   adminTabBtns: document.querySelectorAll('.admin-tab-btn'),
   pendingRequestsBadge: document.getElementById('pendingRequestsBadge'),
+  activeKeysBadge: document.getElementById('activeKeysBadge'),
   totalGamesBadge: document.getElementById('totalGamesBadge'),
 
   adminTabRequests: document.getElementById('adminTabRequests'),
+  adminTabKeys: document.getElementById('adminTabKeys'),
   adminTabGames: document.getElementById('adminTabGames'),
   adminTabTheme: document.getElementById('adminTabTheme'),
   bgActiveBadge: document.getElementById('bgActiveBadge'),
@@ -137,6 +193,16 @@ const els = {
   reqFilterBtns: document.querySelectorAll('.req-filter-btn'),
   requestsList: document.getElementById('requestsList'),
   requestsEmpty: document.getElementById('requestsEmpty'),
+
+  keyBatchCountSelect: document.getElementById('keyBatchCountSelect'),
+  generateKeyBtn: document.getElementById('generateKeyBtn'),
+  latestGeneratedBanner: document.getElementById('latestGeneratedBanner'),
+  latestGeneratedCode: document.getElementById('latestGeneratedCode'),
+  copyLatestKeyBtn: document.getElementById('copyLatestKeyBtn'),
+  keyFilterBtns: document.querySelectorAll('.key-filter-btn'),
+  searchKeysInput: document.getElementById('searchKeysInput'),
+  keysList: document.getElementById('keysList'),
+  keysEmpty: document.getElementById('keysEmpty'),
 
   addGameForm: document.getElementById('addGameForm'),
   newGameName: document.getElementById('newGameName'),
@@ -434,7 +500,7 @@ function renderGamesGrid() {
               data-open-game="${escapeHtml(game.id)}"
               class="w-full py-2.5 px-4 rounded-xl font-semibold text-sm text-white neon-btn-primary flex items-center justify-center gap-2"
             >
-              <span>${offers(game).length?'Satın Al':'Takibe al'}</span>
+              <span>Talep Et</span>
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
@@ -444,6 +510,392 @@ function renderGamesGrid() {
       `;
     })
     .join('');
+}
+
+// ============================================================================
+// CUSTOMER REQUEST MODAL (KEY + FORM + 3-MIN PSN CODE)
+// ============================================================================
+function savePendingPsnSession(sessionObj) {
+  try {
+    if (sessionObj) {
+      sessionStorage.setItem(PSN_SESSION_STORAGE_KEY, JSON.stringify(sessionObj));
+    } else {
+      sessionStorage.removeItem(PSN_SESSION_STORAGE_KEY);
+    }
+  } catch {
+    // Sessizce geç
+  }
+}
+
+function loadPendingPsnSession() {
+  try {
+    const raw = sessionStorage.getItem(PSN_SESSION_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.reqId && parsed.gameName && parsed.keyCode) {
+      return parsed;
+    }
+  } catch {
+    // Sessizce geç
+  }
+  return null;
+}
+
+function stopPsnTimer() {
+  if (state.psnTimerInterval) {
+    clearInterval(state.psnTimerInterval);
+    state.psnTimerInterval = null;
+  }
+}
+
+function formatCountdown(ms) {
+  const totalSec = Math.max(0, Math.ceil(ms / 1000));
+  const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+  const s = String(totalSec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function updatePsnCountdownUI() {
+  if (!state.psnSession) return;
+  const remaining = Math.max(0, state.psnSession.deadline - Date.now());
+  const pct = Math.max(0, Math.min(100, (remaining / PSN_CODE_DURATION_MS) * 100));
+
+  els.psnCountdownText.textContent = formatCountdown(remaining);
+  els.psnTimerBar.style.width = `${pct.toFixed(1)}%`;
+
+  els.psnTimerBox.classList.remove('is-warning', 'is-expired');
+  if (remaining <= 0) {
+    els.psnTimerBox.classList.add('is-expired');
+    els.psnCodeInput.disabled = true;
+    els.submitPsnCodeBtn.disabled = true;
+    els.restartPsnTimerBtn.classList.remove('hidden');
+    els.psnTimerHint.textContent = '3 dakikalık süre doldu. Yeni kod göndermek için aşağıdaki butondan süreyi yeniden başlatabilirsiniz.';
+    stopPsnTimer();
+  } else {
+    if (remaining <= 45000) {
+      els.psnTimerBox.classList.add('is-warning');
+    }
+    els.psnCodeInput.disabled = false;
+    els.submitPsnCodeBtn.disabled = false;
+    els.restartPsnTimerBtn.classList.add('hidden');
+    els.psnTimerHint.textContent = 'PlayStation ekranınızdaki 6 haneli QR/giriş kodunu 3 dakika içinde girip gönderin. Kod girildiğinde doğrudan yönetici paneline düşer.';
+  }
+}
+
+function startPsnCodeStage(sessionObj) {
+  stopPsnTimer();
+  state.psnSession = sessionObj;
+  savePendingPsnSession(sessionObj);
+
+  els.requestModalTitle.textContent = '6 Haneli PSN Giriş Kodu';
+  els.requestModalSubtitle.textContent = 'Kodunuzu 3 dakika içinde girin; girdiğiniz an yönetici paneline iletilir.';
+
+  els.customerRequestForm.classList.add('hidden');
+  els.requestSuccessView.classList.add('hidden');
+  els.psnCodeStageForm.classList.remove('hidden');
+  els.psnCodeError.classList.add('hidden');
+  els.psnCodeInput.value = '';
+
+  els.psnStageSummary.innerHTML = `
+    <div class="flex justify-between gap-2"><span class="text-slate-400">Oyun:</span><span class="font-semibold text-white">${escapeHtml(sessionObj.gameName)} (PSN)</span></div>
+    <div class="flex justify-between gap-2"><span class="text-slate-400">İtemSatış Adı:</span><span class="font-semibold text-white">${escapeHtml(sessionObj.itemsatisUsername)}</span></div>
+    <div class="flex justify-between gap-2"><span class="text-slate-400">Doğrulanan Key:</span><span class="font-mono-code font-semibold text-emerald-300">${escapeHtml(sessionObj.keyCode)}</span></div>
+  `;
+
+  updatePsnCountdownUI();
+  state.psnTimerInterval = setInterval(updatePsnCountdownUI, 500);
+  setTimeout(() => {
+    if (!els.psnCodeInput.disabled) els.psnCodeInput.focus();
+  }, 60);
+}
+
+function populateGameSelect(preferredGameId = null) {
+  if (state.games.length === 0) {
+    els.selectedGameSelect.innerHTML = '<option value="">Kayıtlı oyun bulunamadı</option>';
+    return;
+  }
+
+  els.selectedGameSelect.innerHTML = state.games
+    .map((g) => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)} (${escapeHtml(g.category)})</option>`)
+    .join('');
+
+  if (preferredGameId && state.games.some((g) => g.id === preferredGameId)) {
+    els.selectedGameSelect.value = preferredGameId;
+  } else {
+    els.selectedGameSelect.selectedIndex = 0;
+  }
+
+  syncSelectedGameMeta();
+}
+
+function getSelectedGameObject() {
+  const id = els.selectedGameSelect.value;
+  return state.games.find((g) => g.id === id) || null;
+}
+
+function syncSelectedGameMeta() {
+  const game = getSelectedGameObject();
+  const isPsn = Boolean(game && game.category === 'PSN');
+  const hasListings = Boolean(game && offers(game).length > 0);
+
+  els.psnFlowNotice.classList.toggle('hidden', !isPsn);
+  els.requestBuyLinkWrap.classList.toggle('hidden', !hasListings);
+
+  if (els.submitRequestBtn && !els.submitRequestBtn.dataset.busy) {
+    els.submitRequestBtn.innerHTML = isPsn
+      ? '<span>Devam Et — 6 Haneli PSN Kodu Gir</span>'
+      : '<span>Talebi Gönder</span>';
+  }
+}
+
+function setRequestFormLocked(locked) {
+  state.isKeyVerified = !locked;
+
+  if (locked) {
+    els.formLockBanner.classList.remove('hidden');
+    els.lockedFieldsContainer.classList.add('form-locked');
+    els.lockedFieldsContainer.classList.remove('form-unlocked');
+    els.itemsatisUsernameInput.disabled = true;
+    els.selectedGameSelect.disabled = true;
+    els.submitRequestBtn.disabled = true;
+
+    els.accessKeyInput.readOnly = false;
+    els.accessKeyInput.classList.remove('border-emerald-500/60', 'text-emerald-300');
+    els.verifyKeyBtn.classList.remove('hidden');
+    els.resetKeyBtn.classList.add('hidden');
+  } else {
+    els.formLockBanner.classList.add('hidden');
+    els.lockedFieldsContainer.classList.remove('form-locked');
+    els.lockedFieldsContainer.classList.add('form-unlocked');
+    els.itemsatisUsernameInput.disabled = false;
+    els.selectedGameSelect.disabled = false;
+    els.submitRequestBtn.disabled = false;
+
+    els.accessKeyInput.readOnly = true;
+    els.accessKeyInput.classList.add('border-emerald-500/60', 'text-emerald-300');
+    els.verifyKeyBtn.classList.add('hidden');
+    els.resetKeyBtn.classList.remove('hidden');
+    syncSelectedGameMeta();
+  }
+}
+
+function resetRequestModalState(preferredGameId = null) {
+  stopPsnTimer();
+  state.verifiedKeyCode = null;
+  state.preselectedGameId = preferredGameId;
+
+  els.requestModalTitle.textContent = 'Sipariş Talep Formu';
+  els.requestModalSubtitle.textContent = 'Devam etmek için önce geçerli erişim anahtarınızı doğrulayın.';
+
+  els.customerRequestForm.classList.remove('hidden');
+  els.psnCodeStageForm.classList.add('hidden');
+  els.requestSuccessView.classList.add('hidden');
+  els.requestFormError.classList.add('hidden');
+  els.requestFormError.textContent = '';
+
+  const pendingSession = loadPendingPsnSession();
+  if (pendingSession) {
+    els.resumePsnText.textContent = `${pendingSession.gameName} (${pendingSession.keyCode})`;
+    els.resumePsnBanner.classList.remove('hidden');
+  } else {
+    els.resumePsnBanner.classList.add('hidden');
+  }
+
+  els.accessKeyInput.value = '';
+  els.itemsatisUsernameInput.value = '';
+  els.psnCodeInput.value = '';
+  els.keyVerifyBadge.classList.add('hidden');
+  els.keyFeedbackText.textContent = 'Geçerli ve kullanılmamış bir Key doğrulanmadan aşağıdaki alanlar kilitli kalır.';
+  els.keyFeedbackText.className = 'text-xs text-slate-400';
+
+  populateGameSelect(preferredGameId);
+  setRequestFormLocked(true);
+}
+
+function openRequestModal(gameId = null) {
+  if (state.games.length === 0) {
+    showToast('Vitrinde seçilecek oyun bulunmuyor.', 'warning');
+    return;
+  }
+  resetRequestModalState(gameId);
+  state.isRequestModalOpen = true;
+  els.requestModal.classList.remove('hidden');
+  document.body.classList.add('overflow-hidden');
+  setTimeout(() => els.accessKeyInput.focus(), 60);
+}
+
+function closeRequestModal() {
+  stopPsnTimer();
+  state.isRequestModalOpen = false;
+  els.requestModal.classList.add('hidden');
+  document.body.classList.remove('overflow-hidden');
+}
+
+async function handleVerifyKey() {
+  const code = sanitizeKeyInput(els.accessKeyInput.value);
+  els.accessKeyInput.value = code;
+
+  if (!code) {
+    els.keyFeedbackText.textContent = 'Lütfen bir erişim anahtarı girin.';
+    els.keyFeedbackText.className = 'text-xs text-rose-400 font-medium';
+    return;
+  }
+
+  els.verifyKeyBtn.disabled = true;
+  els.verifyKeyBtn.innerHTML = '<span>Kontrol...</span>';
+
+  try {
+    const result = await dbService.verifyAccessKey(code);
+    if (!result.valid) {
+      els.keyVerifyBadge.textContent = 'Geçersiz';
+      els.keyVerifyBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40';
+      els.keyVerifyBadge.classList.remove('hidden');
+      els.keyFeedbackText.textContent = result.reason || 'Anahtar doğrulanamadı.';
+      els.keyFeedbackText.className = 'text-xs text-rose-400 font-medium';
+      setRequestFormLocked(true);
+      return;
+    }
+
+    state.verifiedKeyCode = code;
+    els.keyVerifyBadge.textContent = 'Doğrulandı ✓';
+    els.keyVerifyBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+    els.keyVerifyBadge.classList.remove('hidden');
+    els.keyFeedbackText.textContent = 'Anahtar doğrulandı! Bilgilerinizi doldurup devam edin.';
+    els.keyFeedbackText.className = 'text-xs text-emerald-400 font-medium';
+    setRequestFormLocked(false);
+    setTimeout(() => els.itemsatisUsernameInput.focus(), 50);
+  } catch (err) {
+    console.error('Key doğrulama hatası:', err);
+    els.keyFeedbackText.textContent = 'Anahtar kontrol edilirken bir bağlantı hatası oluştu.';
+    els.keyFeedbackText.className = 'text-xs text-rose-400 font-medium';
+  } finally {
+    els.verifyKeyBtn.disabled = false;
+    els.verifyKeyBtn.innerHTML = '<span>Doğrula</span>';
+  }
+}
+
+async function handleCustomerRequestSubmit(e) {
+  e.preventDefault();
+  els.requestFormError.classList.add('hidden');
+
+  if (!state.isKeyVerified || !state.verifiedKeyCode) {
+    els.requestFormError.textContent = 'Lütfen önce geçerli bir Erişim Anahtarı doğrulayın.';
+    els.requestFormError.classList.remove('hidden');
+    return;
+  }
+
+  const itemsatisUsername = els.itemsatisUsernameInput.value.trim();
+  const game = getSelectedGameObject();
+
+  if (!/^[a-zA-Z0-9ÇĞİÖŞÜçğıöşü_.-]{2,40}$/.test(itemsatisUsername)) {
+    els.requestFormError.textContent = '2–40 karakterlik geçerli bir İtemSatış kullanıcı adı girin (boşluk/e-posta kullanmayın).';
+    els.requestFormError.classList.remove('hidden');
+    els.itemsatisUsernameInput.focus();
+    return;
+  }
+
+  if (!game) {
+    els.requestFormError.textContent = 'Lütfen geçerli bir oyun seçin.';
+    els.requestFormError.classList.remove('hidden');
+    return;
+  }
+
+  els.submitRequestBtn.disabled = true;
+  els.submitRequestBtn.dataset.busy = '1';
+  els.submitRequestBtn.innerHTML = '<span>Kaydediliyor...</span>';
+
+  try {
+    const saved = await dbService.submitKeyRequest({
+      keyCode: state.verifiedKeyCode,
+      itemsatisUsername,
+      game
+    });
+
+    if (game.category === 'PSN') {
+      startPsnCodeStage({
+        reqId: saved.id,
+        keyCode: state.verifiedKeyCode,
+        gameId: game.id,
+        gameName: game.name,
+        itemsatisUsername,
+        deadline: Date.now() + PSN_CODE_DURATION_MS
+      });
+      showToast('Form doğrulandı! Şimdi 3 dakika içinde 6 haneli PSN kodunuzu girin.', 'info');
+      return;
+    }
+
+    els.customerRequestForm.classList.add('hidden');
+    els.requestSuccessView.classList.remove('hidden');
+    els.requestModalTitle.textContent = 'Talep Alındı';
+    els.requestModalSubtitle.textContent = 'İşleminiz yönetici paneline iletildi.';
+    els.requestSuccessDesc.textContent = 'Sipariş talebiniz başarıyla kaydedildi ve erişim anahtarınız kullanıldı olarak işaretlendi.';
+    els.requestSuccessSummary.innerHTML = `
+      <div class="flex justify-between gap-2"><span class="text-slate-400">İtemSatış Adı:</span><span class="font-semibold text-white">${escapeHtml(saved.itemsatisUsername)}</span></div>
+      <div class="flex justify-between gap-2"><span class="text-slate-400">Oyun:</span><span class="font-semibold text-white">${escapeHtml(saved.gameName)} (${escapeHtml(saved.category)})</span></div>
+      <div class="flex justify-between gap-2"><span class="text-slate-400">Kullanılan Key:</span><span class="font-mono-code font-semibold text-emerald-300">${escapeHtml(saved.key)}</span></div>
+    `;
+    showToast('Sipariş talebiniz başarıyla gönderildi!', 'success');
+  } catch (err) {
+    console.error('Talep gönderme hatası:', err);
+    els.requestFormError.textContent = err.message || 'Talep kaydedilirken bir hata oluştu. Lütfen anahtarınızı kontrol edin.';
+    els.requestFormError.classList.remove('hidden');
+  } finally {
+    delete els.submitRequestBtn.dataset.busy;
+    els.submitRequestBtn.disabled = false;
+    syncSelectedGameMeta();
+  }
+}
+
+async function handlePsnCodeSubmit(e) {
+  e.preventDefault();
+  els.psnCodeError.classList.add('hidden');
+
+  if (!state.psnSession) return;
+  if (Date.now() > state.psnSession.deadline) {
+    els.psnCodeError.textContent = '3 dakikalık süre doldu. Süreyi yeniden başlatıp güncel kodu girin.';
+    els.psnCodeError.classList.remove('hidden');
+    updatePsnCountdownUI();
+    return;
+  }
+
+  const psnCode = els.psnCodeInput.value.trim();
+  if (!/^\d{6}$/.test(psnCode)) {
+    els.psnCodeError.textContent = 'Lütfen tam olarak 6 rakamdan oluşan PSN giriş kodunu girin.';
+    els.psnCodeError.classList.remove('hidden');
+    els.psnCodeInput.focus();
+    return;
+  }
+
+  els.submitPsnCodeBtn.disabled = true;
+  els.submitPsnCodeBtn.innerHTML = '<span>Kod Gönderiliyor...</span>';
+
+  try {
+    await dbService.submitPsnCode(state.psnSession.reqId, psnCode);
+    const finished = { ...state.psnSession };
+    stopPsnTimer();
+    state.psnSession = null;
+    savePendingPsnSession(null);
+
+    els.psnCodeStageForm.classList.add('hidden');
+    els.requestSuccessView.classList.remove('hidden');
+    els.requestModalTitle.textContent = 'PSN Kodu İletildi';
+    els.requestModalSubtitle.textContent = 'Yönetici ekibimiz en kısa sürede girişinizi tamamlayacaktır.';
+    els.requestSuccessDesc.textContent = '6 haneli PSN giriş kodunuz anlık olarak yönetici paneline gönderildi.';
+    els.requestSuccessSummary.innerHTML = `
+      <div class="flex justify-between gap-2"><span class="text-slate-400">İtemSatış Adı:</span><span class="font-semibold text-white">${escapeHtml(finished.itemsatisUsername)}</span></div>
+      <div class="flex justify-between gap-2"><span class="text-slate-400">Oyun:</span><span class="font-semibold text-white">${escapeHtml(finished.gameName)} (PSN)</span></div>
+      <div class="flex justify-between gap-2"><span class="text-slate-400">Kullanılan Key:</span><span class="font-mono-code font-semibold text-emerald-300">${escapeHtml(finished.keyCode)}</span></div>
+      <div class="flex justify-between gap-2"><span class="text-slate-400">PSN Giriş Kodu:</span><span class="font-mono-code font-bold text-sky-300">${escapeHtml(psnCode)}</span></div>
+    `;
+    showToast('6 haneli PSN kodunuz yönetici paneline iletildi!', 'success');
+  } catch (err) {
+    console.error('PSN kodu gönderme hatası:', err);
+    els.psnCodeError.textContent = err.message || 'Kod gönderilemedi. Lütfen tekrar deneyin.';
+    els.psnCodeError.classList.remove('hidden');
+    els.submitPsnCodeBtn.disabled = false;
+  } finally {
+    els.submitPsnCodeBtn.innerHTML = '<span>6 Haneli Kodu Gönder</span>';
+  }
 }
 
 // ============================================================================
@@ -488,6 +940,7 @@ function switchAdminTab(tabName) {
   });
 
   els.adminTabRequests.classList.toggle('hidden', tabName !== 'requests');
+  els.adminTabKeys.classList.toggle('hidden', tabName !== 'keys');
   els.adminTabGames.classList.toggle('hidden', tabName !== 'games');
   calendar.admin(tabName === 'calendar');
   els.adminTabTheme.classList.toggle('hidden', tabName !== 'theme');
@@ -736,6 +1189,33 @@ function updateFilterPills(buttons, activeValue, attrName) {
       : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white';
     // Preserve marker class
     if (attrName === 'reqFilter') btn.classList.add('req-filter-btn');
+    if (attrName === 'keyFilter') btn.classList.add('key-filter-btn');
+  });
+}
+
+function getPsnExpiryInfo(req) {
+  if (!req.psnCode || !req.psnCodeSentAt) return null;
+  const serverNow = Date.now() + (dbService.offset || 0);
+  const expiresAt = Number(req.psnCodeSentAt) + PSN_CODE_DURATION_MS;
+  const remaining = Math.max(0, expiresAt - serverNow);
+  return { expiresAt, remaining };
+}
+
+function updateAdminCountdowns() {
+  const pills = els.requestsList.querySelectorAll('[data-psn-expires]');
+  if (!pills.length) return;
+  const serverNow = Date.now() + (dbService.offset || 0);
+  pills.forEach((el) => {
+    const expiresAt = Number(el.dataset.psnExpires || 0);
+    const remaining = Math.max(0, expiresAt - serverNow);
+    el.classList.remove('is-warning', 'is-expired');
+    if (remaining <= 0) {
+      el.classList.add('is-expired');
+      el.textContent = 'Süresi Doldu (3 dk)';
+    } else {
+      if (remaining <= 45000) el.classList.add('is-warning');
+      el.textContent = `Kalan Süre: ${formatCountdown(remaining)}`;
+    }
   });
 }
 
@@ -761,10 +1241,27 @@ function renderAdminRequests() {
   els.requestsList.innerHTML = filtered
     .map((req) => {
       const isDone = req.status === 'completed';
+      const isAwaitingCode = req.status === 'awaiting_code';
       const statusBadge = isDone
         ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">Tamamlandı</span>'
-        : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/35">Satış onayı bekliyor</span>';
+        : isAwaitingCode
+          ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/35">PSN Kodu Bekleniyor</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/35">Onay Bekliyor</span>';
       const platformBadge = getPlatformBadgeClasses(req.category);
+
+      const sourceLabel = req.source === 'key'
+        ? '<small class="listingHint">Anahtar (Key) ile Talep · Doğrulandı</small>'
+        : req.source === 'itemsatis'
+          ? '<small class="listingHint">İtemSatış yönlendirmesi · Ödemeyi ayrıca kontrol et</small>'
+          : '<small>Önceki sipariş</small>';
+
+      const expiryInfo = getPsnExpiryInfo(req);
+      let expiryPillHtml = '';
+      if (expiryInfo) {
+        const cls = expiryInfo.remaining <= 0 ? 'is-expired' : expiryInfo.remaining <= 45000 ? 'is-warning' : '';
+        const text = expiryInfo.remaining <= 0 ? 'Süresi Doldu (3 dk)' : `Kalan Süre: ${formatCountdown(expiryInfo.remaining)}`;
+        expiryPillHtml = `<span class="req-code-pill ${cls}" data-psn-expires="${expiryInfo.expiresAt}">${escapeHtml(text)}</span>`;
+      }
 
       return `
         <div class="p-4 rounded-2xl bg-panel/90 border ${isDone ? 'border-emerald-500/25 opacity-80' : 'border-purple-500/35'} flex flex-col justify-between gap-3.5">
@@ -783,7 +1280,7 @@ function renderAdminRequests() {
               ${req.listingName ? '<small class="listingHint break-all">İlan · '+escapeHtml(req.listingName)+'</small>' : ''}
             </div>
 
-            ${req.source==='itemsatis'?'<small class="listingHint">İtemSatış yönlendirmesi · Ödemeyi ayrıca kontrol et</small>':'<small>Önceki sipariş</small>'}
+            ${sourceLabel}
             ${req.customerNote ? `
               <div class="rounded-xl bg-sky-500/10 px-3 py-2.5">
                 <p class="text-xs font-semibold text-sky-300">Müşteri Notu</p>
@@ -802,8 +1299,33 @@ function renderAdminRequests() {
                 </button>
               </div>
 
+              ${req.key ? `
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-void border border-slate-800">
+                <div class="min-w-0">
+                  <span class="text-[10px] uppercase text-slate-400 block">Kullanılan Key</span>
+                  <span class="font-mono-code font-semibold text-purple-300 truncate block">${escapeHtml(req.key)}</span>
+                </div>
+                <button type="button" data-copy="${escapeHtml(req.key)}" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-purple-600/40 text-slate-200 border border-slate-700 transition-colors">
+                  Kopyala
+                </button>
+              </div>` : ''}
 
-
+              ${req.category === 'PSN' && req.psnCode ? `
+              <div class="flex flex-col gap-2 px-3 py-2.5 rounded-xl bg-sky-500/10 border border-sky-400/40">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] uppercase text-sky-300 font-semibold block">6 Haneli PSN Giriş Kodu</span>
+                    <span class="font-mono-code text-lg font-bold tracking-[0.25em] text-sky-200">${escapeHtml(req.psnCode)}</span>
+                  </div>
+                  <button type="button" data-copy="${escapeHtml(req.psnCode)}" class="shrink-0 px-3 py-1.5 rounded-lg bg-sky-500/25 hover:bg-sky-500/40 text-sky-100 font-semibold border border-sky-400/40 transition-colors">
+                    Kodu Kopyala
+                  </button>
+                </div>
+                ${expiryPillHtml ? `<div>${expiryPillHtml}</div>` : ''}
+              </div>` : isAwaitingCode && req.category === 'PSN' ? `
+              <div class="px-3 py-2.5 rounded-xl bg-sky-500/10 border border-sky-400/25 text-xs text-sky-200">
+                Müşteri şu an 3 dakikalık ekrandan <strong>6 haneli PSN kodunu</strong> giriyor...
+              </div>` : ''}
             </div>
           </div>
 
@@ -818,7 +1340,7 @@ function renderAdminRequests() {
                   : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/35'
               }"
             >
-              ${isDone ? 'Bekliyora Al' : '✓ Satışı onayla'}
+              ${isDone ? 'Bekliyora Al' : '✓ Tamamlandı İşaretle'}
             </button>
             <button
               type="button"
@@ -832,6 +1354,95 @@ function renderAdminRequests() {
       `;
     })
     .join('');
+}
+
+function renderAdminKeys() {
+  const activeCount = state.keys.filter((k) => !k.used).length;
+  els.activeKeysBadge.textContent = String(activeCount);
+
+  updateFilterPills(els.keyFilterBtns, state.keyFilter, 'keyFilter');
+
+  const reqById = new Map(state.requests.map((r) => [r.id, r]));
+  const resolveUsedBy = (k) => (k.requestId && reqById.get(k.requestId)?.itemsatisUsername) || '';
+
+  const q = state.keySearch.trim().toLowerCase();
+  const filtered = state.keys.filter((k) => {
+    if (state.keyFilter === 'active' && k.used) return false;
+    if (state.keyFilter === 'used' && !k.used) return false;
+    if (q) {
+      const codeMatch = k.code.toLowerCase().includes(q);
+      const userMatch = resolveUsedBy(k).toLowerCase().includes(q);
+      return codeMatch || userMatch;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    els.keysList.innerHTML = '';
+    els.keysEmpty.classList.remove('hidden');
+    return;
+  }
+
+  els.keysEmpty.classList.add('hidden');
+  els.keysList.innerHTML = filtered
+    .map((k) => {
+      const isUsed = Boolean(k.used);
+      const usedByName = resolveUsedBy(k);
+      return `
+        <div class="p-3.5 rounded-xl bg-panel/90 border ${isUsed ? 'border-slate-800 opacity-75' : 'border-sky-500/30'} flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <code class="font-mono-code text-sm font-bold ${isUsed ? 'text-slate-400 line-through' : 'text-sky-300'}">${escapeHtml(k.code)}</code>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+              isUsed
+                ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+                : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35'
+            }">
+              ${isUsed ? 'Kullanıldı' : 'Aktif'}
+            </span>
+          </div>
+
+          <div class="text-[11px] text-slate-400 space-y-0.5">
+            <div>Oluşturma: ${escapeHtml(formatDateTime(k.createdAt))}</div>
+            ${isUsed ? `<div>Kullanan: <strong class="text-slate-200">${escapeHtml(usedByName || '-')}</strong></div>` : ''}
+            ${isUsed && k.usedAt ? `<div>Kullanım: ${escapeHtml(formatDateTime(k.usedAt))}</div>` : ''}
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" data-copy="${escapeHtml(k.code)}" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+              Kopyala
+            </button>
+            <button type="button" data-delete-key="${escapeHtml(k.code)}" class="py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30">
+              Sil
+            </button>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+async function handleGenerateKeys() {
+  const count = Number(els.keyBatchCountSelect.value) || 1;
+  els.generateKeyBtn.disabled = true;
+
+  try {
+    const created = await dbService.createKeys(count);
+    const copyText = created.join('\n');
+    await copyToClipboard(
+      copyText,
+      count === 1
+        ? `Key üretildi ve kopyalandı: ${created[0]}`
+        : `${count} adet key üretildi ve panoya kopyalandı!`
+    );
+    els.latestGeneratedCode.textContent = created.length === 1 ? created[0] : `${created[0]} (+${created.length - 1} adet)`;
+    els.latestGeneratedBanner.dataset.copyValue = copyText;
+    els.latestGeneratedBanner.classList.remove('hidden');
+  } catch (err) {
+    console.error('Key üretme hatası:', err);
+    showToast('Key üretilirken bir hata oluştu.', 'error');
+  } finally {
+    els.generateKeyBtn.disabled = false;
+  }
 }
 
 function renderAdminGames() {
@@ -886,44 +1497,90 @@ function detachAdminSubscriptions() {
     state.unsubRequests();
     state.unsubRequests = null;
   }
+  if (state.unsubKeys) {
+    state.unsubKeys();
+    state.unsubKeys = null;
+  }
+  if (state.adminCountdownInterval) {
+    clearInterval(state.adminCountdownInterval);
+    state.adminCountdownInterval = null;
+  }
   state.requestsInitialized = false;
   state.knownRequestIds.clear();
+  state.knownPsnCodeIds.clear();
   state.requests = [];
+  state.keys = [];
 }
 
 function attachAdminSubscriptions() {
   detachAdminSubscriptions();
   if(dbService.isLive)stopTrends=startTrends(dbService,state,gameGroups);
 
+  state.adminCountdownInterval = setInterval(() => {
+    if (state.isAdminModalOpen && state.adminUser) {
+      updateAdminCountdowns();
+    }
+  }, 1000);
+
   state.unsubRequests = dbService.subscribeAdminRequests(
     (requests) => {
       if (!state.requestsInitialized) {
-        requests.forEach((r) => state.knownRequestIds.add(r.id));
+        requests.forEach((r) => {
+          state.knownRequestIds.add(r.id);
+          if (r.psnCode) state.knownPsnCodeIds.add(r.id);
+        });
         state.requestsInitialized = true;
       } else {
         const newlyAdded = requests.filter((r) => !state.knownRequestIds.has(r.id));
-        requests.forEach((r) => state.knownRequestIds.add(r.id));
+        const newlyCoded = requests.filter((r) => r.psnCode && !state.knownPsnCodeIds.has(r.id));
+        requests.forEach((r) => {
+          state.knownRequestIds.add(r.id);
+          if (r.psnCode) state.knownPsnCodeIds.add(r.id);
+        });
 
-        if (newlyAdded.length > 0 && state.isAdminModalOpen && state.adminUser) {
-          playNotificationSound();
-          const latest = newlyAdded[0];
-          showToast(
-            `Yeni yönlendirme · ${latest.itemsatisUsername} — ${latest.gameName}`,
-            'info'
-          );
+        if (state.isAdminModalOpen && state.adminUser) {
+          if (newlyCoded.length > 0) {
+            playNotificationSound();
+            const latest = newlyCoded[0];
+            showToast(
+              `6 Haneli PSN Kodu Geldi · ${latest.itemsatisUsername} — ${latest.gameName}: ${latest.psnCode}`,
+              'success'
+            );
+          } else {
+            const readyNew = newlyAdded.filter((r) => r.status !== 'awaiting_code');
+            if (readyNew.length > 0) {
+              playNotificationSound();
+              const latest = readyNew[0];
+              showToast(
+                `Yeni talep · ${latest.itemsatisUsername} — ${latest.gameName}`,
+                'info'
+              );
+            }
+          }
         }
       }
 
       state.requests = requests;
       document.dispatchEvent(new Event("trend-orders"));
       renderAdminRequests();
+      renderAdminKeys();
     },
     (err) => {
-      console.error('Satış kayıtları dinlenemedi:', err);
-      showToast('Satış kayıtları yüklenirken yetki veya ağ hatası oluştu.', 'error');
+      console.error('Talep kayıtları dinlenemedi:', err);
+      showToast('Talep kayıtları yüklenirken yetki veya ağ hatası oluştu.', 'error');
     }
   );
 
+  state.unsubKeys = dbService.subscribeAdminKeys(
+    (keys) => {
+      state.keys = keys;
+      renderAdminKeys();
+    },
+    (err) => {
+      console.error('Keyler dinlenemedi:', err);
+      showToast('Erişim anahtarları yüklenirken hata oluştu.', 'error');
+    }
+  );
 }
 
 function handleAdminAuthChange(user) {
@@ -1049,8 +1706,7 @@ document.addEventListener("catalogmedia",renderDiscovery);
 function buyGame(id){
   const game=gameGroups().find(g=>g.variants.some(v=>v.id===id));
   const variant=game?.variants.find(v=>v.category===state.activeCategory)||game?.variants.find(v=>v.id===id);
-  if(variant&&!offers(variant).length)return followStore(game);
-  checkout(variant,()=>state.games.find(g=>g.id===variant?.id),dbService,showToast);
+  openRequestModal(variant?.id || id);
 }
 function openGameDetails(gameId,origin) {
     return showDetails(gameId, origin, {
@@ -1068,6 +1724,70 @@ function bindEvents() {
   els.searchGamesInput.addEventListener('input', (e) => {
     state.searchQuery = e.target.value;
     renderGamesGrid();
+  });
+
+  // Customer Request Modal controls
+  els.closeRequestModalBtn.addEventListener('click', closeRequestModal);
+  els.closeSuccessBtn.addEventListener('click', closeRequestModal);
+  els.requestModal.addEventListener('click', (e) => {
+    if (e.target === els.requestModal.firstElementChild) closeRequestModal();
+  });
+
+  els.resumePsnBtn.addEventListener('click', () => {
+    const pending = loadPendingPsnSession();
+    if (!pending) return;
+    startPsnCodeStage(pending);
+  });
+
+  els.openCheckoutFromRequestBtn.addEventListener('click', () => {
+    const game = getSelectedGameObject();
+    if (!game) return;
+    closeRequestModal();
+    checkout(game, () => state.games.find((g) => g.id === game.id), dbService, showToast);
+  });
+
+  els.accessKeyInput.addEventListener('input', (e) => {
+    const start = e.target.selectionStart;
+    e.target.value = e.target.value.toUpperCase();
+    try {
+      e.target.setSelectionRange(start, start);
+    } catch {
+      // Yoksay
+    }
+  });
+
+  els.accessKeyInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleVerifyKey();
+    }
+  });
+
+  els.verifyKeyBtn.addEventListener('click', handleVerifyKey);
+  els.resetKeyBtn.addEventListener('click', () => {
+    state.verifiedKeyCode = null;
+    els.keyVerifyBadge.classList.add('hidden');
+    els.keyFeedbackText.textContent = 'Yeni bir anahtar girip doğrulayın.';
+    els.keyFeedbackText.className = 'text-xs text-slate-400';
+    setRequestFormLocked(true);
+    els.accessKeyInput.focus();
+  });
+
+  els.selectedGameSelect.addEventListener('change', syncSelectedGameMeta);
+
+  els.psnCodeInput.addEventListener('input', (e) => {
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+  });
+
+  els.customerRequestForm.addEventListener('submit', handleCustomerRequestSubmit);
+  els.psnCodeStageForm.addEventListener('submit', handlePsnCodeSubmit);
+  els.restartPsnTimerBtn.addEventListener('click', () => {
+    if (!state.psnSession) return;
+    startPsnCodeStage({
+      ...state.psnSession,
+      deadline: Date.now() + PSN_CODE_DURATION_MS
+    });
+    showToast('Yeni 3 dakikalık kod süresi başlatıldı.', 'info');
   });
 
   // Open game details or request directly
@@ -1173,11 +1893,12 @@ function bindEvents() {
     if (toggleBtn) {
       const reqId = toggleBtn.dataset.toggleReq;
       const nextStatus = toggleBtn.dataset.nextStatus;
-      if(nextStatus==='completed'&&!confirm('İtemSatış üzerinde bu kullanıcıya ait ödemeyi ve oyunu kontrol ettin mi? Onay, üyeye XP ve yorum hakkı verir.'))return;
+      const reqItem = state.requests.find((r) => r.id === reqId);
+      if(reqItem?.source==='itemsatis'&&nextStatus==='completed'&&!confirm('İtemSatış üzerinde bu kullanıcıya ait ödemeyi ve oyunu kontrol ettin mi? Onay, üyeye XP ve yorum hakkı verir.'))return;
       try {
         await dbService.toggleRequestStatus(reqId, nextStatus);
         showToast(
-          nextStatus === 'completed' ? 'Satış onaylandı.' : 'Satış onayı geri alındı.',
+          nextStatus === 'completed' ? 'Talep tamamlandı olarak işaretlendi.' : 'Talep bekleyenlere alındı.',
           'success'
         );
       } catch {
@@ -1188,12 +1909,51 @@ function bindEvents() {
 
     const delBtn = e.target.closest('[data-delete-req]');
     if (delBtn) {
-      if (!confirm('Bu yönlendirmeyi kalıcı olarak silmek istiyor musunuz?')) return;
+      if (!confirm('Bu talep kaydını kalıcı olarak silmek istiyor musunuz?')) return;
       try {
         await dbService.deleteRequest(delBtn.dataset.deleteReq);
         showToast('Kayıt silindi.', 'info');
       } catch {
         showToast('Kayıt silinemedi.', 'error');
+      }
+    }
+  });
+
+  // Key generator & list actions
+  els.generateKeyBtn.addEventListener('click', handleGenerateKeys);
+  els.copyLatestKeyBtn.addEventListener('click', () => {
+    const val = els.latestGeneratedBanner.dataset.copyValue || els.latestGeneratedCode.textContent;
+    copyToClipboard(val);
+  });
+
+  els.keyFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.keyFilter = btn.dataset.keyFilter;
+      renderAdminKeys();
+    });
+  });
+
+  els.searchKeysInput.addEventListener('input', (e) => {
+    state.keySearch = e.target.value;
+    renderAdminKeys();
+  });
+
+  els.keysList.addEventListener('click', async (e) => {
+    const copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      copyToClipboard(copyBtn.dataset.copy);
+      return;
+    }
+
+    const delBtn = e.target.closest('[data-delete-key]');
+    if (delBtn) {
+      const code = delBtn.dataset.deleteKey;
+      if (!confirm(`${code} anahtarını silmek istiyor musunuz?`)) return;
+      try {
+        await dbService.deleteKey(code);
+        showToast('Anahtar silindi.', 'info');
+      } catch {
+        showToast('Anahtar silinemedi.', 'error');
       }
     }
   });
@@ -1258,6 +2018,7 @@ function bindEvents() {
   // Escape key closes open modals
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (state.isRequestModalOpen) closeRequestModal();
       if (state.isAdminModalOpen) closeAdminModal();
     }
   });
@@ -1299,6 +2060,9 @@ async function bootstrap() {
         showLatest(gameGroups().slice(0, 5), sanitizeImageUrl, openGameDetails,buyGame);
         gamesReady = true;
         renderCategories();
+        if (state.isRequestModalOpen && !state.isKeyVerified && !state.psnSession) {
+          populateGameSelect(state.preselectedGameId);
+        }
         if (state.adminUser) {
           renderAdminGames();
         }

@@ -172,7 +172,7 @@ function accountView(mode) {
       ${cover(g)}
       <div><small>${escape(g.variants?.map(v=>v.category).join(' · ') || g.category)}</small>
       <h3>${escape(g.name)}</h3></div>
-      <button class="primary" data-order="${escape(g.id)}">${offers(g).length?'Satın Al':'Takibe al'} ${icon('arrow')}</button>
+      <button class="primary" data-order="${escape(g.id)}">Talep Et ${icon('arrow')}</button>
       <button title="Favorilerden çıkar" aria-label="${escape(g.name)} favorilerden çıkar" data-remove="${escape(g.id)}">${icon('favorites')}</button>
     </article>`).join('') || emptyList(mode,'Oyun kartındaki kalbe dokunarak favorilerini buraya ekleyebilirsin.'));
   if (mode === 'orders') return tabs + (history.map(r => {

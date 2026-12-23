@@ -96,8 +96,8 @@ function feed(){
     heart.textContent=liked(g)?'♥ Kaydedildi':'♡ Favori';
     const play=button('Ⅱ',()=>{paused=!paused;play.textContent=paused?'▶':'Ⅱ';if(clip)paused?clip.pause():clip.play().catch(gallery);});
     play.setAttribute('aria-label','Durdur veya oynat');
-    const available=!g.soon&&offers(g).length;
-    const action=button(available?'Satın Al ↗':load().tracked?.[g.name]?'Takipte ✓':'Takibe al',()=>{
+    const available=!g.soon;
+    const action=button(available?'Talep Et ↗':load().tracked?.[g.name]?'Takipte ✓':'Takibe al',()=>{
       if(available){dialog.close();buy(g.id);}else{action.textContent=track(g)?'Takipte ✓':'Takibe al';}
     },'clPrimary');
     bar.append(action,heart,button('Detaylar',()=>openDetail(g)),play);

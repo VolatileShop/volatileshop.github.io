@@ -199,9 +199,9 @@ export function showLatest(list,safeUrl,openDetails,buy) {
       document.querySelector('#gameDetails[open] .gdPlay')?.click();
     };
     actions.prepend(trailer);
-    const variant=game.variants.find(v=>offers(v).length);
+    const variant=game.variants.find(v=>offers(v).length)||game.variants[0];
     if(variant){
-      const cta=document.createElement('button');cta.textContent='Satın Al ↗';
+      const cta=document.createElement('button');cta.textContent='Talep Et ↗';
       cta.className='tvBuy';cta.onclick=()=>buy(variant.id);actions.append(cta);
     }
     function decorate(){
