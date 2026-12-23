@@ -12,15 +12,9 @@
 #reviewBox label:has(:checked) span,#reviewBox label:has(~ label :checked) span,#reviewBox fieldset label:hover span,#reviewBox label:has(~ label:hover) span{color:#ffda7d;text-shadow:0 0 16px #f8903844}
 @media(prefers-reduced-motion:no-preference){#reviewBox span{transition:color .2s,transform .2s}#reviewBox label:hover span,#reviewBox input:checked+span{transform:translateY(-3px) scale(1.11)}}
 #reviewBox textarea{display:block;background:#090f22;color:white;width:100%;border:1px solid #46517d;border-radius:12px;padding:12px;margin-top:8px;resize:vertical}
-#reviewBox p,#reviewList p,#adminReviews{color:#ccd4ed;font-size:14px;overflow-wrap:anywhere}
+#reviewBox p{color:#ccd4ed;font-size:14px;overflow-wrap:anywhere}
 #reviewBox output{font-size:13px;color:#ffb4bd}
 #reviewBox output:empty{display:none}
-#reviewBox button[type=submit],#adminReviews button,#reviewList button,#memberBody button[data-review]{background:linear-gradient(105deg,#7036cf,#166dc6);border-radius:11px;color:white;font-size:14px;font-weight:bold;padding:11px 15px;margin:6px 6px 0 0}
-#adminReviews button+button{background:#552339}
-#adminReviews article,#reviewList article{padding:15px;background:#131931;border:1px solid #303859;border-radius:14px;margin-top:12px}
-#adminReviews strong{display:block;font-size:16px;color:white}
-#reviewBox small,#adminReviews small,#reviewList small{display:inline-block;color:#71e4cb;font-size:12px;font-weight:bold;margin-left:8px}
-.reviewScore,#reviewList b,#adminReviews b{color:#ffda83;font-weight:750;font-size:14px}
-#reviewList{padding:8px 0 16px}
-#reviewList p{margin-top:5px}
-#adminReviews[hidden]{display:none}
+#reviewBox button[type=submit],#memberBody button[data-review]{background:linear-gradient(105deg,#7036cf,#166dc6);border-radius:11px;color:white;font-size:14px;font-weight:bold;padding:11px 15px;margin:6px 6px 0 0}
+#reviewBox small{display:inline-block;color:#71e4cb;font-size:12px;font-weight:bold;margin-left:8px}
+.reviewScore{color:#ffda83;font-weight:750;font-size:14px}

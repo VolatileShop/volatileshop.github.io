@@ -1,5 +1,5 @@
 import {rank} from './rank.js?v=38';
-import {upcoming,calendarDetails,total} from './calendar.js?v=61';
+import {upcoming,calendarDetails,total} from './calendar.js?v=63';
 
 const labels={
   weekly:['Haftanın popülerleri','Son 7 günde verilen ve tamamlanan siparişler'],

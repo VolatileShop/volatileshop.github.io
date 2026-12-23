@@ -1,20 +1,21 @@
-import {mountOS} from './os.js?v=61';
-import {studio,personalOrder} from './studio.js?v=61';
-import {initClub,setWishes,followStore} from './club.js?v=61';
+import {escapeHtml,sanitizeImageUrl,FALLBACK_GAME_IMG,getPlatformBadgeClasses,formatDateTime} from './display.js?v=63';
+import {mountOS} from './os.js?v=63';
+import {studio,personalOrder} from './studio.js?v=63';
+import {initClub,setWishes,followStore} from './club.js?v=63';
 import {matchesSearch} from './search.js?v=58';
-import {offers,editOffers,readOffers,checkout} from './buy.js?v=61';
-import {initInbox,announcements} from './inbox.js?v=61';
-import * as reviews from './reviews.js?v=61';
-import {risingIds,startTrends,displayTrends,receiveTrends} from './trends.js?v=61';
-import {initQuiz} from './quiz.js?v=61';
-import {discover,remember} from './discover.js?v=61';
+import {offers,editOffers,readOffers,checkout} from './buy.js?v=63';
+import {initInbox,announcements} from './inbox.js?v=63';
+import * as reviews from './reviews.js?v=63';
+import {risingIds,startTrends,displayTrends,receiveTrends} from './trends.js?v=63';
+import {initQuiz} from './quiz.js?v=63';
+import {discover,remember} from './discover.js?v=63';
 import {burst,transitionGrid,observeCards} from './motion.js?v=34';
-import {setAtmosphere} from './atmosphere.js?v=61';
-import { showDetails, refreshHeart } from './details.js?v=61';
-import * as calendar from './calendar.js?v=61';
-import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=61';
-import { showLatest, introFor } from './spotlight.js?v=61';
-import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=61';
+import {setAtmosphere} from './atmosphere.js?v=63';
+import { showDetails, refreshHeart } from './details.js?v=63';
+import * as calendar from './calendar.js?v=63';
+import { initMembers, favoriteButton, toggleFavorite } from './member.js?v=63';
+import { showLatest, introFor } from './spotlight.js?v=63';
+import { isAdmin, normalizeCategories, dbService } from './db-service.js?v=63';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -65,7 +66,7 @@ const state = {
   // Admin modal state
   isAdminModalOpen: false,
   adminUser: null,
-  activeAdminTab: 'requests', // 'requests' | 'keys' | 'games'
+  activeAdminTab: 'requests',
   requestFilter: 'all',       // 'all' | 'pending' | 'completed'
 
   // Real-time audio notification tracking
@@ -177,66 +178,6 @@ const els = {
 // ============================================================================
 // UTILITIES
 // ============================================================================
-function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-function sanitizeImageUrl(url, allowInternalSvg = true) {
-  const trimmed = String(url || '').trim();
-  if (!trimmed || trimmed.length > 2000) return '';
-  if (allowInternalSvg && trimmed.startsWith('data:image/svg+xml')) {
-    return trimmed;
-  }
-  try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-      return parsed.href;
-    }
-  } catch {
-    return '';
-  }
-  return '';
-}
-
-const FALLBACK_GAME_IMG = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
-    <rect width="640" height="400" fill="#0d1124"/>
-    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="24" font-weight="700">VolatileShop</text>
-  </svg>`
-)}`;
-
-function getPlatformBadgeClasses(category) {
-  switch (category) {
-    case 'PSN':
-      return 'bg-sky-500/20 text-sky-300 border-sky-400/40';
-    case 'Steam':
-      return 'bg-indigo-500/20 text-indigo-300 border-indigo-400/40';
-    default:
-      return 'bg-purple-500/20 text-purple-300 border-purple-400/40';
-  }
-}
-
-function formatDateTime(ts) {
-  if (!ts) return '-';
-  try {
-    return new Intl.DateTimeFormat('tr-TR', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit'
-    }).format(new Date(ts));
-  } catch {
-    return new Date(ts).toLocaleString('tr-TR');
-  }
-}
-
 async function copyToClipboard(text, successMsg = 'Panoya kopyalandı!') {
   try {
     if (navigator.clipboard && window.isSecureContext) {

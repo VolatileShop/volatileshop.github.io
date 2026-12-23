@@ -18,23 +18,3 @@
 @keyframes vsFloat{0%{translate:-20px 25vh}50%{opacity:.78}100%{translate:18px -25vh}}
 @keyframes vsDash{0%{translate:-45vw}50%{opacity:.6}100%{translate:45vw}}
 @keyframes vsBreathe{from{transform:translateX(-6%) scale(1)}to{transform:translateX(5%) scale(1.13)}}
-#insights{color:#eef2ff;font-size:14px;overflow-wrap:anywhere}
-#insights header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-#insights h3{font-size:21px;font-weight:800;letter-spacing:-.03em}
-#insights select{background:#1d2240;color:#e4e5ff;border:1px solid #554c91;border-radius:12px;padding:11px}
-#insights section{background:linear-gradient(125deg,#191f3a,#0f152a);border:1px solid #313958;padding:16px;border-radius:17px}
-#insights h4{font-weight:750;font-size:16px;margin-bottom:6px}
-#insights small,#insights p{font-size:12px;color:#b4c4de}
-#insights p{margin-top:12px}
-.vsKPIs,.vsRanks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}
-.vsKPIs b{display:block;font-size:clamp(21px,2vw,30px);color:#93e6ff;font-variant-numeric:tabular-nums}
-.vsKPIs section:nth-child(3) b{color:#65eabe}
-.vsRanks{grid-template-columns:repeat(2,minmax(0,1fr))}
-.vsMetric{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding-bottom:9px}
-.vsMetric:after{content:"";position:absolute;bottom:0;left:0;background:linear-gradient(90deg,#9165fb,#44c9fa);height:3px;width:var(--fill);border-radius:5px}
-.vsBars{display:flex;gap:3px;overflow-x:auto;height:135px;margin-top:20px;border-bottom:1px solid #3b4666;background:repeating-linear-gradient(0deg,#ffffff0e 0 1px,transparent 1px 33px)}
-.vsBars button{flex:1;display:flex;align-items:end;justify-content:center;min-width:18px;gap:2px;border-radius:7px 7px 0 0}
-.vsBars button:is(:focus,:hover){background:#ffffff16}
-.vsBars i{background:#a885ff;border-radius:4px 4px 0 0;width:min(38%,36px)}
-.vsBars i+i{background:#51e5cd}
-@media(max-width:800px){.vsKPIs{grid-template-columns:repeat(2,minmax(0,1fr))}.vsKPIs section:last-child{grid-column:1/-1}.vsRanks{grid-template-columns:1fr}#insights section{padding:12px}}

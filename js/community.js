@@ -102,39 +102,3 @@ export function community({db,mode,day,node,button,box,say,image,art,track,wishe
   }
   return ()=>{alive=false;stops.forEach(fn=>fn());};
 }
-
-export function moderate(db,box,node,button){
-  box.replaceChildren();
-  if(!db?.isLive){box.textContent='Yönetim için canlı bağlantı gerekiyor.';return ()=>{};}
-  const s=db.sdk,ref=p=>s.ref(db.db,p);
-  let wishes={},suggestions={};
-  function render(){
-    box.replaceChildren(node('h3','İnceleme bekleyen oyunlar'));
-    function action(text,changes){
-      return button(text,async e=>{
-        e.currentTarget.disabled=true;
-        try{await s.update(ref('/'),changes);}catch{render();box.prepend(node('p','Kaydedilemedi.'));}
-      });
-    }
-    for(const [day,entries] of Object.entries(suggestions))for(const [uid,name] of Object.entries(entries)){
-      if(name==='--')continue;
-      const row=node('section',null,'clItem'),path='suggestions/'+day+'/'+uid;
-      row.append(node('b',name));
-      if(!Object.values(wishes).some(w=>w.name.toLowerCase()===name.toLowerCase())){
-        const id=s.push(ref('settings/wishes')).key;
-        row.append(action('Oylamaya aç',{[path]:'--',['settings/wishes/'+id]:{name,status:'open'}}));
-      }
-      row.append(action('Reddet',{[path]:'--'}));box.append(row);
-    }
-    if(box.children.length===1)box.append(node('p','Yeni istek yok.'));
-    box.append(node('h3','Yayınlanan istekler'));
-    for(const [id,w] of Object.entries(wishes)){
-      const row=node('section',null,'clItem'),path='settings/wishes/'+id+'/status';
-      row.append(node('b',w.name),action(w.status==='open'?'Oylamayı kapat':'Tekrar aç',{[path]:w.status==='open'?'closed':'open'}));
-      if(w.status!=='hidden')row.append(action('Gizle',{[path]:'hidden'}));
-      box.append(row);
-    }
-  }
-  const off=[s.onValue(ref('settings/wishes'),v=>{wishes=v.val()||{};render();}),s.onValue(ref('suggestions'),v=>{suggestions=v.val()||{};render();})];
-  return ()=>{off.forEach(f=>f());box.replaceChildren();};
-}

@@ -1,9 +1,9 @@
-import {metadata,startVideo,bulletins} from './details.js?v=61';
-import {preferences,memberScope,toggleFavorite,earned} from './member.js?v=61';
-import {offers} from './buy.js?v=61';
-import * as cal from './calendar.js?v=61';
-import {clubEvents} from './inbox.js?v=61';
-import {community,moderate} from './community.js?v=61';
+import {metadata,startVideo,bulletins} from './details.js?v=63';
+import {preferences,memberScope,toggleFavorite,earned} from './member.js?v=63';
+import {offers} from './buy.js?v=63';
+import * as cal from './calendar.js?v=63';
+import {clubEvents} from './inbox.js?v=63';
+import {community} from './community.js?v=63';
 
 const dialog=document.createElement('dialog');
 dialog.id='club';
@@ -281,12 +281,6 @@ function open(mode,data){
 }
 dialog.querySelector('button').onclick=()=>dialog.close();
 dialog.onclose=()=>{if(!dialog.open){dispose();active=-1;}};
-let cancelAdmin;
-export function adminClub(on){
-  cancelAdmin?.();cancelAdmin=null;
-  const box=document.getElementById('clubAdmin');box.hidden=!on;
-  if(on)cancelAdmin=moderate(db,box,node,button);
-}
 export function setWishes(value){
   if(JSON.stringify(wishes)===JSON.stringify(value||{}))return;
   wishes=value||{};

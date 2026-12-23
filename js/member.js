@@ -1,11 +1,11 @@
-import {offers} from './buy.js?v=61';
-import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=61';
+import {offers} from './buy.js?v=63';
+import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=63';
 import {prestige,track} from './prestige.js?v=41';
-import {writeReview,reviewLabel,watchMine} from './reviews.js?v=61';
+import {writeReview,reviewLabel,watchMine} from './reviews.js?v=63';
 import {isPortrait,collection,achievements,library,styleFor,unlocked} from './player.js?v=42';
 import {burst} from './motion.js?v=34';
-import * as calendar from './calendar.js?v=61';
-import { isAdmin } from './db-service.js?v=61';
+import * as calendar from './calendar.js?v=63';
+import { isAdmin } from './db-service.js?v=63';
 
 const el = id => document.getElementById(id);
 const box = el('memberBox'), body = el('memberBody'), bar = el('memberButtons');
@@ -96,12 +96,16 @@ function listen(account) {
     if (account !== user) return;
     calendar.setWatch(snapshot.val() || {});
   }, failed));
-  subscriptions.push(watchMine(user,sdk,db,()=>{if(account===user && box.open && page==="orders")show(page);}));
+  let watchingReviews = false;
   const mine = sdk.query(ref('requests'), sdk.orderByChild('ownerUid'), sdk.equalTo(user.uid));
   subscriptions.push(sdk.onValue(mine, snapshot => {
     if (account !== user) return;
     history = Object.entries(snapshot.val() || {}).map(([id,r])=>({...r,id})).filter(r => r.ownerUid === user.uid)
       .sort((a,b) => b.createdAt - a.createdAt);
+    if (!watchingReviews && history.some(order => order.status === 'completed')) {
+      watchingReviews = true;
+      subscriptions.push(watchMine(user,sdk,db,()=>{if(account===user && box.open && page==="orders")show(page);}));
+    }
     document.dispatchEvent(new Event("librarychange"));
     const owned=collection(history);
     updateCount('library',owned.length);
