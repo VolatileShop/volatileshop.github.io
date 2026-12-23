@@ -1124,7 +1124,7 @@ function buyGame(id){
 }
 function openGameDetails(gameId,origin) {
     return showDetails(gameId, origin, {
-       viewed:g=>{if(!state.adminUser)recordView(dbService,g);remember(g);reviews.details(g);}, games:gameGroups, category:state.activeCategory, esc:escapeHtml,
+       viewed:g=>{if(!state.adminUser)recordView(dbService,g);remember(g);}, games:gameGroups, category:state.activeCategory, esc:escapeHtml,
       image:url=>sanitizeImageUrl(url)||FALLBACK_GAME_IMG, intro:introFor,
       favoriteButton, toggle:toggleFavorite, order:buyGame
     });
