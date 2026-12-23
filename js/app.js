@@ -1,7 +1,6 @@
 import {mountOS} from './os.js?v=61';
 import {studio,personalOrder} from './studio.js?v=61';
-import {initClub,adminClub,setWishes,followStore} from './club.js?v=61';
-import {recordView,showInsights,stopInsights} from './insights.js?v=61';
+import {initClub,setWishes,followStore} from './club.js?v=61';
 import {matchesSearch} from './search.js?v=58';
 import {offers,editOffers,readOffers,checkout} from './buy.js?v=61';
 import {initInbox,announcements} from './inbox.js?v=61';
@@ -523,26 +522,18 @@ function updateSoundToggleUI() {
 function openAdminModal() {
   unlockAudio();
   state.isAdminModalOpen = true;
-  if(state.adminUser&&state.activeAdminTab==='club')adminClub(true);
-  if(state.activeAdminTab==='insights'&&state.adminUser)showInsights(dbService,state,gameGroups);
   els.adminModal.classList.remove('hidden');
   document.body.classList.add('overflow-hidden');
   updateSoundToggleUI();
 }
 
 function closeAdminModal() {
-  adminClub(false);
-  stopInsights();
   state.isAdminModalOpen = false;
   els.adminModal.classList.add('hidden');
   document.body.classList.remove('overflow-hidden');
 }
 
 function switchAdminTab(tabName) {
-  adminClub(tabName==='club'&&!!state.adminUser);
-  if(tabName==='insights')showInsights(dbService,state,gameGroups);
-  else stopInsights();
-  document.getElementById("adminReviews").hidden=tabName!=="reviews";
   document.getElementById('adminNews').hidden=tabName!=='announcements';
   state.activeAdminTab = tabName;
   els.adminTabBtns.forEach((btn) => {
@@ -948,7 +939,6 @@ function renderAdminGames() {
 
 let stopTrends;
 function detachAdminSubscriptions() {
-  stopInsights();
   stopTrends?.();stopTrends=null;
   if (state.unsubRequests) {
     state.unsubRequests();
@@ -995,9 +985,7 @@ function attachAdminSubscriptions() {
 }
 
 function handleAdminAuthChange(user) {
-  reviews.manage(dbService,user,gameGroups,showToast);
   state.adminUser = user || null;
-  if(!user)adminClub(false);
 
   if (user) {
     const displayUser = (user.email || 'Yönetici').replace('@volatileshop.app', '');
@@ -1124,7 +1112,7 @@ function buyGame(id){
 }
 function openGameDetails(gameId,origin) {
     return showDetails(gameId, origin, {
-       viewed:g=>{if(!state.adminUser)recordView(dbService,g);remember(g);}, games:gameGroups, category:state.activeCategory, esc:escapeHtml,
+       viewed:g=>{remember(g);}, games:gameGroups, category:state.activeCategory, esc:escapeHtml,
       image:url=>sanitizeImageUrl(url)||FALLBACK_GAME_IMG, intro:introFor,
       favoriteButton, toggle:toggleFavorite, order:buyGame
     });

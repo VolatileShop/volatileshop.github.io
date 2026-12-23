@@ -272,6 +272,7 @@
       <form method="dialog"><button aria-label="Kapat" autofocus>×</button></form>
     </header>
     <div class="newsList">
+      <article><div class="releaseMeta"><b>v5.0.8</b><time datetime="2026-12-23">23 Ara 2026</time></div><h3>Panel düzenlemesi</h3><p>Yönetim menüsü sadeleştirildi.</p></article>
       <article><div class="releaseMeta"><b>v5.0.7</b><time datetime="2026-12-23">23 Ara 2026</time></div><h3>Daha sade profil</h3><p>Profil sekmesinde yalnızca kimlik kartın yer alıyor. Hesap işlemlerine karttaki dişli simgesinden ulaşabilirsin.</p></article>
       <article><div class="releaseMeta"><b>v5.0.6</b><time datetime="2026-12-23">23 Ara 2026</time></div><h3>Oyun detayları</h3><p>Oyuncu değerlendirmeleri bölümü oyun detaylarından kaldırıldı.</p></article>
       <article><div class="releaseMeta"><b>v5.0.5</b><time datetime="2026-12-23">23 Ara 2026</time></div><h3>Oyun bilgileri sadeleşti</h3><p>Oyun detaylarındaki bilgi alanında artık yalnızca desteklenen diller yer alıyor.</p></article>
@@ -471,15 +472,12 @@
               <span>Satış Takibi</span>
               <span id="pendingRequestsBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/25 text-purple-200">0</span>
             </button>
-            <button type="button" data-admin-tab="insights" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2">Analizler</button>
-            <button type="button" data-admin-tab="club" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2">Oyun İstekleri</button>
             <button type="button" data-admin-tab="games" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2">
               <span>Oyun Yönetimi</span>
               <span id="totalGamesBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-700 text-slate-300">0</span>
             </button>
             <button type="button" data-admin-tab="calendar" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap">Yakında</button>
             <button type="button" data-admin-tab="announcements" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap">Duyurular</button>
-            <button type="button" data-admin-tab="reviews" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap">Yorumlar</button>
             <button type="button" data-admin-tab="theme" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center gap-2">
               <span>Arka Plan &amp; Tema</span>
               <span id="bgActiveBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">Aktif</span>
@@ -491,13 +489,6 @@
 
             <!-- TAB 1: Satış Takibi -->
             <section id="adminNews" hidden></section>
-            <section id="adminReviews" hidden></section>
-            <section id="clubAdmin" hidden></section>
-            <section id="insights" hidden>
-              <header><h3>Mağaza performansı</h3><select aria-label="Analiz dönemi"><option value="1">Bugün</option><option value="7" selected>Son 7 gün</option><option value="30">Son 30 gün</option></select></header>
-              <article></article>
-              <p>UTC günlerine ve yönlendirme tarihine göre hesaplanır. Dönüşüm, kayıtlı İtemSatış yönlendirmeleri içinde onayladığın satışların payıdır. Silinen kayıtlar hariçtir. Mağaza detay açılışları bu sürümden itibaren sayılır. Tekrarlar olabilir.</p>
-            </section>
             <div id="adminTabRequests" class="space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-center gap-1.5 bg-void/80 p-1 rounded-xl border border-slate-800 w-fit">
@@ -775,6 +766,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=61"></script>
+  <script type="module" src="./js/app.js?v=62"></script>
 </body>
 </html>
