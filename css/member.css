@@ -93,8 +93,10 @@
 .dashboard #memberBody .primary { font-size:15px; padding:12px 18px }
 .dashboard #memberBody [data-remove] { background:#fa588c15; color:#ff82ae; border-color:#fc7faf44; padding:11px }
 .dashboard [data-remove] svg { fill:currentColor }
-.orderState { padding:7px 14px; background:#ffc86814; color:#ffd789; font-size:13px; font-weight:700; border-radius:24px }
+.orderActions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:10px; margin-left:auto }
+.orderState { padding:7px 14px; background:#ffc86814; color:#ffd789; font-size:13px; font-weight:700; border-radius:24px; white-space:nowrap }
 .orderState.done { color:#77efbf; background:#32d69b18 }
+.orderState.retry { color:#ffb4c8; background:#fb718524 }
 .dashboard .memberPic { width:64px; height:64px; font-size:26px; border-radius:18px }
 .dashboard .memberRow { font-size:20px }
 .dashboard .memberRow > div { min-width:0 }
@@ -117,6 +119,7 @@
   .libraryItem { display:grid; grid-template-columns:minmax(0,1fr) auto; padding:12px; gap:14px; position:relative }
   .libraryItem img { grid-column:1/-1; width:100%; max-width:none; max-height:215px }
   .libraryItem > div { grid-column:1/-1 }
+  .orderActions { width:100%; justify-content:space-between; margin-left:0 }
   .libraryItem h3 { font-size:21px }
   .orderState { justify-self:start }
   .dashboard .memberRow { font-size:16px; padding:12px }

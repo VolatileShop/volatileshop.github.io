@@ -194,14 +194,27 @@ function accountView(mode) {
   if (mode === 'orders') return tabs + (history.map(r => {
     const game = catalog.find(g => g.id === r.gameId || g.variants?.some(v => v.id === r.gameId));
     const done = r.status === 'completed';
-    const awaitingCode = r.status === 'awaiting_code' && r.category === 'PSN';
+    const isPsnKey = !done && r.category === 'PSN' && r.source !== 'itemsatis';
+    const sentAt = Number(r.psnCodeSentAt || 0);
+    const expired = isPsnKey && r.status === 'pending' && (!sentAt || Date.now() >= sentAt + 180000);
+    const canSendCode = isPsnKey && (r.status === 'awaiting_code' || expired);
+    const stateLabel = done
+      ? 'Tamamlandı'
+      : r.status === 'awaiting_code' && isPsnKey
+        ? (r.retryRequestedAt ? 'Yeni Kod İsteniyor' : 'PSN Kodu Bekleniyor')
+        : expired
+          ? 'Kod Süresi Doldu · Satış onayı bekliyor'
+          : 'Satış onayı bekliyor';
+    const stateClass = done ? 'done' : (canSendCode ? 'retry' : '');
+    const btnLabel = (r.retryRequestedAt || expired || sentAt) ? 'Tekrar Kod Gönder' : 'PSN Kodu Gönder';
     return `<article class="libraryItem purchase">
       ${cover(game)}
       <div><small>${escape(r.category)} · ${new Date(r.createdAt).toLocaleDateString('tr-TR',{dateStyle:'medium'})}</small>
       <h3>${escape(r.gameName)}</h3>${done ? reviewLabel(r.id,escape) : ""}</div>
-      ${awaitingCode
-        ? `<button class="primary" data-retry-code="${escape(r.id)}">${r.retryRequestedAt ? 'Yeni Kod Gönder' : 'PSN Kodu Gönder'} ${icon('arrow')}</button>`
-        : `<span class="orderState ${done ? 'done' : ''}">${done ? 'Tamamlandı' : 'Onay bekliyor'}</span>`}
+      <div class="orderActions">
+        <span class="orderState ${stateClass}">${stateLabel}</span>
+        ${canSendCode ? `<button class="primary" data-retry-code="${escape(r.id)}">${btnLabel} ${icon('arrow')}</button>` : ''}
+      </div>
     </article>`;
   }).join('') || emptyList(mode,'Doğrulanmış hesabınla verdiğin yeni siparişler burada görünecek.'));
   if(mode==='account')return identity + '<button data-view="profile">Profile dön</button>' + logout + remove;

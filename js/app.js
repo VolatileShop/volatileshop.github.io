@@ -13,7 +13,7 @@ import {burst,transitionGrid,observeCards} from './motion.js?v=34';
 import {setAtmosphere} from './atmosphere.js?v=66';
 import { showDetails, refreshHeart } from './details.js?v=67';
 import * as calendar from './calendar.js?v=66';
-import { initMembers, favoriteButton, toggleFavorite, promptMemberLogin } from './member.js?v=70';
+import { initMembers, favoriteButton, toggleFavorite, promptMemberLogin } from './member.js?v=71';
 import { showLatest, introFor } from './spotlight.js?v=67';
 import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=70';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
@@ -2137,7 +2137,7 @@ function bindEvents() {
       itemsatisUsername: req.itemsatisUsername || '',
       deadline: Date.now() + PSN_CODE_DURATION_MS,
       submitted: false,
-      isRetry: Boolean(req.retryRequestedAt),
+      isRetry: Boolean(req.retryRequestedAt || req.psnCodeSentAt),
       handledRetryAt: Number(req.retryRequestedAt || 0)
     });
   });
