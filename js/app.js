@@ -1,5 +1,5 @@
 import {escapeHtml,sanitizeImageUrl,FALLBACK_GAME_IMG,getPlatformBadgeClasses,formatDateTime} from './display.js?v=64';
-import {mountOS} from './os.js?v=64';
+import {mountOS} from './os.js?v=65';
 import {studio,personalOrder} from './studio.js?v=64';
 import {initClub,setWishes,followStore} from './club.js?v=64';
 import {matchesSearch} from './search.js?v=58';

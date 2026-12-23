@@ -38,10 +38,13 @@ function switchTo(i,change=true){
  section=i;document.body.dataset.os=i;
  [...nav.querySelectorAll('[data-section]')].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
  panel.replaceChildren();
- if(i)panel.append(el('h2',['','Senin için','Çıkış takvimi','Volatile Club',player()][i]));
- const links=group(...entries[i].map(([label,run])=>btn(label,run)));
- if(!i)links.append(btn('⌕　Ctrl K',commands,'quick5'));
- panel.append(links);
+ panel.hidden=i===2;
+ if(!panel.hidden){
+  if(i)panel.append(el('h2',['','Senin için','','Volatile Club',player()][i]));
+  const links=group(...entries[i].map(([label,run])=>btn(label,run)));
+  if(!i)links.append(btn('⌕　Ctrl K',commands,'quick5'));
+  panel.append(links);
+ }
  if(change){
   const tab=$('[data-category="'+(i===2?'Yakında':'Tümü')+'"]');
   if(tab){tab.click();switchTo(i,false)}
