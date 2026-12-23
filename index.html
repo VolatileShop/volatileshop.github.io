@@ -497,6 +497,11 @@
 
         <!-- STAGE 3: PSN 6-Digit Code with 3-Minute Timer -->
         <form id="psnCodeStageForm" class="hidden p-5 sm:p-6 space-y-5" novalidate>
+          <div id="psnRetryNotice" class="hidden p-3.5 rounded-xl bg-amber-500/15 border border-amber-400/45 text-xs text-amber-200">
+            <strong class="block text-amber-300 mb-0.5">Yeni Kod İsteniyor</strong>
+            Önceki kodun süresi dolduğu veya işlem tamamlanmadığı için yönetici sizden yeni bir 6 haneli PSN giriş kodu bekliyor.
+          </div>
+
           <div id="psnStageSummary" class="p-3.5 rounded-xl bg-panel/90 border border-slate-800 text-xs space-y-1 text-slate-300"></div>
 
           <div id="psnTimerBox" class="psn-timer-box">
@@ -1031,6 +1036,6 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"></div>
 
   <!-- App Script (ES Module) -->
-  <script type="module" src="./js/app.js?v=69"></script>
+  <script type="module" src="./js/app.js?v=70"></script>
 </body>
 </html>

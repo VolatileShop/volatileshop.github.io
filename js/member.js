@@ -194,11 +194,14 @@ function accountView(mode) {
   if (mode === 'orders') return tabs + (history.map(r => {
     const game = catalog.find(g => g.id === r.gameId || g.variants?.some(v => v.id === r.gameId));
     const done = r.status === 'completed';
+    const awaitingCode = r.status === 'awaiting_code' && r.category === 'PSN';
     return `<article class="libraryItem purchase">
       ${cover(game)}
       <div><small>${escape(r.category)} · ${new Date(r.createdAt).toLocaleDateString('tr-TR',{dateStyle:'medium'})}</small>
       <h3>${escape(r.gameName)}</h3>${done ? reviewLabel(r.id,escape) : ""}</div>
-      <span class="orderState ${done ? 'done' : ''}">${done ? 'Tamamlandı' : 'Satış onayı bekliyor'}</span>
+      ${awaitingCode
+        ? `<button class="primary" data-retry-code="${escape(r.id)}">${r.retryRequestedAt ? 'Yeni Kod Gönder' : 'PSN Kodu Gönder'} ${icon('arrow')}</button>`
+        : `<span class="orderState ${done ? 'done' : ''}">${done ? 'Tamamlandı' : 'Onay bekliyor'}</span>`}
     </article>`;
   }).join('') || emptyList(mode,'Doğrulanmış hesabınla verdiğin yeni siparişler burada görünecek.'));
   if(mode==='account')return identity + '<button data-view="profile">Profile dön</button>' + logout + remove;
@@ -380,6 +383,13 @@ export function initMembers(service, getGames, render, open, openAdmin) {
     if (data.action) run(actions[data.action]);
     if (data.remove) toggleFavorite(data.remove);
     if (data.order) { box.close(); order(data.order); }
+    if (data.retryCode) {
+      const req = history.find(r => r.id === data.retryCode);
+      if (req) {
+        box.close();
+        document.dispatchEvent(new CustomEvent('volatileshop-open-psn-retry', { detail: req }));
+      }
+    }
   };
   document.addEventListener('calendar-update', () => {
     if (verified() && box.open && page === 'waiting') show(page);

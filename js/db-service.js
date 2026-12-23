@@ -447,7 +447,7 @@ class DbService {
       status: nextStatus
     };
     const member = this.auth.currentUser;
-    if (member?.emailVerified && !isAdmin(member)) {
+    if (member && !isAdmin(member)) {
       payload.ownerUid = member.uid;
     }
 
@@ -499,6 +499,57 @@ class DbService {
       status: 'pending'
     });
     return { psnCode: cleanCode, psnCodeSentAt: sentAtApprox, status: 'pending' };
+  }
+
+  subscribeRequestById(reqId, callback, onError) {
+    if (!reqId) return () => {};
+    if (!this.isLive) {
+      const wrapped = (list) => {
+        const found = list.find((r) => r.id === reqId) || null;
+        callback(found);
+      };
+      this.demoListeners.requests.add(wrapped);
+      wrapped(this._mapRequestsObject(this._readDemo().requests));
+      return () => this.demoListeners.requests.delete(wrapped);
+    }
+
+    const reqRef = this.sdk.ref(this.db, `requests/${reqId}`);
+    return this.sdk.onValue(
+      reqRef,
+      (snapshot) => {
+        const val = snapshot.val();
+        callback(val ? { id: reqId, ...val } : null);
+      },
+      (error) => {
+        if (onError) onError(error);
+      }
+    );
+  }
+
+  async requestNewPsnCode(reqId) {
+    const requestedAt = Date.now();
+    if (!this.isLive) {
+      const state = this._readDemo();
+      const entry = state.requests?.[reqId];
+      if (!entry) {
+        throw new Error('Talep kaydı bulunamadı.');
+      }
+      delete entry.psnCode;
+      delete entry.psnCodeSentAt;
+      entry.status = 'awaiting_code';
+      entry.retryRequestedAt = requestedAt;
+      this._writeDemo(state);
+      this._notifyDemoListeners('requests');
+      return { id: reqId, ...entry };
+    }
+
+    await this.sdk.update(this.sdk.ref(this.db, `requests/${reqId}`), {
+      status: 'awaiting_code',
+      psnCode: null,
+      psnCodeSentAt: null,
+      retryRequestedAt: this.sdk.serverTimestamp()
+    });
+    return { id: reqId, status: 'awaiting_code', retryRequestedAt: requestedAt + (this.offset || 0) };
   }
 
   subscribeAdminKeys(callback, onError) {

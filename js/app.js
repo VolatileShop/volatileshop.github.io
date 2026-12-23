@@ -13,9 +13,9 @@ import {burst,transitionGrid,observeCards} from './motion.js?v=34';
 import {setAtmosphere} from './atmosphere.js?v=66';
 import { showDetails, refreshHeart } from './details.js?v=67';
 import * as calendar from './calendar.js?v=66';
-import { initMembers, favoriteButton, toggleFavorite, promptMemberLogin } from './member.js?v=69';
+import { initMembers, favoriteButton, toggleFavorite, promptMemberLogin } from './member.js?v=70';
 import { showLatest, introFor } from './spotlight.js?v=67';
-import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=69';
+import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=70';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -73,6 +73,8 @@ const state = {
   verifiedKeyCode: null,
   psnSession: null,
   psnTimerInterval: null,
+  unsubCustomerPsnReq: null,
+  watchedPsnReqId: null,
 
   // Admin modal state
   isAdminModalOpen: false,
@@ -144,6 +146,7 @@ const els = {
   requestFormError: document.getElementById('requestFormError'),
   submitRequestBtn: document.getElementById('submitRequestBtn'),
   psnCodeStageForm: document.getElementById('psnCodeStageForm'),
+  psnRetryNotice: document.getElementById('psnRetryNotice'),
   psnStageSummary: document.getElementById('psnStageSummary'),
   psnTimerBox: document.getElementById('psnTimerBox'),
   psnCountdownText: document.getElementById('psnCountdownText'),
@@ -516,9 +519,9 @@ function renderGamesGrid() {
 function savePendingPsnSession(sessionObj) {
   try {
     if (sessionObj) {
-      sessionStorage.setItem(PSN_SESSION_STORAGE_KEY, JSON.stringify(sessionObj));
+      localStorage.setItem(PSN_SESSION_STORAGE_KEY, JSON.stringify(sessionObj));
     } else {
-      sessionStorage.removeItem(PSN_SESSION_STORAGE_KEY);
+      localStorage.removeItem(PSN_SESSION_STORAGE_KEY);
     }
   } catch {
     // Sessizce geç
@@ -527,7 +530,7 @@ function savePendingPsnSession(sessionObj) {
 
 function loadPendingPsnSession() {
   try {
-    const raw = sessionStorage.getItem(PSN_SESSION_STORAGE_KEY);
+    const raw = localStorage.getItem(PSN_SESSION_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (parsed && parsed.reqId && parsed.gameName && parsed.keyCode) {
@@ -537,6 +540,66 @@ function loadPendingPsnSession() {
     // Sessizce geç
   }
   return null;
+}
+
+function stopCustomerPsnWatch() {
+  if (state.unsubCustomerPsnReq) {
+    state.unsubCustomerPsnReq();
+    state.unsubCustomerPsnReq = null;
+  }
+  state.watchedPsnReqId = null;
+}
+
+function openRequestModalWithPsnRetry(sessionObj) {
+  if (!dbService.hasAuthenticatedUser()) return;
+  if (!state.isRequestModalOpen) {
+    state.isRequestModalOpen = true;
+    els.requestModal.classList.remove('hidden');
+    document.body.classList.add('overflow-hidden');
+  }
+  startPsnCodeStage(sessionObj);
+}
+
+function watchCustomerPsnRequest(reqId) {
+  if (!reqId || !dbService.hasAuthenticatedUser()) return;
+  if (state.watchedPsnReqId === reqId && state.unsubCustomerPsnReq) return;
+  stopCustomerPsnWatch();
+  state.watchedPsnReqId = reqId;
+
+  state.unsubCustomerPsnReq = dbService.subscribeRequestById(
+    reqId,
+    (req) => {
+      if (!req || req.status === 'completed') {
+        savePendingPsnSession(null);
+        stopCustomerPsnWatch();
+        return;
+      }
+
+      const cached = loadPendingPsnSession();
+      if (req.status === 'awaiting_code' && req.category === 'PSN') {
+        const retryAt = Number(req.retryRequestedAt || 0);
+        const alreadyHandledRetry = cached && cached.reqId === reqId && Number(cached.handledRetryAt || 0) === retryAt && !cached.submitted;
+        if (retryAt > 0 && !alreadyHandledRetry && (!cached || cached.submitted || Number(cached.handledRetryAt || 0) !== retryAt)) {
+          const nextSession = {
+            reqId,
+            keyCode: req.key || cached?.keyCode || '',
+            gameId: req.gameId || cached?.gameId || '',
+            gameName: req.gameName || cached?.gameName || '',
+            itemsatisUsername: req.itemsatisUsername || cached?.itemsatisUsername || '',
+            deadline: Date.now() + PSN_CODE_DURATION_MS,
+            submitted: false,
+            isRetry: true,
+            handledRetryAt: retryAt
+          };
+          showToast('Yönetici yeni 6 haneli PSN kodu istedi! Lütfen güncel kodu girin.', 'warning');
+          openRequestModalWithPsnRetry(nextSession);
+        }
+      }
+    },
+    () => {
+      // Sessizce geç
+    }
+  );
 }
 
 function stopPsnTimer() {
@@ -584,13 +647,15 @@ function startPsnCodeStage(sessionObj) {
   stopPsnTimer();
   state.psnSession = sessionObj;
   savePendingPsnSession(sessionObj);
+  watchCustomerPsnRequest(sessionObj.reqId);
 
-  els.requestModalTitle.textContent = '6 Haneli PSN Giriş Kodu';
+  els.requestModalTitle.textContent = sessionObj.isRetry ? 'Yeni 6 Haneli PSN Kodu Gerekli' : '6 Haneli PSN Giriş Kodu';
   els.requestModalSubtitle.textContent = 'Kodunuzu 3 dakika içinde girin; girdiğiniz an yönetici paneline iletilir.';
 
   els.customerRequestForm.classList.add('hidden');
   els.requestSuccessView.classList.add('hidden');
   els.psnCodeStageForm.classList.remove('hidden');
+  els.psnRetryNotice.classList.toggle('hidden', !sessionObj.isRetry);
   els.psnCodeError.classList.add('hidden');
   els.psnCodeInput.value = '';
 
@@ -690,7 +755,7 @@ function resetRequestModalState(preferredGameId = null) {
   els.requestFormError.textContent = '';
 
   const pendingSession = loadPendingPsnSession();
-  if (pendingSession) {
+  if (pendingSession && !pendingSession.submitted) {
     els.resumePsnText.textContent = `${pendingSession.gameName} (${pendingSession.keyCode})`;
     els.resumePsnBanner.classList.remove('hidden');
   } else {
@@ -821,7 +886,10 @@ async function handleCustomerRequestSubmit(e) {
         gameId: game.id,
         gameName: game.name,
         itemsatisUsername,
-        deadline: Date.now() + PSN_CODE_DURATION_MS
+        deadline: Date.now() + PSN_CODE_DURATION_MS,
+        submitted: false,
+        isRetry: false,
+        handledRetryAt: 0
       });
       showToast('Form doğrulandı! Şimdi 3 dakika içinde 6 haneli PSN kodunuzu girin.', 'info');
       return;
@@ -877,7 +945,12 @@ async function handlePsnCodeSubmit(e) {
     const finished = { ...state.psnSession };
     stopPsnTimer();
     state.psnSession = null;
-    savePendingPsnSession(null);
+    savePendingPsnSession({
+      ...finished,
+      submitted: true,
+      isRetry: false
+    });
+    watchCustomerPsnRequest(finished.reqId);
 
     els.psnCodeStageForm.classList.add('hidden');
     els.requestSuccessView.classList.remove('hidden');
@@ -1211,13 +1284,17 @@ function updateAdminCountdowns() {
   pills.forEach((el) => {
     const expiresAt = Number(el.dataset.psnExpires || 0);
     const remaining = Math.max(0, expiresAt - serverNow);
+    const card = el.closest('[data-req-card]');
+    const retryBtn = card?.querySelector('[data-retry-psn]');
     el.classList.remove('is-warning', 'is-expired');
     if (remaining <= 0) {
       el.classList.add('is-expired');
       el.textContent = 'Süresi Doldu (3 dk)';
+      if (retryBtn) retryBtn.classList.remove('hidden');
     } else {
       if (remaining <= 45000) el.classList.add('is-warning');
       el.textContent = `Kalan Süre: ${formatCountdown(remaining)}`;
+      if (retryBtn) retryBtn.classList.add('hidden');
     }
   });
 }
@@ -1266,8 +1343,11 @@ function renderAdminRequests() {
         expiryPillHtml = `<span class="req-code-pill ${cls}" data-psn-expires="${expiryInfo.expiresAt}">${escapeHtml(text)}</span>`;
       }
 
+      const isExpired = expiryInfo ? expiryInfo.remaining <= 0 : false;
+      const canRetryPsn = !isDone && req.category === 'PSN' && Boolean(req.psnCode);
+
       return `
-        <div class="p-4 rounded-2xl bg-panel/90 border ${isDone ? 'border-emerald-500/25 opacity-80' : 'border-purple-500/35'} flex flex-col justify-between gap-3.5">
+        <div data-req-card="${escapeHtml(req.id)}" class="p-4 rounded-2xl bg-panel/90 border ${isDone ? 'border-emerald-500/25 opacity-80' : 'border-purple-500/35'} flex flex-col justify-between gap-3.5">
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -1326,18 +1406,20 @@ function renderAdminRequests() {
                 </div>
                 ${expiryPillHtml ? `<div>${expiryPillHtml}</div>` : ''}
               </div>` : isAwaitingCode && req.category === 'PSN' ? `
-              <div class="px-3 py-2.5 rounded-xl bg-sky-500/10 border border-sky-400/25 text-xs text-sky-200">
-                Müşteri şu an 3 dakikalık ekrandan <strong>6 haneli PSN kodunu</strong> giriyor...
+              <div class="px-3 py-2.5 rounded-xl ${req.retryRequestedAt ? 'bg-amber-500/15 border-amber-400/40 text-amber-200' : 'bg-sky-500/10 border-sky-400/25 text-sky-200'} border text-xs">
+                ${req.retryRequestedAt
+                  ? '<strong>Tamamlanmadı olarak işaretlendi:</strong> Müşteriden yeni 6 haneli PSN kodu bekleniyor...'
+                  : 'Müşteri şu an 3 dakikalık ekrandan <strong>6 haneli PSN kodunu</strong> giriyor...'}
               </div>` : ''}
             </div>
           </div>
 
-          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+          <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
               data-toggle-req="${escapeHtml(req.id)}"
               data-next-status="${isDone ? 'pending' : 'completed'}"
-              class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold border transition-colors ${
+              class="flex-1 min-w-[140px] py-2 px-3 rounded-xl text-xs font-semibold border transition-colors ${
                 isDone
                   ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
                   : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/35'
@@ -1345,6 +1427,15 @@ function renderAdminRequests() {
             >
               ${isDone ? 'Bekliyora Al' : '✓ Tamamlandı İşaretle'}
             </button>
+            ${canRetryPsn ? `
+            <button
+              type="button"
+              data-retry-psn="${escapeHtml(req.id)}"
+              class="py-2 px-3 rounded-xl text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/40 transition-colors ${isExpired ? '' : 'hidden'}"
+              title="3 dakikalık süre dolduğu için müşteriden yeni 6 haneli PSN kodu iste"
+            >
+              ↺ Tamamlanmadı
+            </button>` : ''}
             <button
               type="button"
               data-delete-req="${escapeHtml(req.id)}"
@@ -1903,6 +1994,21 @@ function bindEvents() {
       return;
     }
 
+    const retryBtn = e.target.closest('[data-retry-psn]');
+    if (retryBtn) {
+      const reqId = retryBtn.dataset.retryPsn;
+      retryBtn.disabled = true;
+      try {
+        await dbService.requestNewPsnCode(reqId);
+        showToast('Tamamlanmadı olarak işaretlendi. Müşteriden yeni 6 haneli PSN kodu bekleniyor.', 'warning');
+      } catch (err) {
+        console.error('Yeni kod isteme hatası:', err);
+        showToast('Yeni kod isteği gönderilemedi.', 'error');
+        retryBtn.disabled = false;
+      }
+      return;
+    }
+
     const delBtn = e.target.closest('[data-delete-req]');
     if (delBtn) {
       if (!confirm('Bu talep kaydını kalıcı olarak silmek istiyor musunuz?')) return;
@@ -2018,6 +2124,23 @@ function bindEvents() {
       if (state.isAdminModalOpen) closeAdminModal();
     }
   });
+
+  // Member Siparişlerim ekranından yeni PSN kodu gönderme
+  document.addEventListener('volatileshop-open-psn-retry', (e) => {
+    const req = e.detail;
+    if (!req) return;
+    openRequestModalWithPsnRetry({
+      reqId: req.id,
+      keyCode: req.key || '',
+      gameId: req.gameId || '',
+      gameName: req.gameName || '',
+      itemsatisUsername: req.itemsatisUsername || '',
+      deadline: Date.now() + PSN_CODE_DURATION_MS,
+      submitted: false,
+      isRetry: Boolean(req.retryRequestedAt),
+      handledRetryAt: Number(req.retryRequestedAt || 0)
+    });
+  });
 }
 
 async function bootstrap() {
@@ -2093,8 +2216,14 @@ async function bootstrap() {
 
     if (dbService.isLive) initMembers(dbService, gameGroups, renderGamesGrid, buyGame, openAdminModal);
     dbService.onAuthChange((account) => {
-      if (!account && state.isRequestModalOpen) {
-        closeRequestModal();
+      if (!account) {
+        stopCustomerPsnWatch();
+        if (state.isRequestModalOpen) closeRequestModal();
+      } else {
+        const savedPsn = loadPendingPsnSession();
+        if (savedPsn?.reqId) {
+          watchCustomerPsnRequest(savedPsn.reqId);
+        }
       }
       const user = !dbService.isLive || isAdmin(account) ? account : null;
       handleAdminAuthChange(user);
