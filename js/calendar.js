@@ -1,8 +1,8 @@
-import {matchesSearch} from './search.js?v=54';
-import {releaseEvents,trackChanges} from './inbox.js?v=54';
+import {matchesSearch} from './search.js?v=59';
+import {releaseEvents,trackChanges} from './inbox.js?v=59';
 import {burst,observeCards,transitionGrid} from './motion.js?v=34';
-import {showDetails,refreshHeart,metadata} from './details.js?v=54';
-import { isAdmin } from './db-service.js?v=54';
+import {showDetails,refreshHeart,metadata} from './details.js?v=59';
+import { isAdmin } from './db-service.js?v=59';
 
 const $ = id => document.getElementById(id);
 const panel = $('calendar'), manager = $('calendarAdmin');

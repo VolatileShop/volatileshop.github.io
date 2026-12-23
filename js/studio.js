@@ -1,8 +1,8 @@
-import {metadata,bulletins} from './details.js?v=54';
-import {preferences,memberScope} from './member.js?v=54';
-import {upcoming,calendarDetails,followedNames} from './calendar.js?v=54';
-import {offers} from './buy.js?v=54';
-import {connect,pulse,pushOptions,leaderboard,eventFans} from './live.js?v=54';
+import {metadata,bulletins} from './details.js?v=59';
+import {preferences,memberScope} from './member.js?v=59';
+import {upcoming,calendarDetails,followedNames} from './calendar.js?v=59';
+import {offers} from './buy.js?v=59';
+import {connect,pulse,pushOptions,leaderboard,eventFans} from './live.js?v=59';
 const $=s=>document.querySelector(s),root=document.documentElement;
 function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
 function btn(label,fn){const n=el('button',label);n.type='button';n.onclick=fn;return n}

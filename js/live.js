@@ -1,5 +1,5 @@
-import {memberScope} from './member.js?v=54';
-import {risingIds} from './trends.js?v=54';
+import {memberScope} from './member.js?v=59';
+import {risingIds} from './trends.js?v=59';
 const server='https://volatile-live.volatileshop.workers.dev';
 const call=async(path,data={})=>{
  const r=await fetch(server+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});

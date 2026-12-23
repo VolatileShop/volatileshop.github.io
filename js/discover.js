@@ -1,5 +1,5 @@
-import {metadata,loaded} from './details.js?v=54';
-import {preferences} from './member.js?v=54';
+import {metadata,loaded} from './details.js?v=59';
+import {preferences} from './member.js?v=59';
 
 const root=document.querySelector('#discover'), rail=document.querySelector('#pickRail');
 const tabs=[...root.querySelectorAll('.pickTabs button')];

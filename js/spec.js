@@ -1,6 +1,6 @@
-import {metadata} from './details.js?v=54';
-import {memberScope} from './member.js?v=54';
-import {upcoming,calendarDetails} from './calendar.js?v=54';
+import {metadata} from './details.js?v=59';
+import {memberScope} from './member.js?v=59';
+import {upcoming,calendarDetails} from './calendar.js?v=59';
 const key=()=> 'vs.pc5.'+memberScope();
 let memory=new Map();
 function pc(){try{return memory.get(key())||JSON.parse(localStorage.getItem(key()))}catch{return null}}
@@ -67,27 +67,4 @@ export function hardware(body,el,btn,games,go){
  form.append(el('button','Kaydet ve karşılaştır','hot5'),clear);
  form.onsubmit=e=>{e.preventDefault();const values=inputs.map(n=>n.value.trim());memory.set(key(),values);try{localStorage.setItem(key(),JSON.stringify(values))}catch{}draw();document.dispatchEvent(new Event('pc5'));out.scrollIntoView({block:'nearest'})};
  body.append(el('p','Bilgiler yalnızca bu tarayıcıda tutulur. '+info),form,out);draw();
-}
-const guides=[
- [/rayman/i,'Hassas atlayışlar ve ritim arayanlar için.','Hikâye odaklı uzun diyaloglar arıyorsan başka bir tür seç.','Kısa bölümlerle ilerlenebilir.','Önceki oyunlar şart değil.'],
- [/uncharted/i,'Sinematik anlatım, bulmaca ve keşif seviyorsan.','Tamamen serbest bir dünya arıyorsan çizgisel yapı sınırlayıcı gelebilir.','Hikâye için uzun oturumlar daha uygun.','Önceki oyunlar karakterlerin geçmişine bağlam katar.'],
- [/ufc|mortal kombat/i,'Zamanlama ve teknik dövüş öğrenmek isteyenlere.','Çevrim içi rekabet arıyorsan bu ilan uygun değil.','Kısa maçlar için uygun.','Dövüşleri öğrenmek için önceki oyunlar şart değil.'],
- [/^fc \d/i,'Futbol ve takım yönetimini sevenlere.','Çevrim içi takım kurmayı hedefliyorsan bu ilan uygun değil.','Tek maçlık oturumlar için uygun.','Önceki sürüm şart değil.'],
- [/silent hill|horror|korku/i,'Atmosfer ve gerilim arayanlara.','Yoğun korku ögelerinden hoşlanmıyorsan dikkat.'],
- [/gta|grand theft|open world|açık dünya/i,'Serbest keşif ve geniş haritalar arayanlara.','Kısa ve doğrusal görevler arıyorsan önce oynanışa bak.'],
- [/call of duty|gears of war|shooter|fps/i,'Hızlı çatışma ve nişancılık sevenlere.','Çevrim içi modlar satış kapsamına dahil değil.'],
- [/aksiyon|action|phantom blade|control resonant/i,'Hareket ve mücadele odaklı oyunları sevenlere.','Sakin bir deneyim için oynanış temposunu incele.']
-];
-export function guide({game,m,panel},el,btn,hardware){
- const area=panel.querySelector('.gdBody'),wrap=el('details',null,'spec4');
- wrap.append(el('summary','Bu oyun bana göre mi?'));
- const row=guides.find(([re])=>re.test(game.name+' '+(m.genre||'')));
- if(row)row.slice(1).forEach((s,i)=>wrap.append(el('p',['Sana göre olabilir','Dikkat','Oturum süresi','Seri sırası'][i]+' · '+s)));
- else wrap.append(el('p','Bu oyun için henüz editör değerlendirmesi yok.'));
- wrap.append(el('p','Dil · '+(m.tr===true?'Steam’de Türkçe listeleniyor.':m.tr===false?'Steam’de Türkçe listelenmiyor.':'Türkçe desteği doğrulanmadı.')),el('small','VolatileShop editör notu · Tür bilgisine dayalı öneri. Çıkmamış oyunların içeriği değişebilir.'));
- area.prepend(wrap);
- if(desktop(game)||game.platforms?.includes('PC')){
-  wrap.append(btn('Bilgisayarım kaldırır mı?',hardware));
-  if(pc())wrap.append(report(m,pc(),el),el('small',info));
- }
 }

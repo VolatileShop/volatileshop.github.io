@@ -1,8 +1,8 @@
-import {offers} from './buy.js?v=54';
+import {offers} from './buy.js?v=59';
 let headlines=[];
 export const bulletins=()=>headlines;
-import {gameLight} from './atmosphere.js?v=54';
-import { installPreviews } from './previews.js?v=54';
+import {gameLight} from './atmosphere.js?v=59';
+import { installPreviews } from './previews.js?v=59';
 const panel=document.createElement('dialog');
 panel.id='gameDetails';
 panel.setAttribute('aria-labelledby','detailTitle');
@@ -111,13 +111,7 @@ export async function showDetails(id,origin,api){
   const cover=api.image(game.imageUrl);
   const shots=m.shots||[];
   const source=m.platform==='PC'?'Steam':m.platform==='Nintendo'?'Nintendo':'PlayStation';
-  const modeNames={solo:'Tek oyunculu',multi:'Çok oyunculu',coop:'Eşli oyun'};
-  const facts=[
-    ['Oyun modu',!api.upcoming?'Çevrim içi özellikler yok':m.modes?.map(x=>modeNames[x]).filter(Boolean).join(' · ')],
-    ['Türkçe',m.tr===false?'Listelenmiyor':m.turkishSupport?.join(' · ')||(m.tr?'Destekleniyor':'')],
-    ['Ana hikâye · Tahmini',m.storyTime],
-    ['Geliştirici',m.dev]
-  ].filter(([,value])=>value);
+  const languages=m.languages || (m.turkishSupport?.length?'Türkçe · '+m.turkishSupport.join(' · '):m.tr===true?'Türkçe destekleniyor':'');
   const logo=/^\d+$/.test(m.steam)?'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/'+m.steam+'/logo.png':'';
   const bounds=origin?.getBoundingClientRect();
   panel.style.setProperty('--tone',m.color||(api.upcoming?'hsl('+(parseInt(id.slice(-3),36)%310 || 230)+',85%,75%)':'#9aaaff'));
@@ -140,14 +134,12 @@ export async function showDetails(id,origin,api){
       ${shots.length>1?`<div class="gdScenes"><button aria-label="Önceki sahne">‹</button><output></output><button aria-label="Sonraki sahne">›</button></div>`:''}
     </section>
     <div class="gdBody">
-      ${facts.length?`<div class="gdOverview">${facts.map(([k,v])=>`<div><small>${k}${m.steam&&['Türkçe','Oyun modu'].includes(k)?' · Steam PC':''}</small><strong>${esc(v)}</strong></div>`).join('')}</div>`:''}
       ${api.upcoming?api.links(game,m):''}
-      ${[['Minimum sistem',m.minimum],['Önerilen sistem',m.recommended],['Desteklenen diller',m.languages]].filter(x=>x[1]).map(([k,v])=>`<details class="spec4"><summary>${k}</summary><p>${esc(v)}</p></details>`).join('')}
+      ${languages?`<details class="spec4"><summary>Desteklenen diller</summary><p>${esc(languages)}</p></details>`:''}
       ${m.gameplay&&m.gameplay!==m.video?'<button class="spec4" id="play4">▶ Oynanış videosu</button>':''}
       ${shots.length?`<h3>Oyun içinden</h3><div class="gdGallery">${shots.map((src,i)=>`<button aria-label="Görsel ${i+1}"><img loading="lazy" alt="" src="${esc(src.replace('.1920x1080.', '.600x338.'))}"></button>`).join('')}</div>`:''}
       ${m.source?`<div class="gdFacts"><a href="${esc(m.source)}" target="_blank" rel="noopener noreferrer">${source} sayfası ↗</a>
 </div>`:''}
-      ${m.pc?`<details><summary>Minimum sistem gereksinimleri · PC</summary><dl>${Object.entries(m.pc).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details>`:''}
       ${others.length?`<h3>Bunlar da ilgini çekebilir</h3><div class="gdOthers">${others.map(g=>`<button>${api.image(g.imageUrl)?`<img loading="lazy" alt="" src="${esc(api.image(g.imageUrl))}">`:'<span class="gdBlank" aria-hidden="true">✦</span>'}${esc(g.name)}</button>`).join('')}</div>`:''}
     </div>
     <dialog class="gdZoom" aria-label="Ekran görüntüleri"><img alt=""><button aria-label="Galeriyi kapat">×</button><button aria-label="Önceki">‹</button><button aria-label="Sonraki">›</button><output></output></dialog>`;
@@ -159,7 +151,6 @@ export async function showDetails(id,origin,api){
     brand.src=logo;
   }
   if(!panel.open)panel.showModal();
-  document.dispatchEvent(new CustomEvent('guide5',{detail:{game,m,panel}}));
   document.dispatchEvent(new CustomEvent('club-log',{detail:{game,type:'view'}}));
   api.viewed?.(game);
   panel.scrollTop=0;

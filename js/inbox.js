@@ -1,5 +1,5 @@
 import {tiers} from './prestige.js?v=41';
-import {isAdmin} from './db-service.js?v=54';
+import {isAdmin} from './db-service.js?v=59';
 
 const types={
   club:['◈','Takip ettiğim ilanlar'],

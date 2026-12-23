@@ -1,8 +1,8 @@
-import {preferences,memberScope,earned} from './member.js?v=54';
-import {metadata,startVideo} from './details.js?v=54';
-import {task,progress,today,save,studioOpen} from './studio.js?v=54';
-import {waitNames,upcoming} from './calendar.js?v=54';
-import {guide,hardware,markHardware} from './spec.js?v=54';
+import {preferences,memberScope,earned} from './member.js?v=59';
+import {metadata,startVideo} from './details.js?v=59';
+import {task,progress,today,save,studioOpen} from './studio.js?v=59';
+import {waitNames,upcoming} from './calendar.js?v=59';
+import {hardware,markHardware} from './spec.js?v=59';
 const $=s=>document.querySelector(s);
 function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
 function btn(t,f,c){const b=el('button',t,c);b.type='button';b.onclick=f;return b}
@@ -283,7 +283,6 @@ export function mountOS(getGames,detail,safe,db,initial){
  document.body.append(nav,box);$('#spotlight').after(panel);switchTo(initial==='Yakında'?2:0,false);
  document.addEventListener('click',e=>{const cat=e.target.closest('[data-category]');if(cat)switchTo(cat.dataset.category==='Yakında'?2:0,false)},true);
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!$('dialog[open],.modal-backdrop:not(.hidden)')){e.preventDefault();commands()}});
- document.addEventListener('guide5',e=>guide(e.detail,el,btn,()=>open('Bilgisayarım kaldırır mı?',hardwarePage)));
  const grid=$('#gamesGrid');new MutationObserver(()=>markHardware(grid,games())).observe(grid,{childList:true});
  document.addEventListener('catalogmedia',()=>markHardware(grid,games()));
  document.addEventListener('pc5',()=>markHardware(grid,games()));
