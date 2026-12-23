@@ -85,7 +85,7 @@ html:has(#osBox[open]){overflow:hidden}
 .editions5 td{padding:8px;border:1px solid #94acff30;min-width:92px;overflow-wrap:anywhere}
 .editions5 tr:first-child{background:#283358;color:#abedff;font-weight:700}
 #buyOptions{min-width:0}
-@media(min-width:1061px){body[data-os] main.store-shell{padding-left:106px;padding-right:24px;max-width:1800px}}
+@media(min-width:1061px){#osNav{display:none}}
 @media(max-width:1060px){
 #osNav{top:auto;bottom:0;left:0;right:0;transform:none;flex-direction:row;justify-content:space-around;padding:4px 48px calc(4px + env(safe-area-inset-bottom)) 3px;border-radius:17px 17px 0 0;gap:0}
 #osNav button:first-child{display:none}
