@@ -129,7 +129,7 @@ function checkFavorites(){
   }
   state.platforms=next;save();replace('favorite',rows);
 }
-export function initInbox(db,showToast){
+export function announcements(data){
   publicRows=Object.entries(data||{}).filter(([,a])=>a?.title&&a.text&&Number.isFinite(a.at))
     .map(([key,a])=>['news:'+key,a.title,a.text,a.at]).sort((a,b)=>b[3]-a[3]);
   replace('news',publicRows);
@@ -166,5 +166,3 @@ export function initInbox(db,showToast){
     finally{button.disabled=false;}
   };
 }
-
-export function clubEvents(names){replace('club',names.map(n=>['listing:'+n,'İlan hazır',n+' için Satın Al seçeneği açıldı.']));}

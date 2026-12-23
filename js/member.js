@@ -1,7 +1,7 @@
-import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=72';
+import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=73';
 import {collection,library,styleFor} from './player.js?v=72';
 import {burst} from './motion.js?v=72';
-import * as calendar from './calendar.js?v=72';
+import * as calendar from './calendar.js?v=73';
 import { isAdmin } from './db-service.js?v=72';
 
 const el = id => document.getElementById(id);
