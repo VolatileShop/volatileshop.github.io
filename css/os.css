@@ -7,6 +7,7 @@ body[data-os]:not([data-os="0"]) main.store-shell{min-height:88vh}
 #osNav.expanded button{width:158px;flex-direction:row;justify-content:flex-start;gap:15px;padding-left:15px;font-size:15px}
 #osNav i{font:23px/1 system-ui;color:var(--ice)}
 #osNav button[aria-pressed=true],#osNav button:hover,#osBox .hot5{background:linear-gradient(128deg,#7744de,#304ec7 65%,#177ab6);color:white;box-shadow:0 6px 18px #452bc842}
+body[data-os="0"] #osPanel{display:none}
 #osPanel{margin:0 0 18px}
 #osPanel h2{font:700 clamp(26px,4vw,44px) 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin-bottom:14px}
 .osRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
