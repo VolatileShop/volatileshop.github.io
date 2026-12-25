@@ -1,8 +1,8 @@
-import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=73';
+import {switchInbox,orderEvents,favoriteEvents} from './inbox.js?v=74';
 import {collection,library,styleFor} from './player.js?v=72';
 import {burst} from './motion.js?v=72';
-import * as calendar from './calendar.js?v=73';
-import { isAdmin } from './db-service.js?v=72';
+import * as calendar from './calendar.js?v=74';
+import { isAdmin } from './db-service.js?v=73';
 
 const el = id => document.getElementById(id);
 const box = el('memberBox'), body = el('memberBody'), bar = el('memberButtons');
@@ -176,23 +176,29 @@ function accountView(mode) {
   if (mode === 'orders') return tabs + (history.map(r => {
     const game = catalog.find(g => g.id === r.gameId || g.variants?.some(v => v.id === r.gameId));
     const done = r.status === 'completed';
+    const isSteamKey = r.category === 'STEAM' && r.source !== 'itemsatis';
     const isPsnKey = !done && r.category === 'PSN' && r.source !== 'itemsatis';
-    const sentAt = Number(r.psnCodeSentAt || 0);
-    const expired = isPsnKey && r.status === 'pending' && (!sentAt || Date.now() >= sentAt + 180000);
-    const canSendCode = isPsnKey && (r.status === 'awaiting_code' || expired);
+    const isSteamStep = !done && isSteamKey;
+    const isCodeOrder = isPsnKey || isSteamStep;
+    const sentAt = Number(r.psnCodeSentAt || r.codeSentAt || 0);
+    const expired = isCodeOrder && r.status === 'pending' && (!sentAt || Date.now() >= sentAt + 180000);
+    const canSendCode = isCodeOrder && (r.status === 'awaiting_code' || expired);
+    const codeStepLabel = isSteamKey ? 'Gönderim Yöntemi' : 'PSN Kodu';
     const stateLabel = done
       ? 'Tamamlandı'
-      : r.status === 'awaiting_code' && isPsnKey
-        ? (r.retryRequestedAt ? 'Yeni Kod İsteniyor' : 'PSN Kodu Bekleniyor')
+      : r.status === 'awaiting_code' && isCodeOrder
+        ? (r.retryRequestedAt ? `Yeni ${codeStepLabel} İsteniyor` : `${codeStepLabel} Bekleniyor`)
         : expired
-          ? 'Kod Süresi Doldu · Satış onayı bekliyor'
+          ? `${codeStepLabel} Süresi Doldu · Satış onayı bekliyor`
           : 'Satış onayı bekliyor';
     const stateClass = done ? 'done' : (canSendCode ? 'retry' : '');
-    const btnLabel = (r.retryRequestedAt || expired || sentAt) ? 'Tekrar Kod Gönder' : 'PSN Kodu Gönder';
+    const btnLabel = (r.retryRequestedAt || expired || sentAt) ? `Tekrar ${codeStepLabel} Gönder` : `${codeStepLabel} Gönder`;
+    const replyAt = Number(r.adminReplyAt || 0);
     return `<article class="libraryItem purchase">
       ${cover(game)}
       <div><small>${escape(r.category)} · ${new Date(r.createdAt).toLocaleDateString('tr-TR',{dateStyle:'medium'})}</small>
-      <h3>${escape(r.gameName)}</h3></div>
+      <h3>${escape(r.gameName)}</h3>
+      ${r.adminReply ? `<div class="orderReply"><small>Yönetici gönderimi${replyAt ? ' · ' + new Date(replyAt).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'}) : ''}</small><b>${escape(r.adminReply)}</b></div>` : ''}</div>
       <div class="orderActions">
         <span class="orderState ${stateClass}">${stateLabel}</span>
         ${canSendCode ? `<button class="primary" data-retry-code="${escape(r.id)}">${btnLabel} ${icon('arrow')}</button>` : ''}

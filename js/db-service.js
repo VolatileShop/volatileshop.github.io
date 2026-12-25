@@ -377,8 +377,8 @@ class DbService {
     if (!/^[a-zA-Z0-9ÇĞİÖŞÜçğıöşü_.-]{2,40}$/.test(cleanUser)) {
       throw new Error('2–40 karakterlik geçerli bir İtemSatış kullanıcı adı girin.');
     }
-    const isPsn = game.category === 'PSN';
-    const nextStatus = isPsn ? 'awaiting_code' : 'pending';
+    const needsCode = game.category === 'PSN' || game.category === 'STEAM';
+    const nextStatus = needsCode ? 'awaiting_code' : 'pending';
 
     if (!this.isLive) {
       const state = this._readDemo();
@@ -484,6 +484,65 @@ class DbService {
     return { psnCode: cleanCode, psnCodeSentAt: sentAtApprox, status: 'pending' };
   }
 
+  async submitSteamMethod(reqId, method) {
+    if (!this.hasAuthenticatedUser()) {
+      throw new Error('Gönderim yöntemini iletmek için önce siteye giriş yapın.');
+    }
+    const cleanMethod = String(method || '').trim().slice(0, 120);
+    if (cleanMethod.length < 2) {
+      throw new Error('Lütfen oyunu hangi yöntemle gönderdiğinizi yazın (Örn. Epic, Steam, Authenticator).');
+    }
+
+    if (!this.isLive) {
+      const state = this._readDemo();
+      const entry = state.requests?.[reqId];
+      if (!entry) {
+        throw new Error('Talep kaydı bulunamadı.');
+      }
+      const sentAt = Date.now();
+      state.requests[reqId] = {
+        ...entry,
+        sendMethod: cleanMethod,
+        codeSentAt: sentAt,
+        status: 'pending'
+      };
+      this._writeDemo(state);
+      this._notifyDemoListeners('requests');
+      return state.requests[reqId];
+    }
+
+    const sentAtApprox = Date.now() + (this.offset || 0);
+    await this.sdk.update(this.sdk.ref(this.db, `requests/${reqId}`), {
+      sendMethod: cleanMethod,
+      codeSentAt: this.sdk.serverTimestamp(),
+      status: 'pending'
+    });
+    return { sendMethod: cleanMethod, codeSentAt: sentAtApprox, status: 'pending' };
+  }
+
+  async submitAdminReply(reqId, reply) {
+    const cleanReply = String(reply || '').trim().slice(0, 200);
+    if (!cleanReply) {
+      throw new Error('Gönderilecek kod veya mesaj boş olamaz.');
+    }
+    if (!this.isLive) {
+      const state = this._readDemo();
+      const entry = state.requests?.[reqId];
+      if (!entry) {
+        throw new Error('Talep kaydı bulunamadı.');
+      }
+      state.requests[reqId] = { ...entry, adminReply: cleanReply, adminReplyAt: Date.now() };
+      this._writeDemo(state);
+      this._notifyDemoListeners('requests');
+      return state.requests[reqId];
+    }
+    await this.sdk.update(this.sdk.ref(this.db, `requests/${reqId}`), {
+      adminReply: cleanReply,
+      adminReplyAt: this.sdk.serverTimestamp()
+    });
+    return { id: reqId, adminReply: cleanReply };
+  }
+
   subscribeRequestById(reqId, callback, onError) {
     if (!reqId) return () => {};
     if (!this.isLive) {
@@ -519,6 +578,8 @@ class DbService {
       }
       delete entry.psnCode;
       delete entry.psnCodeSentAt;
+      delete entry.sendMethod;
+      delete entry.codeSentAt;
       entry.status = 'awaiting_code';
       entry.retryRequestedAt = requestedAt;
       this._writeDemo(state);
@@ -530,6 +591,8 @@ class DbService {
       status: 'awaiting_code',
       psnCode: null,
       psnCodeSentAt: null,
+      sendMethod: null,
+      codeSentAt: null,
       retryRequestedAt: this.sdk.serverTimestamp()
     });
     return { id: reqId, status: 'awaiting_code', retryRequestedAt: requestedAt + (this.offset || 0) };

@@ -1,13 +1,13 @@
 import {escapeHtml,sanitizeImageUrl,FALLBACK_GAME_IMG,getPlatformBadgeClasses,formatDateTime} from './display.js?v=72';
 import {matchesSearch} from './search.js?v=72';
-import {initInbox,announcements} from './inbox.js?v=73';
+import {initInbox,announcements} from './inbox.js?v=74';
 import {burst,transitionGrid,observeCards} from './motion.js?v=72';
 import {setAtmosphere} from './atmosphere.js?v=72';
 import { showDetails, refreshHeart } from './details.js?v=72';
-import * as calendar from './calendar.js?v=74';
-import { initMembers, favoriteButton, toggleFavorite, promptMemberLogin } from './member.js?v=75';
+import * as calendar from './calendar.js?v=75';
+import { initMembers, favoriteButton, toggleFavorite, promptMemberLogin } from './member.js?v=76';
 import { showLatest, introFor } from './spotlight.js?v=74';
-import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=72';
+import { isAdmin, normalizeCategories, dbService, sanitizeKeyInput } from './db-service.js?v=73';
 import { isSoundEnabled, setSoundEnabled, unlockAudio, playNotificationSound } from './sound.js';
 import { analyzeAndOptimizeBackground } from './image-optimizer.js';
 
@@ -145,6 +145,7 @@ const els = {
   psnTimerBar: document.getElementById('psnTimerBar'),
   psnTimerHint: document.getElementById('psnTimerHint'),
   psnCodeInput: document.getElementById('psnCodeInput'),
+  psnCodeLabel: document.getElementById('psnCodeLabel'),
   psnCodeError: document.getElementById('psnCodeError'),
   submitPsnCodeBtn: document.getElementById('submitPsnCodeBtn'),
   restartPsnTimerBtn: document.getElementById('restartPsnTimerBtn'),
@@ -566,12 +567,13 @@ function watchCustomerPsnRequest(reqId) {
       }
 
       const cached = loadPendingPsnSession();
-      if (req.status === 'awaiting_code' && req.category === 'PSN') {
+      if (req.status === 'awaiting_code' && (req.category === 'PSN' || req.category === 'STEAM')) {
         const retryAt = Number(req.retryRequestedAt || 0);
         const alreadyHandledRetry = cached && cached.reqId === reqId && Number(cached.handledRetryAt || 0) === retryAt && !cached.submitted;
         if (retryAt > 0 && !alreadyHandledRetry && (!cached || cached.submitted || Number(cached.handledRetryAt || 0) !== retryAt)) {
           const nextSession = {
             reqId,
+            category: req.category || 'PSN',
             keyCode: req.key || cached?.keyCode || '',
             gameId: req.gameId || cached?.gameId || '',
             gameName: req.gameName || cached?.gameName || '',
@@ -581,7 +583,9 @@ function watchCustomerPsnRequest(reqId) {
             isRetry: true,
             handledRetryAt: retryAt
           };
-          showToast('Yönetici yeni 6 haneli PSN kodu istedi! Lütfen güncel kodu girin.', 'warning');
+          showToast(nextSession.category === 'STEAM'
+            ? 'Yönetici yeni gönderim yöntemi istedi! Lütfen güncel bilgileri yazın.'
+            : 'Yönetici yeni 6 haneli PSN kodu istedi! Lütfen güncel kodu girin.', 'warning');
           openRequestModalWithPsnRetry(nextSession);
         }
       }
@@ -629,30 +633,54 @@ function updatePsnCountdownUI() {
     els.psnCodeInput.disabled = false;
     els.submitPsnCodeBtn.disabled = false;
     els.restartPsnTimerBtn.classList.add('hidden');
-    els.psnTimerHint.textContent = 'PlayStation ekranınızdaki 6 haneli QR/giriş kodunu 3 dakika içinde girip gönderin. Kod girildiğinde doğrudan yönetici paneline düşer.';
+    els.psnTimerHint.textContent = state.psnSession.category === 'STEAM'
+      ? 'Oyunu hangi yöntemle gönderdiğinizi 3 dakika içinde yazıp gönderin (Örn. Epic, Steam, Authenticator). Yazdığınız doğrudan yönetici paneline düşer.'
+      : 'PlayStation ekranınızdaki 6 haneli QR/giriş kodunu 3 dakika içinde girip gönderin. Kod girildiğinde doğrudan yönetici paneline düşer.';
   }
 }
 
 function startPsnCodeStage(sessionObj) {
   stopPsnTimer();
-  state.psnSession = sessionObj;
-  savePendingPsnSession(sessionObj);
-  watchCustomerPsnRequest(sessionObj.reqId);
+  state.psnSession = { ...sessionObj, category: sessionObj.category || 'PSN' };
+  const session = state.psnSession;
+  const isSteam = session.category === 'STEAM';
+  savePendingPsnSession(session);
+  watchCustomerPsnRequest(session.reqId);
 
-  els.requestModalTitle.textContent = sessionObj.isRetry ? 'Yeni 6 Haneli PSN Kodu Gerekli' : '6 Haneli PSN Giriş Kodu';
-  els.requestModalSubtitle.textContent = 'Kodunuzu 3 dakika içinde girin; girdiğiniz an yönetici paneline iletilir.';
+  els.requestModalTitle.textContent = isSteam
+    ? (session.isRetry ? 'Yeni Gönderim Yöntemi Gerekli' : 'Gönderim Yöntemi Bilgisi')
+    : (session.isRetry ? 'Yeni 6 Haneli PSN Kodu Gerekli' : '6 Haneli PSN Giriş Kodu');
+  els.requestModalSubtitle.textContent = isSteam
+    ? 'Oyunu hangi yöntemle gönderdiğinizi 3 dakika içinde yazın; yazdığınız an yönetici paneline iletilir.'
+    : 'Kodunuzu 3 dakika içinde girin; girdiğiniz an yönetici paneline iletilir.';
 
   els.customerRequestForm.classList.add('hidden');
   els.requestSuccessView.classList.add('hidden');
   els.psnCodeStageForm.classList.remove('hidden');
-  els.psnRetryNotice.classList.toggle('hidden', !sessionObj.isRetry);
+  els.psnRetryNotice.classList.toggle('hidden', !session.isRetry);
   els.psnCodeError.classList.add('hidden');
   els.psnCodeInput.value = '';
 
+  if (isSteam) {
+    if (els.psnCodeLabel) els.psnCodeLabel.textContent = 'Hangi yöntemle gönderdiniz? (Örn. Epic, Steam, Authenticator vb.)';
+    els.psnCodeInput.removeAttribute('pattern');
+    els.psnCodeInput.removeAttribute('inputmode');
+    els.psnCodeInput.maxLength = 120;
+    els.psnCodeInput.placeholder = 'Örn. Epic, Steam, Authenticator vb.';
+    els.psnCodeInput.classList.remove('psn-code-input');
+  } else {
+    if (els.psnCodeLabel) els.psnCodeLabel.textContent = '6 Haneli PSN Giriş Kodu';
+    els.psnCodeInput.setAttribute('pattern', '\\d{6}');
+    els.psnCodeInput.setAttribute('inputmode', 'numeric');
+    els.psnCodeInput.maxLength = 6;
+    els.psnCodeInput.placeholder = '000000';
+    els.psnCodeInput.classList.add('psn-code-input');
+  }
+
   els.psnStageSummary.innerHTML = `
-    <div class="flex justify-between gap-2"><span class="text-slate-400">Oyun:</span><span class="font-semibold text-white">${escapeHtml(sessionObj.gameName)} (PSN)</span></div>
-    <div class="flex justify-between gap-2"><span class="text-slate-400">İtemSatış Adı:</span><span class="font-semibold text-white">${escapeHtml(sessionObj.itemsatisUsername)}</span></div>
-    <div class="flex justify-between gap-2"><span class="text-slate-400">Doğrulanan Key:</span><span class="font-mono-code font-semibold text-emerald-300">${escapeHtml(sessionObj.keyCode)}</span></div>
+    <div class="flex justify-between gap-2"><span class="text-slate-400">Oyun:</span><span class="font-semibold text-white">${escapeHtml(session.gameName)} (${escapeHtml(session.category)})</span></div>
+    <div class="flex justify-between gap-2"><span class="text-slate-400">İtemSatış Adı:</span><span class="font-semibold text-white">${escapeHtml(session.itemsatisUsername)}</span></div>
+    <div class="flex justify-between gap-2"><span class="text-slate-400">Doğrulanan Key:</span><span class="font-mono-code font-semibold text-emerald-300">${escapeHtml(session.keyCode)}</span></div>
   `;
 
   updatePsnCountdownUI();
@@ -689,13 +717,16 @@ function getSelectedGameObject() {
 function syncSelectedGameMeta() {
   const game = getSelectedGameObject();
   const isPsn = Boolean(game && game.category === 'PSN');
+  const isSteam = Boolean(game && game.category === 'STEAM');
 
   els.psnFlowNotice.classList.toggle('hidden', !isPsn);
 
   if (els.submitRequestBtn && !els.submitRequestBtn.dataset.busy) {
     els.submitRequestBtn.innerHTML = isPsn
       ? '<span>Devam Et — 6 Haneli PSN Kodu Gir</span>'
-      : '<span>Talebi Gönder</span>';
+      : isSteam
+        ? '<span>Devam Et — Gönderim Yöntemini Yaz</span>'
+        : '<span>Talebi Gönder</span>';
   }
 }
 
@@ -869,9 +900,10 @@ async function handleCustomerRequestSubmit(e) {
       game
     });
 
-    if (game.category === 'PSN') {
+    if (game.category === 'PSN' || game.category === 'STEAM') {
       startPsnCodeStage({
         reqId: saved.id,
+        category: game.category,
         keyCode: state.verifiedKeyCode,
         gameId: game.id,
         gameName: game.name,
@@ -881,7 +913,9 @@ async function handleCustomerRequestSubmit(e) {
         isRetry: false,
         handledRetryAt: 0
       });
-      showToast('Form doğrulandı! Şimdi 3 dakika içinde 6 haneli PSN kodunuzu girin.', 'info');
+      showToast(game.category === 'STEAM'
+        ? 'Form doğrulandı! Şimdi 3 dakika içinde gönderim yönteminizi yazın.'
+        : 'Form doğrulandı! Şimdi 3 dakika içinde 6 haneli PSN kodunuzu girin.', 'info');
       return;
     }
 
@@ -912,15 +946,23 @@ async function handlePsnCodeSubmit(e) {
   els.psnCodeError.classList.add('hidden');
 
   if (!state.psnSession) return;
+  const isSteam = state.psnSession.category === 'STEAM';
   if (Date.now() > state.psnSession.deadline) {
-    els.psnCodeError.textContent = '3 dakikalık süre doldu. Süreyi yeniden başlatıp güncel kodu girin.';
+    els.psnCodeError.textContent = '3 dakikalık süre doldu. Süreyi yeniden başlatıp güncel bilgileri gönderin.';
     els.psnCodeError.classList.remove('hidden');
     updatePsnCountdownUI();
     return;
   }
 
-  const psnCode = els.psnCodeInput.value.trim();
-  if (!/^\d{6}$/.test(psnCode)) {
+  const codeValue = els.psnCodeInput.value.trim();
+  if (isSteam) {
+    if (codeValue.length < 2) {
+      els.psnCodeError.textContent = 'Lütfen oyunu hangi yöntemle gönderdiğinizi yazın (Örn. Epic, Steam, Authenticator).';
+      els.psnCodeError.classList.remove('hidden');
+      els.psnCodeInput.focus();
+      return;
+    }
+  } else if (!/^\d{6}$/.test(codeValue)) {
     els.psnCodeError.textContent = 'Lütfen tam olarak 6 rakamdan oluşan PSN giriş kodunu girin.';
     els.psnCodeError.classList.remove('hidden');
     els.psnCodeInput.focus();
@@ -928,10 +970,14 @@ async function handlePsnCodeSubmit(e) {
   }
 
   els.submitPsnCodeBtn.disabled = true;
-  els.submitPsnCodeBtn.innerHTML = '<span>Kod Gönderiliyor...</span>';
+  els.submitPsnCodeBtn.innerHTML = '<span>Gönderiliyor...</span>';
 
   try {
-    await dbService.submitPsnCode(state.psnSession.reqId, psnCode);
+    if (isSteam) {
+      await dbService.submitSteamMethod(state.psnSession.reqId, codeValue);
+    } else {
+      await dbService.submitPsnCode(state.psnSession.reqId, codeValue);
+    }
     const finished = { ...state.psnSession };
     stopPsnTimer();
     state.psnSession = null;
@@ -944,23 +990,27 @@ async function handlePsnCodeSubmit(e) {
 
     els.psnCodeStageForm.classList.add('hidden');
     els.requestSuccessView.classList.remove('hidden');
-    els.requestModalTitle.textContent = 'PSN Kodu İletildi';
-    els.requestModalSubtitle.textContent = 'Yönetici ekibimiz en kısa sürede girişinizi tamamlayacaktır.';
-    els.requestSuccessDesc.textContent = '6 haneli PSN giriş kodunuz anlık olarak yönetici paneline gönderildi.';
+    els.requestModalTitle.textContent = isSteam ? 'Gönderim Yöntemi İletildi' : 'PSN Kodu İletildi';
+    els.requestModalSubtitle.textContent = 'Yönetici ekibimiz en kısa sürede işleminizi tamamlayacaktır.';
+    els.requestSuccessDesc.textContent = isSteam
+      ? 'Gönderim yönteminiz anlık olarak yönetici paneline gönderildi.'
+      : '6 haneli PSN giriş kodunuz anlık olarak yönetici paneline gönderildi.';
     els.requestSuccessSummary.innerHTML = `
       <div class="flex justify-between gap-2"><span class="text-slate-400">İtemSatış Adı:</span><span class="font-semibold text-white">${escapeHtml(finished.itemsatisUsername)}</span></div>
-      <div class="flex justify-between gap-2"><span class="text-slate-400">Oyun:</span><span class="font-semibold text-white">${escapeHtml(finished.gameName)} (PSN)</span></div>
+      <div class="flex justify-between gap-2"><span class="text-slate-400">Oyun:</span><span class="font-semibold text-white">${escapeHtml(finished.gameName)} (${escapeHtml(finished.category || 'PSN')})</span></div>
       <div class="flex justify-between gap-2"><span class="text-slate-400">Kullanılan Key:</span><span class="font-mono-code font-semibold text-emerald-300">${escapeHtml(finished.keyCode)}</span></div>
-      <div class="flex justify-between gap-2"><span class="text-slate-400">PSN Giriş Kodu:</span><span class="font-mono-code font-bold text-sky-300">${escapeHtml(psnCode)}</span></div>
+      ${isSteam
+        ? `<div class="flex justify-between gap-2"><span class="text-slate-400">Gönderim Yöntemi:</span><span class="font-bold text-sky-300">${escapeHtml(codeValue)}</span></div>`
+        : `<div class="flex justify-between gap-2"><span class="text-slate-400">PSN Giriş Kodu:</span><span class="font-mono-code font-bold text-sky-300">${escapeHtml(codeValue)}</span></div>`}
     `;
-    showToast('6 haneli PSN kodunuz yönetici paneline iletildi!', 'success');
+    showToast(isSteam ? 'Gönderim yönteminiz yönetici paneline iletildi!' : '6 haneli PSN kodunuz yönetici paneline iletildi!', 'success');
   } catch (err) {
-    console.error('PSN kodu gönderme hatası:', err);
-    els.psnCodeError.textContent = err.message || 'Kod gönderilemedi. Lütfen tekrar deneyin.';
+    console.error('Kod gönderme hatası:', err);
+    els.psnCodeError.textContent = err.message || 'Gönderilemedi. Lütfen tekrar deneyin.';
     els.psnCodeError.classList.remove('hidden');
     els.submitPsnCodeBtn.disabled = false;
   } finally {
-    els.submitPsnCodeBtn.innerHTML = '<span>6 Haneli Kodu Gönder</span>';
+    els.submitPsnCodeBtn.innerHTML = isSteam ? '<span>Gönderim Yöntemini Gönder</span>' : '<span>6 Haneli Kodu Gönder</span>';
   }
 }
 
@@ -1260,11 +1310,17 @@ function updateFilterPills(buttons, activeValue, attrName) {
 }
 
 function getPsnExpiryInfo(req) {
-  if (!req.psnCode || !req.psnCodeSentAt) return null;
-  const serverNow = Date.now() + (dbService.offset || 0);
-  const expiresAt = Number(req.psnCodeSentAt) + PSN_CODE_DURATION_MS;
-  const remaining = Math.max(0, expiresAt - serverNow);
-  return { expiresAt, remaining };
+  if (req.psnCode && req.psnCodeSentAt) {
+    const serverNow = Date.now() + (dbService.offset || 0);
+    const expiresAt = Number(req.psnCodeSentAt) + PSN_CODE_DURATION_MS;
+    return { expiresAt, remaining: Math.max(0, expiresAt - serverNow) };
+  }
+  if (req.sendMethod && req.codeSentAt) {
+    const serverNow = Date.now() + (dbService.offset || 0);
+    const expiresAt = Number(req.codeSentAt) + PSN_CODE_DURATION_MS;
+    return { expiresAt, remaining: Math.max(0, expiresAt - serverNow) };
+  }
+  return null;
 }
 
 function updateAdminCountdowns() {
@@ -1312,10 +1368,11 @@ function renderAdminRequests() {
     .map((req) => {
       const isDone = req.status === 'completed';
       const isAwaitingCode = req.status === 'awaiting_code';
+      const isCodeOrder = req.category === 'PSN' || req.category === 'STEAM';
       const statusBadge = isDone
         ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">Tamamlandı</span>'
         : isAwaitingCode
-          ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/35">PSN Kodu Bekleniyor</span>'
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/35">${req.category === 'STEAM' ? 'Gönderim Yöntemi Bekleniyor' : 'PSN Kodu Bekleniyor'}</span>`
           : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/35">Onay Bekliyor</span>';
       const platformBadge = getPlatformBadgeClasses(req.category);
 
@@ -1334,7 +1391,7 @@ function renderAdminRequests() {
       }
 
       const isExpired = expiryInfo ? expiryInfo.remaining <= 0 : false;
-      const canRetryPsn = !isDone && req.category === 'PSN' && Boolean(req.psnCode);
+      const canRetryPsn = !isDone && isCodeOrder && Boolean(req.psnCode || req.sendMethod);
 
       return `
         <div data-req-card="${escapeHtml(req.id)}" class="p-4 rounded-2xl bg-panel/90 border ${isDone ? 'border-emerald-500/25 opacity-80' : 'border-purple-500/35'} flex flex-col justify-between gap-3.5">
@@ -1395,16 +1452,62 @@ function renderAdminRequests() {
                   </button>
                 </div>
                 ${expiryPillHtml ? `<div>${expiryPillHtml}</div>` : ''}
-              </div>` : isAwaitingCode && req.category === 'PSN' ? `
+              </div>` : req.category === 'STEAM' && req.sendMethod ? `
+              <div class="flex flex-col gap-2 px-3 py-2.5 rounded-xl bg-sky-500/10 border border-sky-400/40">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="text-[10px] uppercase text-sky-300 font-semibold block">Müşterinin Belirttiği Gönderim Yöntemi</span>
+                    <span class="text-sm font-bold text-sky-200 break-words" style="overflow-wrap:anywhere">${escapeHtml(req.sendMethod)}</span>
+                  </div>
+                  <button type="button" data-copy="${escapeHtml(req.sendMethod)}" class="shrink-0 px-3 py-1.5 rounded-lg bg-sky-500/25 hover:bg-sky-500/40 text-sky-100 font-semibold border border-sky-400/40 transition-colors">
+                    Kopyala
+                  </button>
+                </div>
+                ${expiryPillHtml ? `<div>${expiryPillHtml}</div>` : ''}
+              </div>` : isAwaitingCode && isCodeOrder ? `
               <div class="px-3 py-2.5 rounded-xl ${req.retryRequestedAt ? 'bg-amber-500/15 border-amber-400/40 text-amber-200' : 'bg-sky-500/10 border-sky-400/25 text-sky-200'} border text-xs">
                 ${req.retryRequestedAt
-                  ? '<strong>Tamamlanmadı olarak işaretlendi:</strong> Müşteriden yeni 6 haneli PSN kodu bekleniyor...'
-                  : 'Müşteri şu an 3 dakikalık ekrandan <strong>6 haneli PSN kodunu</strong> giriyor...'}
+                  ? (req.category === 'STEAM'
+                    ? '<strong>Tamamlanmadı olarak işaretlendi:</strong> Müşteriden yeni gönderim yöntemi bekleniyor...'
+                    : '<strong>Tamamlanmadı olarak işaretlendi:</strong> Müşteriden yeni 6 haneli PSN kodu bekleniyor...')
+                  : (req.category === 'STEAM'
+                    ? 'Müşteri şu an 3 dakikalık ekrandan <strong>gönderim yöntemini</strong> yazıyor...'
+                    : 'Müşteri şu an 3 dakikalık ekrandan <strong>6 haneli PSN kodunu</strong> giriyor...')}
+              </div>` : ''}
+
+              ${req.adminReply ? `
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-400/30">
+                <div class="min-w-0">
+                  <span class="text-[10px] uppercase text-emerald-300 font-semibold block">Müşteriye Gönderilen Kod</span>
+                  <span class="text-sm font-bold text-emerald-200 break-words" style="overflow-wrap:anywhere">${escapeHtml(req.adminReply)}</span>
+                </div>
+                <button type="button" data-copy="${escapeHtml(req.adminReply)}" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-600/40 text-slate-200 border border-slate-700 transition-colors">
+                  Kopyala
+                </button>
               </div>` : ''}
             </div>
           </div>
 
-          <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="pt-2 border-t border-slate-800/80 flex flex-col gap-2">
+            ${!isDone ? `
+            <div class="flex gap-2">
+              <input
+                type="text"
+                maxlength="200"
+                data-reply-input="${escapeHtml(req.id)}"
+                placeholder="Müşteriye göndermek istediğiniz kodu/mesajı yazın (Siparişlerim ekranına düşer)"
+                class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-void border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:border-emerald-400/50 focus:outline-none"
+              />
+              <button
+                type="button"
+                data-send-reply="${escapeHtml(req.id)}"
+                class="shrink-0 py-2 px-3 rounded-xl text-xs font-semibold bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 transition-colors"
+                title="Bu kodu müşterinin Siparişlerim ekranına gönder"
+              >
+                ↗ Müşteriye Gönder
+              </button>
+            </div>` : ''}
+            <div class="flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
               data-toggle-req="${escapeHtml(req.id)}"
@@ -1433,6 +1536,7 @@ function renderAdminRequests() {
             >
               Sil
             </button>
+            </div>
           </div>
         </div>
       `;
@@ -1605,18 +1709,21 @@ function attachAdminSubscriptions() {
 
   state.unsubRequests = dbService.subscribeAdminRequests(
     (requests) => {
+      const hasCodeValue = (r) => Boolean(r.psnCode || r.sendMethod);
+      const codePreview = (r) => r.psnCode || r.sendMethod || '';
+
       if (!state.requestsInitialized) {
         requests.forEach((r) => {
           state.knownRequestIds.add(r.id);
-          if (r.psnCode) state.knownPsnCodeIds.add(r.id);
+          if (hasCodeValue(r)) state.knownPsnCodeIds.add(r.id);
         });
         state.requestsInitialized = true;
       } else {
         const newlyAdded = requests.filter((r) => !state.knownRequestIds.has(r.id));
-        const newlyCoded = requests.filter((r) => r.psnCode && !state.knownPsnCodeIds.has(r.id));
+        const newlyCoded = requests.filter((r) => hasCodeValue(r) && !state.knownPsnCodeIds.has(r.id));
         requests.forEach((r) => {
           state.knownRequestIds.add(r.id);
-          if (r.psnCode) state.knownPsnCodeIds.add(r.id);
+          if (hasCodeValue(r)) state.knownPsnCodeIds.add(r.id);
         });
 
         if (state.isAdminModalOpen && state.adminUser) {
@@ -1624,7 +1731,9 @@ function attachAdminSubscriptions() {
             playNotificationSound();
             const latest = newlyCoded[0];
             showToast(
-              `6 Haneli PSN Kodu Geldi · ${latest.itemsatisUsername} — ${latest.gameName}: ${latest.psnCode}`,
+              latest.category === 'STEAM'
+                ? `Gönderim Yöntemi Geldi · ${latest.itemsatisUsername} — ${latest.gameName}: ${codePreview(latest)}`
+                : `6 Haneli PSN Kodu Geldi · ${latest.itemsatisUsername} — ${latest.gameName}: ${codePreview(latest)}`,
               'success'
             );
           } else {
@@ -1969,6 +2078,29 @@ function bindEvents() {
       return;
     }
 
+    const replyBtn = e.target.closest('[data-send-reply]');
+    if (replyBtn) {
+      const reqId = replyBtn.dataset.sendReply;
+      const input = els.requestsList.querySelector(`[data-reply-input="${reqId}"]`);
+      const text = input?.value.trim() || '';
+      if (!text) {
+        showToast('Önce müşteriye göndereceğiniz kodu/mesajı yazın.', 'warning');
+        input?.focus();
+        return;
+      }
+      replyBtn.disabled = true;
+      try {
+        await dbService.submitAdminReply(reqId, text);
+        if (input) input.value = '';
+        showToast('Kod müşterinin Siparişlerim ekranına gönderildi!', 'success');
+      } catch (err) {
+        console.error('Müşteriye kod gönderme hatası:', err);
+        showToast('Kod gönderilemedi. Tekrar deneyin.', 'error');
+        replyBtn.disabled = false;
+      }
+      return;
+    }
+
     const retryBtn = e.target.closest('[data-retry-psn]');
     if (retryBtn) {
       const reqId = retryBtn.dataset.retryPsn;
@@ -2106,13 +2238,14 @@ function bindEvents() {
     if (!req) return;
     openRequestModalWithPsnRetry({
       reqId: req.id,
+      category: req.category || 'PSN',
       keyCode: req.key || '',
       gameId: req.gameId || '',
       gameName: req.gameName || '',
       itemsatisUsername: req.itemsatisUsername || '',
       deadline: Date.now() + PSN_CODE_DURATION_MS,
       submitted: false,
-      isRetry: Boolean(req.retryRequestedAt || req.psnCodeSentAt),
+      isRetry: Boolean(req.retryRequestedAt || req.psnCodeSentAt || req.codeSentAt),
       handledRetryAt: Number(req.retryRequestedAt || 0)
     });
   });

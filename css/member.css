@@ -97,6 +97,9 @@
 .orderState { padding:7px 14px; background:#ffc86814; color:#ffd789; font-size:13px; font-weight:700; border-radius:24px; white-space:nowrap }
 .orderState.done { color:#77efbf; background:#32d69b18 }
 .orderState.retry { color:#ffb4c8; background:#fb718524 }
+.orderReply { display:flex; flex-direction:column; gap:4px; margin-top:10px; padding:10px 14px; background:#32d69b12; border:1px solid #32d69b33; border-radius:12px }
+.orderReply small { color:#77efbf; font-size:11px; font-weight:700 }
+.orderReply b { color:#eafff5; font-size:14px; overflow-wrap:anywhere }
 .dashboard .memberPic { width:64px; height:64px; font-size:26px; border-radius:18px }
 .dashboard .memberRow { font-size:20px }
 .dashboard .memberRow > div { min-width:0 }

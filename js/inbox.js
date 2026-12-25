@@ -1,4 +1,4 @@
-import {isAdmin} from './db-service.js?v=72';
+import {isAdmin} from './db-service.js?v=73';
 
 const types={
   games:['✦','Tarih, erteleme, fragman ve mağaza bildirimleri'],
