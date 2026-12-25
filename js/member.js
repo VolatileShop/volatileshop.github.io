@@ -245,7 +245,7 @@ async function run(task) {
       'auth/invalid-credential':'E-posta veya şifre hatalı. Bilgilerini kontrol et ya da şifreni yenile.',
       'auth/email-already-in-use':'Bu adresle kayıt tamamlanamadı. Giriş yapmayı veya şifreni yenilemeyi dene.',
       'auth/weak-password':'En az 12 karakterli bir şifre seç.',
-      'auth/unauthorized-domain':'Giriş için volatileshop.github.io adresini kullan.',
+      'auth/unauthorized-domain':'Bağlantı ayarları geçici olarak devre dışı. Kısa süre içinde düzelteceğiz.',
       'auth/admin-restricted-operation':'Yeni üyelikler şu anda kapalı. Mevcut hesabınla giriş yapabilir veya mağazayla iletişime geçebilirsin.',
       'auth/operation-not-allowed':'Bu giriş yöntemi şu anda kullanılamıyor.',
       'auth/web-storage-unsupported':'Tarayıcında site verilerine izin verip tekrar dene.',
