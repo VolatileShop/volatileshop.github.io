@@ -134,7 +134,7 @@ function calendarDetails(id,origin,filter=device){
     }).join('')}</div>`,
     links:()=>'',
     follow:(id,alert)=>{
-      if(!db.auth?.currentUser?.emailVerified || isAdmin(db.auth.currentUser))$('gameDetails').close();
+      if(!db.auth?.currentUser || isAdmin(db.auth.currentUser))$('gameDetails').close();
       follow(id,alert);
     }
   });
@@ -222,7 +222,7 @@ export function personal() {
 }
 async function follow(id,alertOnly) {
   const account=db.auth?.currentUser;
-  if (!account || !account.emailVerified || isAdmin(account)) {
+  if (!account || isAdmin(account)) {
     if (!isAdmin(account)) $('memberButtons').querySelector('button')?.click();
     else toast('Takip listesi üye hesaplarında kullanılabilir.','info');
     return;
