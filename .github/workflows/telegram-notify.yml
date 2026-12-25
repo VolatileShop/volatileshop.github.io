@@ -1,0 +1,146 @@
+name: Telegram talep bildirimleri
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telegram-notify
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Onceki bildirim durumunu yukle
+        uses: actions/cache/restore@v4
+        with:
+          path: state.json
+          key: tgstate-${{ github.run_id }}
+          restore-keys: tgstate-
+
+      - name: Talepleri kontrol et ve bildirim gonder
+        env:
+          FB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_FB_EMAIL }}
+          NOTIFY_PASSWORD: ${{ secrets.NOTIFY_FB_PASSWORD }}
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 << 'PYEOF'
+          import json, os, urllib.request, urllib.parse, sys
+
+          API_KEY = os.environ['FB_API_KEY']
+          EMAIL = os.environ['NOTIFY_EMAIL']
+          PASSWORD = os.environ['NOTIFY_PASSWORD']
+          TG_TOKEN = os.environ['TG_TOKEN']
+          TG_CHAT = os.environ['TG_CHAT']
+          STATE_FILE = 'state.json'
+          MAX_ALERTS = 10
+
+          def post_json(url, payload):
+              req = urllib.request.Request(url, json.dumps(payload).encode(),
+                                           {'Content-Type': 'application/json'})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return json.load(r)
+
+          def get_json(url):
+              with urllib.request.urlopen(url, timeout=30) as r:
+                  return json.load(r)
+
+          def tg_send(text):
+              body = json.dumps({'chat_id': TG_CHAT, 'text': text, 'parse_mode': 'HTML',
+                                 'disable_web_page_preview': True}).encode('utf-8')
+              req = urllib.request.Request(
+                  f'https://api.telegram.org/bot{TG_TOKEN}/sendMessage', body,
+                  {'Content-Type': 'application/json'})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  out = json.load(r)
+              if not out.get('ok'):
+                  print('Telegram hatasi:', out, file=sys.stderr)
+
+          # 1) Firebase girisi
+          auth = post_json(
+              f'https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key={API_KEY}',
+              {'email': EMAIL, 'password': PASSWORD, 'returnSecureToken': True})
+          token = auth['idToken']
+
+          # 2) Talepleri oku
+          requests = get_json(
+              'https://volatileshop-app-default-rtdb.firebaseio.com/requests.json?auth='
+              + urllib.parse.quote(token)) or {}
+
+          # 3) Onceki durumu yukle
+          first_run = not os.path.exists(STATE_FILE)
+          seen = {}
+          if not first_run:
+              try:
+                  with open(STATE_FILE, encoding='utf-8') as f:
+                      seen = json.load(f).get('seen', {})
+              except Exception:
+                  first_run = True
+
+          alerts = []
+          for rid, r in sorted(requests.items(), key=lambda kv: kv[1].get('createdAt', 0)):
+              if not isinstance(r, dict):
+                  continue
+              code = str(r.get('psnCode') or r.get('sendMethod') or '')
+              prev = seen.get(rid)
+              if prev is None:
+                  if first_run:
+                      seen[rid] = {'code': code, 'status': r.get('status', '')}
+                      continue
+                  # Yeni talep
+                  status_txt = {'awaiting_code': 'Kod / gönderim yöntemi bekleniyor',
+                                'pending': 'Onay bekliyor'}.get(r.get('status'), r.get('status'))
+                  lines = ['🛎️ <b>Yeni Talep</b>',
+                           f'🎮 Oyun: <b>{r.get("gameName", "?")}</b> ({r.get("category", "?")})',
+                           f'👤 İtemSatış: <b>{r.get("itemsatisUsername", "?")}</b>']
+                  if r.get('key'):
+                      lines.append(f'🔑 Key: <code>{r["key"]}</code>')
+                  lines.append(f'📦 Durum: {status_txt}')
+                  if code:
+                      label = '📨 Yöntem' if r.get('sendMethod') else '📩 PSN Kodu'
+                      lines.append(f'{label}: <b>{code}</b>')
+                  alerts.append('\n'.join(lines))
+              elif code and code != prev.get('code'):
+                  label = 'Gönderim Yöntemi' if r.get('sendMethod') else '6 Haneli PSN Kodu'
+                  alerts.append('📩 <b>Yeni ' + label + '</b>\n'
+                                f'👤 {r.get("itemsatisUsername", "?")} — {r.get("gameName", "?")}\n'
+                                f'{label}: <b>{code}</b>')
+              seen[rid] = {'code': code, 'status': r.get('status', '')}
+
+          # Temizlik: silinen talepleri durumdan cikar
+          live = set(requests.keys())
+          seen = {k: v for k, v in seen.items() if k in live}
+
+          # 4) Bildirimleri gonder (tek mesajda birlestir, tasmayi onle)
+          alerts = alerts[:MAX_ALERTS]
+          if alerts:
+              chunk, size = [], 0
+              for a in alerts:
+                  if size + len(a) > 3800 and chunk:
+                      tg_send('\n\n'.join(chunk))
+                      chunk, size = [], 0
+                  chunk.append(a)
+                  size += len(a)
+              if chunk:
+                  tg_send('\n\n'.join(chunk))
+              print(f'{len(alerts)} bildirim gonderildi')
+
+          # 5) Durumu kaydet (cache post-step kaydeder)
+          with open(STATE_FILE, 'w', encoding='utf-8') as f:
+              json.dump({'seen': seen}, f)
+          PYEOF
+
+      - name: Durumu kaydet
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state.json
+          key: tgstate-${{ github.run_id }}
