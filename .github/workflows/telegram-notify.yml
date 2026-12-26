@@ -1,4 +1,4 @@
-name: Telegram talep bildirimleri
+name: Telegram talep bildirimleri (yedek)
 
 on:
   workflow_dispatch:
@@ -33,7 +33,7 @@ jobs:
           TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python3 << 'PYEOF'
-          import json, os, urllib.request, urllib.parse, sys
+          import json, os, urllib.request, urllib.parse, html, sys
 
           API_KEY = os.environ['FB_API_KEY']
           EMAIL = os.environ['NOTIFY_EMAIL']
@@ -42,6 +42,7 @@ jobs:
           TG_CHAT = os.environ['TG_CHAT']
           STATE_FILE = 'state.json'
           MAX_ALERTS = 10
+          STALE_MS = 15 * 60 * 1000  # anlik bildirim sigortasi: 15 dakikadan eski olaylari raporla
 
           def post_json(url, payload):
               req = urllib.request.Request(url, json.dumps(payload).encode(),
@@ -56,13 +57,18 @@ jobs:
           def tg_send(text):
               body = json.dumps({'chat_id': TG_CHAT, 'text': text, 'parse_mode': 'HTML',
                                  'disable_web_page_preview': True}).encode('utf-8')
-              req = urllib.request.Request(
-                  f'https://api.telegram.org/bot{TG_TOKEN}/sendMessage', body,
-                  {'Content-Type': 'application/json'})
-              with urllib.request.urlopen(req, timeout=30) as r:
-                  out = json.load(r)
-              if not out.get('ok'):
-                  print('Telegram hatasi:', out, file=sys.stderr)
+              try:
+                  req = urllib.request.Request(
+                      f'https://api.telegram.org/bot{TG_TOKEN}/sendMessage', body,
+                      {'Content-Type': 'application/json'})
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      out = json.load(r)
+                  if not out.get('ok'):
+                      print('Telegram yaniti hatali:', out, file=sys.stderr)
+              except Exception as e:
+                  print('Telegram hatasi:', e, file=sys.stderr)
+
+          esc = html.escape
 
           # 1) Firebase girisi
           auth = post_json(
@@ -85,34 +91,44 @@ jobs:
               except Exception:
                   first_run = True
 
+          now = int(__import__('time').time() * 1000)
           alerts = []
-          for rid, r in sorted(requests.items(), key=lambda kv: kv[1].get('createdAt', 0)):
+          for rid, r in sorted(requests.items(), key=lambda kv: kv[1].get('createdAt', 0) if isinstance(kv[1], dict) else 0):
               if not isinstance(r, dict):
                   continue
               code = str(r.get('psnCode') or r.get('sendMethod') or '')
+              created_at = int(r.get('createdAt') or 0)
+              sent_at = int(r.get('psnCodeSentAt') or r.get('codeSentAt') or 0)
               prev = seen.get(rid)
+
               if prev is None:
                   if first_run:
                       seen[rid] = {'code': code, 'status': r.get('status', '')}
                       continue
-                  # Yeni talep
+                  # Anlik bildirim yolu basarisiz kalmissa (olay 15 dk'dan eski) yedek uyari ver
+                  if created_at and now - created_at < STALE_MS:
+                      seen[rid] = {'code': code, 'status': r.get('status', '')}
+                      continue
                   status_txt = {'awaiting_code': 'Kod / gönderim yöntemi bekleniyor',
                                 'pending': 'Onay bekliyor'}.get(r.get('status'), r.get('status'))
-                  lines = ['🛎️ <b>Yeni Talep</b>',
-                           f'🎮 Oyun: <b>{r.get("gameName", "?")}</b> ({r.get("category", "?")})',
-                           f'👤 İtemSatış: <b>{r.get("itemsatisUsername", "?")}</b>']
+                  lines = ['🛎️ <b>Yeni Talep (yedek bildirim)</b>',
+                           f'🎮 Oyun: <b>{esc(str(r.get("gameName", "?")))}</b> ({esc(str(r.get("category", "?")))})',
+                           f'👤 İtemSatış: <b>{esc(str(r.get("itemsatisUsername", "?")))}</b>']
                   if r.get('key'):
-                      lines.append(f'🔑 Key: <code>{r["key"]}</code>')
-                  lines.append(f'📦 Durum: {status_txt}')
+                      lines.append(f'🔑 Key: <code>{esc(str(r["key"]))}</code>')
+                  lines.append(f'📦 Durum: {esc(status_txt or "?")}')
                   if code:
                       label = '📨 Yöntem' if r.get('sendMethod') else '📩 PSN Kodu'
-                      lines.append(f'{label}: <b>{code}</b>')
+                      lines.append(f'{label}: <b>{esc(code)}</b>')
                   alerts.append('\n'.join(lines))
               elif code and code != prev.get('code'):
+                  if sent_at and now - sent_at < STALE_MS:
+                      seen[rid] = {'code': code, 'status': r.get('status', '')}
+                      continue
                   label = 'Gönderim Yöntemi' if r.get('sendMethod') else '6 Haneli PSN Kodu'
-                  alerts.append('📩 <b>Yeni ' + label + '</b>\n'
-                                f'👤 {r.get("itemsatisUsername", "?")} — {r.get("gameName", "?")}\n'
-                                f'{label}: <b>{code}</b>')
+                  alerts.append(f'📩 <b>Yeni {label} (yedek bildirim)</b>\n'
+                                f'👤 {esc(str(r.get("itemsatisUsername", "?")))} — {esc(str(r.get("gameName", "?")))}\n'
+                                f'{label}: <b>{esc(code)}</b>')
               seen[rid] = {'code': code, 'status': r.get('status', '')}
 
           # Temizlik: silinen talepleri durumdan cikar
@@ -131,7 +147,9 @@ jobs:
                   size += len(a)
               if chunk:
                   tg_send('\n\n'.join(chunk))
-              print(f'{len(alerts)} bildirim gonderildi')
+              print(f'{len(alerts)} yedek bildirim gonderildi')
+          else:
+              print('Yeni yedek bildirim yok')
 
           # 5) Durumu kaydet (cache post-step kaydeder)
           with open(STATE_FILE, 'w', encoding='utf-8') as f:
