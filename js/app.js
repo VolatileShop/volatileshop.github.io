@@ -915,6 +915,7 @@ async function handleCustomerRequestSubmit(e) {
 
     notifyShop({
       kind: 'request',
+      rid: saved.id,
       game: saved.gameName,
       cat: saved.category,
       user: saved.itemsatisUsername,
@@ -1003,6 +1004,7 @@ async function handlePsnCodeSubmit(e) {
     const finished = { ...state.psnSession };
     notifyShop({
       kind: isSteam ? 'method' : 'code',
+      rid: finished.reqId,
       game: finished.gameName,
       user: finished.itemsatisUsername,
       value: codeValue
