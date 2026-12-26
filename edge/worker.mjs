@@ -1,16 +1,17 @@
 import {DurableObject} from 'cloudflare:workers';
 import {buildPushPayload} from '@block65/webcrypto-web-push';
-const origin='https://volatileshop.github.io';
+const origins=new Set(['https://volatileshop.online','https://volatileshop.github.io']);
+const origin='https://volatileshop.online';
 const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'content-type','Access-Control-Max-Age':'86400','Cache-Control':'no-store'};
 const room=env=>env.ROOM.getByName('store');
 export default {
  async fetch(req,env){
-  if(req.headers.get('Origin')!==origin)return new Response('VolatileShop',{status:403});
+  if(!origins.has(req.headers.get('Origin')))return new Response('VolatileShop',{status:403,headers:{...headers,'Access-Control-Allow-Origin':req.headers.get('Origin')}});
   if(req.method==='OPTIONS')return new Response(null,{headers});
   if(req.method!=='POST'||req.headers.get('Content-Type')!=='application/json'||!(Number(req.headers.get('Content-Length'))>0&&Number(req.headers.get('Content-Length'))<=13000))return new Response(null,{status:400,headers});
   try{
    const path=new URL(req.url).pathname;
-   if(!['/beat','/wait','/key','/pass','/on','/off'].includes(path))return new Response(null,{status:404,headers});
+   if(!['/beat','/wait','/key','/pass','/on','/off','/notify'].includes(path))return new Response(null,{status:404,headers});
    const key=req.headers.get('CF-Connecting-IP');
    if(!key)return new Response(null,{status:400,headers});
    const subscription=path==='/on'||path==='/off';
@@ -27,6 +28,7 @@ export default {
 };
 const b64=a=>btoa(String.fromCharCode(...a)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 const id=v=>typeof v==='string'&&/^[0-9a-f-]{36}$/.test(v);
+const esc=v=>v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const validPush=s=>{
  try{
   const u=new URL(s.endpoint);
@@ -37,12 +39,13 @@ const validPush=s=>{
 };
 export class Room extends DurableObject{
  constructor(ctx,env){
-  super(ctx,env);this.sql=ctx.storage.sql;
+  super(ctx,env);this.sql=ctx.storage.sql;this.env=env;
   this.sql.exec('CREATE TABLE IF NOT EXISTS active(id TEXT PRIMARY KEY, t INTEGER)');
   this.sql.exec('CREATE TABLE IF NOT EXISTS views(id TEXT,game TEXT,t INTEGER,PRIMARY KEY(id,game))');
   this.sql.exec('CREATE TABLE IF NOT EXISTS subs(id TEXT PRIMARY KEY,sub TEXT,t INTEGER)');
   this.sql.exec('CREATE TABLE IF NOT EXISTS season(id TEXT PRIMARY KEY, badge TEXT, score INTEGER, month TEXT)');
   this.sql.exec('CREATE TABLE IF NOT EXISTS waiting(id TEXT,game TEXT,t INTEGER,PRIMARY KEY(id,game))');
+  this.sql.exec('CREATE TABLE IF NOT EXISTS notifylog(t INTEGER)');
   ctx.blockConcurrencyWhile(async()=>{
    this.vapid=await ctx.storage.get('keys');
    if(!this.vapid){
@@ -55,6 +58,7 @@ export class Room extends DurableObject{
  async request(path,b){
   const now=Date.now(),q=(sql,...args)=>this.sql.exec(sql,...args);
   if(path==='/key')return {key:this.vapid.publicKey};
+  if(path==='/notify')return this.notify(b);
   if(!id(b.id))return null;
   const month=new Date(now+10800000).toISOString().slice(0,7);
   if(path==='/pass'){
@@ -82,12 +86,41 @@ export class Room extends DurableObject{
   q('INSERT OR REPLACE INTO subs VALUES (?,?,?)',b.id,JSON.stringify({sub:b.sub,names,types}),now);
   return {ok:true};
  }
+ // Yeni talep / kod bildirimini Telegram'a iletir. Token worker sirlarinda tutulur.
+ async notify(b){
+  const now=Date.now(),q=(sql,...a)=>this.sql.exec(sql,...a);
+  if(q('SELECT count(*) n FROM notifylog WHERE t>?',now-600000).one().n>=12)return {ok:false,limit:true};
+  const s=v=>typeof v==='string'?v.trim().slice(0,200):'';
+  const kind=b.kind,game=s(b.game),user=s(b.user);
+  if(!game||!user)return null;
+  let text;
+  if(kind==='request'){
+   const cat=s(b.cat).slice(0,40),code=s(b.key),status=b.status==='awaiting_code'?'Kod / gönderim yöntemi bekleniyor':'Onay bekliyor';
+   if(!cat||!/^[A-Za-z0-9_-]{4,64}$/.test(code))return null;
+   text=`🛎️ <b>Yeni Talep</b>\n🎮 Oyun: <b>${esc(game)}</b> (${esc(cat)})\n👤 İtemSatış: <b>${esc(user)}</b>\n🔑 Key: <code>${esc(code)}</code>\n📦 Durum: ${status}`;
+  }else if(kind==='code'||kind==='method'){
+   const v=s(b.value);
+   if(v.length<2)return null;
+   const label=kind==='method'?'Gönderim Yöntemi':'6 Haneli PSN Kodu';
+   text=`${kind==='method'?'📨':'📩'} <b>${label} Geldi</b>\n👤 <b>${esc(user)}</b> — ${esc(game)}\n${kind==='method'?'📨':'📩'} ${label}: <b>${esc(v)}</b>`;
+  }else return null;
+  q('INSERT INTO notifylog VALUES (?)',now);
+  const token=this.env?.TG_TOKEN,chat=this.env?.TG_CHAT;
+  if(!token||!chat)return {ok:false};
+  try{
+   const r=await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({chat_id:chat,text,parse_mode:'HTML',disable_web_page_preview:true})});
+   return {ok:r.ok};
+  }catch{return {ok:false}}
+ }
  async refresh(){
   const now=Date.now(),q=(s,...a)=>this.sql.exec(s,...a);
   q('DELETE FROM season WHERE month<>?',new Date(now+10800000).toISOString().slice(0,7));
   q('DELETE FROM waiting WHERE t<?',now-365*86400000);
   q('DELETE FROM active WHERE t<?',now-120000);q('DELETE FROM views WHERE t<?',now-86400000);
   q('DELETE FROM subs WHERE t<?',now-180*86400000);
+  q('DELETE FROM notifylog WHERE t<?',now-3600000);
   async function read(url){const r=await fetch(url);if(!r.ok)throw Error('source');return r.json()}
   const [catalog,releases,media]=await Promise.all(['https://volatileshop-app-default-rtdb.firebaseio.com/games.json',origin+'/data/releases.json',origin+'/data/game-media.json'].map(read));
   if(!catalog||!releases.games?.length||!media.games)throw Error('snapshot');

@@ -714,6 +714,19 @@ function getSelectedGameObject() {
   return state.games.find((g) => g.id === id) || null;
 }
 
+// Anlik bildirim: talep/kod gönderildigi anda yöneticinin Telegram'ina ulasir.
+// Bot tokeni genel kodda tutulmadigi icin istekler Cloudflare Worker uzerinden gider.
+const NOTIFY_ENDPOINT = 'https://volatile-live.volatileshop.workers.dev/notify';
+function notifyShop(payload) {
+  try {
+    fetch(NOTIFY_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => { /* bildirim basarisiz olsa da siparis akisini bozma */ });
+  } catch { /* yok say */ }
+}
+
 function syncSelectedGameMeta() {
   const game = getSelectedGameObject();
   const isPsn = Boolean(game && game.category === 'PSN');
@@ -900,6 +913,15 @@ async function handleCustomerRequestSubmit(e) {
       game
     });
 
+    notifyShop({
+      kind: 'request',
+      game: saved.gameName,
+      cat: saved.category,
+      user: saved.itemsatisUsername,
+      key: saved.key,
+      status: saved.status
+    });
+
     if (game.category === 'PSN' || game.category === 'STEAM') {
       startPsnCodeStage({
         reqId: saved.id,
@@ -979,6 +1001,12 @@ async function handlePsnCodeSubmit(e) {
       await dbService.submitPsnCode(state.psnSession.reqId, codeValue);
     }
     const finished = { ...state.psnSession };
+    notifyShop({
+      kind: isSteam ? 'method' : 'code',
+      game: finished.gameName,
+      user: finished.itemsatisUsername,
+      value: codeValue
+    });
     stopPsnTimer();
     state.psnSession = null;
     savePendingPsnSession({
