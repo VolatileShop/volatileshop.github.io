@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T10:24:05.134068+03:00",
+ "updated": "2026-12-27T16:14:34.814157+03:00",
  "games": [
   {
    "name": "Vivid World",
@@ -94,7 +94,7 @@
     "Mac": "2027-01-08",
     "Linux": "2027-01-08"
    },
-   "lookup": 1798356245
+   "lookup": 1798377274
   },
   {
    "name": "Bad House",
@@ -193,7 +193,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798248405,
-   "rank": 528
+   "rank": 529
   },
   {
    "name": "High Roller Penny",
@@ -368,7 +368,7 @@
     "PS5": "2027-01-14",
     "Xbox Series": "2027-01-14"
    },
-   "lookup": 1798356245,
+   "lookup": 1798377274,
    "consoleTry": 1798356245
   },
   {
@@ -455,7 +455,7 @@
    "steam": 4814120,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4814120/72a93e44443ca5a6178cad227d4889de6d84c160/header.jpg?t=1796826326",
    "trailer": true,
-   "checked": 1798162132,
+   "checked": 1798377274,
    "rank": 28
   },
   {
@@ -480,8 +480,8 @@
    "steam": 4260840,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4260840/3e40b76faf9a3eafb4397dd51308eb2e48ac3660/header.jpg?t=1797356011",
    "trailer": true,
-   "checked": 1798162132,
-   "rank": 46
+   "checked": 1798377274,
+   "rank": 45
   },
   {
    "name": "TankRat",
@@ -720,7 +720,7 @@
    "steam": 5072600,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5072600/4584069ef5af5221d75a0e82de25155ea32a61d7/header.jpg?t=1797291203",
    "trailer": true,
-   "checked": 1798162132,
+   "checked": 1798377274,
    "rank": 25
   },
   {
@@ -853,7 +853,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798225597,
-   "rank": 448
+   "rank": 449
   },
   {
    "name": "Hark the Ghoul",
@@ -943,7 +943,7 @@
    },
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000110852/54a2a399467b92fd4bbca192ecdf2624489d3f3941e19ef45ccfe0c8edec15d5",
    "artPage": "https://www.nintendo.com/us/store/products/broken-sword-the-smoking-mirror-reforged-switch/",
-   "lookup": 1798356245,
+   "lookup": 1798377274,
    "checked": 1798225597,
    "consoleTry": 1797447958
   },
@@ -1019,7 +1019,7 @@
     "iOS": "2027-01-21",
     "Android": "2027-01-21"
    },
-   "consoleTry": 1798334819
+   "consoleTry": 1798377274
   },
   {
    "name": "Janet DeMornay Is A Slumlord (and a witch)",
@@ -1099,8 +1099,8 @@
     "Xbox One": "2027-01-21",
     "Xbox Series": "2027-01-21"
    },
-   "lookup": 1798356245,
-   "consoleTry": 1798334819
+   "lookup": 1798377274,
+   "consoleTry": 1798377274
   },
   {
    "name": "RollerCoaster Tycoon Wonderworks",
@@ -1194,7 +1194,7 @@
    },
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000098314/000eaf6abbd8ab21ac5dc95819bc544cf6d052faa0e9befb75c2b821193d5b4d",
    "artPage": "https://www.nintendo.com/us/store/products/temtem-swarm-switch/",
-   "checked": 1798162132,
+   "checked": 1798377274,
    "consoleTry": 1797664509
   },
   {
@@ -1239,7 +1239,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798248405,
-   "rank": 586
+   "rank": 587
   },
   {
    "name": "Bless You Again",
@@ -1283,7 +1283,7 @@
     "PS5": "2027-01-26",
     "Xbox Series": "2027-01-26"
    },
-   "consoleTry": 1798334819
+   "consoleTry": 1798377274
   },
   {
    "name": "Forza Horizon 6",
@@ -1574,7 +1574,7 @@
    "artPage": "https://www.playstation.com/en-us/games/fate-extra-record/",
    "checked": 1798225597,
    "consoleTry": 1797470723,
-   "rank": 368
+   "rank": 366
   },
   {
    "name": "Come to my Party!",
@@ -1612,7 +1612,7 @@
    "dates": {
     "Switch 2": "2027-01-28"
    },
-   "consoleTry": 1798334819
+   "consoleTry": 1798377274
   },
   {
    "name": "Ever After Again: A Stories Adventure",
@@ -1683,7 +1683,7 @@
    "dates": {
     "Switch 2": "2027-01-28"
    },
-   "consoleTry": 1798334819
+   "consoleTry": 1798377274
   },
   {
    "name": "Mago: Hyperdelicious Edition",
@@ -2157,7 +2157,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798248405,
-   "rank": 557
+   "rank": 556
   },
   {
    "name": "Rideshare \"Stimulator\"",
@@ -2509,7 +2509,7 @@
     "PS5": "2027-02-17",
     "Xbox Series": "2027-02-17"
    },
-   "consoleTry": 1798334819
+   "consoleTry": 1798377274
   },
   {
    "name": "Persona 4 Revival",
@@ -2615,7 +2615,7 @@
     "Switch 2": "2027-02-18",
     "PS5": "2027-02-18"
    },
-   "consoleTry": 1798334819
+   "consoleTry": 1798377274
   },
   {
    "name": "Whisk",
@@ -2796,7 +2796,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798248405,
-   "rank": 481
+   "rank": 480
   },
   {
    "name": "Hyrule Warriors: Age of Calamity – Definitive Edition",
@@ -2881,7 +2881,7 @@
    "dates": {
     "PS5": "2027-03-01"
    },
-   "consoleTry": 1798334819
+   "consoleTry": 1798377274
   },
   {
    "name": "State of Decay 3",
@@ -3057,7 +3057,7 @@
    "dates": {
     "Switch 2": "2027-03-04"
    },
-   "consoleTry": 1798334819
+   "consoleTry": 1798377274
   },
   {
    "name": "Shin-chan: Shiro and the Coal Town",
@@ -3074,7 +3074,7 @@
    "dates": {
     "Switch 2": "2027-03-04"
    },
-   "consoleTry": 1798334819
+   "consoleTry": 1798377274
   },
   {
    "name": "Trine 6: Together in Time",
@@ -3225,7 +3225,7 @@
    "steam": 3255110,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3255110/4147ac320e25fa3728e80dc0a14608d28a93d49a/header.jpg?t=1796824507",
    "trailer": true,
-   "checked": 1798162132,
+   "checked": 1798377274,
    "rank": 50
   },
   {
@@ -3243,7 +3243,7 @@
    "dates": {
     "Switch 2": "2027-03-09"
    },
-   "consoleTry": 1798334819
+   "consoleTry": 1798377274
   },
   {
    "name": "Shadow of the Road",
@@ -3421,7 +3421,7 @@
    "attempt": 1797513722,
    "checked": 1798248405,
    "consoleTry": 1797492379,
-   "rank": 578
+   "rank": 579
   },
   {
    "name": "My Arms Are Longer Now",
@@ -3474,8 +3474,8 @@
     "Switch 2": "2027-03-12",
     "PS5": "2027-03-12"
    },
-   "lookup": 1798356245,
-   "consoleTry": 1798334819
+   "lookup": 1798377274,
+   "consoleTry": 1798377274
   },
   {
    "name": "Humankind 2",
@@ -3497,7 +3497,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1798225597,
-   "rank": 366
+   "rank": 367
   },
   {
    "name": "007 First Light",
@@ -3952,7 +3952,7 @@
    "steam": 3230960,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230960/c7daff445142b7d24677b2e962bd84314da0b813/header.jpg?t=1797368953",
    "trailer": true,
-   "checked": 1798162132,
+   "checked": 1798377274,
    "rank": 34
   },
   {
@@ -3979,7 +3979,7 @@
    "steam": 4354570,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4354570/e1750093047ef96e99879977810c9b4c774bab68/header.jpg?t=1797216353",
    "trailer": true,
-   "checked": 1798162132,
+   "checked": 1798377274,
    "rank": 40
   },
   {
@@ -4192,7 +4192,7 @@
     "PS5": "2027-04-23",
     "Xbox Series": "2027-04-23"
    },
-   "lookup": 1798356245,
+   "lookup": 1798377274,
    "consoleTry": 1798356245,
    "firstSeen": 1797470723
   },
@@ -4604,7 +4604,7 @@
    "steam": 1687540,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1687540/ce4d0d62bcc4d558977f34685bb52e65f788a3f0/header.jpg?t=1795861217",
    "trailer": true,
-   "checked": 1798162132,
+   "checked": 1798377274,
    "rank": 42
   },
   {
@@ -4798,7 +4798,7 @@
    "steam": 2231020,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2231020/322a3e5e98ce955972508f8ae5a6eb569ee40742/header.jpg?t=1791486435",
    "trailer": true,
-   "checked": 1798162132,
+   "checked": 1798377274,
    "rank": 29
   },
   {
@@ -4819,7 +4819,7 @@
    "steam": 2340970,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2340970/93fac97732b31fdb3dd1dcc14047eb7179eb0865/header.jpg?t=1795564498",
    "trailer": true,
-   "checked": 1798162132,
+   "checked": 1798377274,
    "rank": 31
   },
   {
@@ -4846,7 +4846,7 @@
    "steam": 4829700,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4829700/6a3eec73bed78fafa128e24dddb872df87832dff/header.jpg?t=1788503895",
    "trailer": true,
-   "checked": 1798162132,
+   "checked": 1798377274,
    "rank": 33
   },
   {
@@ -4877,8 +4877,8 @@
    "steam": 2861080,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2861080/5663ddbf2c3536ce85bdde73c9b6eb7381f0896d/header.jpg?t=1793198245",
    "trailer": true,
-   "checked": 1798162132,
-   "rank": 45
+   "checked": 1798377274,
+   "rank": 46
   },
   {
    "name": "No Law",
@@ -4902,7 +4902,7 @@
    "steam": 2161710,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2161710/6f386ecc7a0527b0c539b84eb5aa6f8f758e8c11/header.jpg?t=1787883186",
    "trailer": true,
-   "checked": 1798162132,
+   "checked": 1798377274,
    "rank": 48
   },
   {
@@ -4927,7 +4927,7 @@
    "steam": 388860,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/388860/93e7815cd551e5e796310ae2a8c6efd980b463dc/header.jpg?t=1796959613",
    "trailer": true,
-   "checked": 1798162132,
+   "checked": 1798377274,
    "rank": 52
   },
   {
@@ -5599,7 +5599,7 @@
    "trailer": true,
    "attempt": 1797447958,
    "checked": 1798204608,
-   "rank": 149
+   "rank": 150
   },
   {
    "name": "Heroes of Might and Magic III Remake",
@@ -5945,7 +5945,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1798225597,
-   "rank": 252
+   "rank": 248
   },
   {
    "name": "Warrants: A Ready or Not Story",
@@ -6219,30 +6219,34 @@
    "rank": 309
   },
   {
-   "name": "Tom Clancy's Rainbow Six Tactics",
+   "name": "At Fate's End",
    "year": 2027,
    "date": "",
    "month": "",
    "platforms": [
     "PC",
+    "Mac",
+    "Linux",
     "PS5",
     "Xbox Series"
    ],
-   "genre": "TBT",
-   "dev": "Ubisoft",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-640",
-   "id": "9334eda310473b94",
+   "genre": "Aksiyon-Macera",
+   "dev": "Thunder Lotus Games",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-261",
+   "id": "7836fdd1d08f2b03",
    "dates": {
     "PC": "2027",
+    "Mac": "2027",
+    "Linux": "2027",
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "steam": 3621390,
-   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3621390/3303c97cf93ecd09a429bb7799dbabb8abefa5fb/header.jpg?t=1794822993",
+   "steam": 2210150,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2210150/0786efa422220668bce4f11d551468888d8fca35/header.jpg?t=1796057985",
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1798225597,
-   "rank": 314
+   "rank": 313
   },
   {
    "name": "Lost Order",
@@ -6271,30 +6275,26 @@
    "rank": 315
   },
   {
-   "name": "At Fate's End",
+   "name": "Tom Clancy's Rainbow Six Tactics",
    "year": 2027,
    "date": "",
    "month": "",
    "platforms": [
     "PC",
-    "Mac",
-    "Linux",
     "PS5",
     "Xbox Series"
    ],
-   "genre": "Aksiyon-Macera",
-   "dev": "Thunder Lotus Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-261",
-   "id": "7836fdd1d08f2b03",
+   "genre": "TBT",
+   "dev": "Ubisoft",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-640",
+   "id": "9334eda310473b94",
    "dates": {
     "PC": "2027",
-    "Mac": "2027",
-    "Linux": "2027",
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "steam": 2210150,
-   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2210150/0786efa422220668bce4f11d551468888d8fca35/header.jpg?t=1796057985",
+   "steam": 3621390,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3621390/3303c97cf93ecd09a429bb7799dbabb8abefa5fb/header.jpg?t=1794822993",
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1798225597,
@@ -6869,7 +6869,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798248405,
-   "rank": 529
+   "rank": 528
   },
   {
    "name": "Inkblood",
@@ -6971,7 +6971,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798248405,
-   "rank": 575
+   "rank": 576
   },
   {
    "name": "Blighted",
@@ -6995,7 +6995,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798248405,
-   "rank": 585
+   "rank": 586
   },
   {
    "name": "Arcane Eats",
@@ -7017,7 +7017,7 @@
    "trailer": true,
    "attempt": 1797513722,
    "checked": 1798248405,
-   "rank": 592
+   "rank": 593
   },
   {
    "name": "171",
@@ -7555,7 +7555,7 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1798356245,
+   "lookup": 1798377274,
    "consoleTry": 1798334819
   },
   {
@@ -7798,7 +7798,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798356245
+   "lookup": 1798377274
   },
   {
    "name": "Bloodbreaker: Labyrinth of the Witch",
@@ -8184,8 +8184,8 @@
     "Xbox One": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1798356245,
-   "consoleTry": 1798311874
+   "lookup": 1798377274,
+   "consoleTry": 1798377274
   },
   {
    "name": "Clockfall",
@@ -8477,7 +8477,7 @@
     "Switch": "2027",
     "Switch 2": "2027"
    },
-   "consoleTry": 1798311874
+   "consoleTry": 1798377274
   },
   {
    "name": "D1AL+ouge: Hardwire",
@@ -8494,7 +8494,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798356245
+   "lookup": 1798377274
   },
   {
    "name": "DCKO",
@@ -8529,7 +8529,7 @@
    "dates": {
     "PS5": "2027"
    },
-   "consoleTry": 1798311874
+   "consoleTry": 1798377274
   },
   {
    "name": "Decapolice",
@@ -8550,8 +8550,8 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798356245,
-   "consoleTry": 1798311874
+   "lookup": 1798377274,
+   "consoleTry": 1798377274
   },
   {
    "name": "Deltarune: Chapter 6",
@@ -8578,8 +8578,8 @@
     "PS4": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798356245,
-   "consoleTry": 1798311874
+   "lookup": 1798377274,
+   "consoleTry": 1798377274
   },
   {
    "name": "Demon Slayer: Kimetsu no Yaiba Mobile – Kengeki",
@@ -8622,8 +8622,8 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1798356245,
-   "consoleTry": 1798311874
+   "lookup": 1798377274,
+   "consoleTry": 1798377274
   },
   {
    "name": "Dogs vs. Robots",
@@ -8691,7 +8691,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798356245
+   "lookup": 1798377274
   },
   {
    "name": "Dragon Quest RPG: The Cursed Tree and the Chosen Isle",
@@ -8732,8 +8732,8 @@
     "PS4": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798356245,
-   "consoleTry": 1798311874
+   "lookup": 1798377274,
+   "consoleTry": 1798377274
   },
   {
    "name": "Drapline",
@@ -8750,7 +8750,7 @@
    "dates": {
     "Switch": "2027"
    },
-   "consoleTry": 1798311874,
+   "consoleTry": 1798377274,
    "firstSeen": 1797534492
   },
   {
@@ -8827,7 +8827,7 @@
     "PS5": "2027-03",
     "Xbox Series": "2027-03"
    },
-   "consoleTry": 1798311874
+   "consoleTry": 1798377274
   },
   {
    "name": "Dungeons of Dusk",
@@ -9536,7 +9536,7 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1798356245,
+   "lookup": 1798377274,
    "consoleTry": 1798334819
   },
   {
@@ -9700,7 +9700,7 @@
     "PC": "2027",
     "Switch 2": "2027"
    },
-   "lookup": 1798356245,
+   "lookup": 1798377274,
    "consoleTry": 1798334819
   },
   {
@@ -9846,7 +9846,7 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798356245,
+   "lookup": 1798377274,
    "consoleTry": 1798334819
   },
   {
@@ -9887,7 +9887,7 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1798356245
+   "lookup": 1798377274
   },
   {
    "name": "Hoshin Engi Re:surrection",
@@ -10158,7 +10158,7 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1798356245
+   "lookup": 1798377274
   },
   {
    "name": "Itachi: Haunted Abodes – Wandering Through 2000s Tokyo Culture",
@@ -10175,7 +10175,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798356245
+   "lookup": 1798377274
   },
   {
    "name": "Jay and Silent Bob's Joint Venture",
@@ -10835,7 +10835,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798356245
+   "lookup": 1798377274
   },
   {
    "name": "Memoria Wake",
@@ -11117,7 +11117,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798356245
+   "lookup": 1798377274
   },
   {
    "name": "My Cannibal Family",
@@ -11435,7 +11435,7 @@
     "Switch": "2027",
     "Switch 2": "2027"
    },
-   "lookup": 1798356245,
+   "lookup": 1798377274,
    "consoleTry": 1798356245
   },
   {
@@ -11587,7 +11587,7 @@
    },
    "art": "https://image.api.playstation.com/vulcan/ap/rnd/202506/0619/d847f70658c85a59d0c9878af68a21399d4d72fe73ad50d1.png",
    "artPage": "https://www.playstation.com/en-us/games/out-of-words/",
-   "lookup": 1798356245,
+   "lookup": 1798377274,
    "checked": 1798356245,
    "consoleTry": 1797599842
   },
@@ -11651,7 +11651,7 @@
     "PC": "2027",
     "Mac": "2027"
    },
-   "lookup": 1798356245
+   "lookup": 1798377274
   },
   {
    "name": "Paper Perjury",
@@ -11752,7 +11752,7 @@
    "trailer": true,
    "attempt": 1797621092,
    "lookup": 1797578987,
-   "checked": 1798139450
+   "checked": 1798377274
   },
   {
    "name": "Petit Planet",
@@ -11769,7 +11769,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1798311874
+   "consoleTry": 1798377274
   },
   {
    "name": "Phasmophobia",
@@ -11796,7 +11796,7 @@
    "art": "https://image.api.playstation.com/vulcan/ap/rnd/202306/1214/9ec3be8acd540e2f84e7362cb492e8d53b93e8a7bea4cd5f.png",
    "artPage": "https://www.playstation.com/en-us/games/phasmophobia/",
    "lookup": 1797578987,
-   "checked": 1798139450,
+   "checked": 1798377274,
    "consoleTry": 1797599842
   },
   {
@@ -11837,7 +11837,7 @@
    "trailer": true,
    "attempt": 1797621092,
    "lookup": 1797578987,
-   "checked": 1798139450
+   "checked": 1798377274
   },
   {
    "name": "Piggy One Super Spark",
@@ -11861,7 +11861,7 @@
    "trailer": true,
    "attempt": 1797621092,
    "lookup": 1797578987,
-   "checked": 1798139450
+   "checked": 1798377274
   },
   {
    "name": "Pikuniku 2",
@@ -11885,7 +11885,7 @@
    "trailer": true,
    "attempt": 1797621092,
    "lookup": 1797578987,
-   "checked": 1798139450,
+   "checked": 1798377274,
    "consoleTry": 1797599842
   },
   {
@@ -11912,7 +11912,7 @@
    "trailer": true,
    "attempt": 1797621092,
    "lookup": 1797578987,
-   "checked": 1798139450,
+   "checked": 1798377274,
    "consoleTry": 1797599842
   },
   {
@@ -11947,7 +11947,7 @@
    "trailer": true,
    "attempt": 1797621092,
    "lookup": 1797578987,
-   "checked": 1798139450,
+   "checked": 1798377274,
    "consoleTry": 1797599842
   },
   {
@@ -11965,7 +11965,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1798311874
+   "consoleTry": 1798377274
   },
   {
    "name": "Police Simulator",
@@ -11991,7 +11991,7 @@
    "trailer": true,
    "attempt": 1797621092,
    "lookup": 1797578987,
-   "checked": 1798139450,
+   "checked": 1798377274,
    "consoleTry": 1797599842
   },
   {
@@ -12025,7 +12025,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3839180/cbcdff756f5df71ddf34c3ac79a6a37f70615e93/header.jpg?t=1795118629",
    "attempt": 1797621092,
    "lookup": 1797578987,
-   "checked": 1798139450
+   "checked": 1798377274
   },
   {
    "name": "Postal 2 VR",
@@ -12051,7 +12051,7 @@
    "trailer": true,
    "attempt": 1797621092,
    "lookup": 1797578987,
-   "checked": 1798139450
+   "checked": 1798377274
   },
   {
    "name": "Professor Layton and the Curious Village Remake",
@@ -12074,8 +12074,8 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798356245,
-   "consoleTry": 1798311874
+   "lookup": 1798377274,
+   "consoleTry": 1798377274
   },
   {
    "name": "Project Spirits",
@@ -12094,7 +12094,7 @@
     "PC": "2027",
     "MOBI": "2027"
    },
-   "lookup": 1798356245
+   "lookup": 1798377274
   },
   {
    "name": "Project TAL",
@@ -12113,8 +12113,8 @@
     "PC": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798356245,
-   "consoleTry": 1798311874
+   "lookup": 1798377274,
+   "consoleTry": 1798377274
   },
   {
    "name": "Prospice: Anomalous Logistics",
@@ -12135,7 +12135,7 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1798356245,
+   "lookup": 1798377274,
    "consoleTry": 1798334819
   },
   {
@@ -12157,7 +12157,7 @@
     "Switch": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798356245,
+   "lookup": 1798377274,
    "consoleTry": 1798334819
   },
   {
@@ -12197,7 +12197,7 @@
    "trailer": true,
    "attempt": 1797621092,
    "lookup": 1797578987,
-   "checked": 1798139450
+   "checked": 1798377274
   },
   {
    "name": "R.E.P.O.",
@@ -12221,7 +12221,7 @@
    "trailer": true,
    "attempt": 1797621092,
    "lookup": 1797578987,
-   "checked": 1798139450
+   "checked": 1798377274
   },
   {
    "name": "Ragnarok Console Project",
@@ -12244,7 +12244,7 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1798334819,
+   "lookup": 1798377274,
    "consoleTry": 1798356245
   },
   {
@@ -12267,7 +12267,7 @@
    "trailer": true,
    "attempt": 1797621092,
    "lookup": 1797578987,
-   "checked": 1798139450
+   "checked": 1798377274
   },
   {
    "name": "Really Illegal Golf",
@@ -12289,7 +12289,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797578987,
-   "checked": 1798139450
+   "checked": 1798377274
   },
   {
    "name": "Red Kiss",
@@ -12313,7 +12313,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797578987,
-   "checked": 1798139450
+   "checked": 1798377274
   },
   {
    "name": "Remothered: Broken Porcelain Remastered",
@@ -12341,7 +12341,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797578987,
-   "checked": 1798139450,
+   "checked": 1798377274,
    "consoleTry": 1797621092
   },
   {
@@ -12370,7 +12370,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797578987,
-   "checked": 1798139450,
+   "checked": 1798377274,
    "consoleTry": 1797621092
   },
   {
@@ -12393,7 +12393,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797578987,
-   "checked": 1798139450
+   "checked": 1798377274
   },
   {
    "name": "Rev. NOiR",
@@ -12409,25 +12409,6 @@
    "id": "8c913f624aa7a8a6",
    "dates": {
     "PS5": "2027"
-   },
-   "consoleTry": 1798356245
-  },
-  {
-   "name": "Rhythm Doctor",
-   "year": 2026,
-   "date": "",
-   "month": "2026-12",
-   "platforms": [
-    "Switch",
-    "Switch 2"
-   ],
-   "genre": "Ritim",
-   "dev": "7th Beat Games",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026#cite_note-1287",
-   "id": "df58f1f975e935d1",
-   "dates": {
-    "Switch": "2026-12",
-    "Switch 2": "2026-12"
    },
    "consoleTry": 1798356245
   },
@@ -12455,7 +12436,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797578987,
-   "checked": 1798139450,
+   "checked": 1798377274,
    "consoleTry": 1797621092
   },
   {
@@ -12478,7 +12459,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797578987,
-   "checked": 1798139450
+   "checked": 1798377274
   },
   {
    "name": "Robobash",
@@ -12500,7 +12481,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797578987,
-   "checked": 1798139450
+   "checked": 1798377274
   },
   {
    "name": "Rogue Fortune",
@@ -12528,7 +12509,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797578987,
-   "checked": 1798139450,
+   "checked": 1798377274,
    "consoleTry": 1797621092
   },
   {
@@ -12557,7 +12538,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797578987,
-   "checked": 1798139450,
+   "checked": 1798377274,
    "consoleTry": 1797621092
   },
   {
@@ -12580,7 +12561,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797578987,
-   "checked": 1798139450
+   "checked": 1798377274
   },
   {
    "name": "Salt and Sacrilege",
@@ -12610,7 +12591,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797578987,
-   "checked": 1798139450,
+   "checked": 1798377274,
    "consoleTry": 1797621092
   },
   {
@@ -12635,7 +12616,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797578987,
-   "checked": 1798162132
+   "checked": 1798377274
   },
   {
    "name": "Saturday AM: Battle Manga",
@@ -12659,7 +12640,7 @@
    "trailer": true,
    "attempt": 1797902962,
    "lookup": 1797902962,
-   "checked": 1798162132,
+   "checked": 1798377274,
    "firstSeen": 1797902962
   },
   {
@@ -12681,7 +12662,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4520490/eca2c8443c91045becff24225d6255d27e0baf8f/header.jpg?t=1790734849",
    "attempt": 1797643473,
    "lookup": 1797599842,
-   "checked": 1798162132
+   "checked": 1798377274
   },
   {
    "name": "Sea Sniffers",
@@ -12703,7 +12684,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797599842,
-   "checked": 1798162132
+   "checked": 1798377274
   },
   {
    "name": "Sea of Solitude: The Director's Cut",
@@ -12729,7 +12710,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797599842,
-   "checked": 1798162132,
+   "checked": 1798377274,
    "consoleTry": 1797621092
   },
   {
@@ -12756,7 +12737,7 @@
    "trailer": true,
    "attempt": 1797643473,
    "lookup": 1797599842,
-   "checked": 1798162132,
+   "checked": 1798377274,
    "consoleTry": 1797621092
   },
   {
@@ -12914,7 +12895,7 @@
     "PC": "2027",
     "consoles": "2027"
    },
-   "lookup": 1798334819
+   "lookup": 1798377274
   },
   {
    "name": "Slime Rancher 2",
@@ -12931,7 +12912,7 @@
    "dates": {
     "Switch 2": "2027-01"
    },
-   "consoleTry": 1798311874
+   "consoleTry": 1798377274
   },
   {
    "name": "Smalland II: Lost Realms",
@@ -12952,8 +12933,8 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1798334819,
-   "consoleTry": 1798311874
+   "lookup": 1798377274,
+   "consoleTry": 1798377274
   },
   {
    "name": "Smersh: Wolfhound",
@@ -12996,8 +12977,8 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798334819,
-   "consoleTry": 1798311874
+   "lookup": 1798377274,
+   "consoleTry": 1798377274
   },
   {
    "name": "Snailshock: Grand Supreme Tournament",
@@ -13090,7 +13071,7 @@
     "Xbox Series": "2027"
    },
    "lookup": 1798356245,
-   "consoleTry": 1798311874
+   "consoleTry": 1798377274
   },
   {
    "name": "Squad",
@@ -13109,7 +13090,7 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "consoleTry": 1798311874
+   "consoleTry": 1798377274
   },
   {
    "name": "Star Trek: Shadow Frontier",
@@ -14290,6 +14271,7 @@
   "48e29a197f3dd0e2": 0,
   "1780d87da26c9175": 0,
   "f2fd0155ab91884b": 0,
-  "8cd64c264a156e8e": 0
+  "8cd64c264a156e8e": 0,
+  "df58f1f975e935d1": 0
  }
 }
