@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T05:09:02.881907+03:00",
+ "updated": "2026-12-29T10:42:51.240443+03:00",
  "games": [
   {
    "name": "Armatus",
@@ -76,7 +76,7 @@
    },
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000073323/c089f9f50ebabe317d0c0df2a77a56d746154279266f5425b017b6c60cf39a3e",
    "artPage": "https://www.nintendo.com/us/store/products/everholm-switch/",
-   "checked": 1798311874,
+   "checked": 1798530171,
    "consoleTry": 1797599842,
    "firstSeen": 1797599842
   },
@@ -99,7 +99,7 @@
     "Mac": "2027-01-08",
     "Linux": "2027-01-08"
    },
-   "lookup": 1798510142
+   "lookup": 1798530171
   },
   {
    "name": "Bad House",
@@ -401,8 +401,8 @@
     "PS5": "2027-01-14",
     "Xbox Series": "2027-01-14"
    },
-   "lookup": 1798510142,
-   "consoleTry": 1798485299
+   "lookup": 1798530171,
+   "consoleTry": 1798530171
   },
   {
    "name": "Sturmjäger",
@@ -796,7 +796,7 @@
     "PS5": "2027-01-20",
     "Xbox Series": "2027-01-20"
    },
-   "consoleTry": 1798485299
+   "consoleTry": 1798530171
   },
   {
    "name": "Usual June",
@@ -976,7 +976,7 @@
    },
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000110852/54a2a399467b92fd4bbca192ecdf2624489d3f3941e19ef45ccfe0c8edec15d5",
    "artPage": "https://www.nintendo.com/us/store/products/broken-sword-the-smoking-mirror-reforged-switch/",
-   "lookup": 1798510142,
+   "lookup": 1798530171,
    "checked": 1798464691,
    "consoleTry": 1797447958
   },
@@ -1031,7 +1031,7 @@
     "Switch 2": "2027-01-21",
     "PS5": "2027-01-21"
    },
-   "consoleTry": 1798485299
+   "consoleTry": 1798530171
   },
   {
    "name": "DevilConnection",
@@ -1078,7 +1078,7 @@
    "trailer": true,
    "attempt": 1797599842,
    "lookup": 1797534492,
-   "checked": 1798311874,
+   "checked": 1798530171,
    "consoleTry": 1797578987
   },
   {
@@ -1132,7 +1132,7 @@
     "Xbox One": "2027-01-21",
     "Xbox Series": "2027-01-21"
    },
-   "lookup": 1798510142,
+   "lookup": 1798530171,
    "consoleTry": 1798510142
   },
   {
@@ -1673,7 +1673,7 @@
    "trailer": true,
    "attempt": 1797599842,
    "lookup": 1797599842,
-   "checked": 1798311874,
+   "checked": 1798530171,
    "firstSeen": 1797599842
   },
   {
@@ -1862,7 +1862,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798464691,
-   "rank": 520
+   "rank": 521
   },
   {
    "name": "Elta: Defy All Gods",
@@ -1942,7 +1942,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1798444288,
-   "rank": 292
+   "rank": 293
   },
   {
    "name": "He-Man and the Masters of the Universe: Dragon Pearl of Destruction",
@@ -3405,7 +3405,7 @@
    "trailer": true,
    "attempt": 1797447958,
    "checked": 1798398332,
-   "rank": 102
+   "rank": 103
   },
   {
    "name": "Nautus",
@@ -3454,7 +3454,7 @@
    "attempt": 1797513722,
    "checked": 1798485299,
    "consoleTry": 1797492379,
-   "rank": 577
+   "rank": 576
   },
   {
    "name": "My Arms Are Longer Now",
@@ -3507,7 +3507,7 @@
     "Switch 2": "2027-03-12",
     "PS5": "2027-03-12"
    },
-   "lookup": 1798510142,
+   "lookup": 1798530171,
    "consoleTry": 1798510142
   },
   {
@@ -3547,7 +3547,7 @@
    "dates": {
     "Switch 2": "2027-03-18"
    },
-   "consoleTry": 1798485299
+   "consoleTry": 1798530171
   },
   {
    "name": "The Apothecary Diaries: The False Imperial Brother",
@@ -3809,7 +3809,7 @@
    "dates": {
     "Switch": "2027-03-25"
    },
-   "consoleTry": 1798485299
+   "consoleTry": 1798530171
   },
   {
    "name": "Sunsoft is Back! Retro Game Selection 3",
@@ -3856,7 +3856,7 @@
     "PS5": "2027-03-25",
     "Xbox Series": "2027-03-25"
    },
-   "consoleTry": 1798485299
+   "consoleTry": 1798530171
   },
   {
    "name": "White Album 2 Visual Enhanced",
@@ -4076,7 +4076,7 @@
    "dates": {
     "Switch 2": "2027-04-22"
    },
-   "consoleTry": 1798485299
+   "consoleTry": 1798530171
   },
   {
    "name": "Kitaria Fables 2",
@@ -4200,7 +4200,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1798444288,
-   "rank": 309
+   "rank": 308
   },
   {
    "name": "Design & Conjure",
@@ -4225,8 +4225,8 @@
     "PS5": "2027-04-23",
     "Xbox Series": "2027-04-23"
    },
-   "lookup": 1798510142,
-   "consoleTry": 1798485299,
+   "lookup": 1798530171,
+   "consoleTry": 1798530171,
    "firstSeen": 1797470723
   },
   {
@@ -4305,7 +4305,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798464691,
-   "rank": 444
+   "rank": 445
   },
   {
    "name": "Magical Girl Taboo Village",
@@ -4348,7 +4348,7 @@
    "dates": {
     "Switch": "2027-04-28"
    },
-   "consoleTry": 1798485299
+   "consoleTry": 1798530171
   },
   {
    "name": "Lords of the Fallen II",
@@ -4400,7 +4400,7 @@
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000133967/9af4e528d1cbdc0fc17cd081ddc69ebe79c01400ea4c2650154eaa4f5d9893c5",
    "artPage": "https://www.nintendo.com/us/store/products/the-eminence-in-shadow-phantom-echoes-switch-2/",
    "lookup": 1797447958,
-   "checked": 1798290752,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -4428,7 +4428,7 @@
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000132514/a70ae5afd39a822e8f37b3c2bc6523275422636d4990ef12d9948cc7c95bbc43",
    "artPage": "https://www.nintendo.com/us/store/products/the-grimm-reapress-and-the-drearytale-monster-switch/",
    "lookup": 1797447958,
-   "checked": 1798290752,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -4448,7 +4448,7 @@
    },
    "art": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1800/e1e187126032636435888915f17e26c3645661746a38362d.png",
    "artPage": "https://www.playstation.com/en-us/games/god-of-war-laufey/",
-   "checked": 1798290752,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -4499,7 +4499,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1798290752,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -4584,7 +4584,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1798290752
+   "checked": 1798530171
   },
   {
    "name": "Corpse Party II: Darkness Distortion",
@@ -4614,7 +4614,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1798290752,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -5880,7 +5880,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1798444288,
-   "rank": 232
+   "rank": 233
   },
   {
    "name": "Crazy Taxi: World Tour",
@@ -5911,30 +5911,6 @@
    "rank": 237
   },
   {
-   "name": "SlashZero",
-   "year": 2027,
-   "date": "",
-   "month": "",
-   "platforms": [
-    "PC",
-    "PS5"
-   ],
-   "genre": "Aksiyon, Platform, Roguelike",
-   "dev": "Streetlamp Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-612",
-   "id": "a965f2fab8610ac1",
-   "dates": {
-    "PC": "2027",
-    "PS5": "2027"
-   },
-   "steam": 4061170,
-   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4061170/693df6ea8c6e16b32dffd8850504a077e2d7b9e0/header.jpg?t=1796702454",
-   "trailer": true,
-   "attempt": 1797470723,
-   "checked": 1798444288,
-   "rank": 241
-  },
-  {
    "name": "Machinarium 2",
    "year": 2027,
    "date": "",
@@ -5953,6 +5929,30 @@
    },
    "steam": 1619280,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1619280/18dc88dc16572e54aec9b105768bdf44138ea592/header.jpg?t=1796994277",
+   "trailer": true,
+   "attempt": 1797470723,
+   "checked": 1798444288,
+   "rank": 241
+  },
+  {
+   "name": "SlashZero",
+   "year": 2027,
+   "date": "",
+   "month": "",
+   "platforms": [
+    "PC",
+    "PS5"
+   ],
+   "genre": "Aksiyon, Platform, Roguelike",
+   "dev": "Streetlamp Studio",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-612",
+   "id": "a965f2fab8610ac1",
+   "dates": {
+    "PC": "2027",
+    "PS5": "2027"
+   },
+   "steam": 4061170,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4061170/693df6ea8c6e16b32dffd8850504a077e2d7b9e0/header.jpg?t=1796702454",
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1798444288,
@@ -6156,7 +6156,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1798444288,
-   "rank": 283
+   "rank": 284
   },
   {
    "name": "Kena: Scars of Kosmora",
@@ -6180,7 +6180,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1798444288,
-   "rank": 284
+   "rank": 285
   },
   {
    "name": "At Fate's End",
@@ -6236,7 +6236,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798444288,
-   "rank": 305
+   "rank": 303
   },
   {
    "name": "There Are No Ghosts at the Grand",
@@ -6259,7 +6259,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3725190/7466ffd579b926eb739c16a60bfbdb3758e5719e/header.jpg?t=1797436807",
    "trailer": true,
    "attempt": 1797599842,
-   "checked": 1798311874,
+   "checked": 1798530171,
    "rank": 306,
    "firstSeen": 1797599842
   },
@@ -6560,7 +6560,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798464691,
-   "rank": 416
+   "rank": 417
   },
   {
    "name": "Dawnfire",
@@ -6588,7 +6588,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798464691,
-   "rank": 424
+   "rank": 423
   },
   {
    "name": "The Secret of Weepstone",
@@ -6758,7 +6758,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798464691,
-   "rank": 469
+   "rank": 470
   },
   {
    "name": "Bad Magpie",
@@ -6982,7 +6982,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798485299,
-   "rank": 566
+   "rank": 565
   },
   {
    "name": "Ascenders: Beyond the Peak",
@@ -7004,7 +7004,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798485299,
-   "rank": 576
+   "rank": 577
   },
   {
    "name": "Blighted",
@@ -7050,7 +7050,7 @@
    "trailer": true,
    "attempt": 1797513722,
    "checked": 1798485299,
-   "rank": 593
+   "rank": 596
   },
   {
    "name": "171",
@@ -7082,7 +7082,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1798290752,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -7105,7 +7105,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1798290752
+   "checked": 1798530171
   },
   {
    "name": "Acorn: Seed of Resistance",
@@ -7127,7 +7127,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1798290752
+   "checked": 1798530171
   },
   {
    "name": "AfterZero: The Last Drive",
@@ -7153,7 +7153,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1798290752,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -7171,7 +7171,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1798485299
+   "consoleTry": 1798530171
   },
   {
    "name": "Alien Architects",
@@ -7195,7 +7195,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1798290752
+   "checked": 1798530171
   },
   {
    "name": "Alien Deathstorm",
@@ -7221,7 +7221,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1798290752,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -7256,7 +7256,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1798290752,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -7279,7 +7279,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1798290752
+   "checked": 1798530171
   },
   {
    "name": "All Night Mahjong Bunny Garden",
@@ -7302,7 +7302,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5694710/6428cccc6162e9741593560c16623b8f2f3068eb/header.jpg?t=1797508475",
    "attempt": 1797557144,
    "lookup": 1797557144,
-   "checked": 1798290752,
+   "checked": 1798530171,
    "firstSeen": 1797557144
   },
   {
@@ -7327,7 +7327,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1798290752,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -7354,7 +7354,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1798290752,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -7377,7 +7377,7 @@
    "trailer": true,
    "attempt": 1797793588,
    "lookup": 1797793588,
-   "checked": 1798290752,
+   "checked": 1798530171,
    "firstSeen": 1797793588
   },
   {
@@ -7400,7 +7400,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797447958,
-   "checked": 1798290752
+   "checked": 1798530171
   },
   {
    "name": "Arma 4",
@@ -7440,7 +7440,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797447958,
-   "checked": 1798290752
+   "checked": 1798530171
   },
   {
    "name": "Assetto Corsa EVO",
@@ -7462,7 +7462,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797447958,
-   "checked": 1798290752
+   "checked": 1798530171
   },
   {
    "name": "Assetto Corsa Rally",
@@ -7484,7 +7484,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797447958,
-   "checked": 1798290752
+   "checked": 1798530171
   },
   {
    "name": "Astrae Oratio",
@@ -7524,7 +7524,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797447958,
-   "checked": 1798290752
+   "checked": 1798530171
   },
   {
    "name": "Avemary Rocket: Captain Patchwork",
@@ -7546,7 +7546,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797447958,
-   "checked": 1798290752
+   "checked": 1798530171
   },
   {
    "name": "Ayakashi Fishing Folktails",
@@ -7565,7 +7565,7 @@
     "Switch": "2027",
     "Switch 2": "2027"
    },
-   "consoleTry": 1798485299
+   "consoleTry": 1798530171
   },
   {
    "name": "Azur Promilia",
@@ -7588,8 +7588,8 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1798510142,
-   "consoleTry": 1798485299
+   "lookup": 1798530171,
+   "consoleTry": 1798530171
   },
   {
    "name": "B.L.U.E. NOVA",
@@ -7611,7 +7611,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798290752
+   "checked": 1798530171
   },
   {
    "name": "Bakudo",
@@ -7635,7 +7635,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798290752,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -7662,7 +7662,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798311874,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -7685,7 +7685,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798311874
+   "checked": 1798530171
   },
   {
    "name": "Bathory: Heritage of Blood",
@@ -7709,7 +7709,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798311874,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -7732,7 +7732,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798311874
+   "checked": 1798530171
   },
   {
    "name": "Beastieball",
@@ -7756,7 +7756,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798311874
+   "checked": 1798530171
   },
   {
    "name": "Beaten Path",
@@ -7784,7 +7784,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798311874,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -7813,7 +7813,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798311874,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -7831,7 +7831,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798510142
+   "lookup": 1798530171
   },
   {
    "name": "Bloodbreaker: Labyrinth of the Witch",
@@ -7861,7 +7861,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798311874,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -7890,7 +7890,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798311874,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -7919,7 +7919,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798311874,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -7946,7 +7946,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798311874
+   "checked": 1798530171
   },
   {
    "name": "CONQ: Crown Of No Quarter",
@@ -7970,7 +7970,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798311874,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -7992,7 +7992,7 @@
    },
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000126640/93d6637c59ea93d3a8fc98c713cdf35f288c3c0c72d39f99779490143fa9f401",
    "artPage": "https://www.nintendo.com/us/store/products/cairn-switch-2/",
-   "checked": 1798311874,
+   "checked": 1798530171,
    "consoleTry": 1797513722
   },
   {
@@ -8019,7 +8019,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798311874,
+   "checked": 1798530171,
    "consoleTry": 1797534492
   },
   {
@@ -8042,7 +8042,7 @@
    "trailer": true,
    "attempt": 1797557144,
    "lookup": 1797470723,
-   "checked": 1798311874
+   "checked": 1798530171
   },
   {
    "name": "Castaway Diary: Portal to the Unknown Isles",
@@ -8194,7 +8194,7 @@
     "Xbox One": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1798510142,
+   "lookup": 1798530171,
    "consoleTry": 1798510142
   },
   {
@@ -8487,7 +8487,7 @@
     "Switch": "2027",
     "Switch 2": "2027"
    },
-   "consoleTry": 1798485299
+   "consoleTry": 1798530171
   },
   {
    "name": "D1AL+ouge: Hardwire",
@@ -8504,7 +8504,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798510142
+   "lookup": 1798530171
   },
   {
    "name": "DCKO",
@@ -8539,7 +8539,7 @@
    "dates": {
     "PS5": "2027"
    },
-   "consoleTry": 1798485299
+   "consoleTry": 1798530171
   },
   {
    "name": "Decapolice",
@@ -8560,7 +8560,7 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798510142,
+   "lookup": 1798530171,
    "consoleTry": 1798510142
   },
   {
@@ -8588,7 +8588,7 @@
     "PS4": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798510142,
+   "lookup": 1798530171,
    "consoleTry": 1798510142
   },
   {
@@ -8632,7 +8632,7 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1798510142,
+   "lookup": 1798530171,
    "consoleTry": 1798510142
   },
   {
@@ -8701,7 +8701,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798510142
+   "lookup": 1798530171
   },
   {
    "name": "Dragon Quest RPG: The Cursed Tree and the Chosen Isle",
@@ -8742,7 +8742,7 @@
     "PS4": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798510142,
+   "lookup": 1798530171,
    "consoleTry": 1798510142
   },
   {
@@ -9093,7 +9093,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1798464691
+   "consoleTry": 1798530171
   },
   {
    "name": "Faraday Blues",
@@ -9159,7 +9159,7 @@
    "dates": {
     "Switch": "2027"
    },
-   "consoleTry": 1798464691
+   "consoleTry": 1798530171
   },
   {
    "name": "Flesh & Wire",
@@ -9546,8 +9546,8 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1798510142,
-   "consoleTry": 1798464691
+   "lookup": 1798530171,
+   "consoleTry": 1798530171
   },
   {
    "name": "Guild Saga: Vanished Worlds",
@@ -9691,7 +9691,7 @@
    "dates": {
     "Switch": "2027"
    },
-   "consoleTry": 1798464691
+   "consoleTry": 1798530171
   },
   {
    "name": "Hatsune Miku: Starry Party",
@@ -9710,8 +9710,8 @@
     "PC": "2027",
     "Switch 2": "2027"
    },
-   "lookup": 1798510142,
-   "consoleTry": 1798464691
+   "lookup": 1798530171,
+   "consoleTry": 1798530171
   },
   {
    "name": "HellHeart Breaker",
@@ -9856,8 +9856,8 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798510142,
-   "consoleTry": 1798464691
+   "lookup": 1798530171,
+   "consoleTry": 1798530171
   },
   {
    "name": "Homura Hime",
@@ -9876,7 +9876,7 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "consoleTry": 1798464691
+   "consoleTry": 1798530171
   },
   {
    "name": "Horizon Steel Frontiers",
@@ -9897,7 +9897,7 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1798510142
+   "lookup": 1798530171
   },
   {
    "name": "Hoshin Engi Re:surrection",
@@ -10067,7 +10067,7 @@
    "dates": {
     "Switch": "2027"
    },
-   "consoleTry": 1798464691
+   "consoleTry": 1798530171
   },
   {
    "name": "Inferno Cafe",
@@ -10168,7 +10168,7 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1798510142
+   "lookup": 1798530171
   },
   {
    "name": "Itachi: Haunted Abodes – Wandering Through 2000s Tokyo Culture",
@@ -10185,7 +10185,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798510142
+   "lookup": 1798530171
   },
   {
    "name": "Jay and Silent Bob's Joint Venture",
@@ -10406,7 +10406,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1798464691
+   "consoleTry": 1798530171
   },
   {
    "name": "Kitsune: The Journey of Adashino",
@@ -10845,7 +10845,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798510142
+   "lookup": 1798530171
   },
   {
    "name": "Memoria Wake",
@@ -11127,7 +11127,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798510142
+   "lookup": 1798530171
   },
   {
    "name": "My Cannibal Family",
@@ -11445,7 +11445,7 @@
     "Switch": "2027",
     "Switch 2": "2027"
    },
-   "lookup": 1798510142,
+   "lookup": 1798530171,
    "consoleTry": 1798485299
   },
   {
@@ -11597,7 +11597,7 @@
    },
    "art": "https://image.api.playstation.com/vulcan/ap/rnd/202506/0619/d847f70658c85a59d0c9878af68a21399d4d72fe73ad50d1.png",
    "artPage": "https://www.playstation.com/en-us/games/out-of-words/",
-   "lookup": 1798510142,
+   "lookup": 1798530171,
    "checked": 1798356245,
    "consoleTry": 1797599842
   },
@@ -11661,7 +11661,7 @@
     "PC": "2027",
     "Mac": "2027"
    },
-   "lookup": 1798510142
+   "lookup": 1798530171
   },
   {
    "name": "Paper Perjury",
@@ -12084,7 +12084,7 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798510142,
+   "lookup": 1798530171,
    "consoleTry": 1798510142
   },
   {
@@ -12104,7 +12104,7 @@
     "PC": "2027",
     "MOBI": "2027"
    },
-   "lookup": 1798510142
+   "lookup": 1798530171
   },
   {
    "name": "Project TAL",
@@ -12123,7 +12123,7 @@
     "PC": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798510142,
+   "lookup": 1798530171,
    "consoleTry": 1798510142
   },
   {
@@ -12145,8 +12145,8 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1798510142,
-   "consoleTry": 1798464691
+   "lookup": 1798530171,
+   "consoleTry": 1798530171
   },
   {
    "name": "Psychic Force 2012",
@@ -12167,8 +12167,8 @@
     "Switch": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798510142,
-   "consoleTry": 1798464691
+   "lookup": 1798530171,
+   "consoleTry": 1798530171
   },
   {
    "name": "Putty World",
@@ -12185,7 +12185,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1798464691
+   "consoleTry": 1798530171
   },
   {
    "name": "Quiet Express: Cabin 909",
@@ -13080,7 +13080,7 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1798485299,
+   "lookup": 1798530171,
    "consoleTry": 1798510142
   },
   {
@@ -13514,7 +13514,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1798464691
+   "consoleTry": 1798530171
   },
   {
    "name": "Thief: Reign of Ash",
@@ -13634,8 +13634,8 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798485299,
-   "consoleTry": 1798464691,
+   "lookup": 1798530171,
+   "consoleTry": 1798530171,
    "firstSeen": 1797446749
   },
   {
@@ -13890,7 +13890,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1798464691
+   "consoleTry": 1798530171
   },
   {
    "name": "Warota: I Live Next to The Demon King's Castle LOL",
@@ -14041,7 +14041,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798485299
+   "lookup": 1798530171
   },
   {
    "name": "WonderPaws",
@@ -14162,8 +14162,8 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1798485299,
-   "consoleTry": 1798464691
+   "lookup": 1798530171,
+   "consoleTry": 1798530171
   },
   {
    "name": "inZOI",
