@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:37:41.095739+03:00",
+ "updated": "2026-12-31T16:21:12.395287+03:00",
  "games": [
   {
    "name": "Armatus",
@@ -99,7 +99,7 @@
     "Mac": "2027-01-08",
     "Linux": "2027-01-08"
    },
-   "lookup": 1798702661
+   "lookup": 1798723272
   },
   {
    "name": "Bad House",
@@ -399,7 +399,7 @@
     "PS5": "2027-01-14",
     "Xbox Series": "2027-01-14"
    },
-   "lookup": 1798702661,
+   "lookup": 1798723272,
    "consoleTry": 1798702661
   },
   {
@@ -773,7 +773,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4688400/f16ea3b144412a577f7799d93dd571ed81db5dd0/header.jpg?t=1796178565",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299
+   "checked": 1798723272
   },
   {
    "name": "Storyteller: Special Edition",
@@ -819,7 +819,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2702430/f5861a31e05de5499d9f392fa9a37732eed2783f/header.jpg?t=1797275309",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299
+   "checked": 1798723272
   },
   {
    "name": "Frostrail",
@@ -942,7 +942,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4308420/efdd952517dca2bbe84428c381d023ce71cc3c1d/header.jpg?t=1796834782",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299,
+   "checked": 1798723272,
    "consoleTry": 1797447958
   },
   {
@@ -974,7 +974,7 @@
    },
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000110852/54a2a399467b92fd4bbca192ecdf2624489d3f3941e19ef45ccfe0c8edec15d5",
    "artPage": "https://www.nintendo.com/us/store/products/broken-sword-the-smoking-mirror-reforged-switch/",
-   "lookup": 1798702661,
+   "lookup": 1798723272,
    "checked": 1798702661,
    "consoleTry": 1797447958
   },
@@ -1007,7 +1007,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1971470/844e8b8fc18413e261baf914a8486d820bb837ce/header.jpg?t=1796642450",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299,
+   "checked": 1798723272,
    "consoleTry": 1797447958
   },
   {
@@ -1050,7 +1050,7 @@
     "iOS": "2027-01-21",
     "Android": "2027-01-21"
    },
-   "consoleTry": 1798680342
+   "consoleTry": 1798723272
   },
   {
    "name": "Janet DeMornay Is A Slumlord (and a witch)",
@@ -1102,7 +1102,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3131340/410cb27b311a21b4a613e4f26aa44fc3171b58e8/header.jpg?t=1795716316",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299,
+   "checked": 1798723272,
    "consoleTry": 1797447958
   },
   {
@@ -1130,8 +1130,8 @@
     "Xbox One": "2027-01-21",
     "Xbox Series": "2027-01-21"
    },
-   "lookup": 1798702661,
-   "consoleTry": 1798680342
+   "lookup": 1798723272,
+   "consoleTry": 1798723272
   },
   {
    "name": "RollerCoaster Tycoon Wonderworks",
@@ -1152,7 +1152,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4734550/c88498e7a4f1d407f5e5b5d453d5e5bf197229ec/header.jpg?t=1797456558",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299
+   "checked": 1798723272
   },
   {
    "name": "Shadowstone",
@@ -1173,7 +1173,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4180840/5d5f917d3f20e1615197b2b3bcddf0522ae63f5d/header.jpg?t=1797385037",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299
+   "checked": 1798723272
   },
   {
    "name": "Talaka",
@@ -1248,7 +1248,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798702661,
-   "rank": 515
+   "rank": 514
   },
   {
    "name": "Katyusha",
@@ -1265,12 +1265,13 @@
    "dates": {
     "PC": "2027-01-22"
    },
-   "firstSeen": 1798702661,
-   "lookup": 1798702661,
    "steam": 749160,
-   "attempt": 1798702661,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/749160/header.jpg?t=1798674262",
-   "trailer": true
+   "trailer": true,
+   "attempt": 1798702661,
+   "lookup": 1798702661,
+   "firstSeen": 1798702661,
+   "checked": 1798723272
   },
   {
    "name": "Cleaner Company",
@@ -1313,7 +1314,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3530630/header.jpg?t=1797429064",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299
+   "checked": 1798723272
   },
   {
    "name": "Everything is Crab",
@@ -1336,7 +1337,7 @@
     "PS5": "2027-01-26",
     "Xbox Series": "2027-01-26"
    },
-   "consoleTry": 1798680342
+   "consoleTry": 1798723272
   },
   {
    "name": "Forza Horizon 6",
@@ -1411,7 +1412,7 @@
    "steam": 3589910,
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000138845/d22f2c0f6de5e6d07e192a57b891aadcfe7e519a7e73f3cf8896320aa85069c4",
    "artPage": "https://www.nintendo.com/us/store/products/voivod-the-nuclear-warrior-switch/",
-   "checked": 1798485299,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -1461,7 +1462,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5571930/156e83c3370aeeffb5df17351028662c32f92c25/header.jpg?t=1796884696",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -1487,7 +1488,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2362070/b3aec386f03c609bf4e615602efb386aabc6f35c/header.jpg?t=1791967983",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299
+   "checked": 1798723272
   },
   {
    "name": "Rockbeasts",
@@ -1514,7 +1515,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1445880/47b18f84e32e83e9d41fb40843f3cae272191e93/header_alt_assets_1.jpg?t=1796747215",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -1543,7 +1544,7 @@
    "steam": 1846700,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1846700/957b7e61bf8cb5e91f5dce21403a4288d78fb7b7/header.jpg?t=1795105957",
    "trailer": true,
-   "checked": 1798510142,
+   "checked": 1798723272,
    "rank": 10
   },
   {
@@ -1648,7 +1649,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3003760/2699476b6003ad634578f99478d62d3423a97599/header.jpg?t=1797317772",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299
+   "checked": 1798723272
   },
   {
    "name": "Earth Defense Force 6",
@@ -1665,7 +1666,7 @@
    "dates": {
     "Switch 2": "2027-01-28"
    },
-   "consoleTry": 1798680342
+   "consoleTry": 1798723272
   },
   {
    "name": "Ever After Again: A Stories Adventure",
@@ -1711,7 +1712,7 @@
    "dates": {
     "Switch 2": "2027-01-28"
    },
-   "consoleTry": 1798680342
+   "consoleTry": 1798723272
   },
   {
    "name": "Mago: Hyperdelicious Edition",
@@ -1752,7 +1753,7 @@
    },
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000135071/f067f6f0cb7770ec655a06f152a9c9513fecc5c3ccb745012bf3167990eb023d",
    "artPage": "https://www.nintendo.com/us/store/products/metroid-ravenous-switch-2/",
-   "checked": 1798485299,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -1781,7 +1782,7 @@
    "steam": 2410360,
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000123027/b1c289201579357d01d7a0e8e0b3cd5396ef6f044c4cdb674ca135906b909fc9",
    "artPage": "https://www.nintendo.com/us/store/products/mirth-island-switch/",
-   "checked": 1798485299,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -1805,7 +1806,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4972460/8eee1a86a7c46e676005a651b8d41eda26b02105/header.jpg?t=1796279466",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -1837,7 +1838,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4402330/39c4b97b55e82175e7b4f25a46f80c45d2894676/header.jpg?t=1797496244",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -1857,7 +1858,7 @@
    },
    "art": "https://image.api.playstation.com/vulcan/ap/rnd/202608/2808/6779640b51ca4b98c8185f677cb10e13792de40fe06614fa.png",
    "artPage": "https://www.playstation.com/en-us/games/until-dawn-2/",
-   "checked": 1798485299,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -1933,7 +1934,7 @@
    "steam": 2590240,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2590240/6998fb70f896b0f155061de0b472a8262bd06ef9/header.jpg?t=1796980775",
    "trailer": true,
-   "checked": 1798510142,
+   "checked": 1798723272,
    "rank": 13
   },
   {
@@ -1962,7 +1963,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1798680342,
-   "rank": 294
+   "rank": 293
   },
   {
    "name": "He-Man and the Masters of the Universe: Dragon Pearl of Destruction",
@@ -2073,7 +2074,7 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797534492,
-   "checked": 1798485299,
+   "checked": 1798723272,
    "firstSeen": 1797534492
   },
   {
@@ -2095,7 +2096,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3130220/edd24b61ce2157f6a90199377527f32eceb986c3/header.jpg?t=1795808363",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299
+   "checked": 1798723272
   },
   {
    "name": "Sopa: Tale of the Stolen Potato",
@@ -2212,7 +2213,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2366590/40f269982e4b124824113ddfb4c4b59e41e386c1/header.jpg?t=1797428440",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -2235,8 +2236,8 @@
    "trailer": true,
    "attempt": 1797534492,
    "lookup": 1797470723,
-   "checked": 1798510142,
-   "rank": 596
+   "checked": 1798723272,
+   "rank": 595
   },
   {
    "name": "Astonishia Story",
@@ -2262,7 +2263,7 @@
    "steam": 5097820,
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000129970/ab33bf82a42120f1ed8e5371262b9eaa933830ec291b4ea25fc95befe7a82b3e",
    "artPage": "https://www.nintendo.com/us/store/products/astonishia-story-switch/",
-   "checked": 1798485299,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -2292,7 +2293,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1725710/e2d7133adcb26a70c9648cf7a83c67a0bfc2f4d1/header.jpg?t=1796842920",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798510142,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -2318,7 +2319,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2886300/0e10dbf6a8367c7fc7b528c516436ef202f8dd8b/header.jpg?t=1796791894",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798510142,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -2347,7 +2348,7 @@
    "steam": 4265830,
    "art": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000136192/b687afdf17758b8b996e2f80fd452dddb55124f432f04bdfa3612973662b86ed",
    "artPage": "https://www.nintendo.com/us/store/products/spyder-agent-8-switch-2/",
-   "checked": 1798510142,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -2396,7 +2397,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/864170/e894509c1117117aba51b89c9b187a315b773de1/header.jpg?t=1796910437",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798510142
+   "checked": 1798723272
   },
   {
    "name": "Yu-Gi-Oh! Tag Force GX",
@@ -2466,7 +2467,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3156770/3e222a764e93b6f5c10d114a8a82d71f221a7cd9/header.jpg?t=1796999425",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798510142
+   "checked": 1798723272
   },
   {
    "name": "Zeverland",
@@ -2518,7 +2519,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2842310/f5bf9ac0824fbae657ad87a590f6a1e85c4b02e8/header.jpg?t=1795106732",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798510142,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -2538,7 +2539,7 @@
     "PS5": "2027-02-17",
     "Xbox Series": "2027-02-17"
    },
-   "consoleTry": 1798680342
+   "consoleTry": 1798723272
   },
   {
    "name": "Persona 4 Revival",
@@ -2564,7 +2565,7 @@
    "steam": 2963950,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2963950/d14b324cb0a9c42fde6f63f5c954fc501cff6fb1/header.jpg?t=1796774856",
    "trailer": true,
-   "checked": 1798510142,
+   "checked": 1798723272,
    "rank": 16
   },
   {
@@ -2595,7 +2596,7 @@
    "trailer": true,
    "attempt": 1797513722,
    "lookup": 1797470723,
-   "checked": 1798510142,
+   "checked": 1798723272,
    "consoleTry": 1797470723,
    "firstSeen": 1797470723
   },
@@ -2624,7 +2625,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3616280/5db59ee16497e66d754d3b7a5c8ef3c640344e14/header.jpg?t=1796855700",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798510142,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -2644,7 +2645,7 @@
     "Switch 2": "2027-02-18",
     "PS5": "2027-02-18"
    },
-   "consoleTry": 1798680342
+   "consoleTry": 1798723272
   },
   {
    "name": "Whisk",
@@ -2677,7 +2678,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3602270/edd832ae5f2af222310445064f80e8dfae3694c6/header.jpg?t=1797416603",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798510142,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -2739,7 +2740,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3334170/9aab8273597950aea27e3a18647023194fa915d4/header.jpg?t=1796581741",
    "trailer": true,
    "attempt": 1797534492,
-   "checked": 1798510142,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -2764,7 +2765,7 @@
    "steam": 2769570,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2769570/d2ffd7e15a91f3e5485601d3d876988ba3a859d7/header.jpg?t=1796847027",
    "trailer": true,
-   "checked": 1798510142,
+   "checked": 1798723272,
    "rank": 4
   },
   {
@@ -2796,7 +2797,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4634220/f22fbd05b908649cdf3f106c022cd0f788dd4978/header.jpg?t=1793814462",
    "trailer": true,
    "attempt": 1797534492,
-   "checked": 1798510142,
+   "checked": 1798723272,
    "consoleTry": 1797470723
   },
   {
@@ -2910,7 +2911,7 @@
    "dates": {
     "PS5": "2027-03-01"
    },
-   "consoleTry": 1798680342
+   "consoleTry": 1798723272
   },
   {
    "name": "State of Decay 3",
@@ -2959,7 +2960,7 @@
    "trailer": true,
    "attempt": 1798464691,
    "lookup": 1798464691,
-   "checked": 1798485299,
+   "checked": 1798723272,
    "firstSeen": 1798464691
   },
   {
@@ -3111,7 +3112,7 @@
    "dates": {
     "Switch 2": "2027-03-04"
    },
-   "consoleTry": 1798680342
+   "consoleTry": 1798723272
   },
   {
    "name": "Shin-chan: Shiro and the Coal Town",
@@ -3128,7 +3129,7 @@
    "dates": {
     "Switch 2": "2027-03-04"
    },
-   "consoleTry": 1798680342
+   "consoleTry": 1798723272
   },
   {
    "name": "Trine 6: Together in Time",
@@ -3297,7 +3298,7 @@
    "dates": {
     "Switch 2": "2027-03-09"
    },
-   "consoleTry": 1798680342
+   "consoleTry": 1798723272
   },
   {
    "name": "Shadow of the Road",
@@ -3528,8 +3529,8 @@
     "Switch 2": "2027-03-12",
     "PS5": "2027-03-12"
    },
-   "lookup": 1798702661,
-   "consoleTry": 1798680342
+   "lookup": 1798723272,
+   "consoleTry": 1798723272
   },
   {
    "name": "Humankind 2",
@@ -3551,7 +3552,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1798680342,
-   "rank": 361
+   "rank": 360
   },
   {
    "name": "007 First Light",
@@ -3698,7 +3699,7 @@
    "trailer": true,
    "attempt": 1797989406,
    "lookup": 1797989406,
-   "checked": 1798485299,
+   "checked": 1798723272,
    "consoleTry": 1797924865
   },
   {
@@ -4246,7 +4247,7 @@
     "PS5": "2027-04-23",
     "Xbox Series": "2027-04-23"
    },
-   "lookup": 1798702661,
+   "lookup": 1798723272,
    "consoleTry": 1798702661,
    "firstSeen": 1797470723
   },
@@ -4685,7 +4686,7 @@
    "steam": 4824610,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824610/28045d733a3ada082858b5b1a5149e33ee40f378/header.jpg?t=1796970339",
    "trailer": true,
-   "checked": 1798510142,
+   "checked": 1798723272,
    "rank": 5
   },
   {
@@ -4710,7 +4711,7 @@
    "steam": 1757350,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1757350/d612df21fe4a2fac7ff8e639ab74fbd059df692c/header.jpg?t=1780439134",
    "trailer": true,
-   "checked": 1798510142,
+   "checked": 1798723272,
    "rank": 12
   },
   {
@@ -4737,7 +4738,7 @@
    "steam": 5006530,
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5006530/aa82bdf347becaa26859e7fd9576af87a6c1345e/header_alt_assets_0.jpg?t=1793185970",
    "trailer": true,
-   "checked": 1798510142,
+   "checked": 1798723272,
    "rank": 15
   },
   {
@@ -5103,7 +5104,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1952620/c4a4cc62ec8b70700df7aa8f981513f17d170a89/header.jpg?t=1793286032",
    "trailer": true,
    "checked": 1798616074,
-   "rank": 65
+   "rank": 66
   },
   {
    "name": "Threads of Time",
@@ -5525,7 +5526,7 @@
    "trailer": true,
    "attempt": 1797447958,
    "checked": 1798636955,
-   "rank": 132
+   "rank": 131
   },
   {
    "name": "Ikuma: The Frozen Compass",
@@ -5679,7 +5680,7 @@
    "trailer": true,
    "attempt": 1797447958,
    "checked": 1798636955,
-   "rank": 153
+   "rank": 152
   },
   {
    "name": "Exterminauts",
@@ -5705,7 +5706,7 @@
    "trailer": true,
    "attempt": 1797447958,
    "checked": 1798636955,
-   "rank": 168
+   "rank": 169
   },
   {
    "name": "The Legend of California",
@@ -6231,7 +6232,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1798680342,
-   "rank": 290
+   "rank": 288
   },
   {
    "name": "Lost Order",
@@ -6260,6 +6261,28 @@
    "rank": 299
   },
   {
+   "name": "Wild Wild Eden",
+   "year": 2027,
+   "date": "",
+   "month": "",
+   "platforms": [
+    "PC"
+   ],
+   "genre": "Hayatta kalma, RPG",
+   "dev": "Magnus Games Studio",
+   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-672",
+   "id": "91637e9c3c11ab50",
+   "dates": {
+    "PC": "2027"
+   },
+   "steam": 2478130,
+   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2478130/a8c532d442301208ff92c9522902d86d36045586/header.jpg?t=1796359716",
+   "trailer": true,
+   "attempt": 1797470723,
+   "checked": 1798680342,
+   "rank": 308
+  },
+  {
    "name": "There Are No Ghosts at the Grand",
    "year": 2027,
    "date": "",
@@ -6281,30 +6304,8 @@
    "trailer": true,
    "attempt": 1797599842,
    "checked": 1798530171,
-   "rank": 308,
+   "rank": 309,
    "firstSeen": 1797599842
-  },
-  {
-   "name": "Wild Wild Eden",
-   "year": 2027,
-   "date": "",
-   "month": "",
-   "platforms": [
-    "PC"
-   ],
-   "genre": "Hayatta kalma, RPG",
-   "dev": "Magnus Games Studio",
-   "source": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027#cite_note-672",
-   "id": "91637e9c3c11ab50",
-   "dates": {
-    "PC": "2027"
-   },
-   "steam": 2478130,
-   "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2478130/a8c532d442301208ff92c9522902d86d36045586/header.jpg?t=1796359716",
-   "trailer": true,
-   "attempt": 1797470723,
-   "checked": 1798680342,
-   "rank": 309
   },
   {
    "name": "Goodbye Seoul",
@@ -6402,7 +6403,7 @@
    "trailer": true,
    "attempt": 1797470723,
    "checked": 1798680342,
-   "rank": 334
+   "rank": 335
   },
   {
    "name": "Omega Phenex Commenced Project Six",
@@ -6558,7 +6559,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798680342,
-   "rank": 416
+   "rank": 415
   },
   {
    "name": "Sunkissed City",
@@ -6653,7 +6654,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798680342,
-   "rank": 431
+   "rank": 430
   },
   {
    "name": "Perceptum",
@@ -6829,7 +6830,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798702661,
-   "rank": 495
+   "rank": 494
   },
   {
    "name": "Age Twisters",
@@ -6901,7 +6902,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798702661,
-   "rank": 517
+   "rank": 518
   },
   {
    "name": "Echoranch",
@@ -7049,7 +7050,7 @@
    "trailer": true,
    "attempt": 1797492379,
    "checked": 1798702661,
-   "rank": 586
+   "rank": 587
   },
   {
    "name": "The Escapists 3",
@@ -7079,7 +7080,7 @@
    "lookup": 1797599842,
    "checked": 1798636955,
    "consoleTry": 1797643473,
-   "rank": 591
+   "rank": 590
   },
   {
    "name": "171",
@@ -7428,7 +7429,7 @@
    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2640090/f937551b44ac1c5f957912ebfab421b3ab194ef3/header.jpg?t=1796863930",
    "trailer": true,
    "attempt": 1797513722,
-   "checked": 1798485299
+   "checked": 1798723272
   },
   {
    "name": "ArcheAge S: Strait of Freedom",
@@ -7638,7 +7639,7 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1798702661,
+   "lookup": 1798723272,
    "consoleTry": 1798702661
   },
   {
@@ -7881,7 +7882,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798702661
+   "lookup": 1798723272
   },
   {
    "name": "Bloodbreaker: Labyrinth of the Witch",
@@ -8244,8 +8245,8 @@
     "Xbox One": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1798702661,
-   "consoleTry": 1798680342
+   "lookup": 1798723272,
+   "consoleTry": 1798723272
   },
   {
    "name": "Clockfall",
@@ -8554,7 +8555,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798702661
+   "lookup": 1798723272
   },
   {
    "name": "DCKO",
@@ -8610,8 +8611,8 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798702661,
-   "consoleTry": 1798680342
+   "lookup": 1798723272,
+   "consoleTry": 1798723272
   },
   {
    "name": "Deltarune: Chapter 6",
@@ -8638,7 +8639,7 @@
     "PS4": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798702661,
+   "lookup": 1798723272,
    "consoleTry": 1798702661
   },
   {
@@ -8682,7 +8683,7 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1798702661,
+   "lookup": 1798723272,
    "consoleTry": 1798702661
   },
   {
@@ -8751,7 +8752,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798702661
+   "lookup": 1798723272
   },
   {
    "name": "Dragon Quest RPG: The Cursed Tree and the Chosen Isle",
@@ -8792,7 +8793,7 @@
     "PS4": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798702661,
+   "lookup": 1798723272,
    "consoleTry": 1798702661
   },
   {
@@ -9143,7 +9144,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1798658182
+   "consoleTry": 1798723272
   },
   {
    "name": "Faraday Blues",
@@ -9209,7 +9210,7 @@
    "dates": {
     "Switch": "2027"
    },
-   "consoleTry": 1798658182
+   "consoleTry": 1798723272
   },
   {
    "name": "Flesh & Wire",
@@ -9596,8 +9597,8 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1798702661,
-   "consoleTry": 1798658182
+   "lookup": 1798723272,
+   "consoleTry": 1798723272
   },
   {
    "name": "Guild Saga: Vanished Worlds",
@@ -9741,7 +9742,7 @@
    "dates": {
     "Switch": "2027"
    },
-   "consoleTry": 1798658182
+   "consoleTry": 1798723272
   },
   {
    "name": "Hatsune Miku: Starry Party",
@@ -9760,8 +9761,8 @@
     "PC": "2027",
     "Switch 2": "2027"
    },
-   "lookup": 1798702661,
-   "consoleTry": 1798658182
+   "lookup": 1798723272,
+   "consoleTry": 1798723272
   },
   {
    "name": "HellHeart Breaker",
@@ -9906,8 +9907,8 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798702661,
-   "consoleTry": 1798658182
+   "lookup": 1798723272,
+   "consoleTry": 1798723272
   },
   {
    "name": "Homura Hime",
@@ -9926,7 +9927,7 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "consoleTry": 1798658182
+   "consoleTry": 1798723272
   },
   {
    "name": "Horizon Steel Frontiers",
@@ -9947,7 +9948,7 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1798702661
+   "lookup": 1798723272
   },
   {
    "name": "Hoshin Engi Re:surrection",
@@ -10117,7 +10118,7 @@
    "dates": {
     "Switch": "2027"
    },
-   "consoleTry": 1798658182
+   "consoleTry": 1798723272
   },
   {
    "name": "Inferno Cafe",
@@ -10218,7 +10219,7 @@
     "iOS": "2027",
     "Android": "2027"
    },
-   "lookup": 1798702661
+   "lookup": 1798723272
   },
   {
    "name": "Itachi: Haunted Abodes – Wandering Through 2000s Tokyo Culture",
@@ -10235,7 +10236,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798702661
+   "lookup": 1798723272
   },
   {
    "name": "Jay and Silent Bob's Joint Venture",
@@ -10456,7 +10457,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1798658182
+   "consoleTry": 1798723272
   },
   {
    "name": "Kitsune: The Journey of Adashino",
@@ -10895,7 +10896,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798702661
+   "lookup": 1798723272
   },
   {
    "name": "Memoria Wake",
@@ -11177,7 +11178,7 @@
    "dates": {
     "PC": "2027"
    },
-   "lookup": 1798702661
+   "lookup": 1798723272
   },
   {
    "name": "My Cannibal Family",
@@ -11495,7 +11496,7 @@
     "Switch": "2027",
     "Switch 2": "2027"
    },
-   "lookup": 1798702661,
+   "lookup": 1798723272,
    "consoleTry": 1798680342
   },
   {
@@ -11647,7 +11648,7 @@
    },
    "art": "https://image.api.playstation.com/vulcan/ap/rnd/202506/0619/d847f70658c85a59d0c9878af68a21399d4d72fe73ad50d1.png",
    "artPage": "https://www.playstation.com/en-us/games/out-of-words/",
-   "lookup": 1798702661,
+   "lookup": 1798723272,
    "checked": 1798594103,
    "consoleTry": 1797599842
   },
@@ -11711,7 +11712,7 @@
     "PC": "2027",
     "Mac": "2027"
    },
-   "lookup": 1798702661
+   "lookup": 1798723272
   },
   {
    "name": "Paper Perjury",
@@ -12134,7 +12135,7 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798702661,
+   "lookup": 1798723272,
    "consoleTry": 1798702661
   },
   {
@@ -12154,7 +12155,7 @@
     "PC": "2027",
     "MOBI": "2027"
    },
-   "lookup": 1798702661
+   "lookup": 1798723272
   },
   {
    "name": "Project TAL",
@@ -12173,7 +12174,7 @@
     "PC": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798702661,
+   "lookup": 1798723272,
    "consoleTry": 1798702661
   },
   {
@@ -12195,8 +12196,8 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1798702661,
-   "consoleTry": 1798658182
+   "lookup": 1798723272,
+   "consoleTry": 1798723272
   },
   {
    "name": "Psychic Force 2012",
@@ -12217,8 +12218,8 @@
     "Switch": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798680342,
-   "consoleTry": 1798658182
+   "lookup": 1798723272,
+   "consoleTry": 1798723272
   },
   {
    "name": "Putty World",
@@ -12235,7 +12236,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1798658182
+   "consoleTry": 1798723272
   },
   {
    "name": "Quiet Express: Cabin 909",
@@ -12304,7 +12305,7 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1798680342,
+   "lookup": 1798723272,
    "consoleTry": 1798680342
   },
   {
@@ -12955,7 +12956,7 @@
     "PC": "2027",
     "consoles": "2027"
    },
-   "lookup": 1798680342
+   "lookup": 1798723272
   },
   {
    "name": "Slime Rancher 2",
@@ -12993,7 +12994,7 @@
     "PS5": "2027",
     "Xbox Series": "2027"
    },
-   "lookup": 1798680342,
+   "lookup": 1798723272,
    "consoleTry": 1798702661
   },
   {
@@ -13037,7 +13038,7 @@
     "Switch 2": "2027",
     "PS5": "2027"
    },
-   "lookup": 1798680342,
+   "lookup": 1798723272,
    "consoleTry": 1798702661
   },
   {
@@ -13535,7 +13536,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1798658182
+   "consoleTry": 1798723272
   },
   {
    "name": "Thief: Reign of Ash",
@@ -13656,7 +13657,7 @@
     "PS5": "2027"
    },
    "lookup": 1798702661,
-   "consoleTry": 1798658182,
+   "consoleTry": 1798723272,
    "firstSeen": 1797446749
   },
   {
@@ -13911,7 +13912,7 @@
    "dates": {
     "Switch 2": "2027"
    },
-   "consoleTry": 1798658182
+   "consoleTry": 1798723272
   },
   {
    "name": "Warota: I Live Next to The Demon King's Castle LOL",
@@ -14184,7 +14185,7 @@
     "Xbox Series": "2027"
    },
    "lookup": 1798702661,
-   "consoleTry": 1798658182
+   "consoleTry": 1798723272
   },
   {
    "name": "inZOI",
